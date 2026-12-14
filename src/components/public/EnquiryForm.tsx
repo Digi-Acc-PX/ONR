@@ -120,24 +120,6 @@ export function EnquiryForm({
           text: data.error || "Unable to submit your enquiry. Please check your details.",
         });
       } else {
-        const noteParts = [
-          projectName ? `Project: ${projectName}` : "",
-          `Category: ${category}`,
-          sourcePage ? `Source: ${sourcePage}` : "",
-          organisation ? `Organisation: ${organisation}` : "",
-          investmentInterest ? `Interest: ${investmentInterest}` : "",
-          landLocation ? `Land Location: ${landLocation}` : "",
-          landExtent ? `Land Extent: ${landExtent}` : "",
-          message ? `Message: ${message}` : "",
-        ].filter(Boolean);
-
-        window.REbyPX?.capture?.({
-          name,
-          phone,
-          email,
-          notes: noteParts.join(" | "),
-        });
-
         setStatusMessage({
           type: "success",
           text: data.message || "Thank you. Your enquiry has been submitted.",
@@ -163,7 +145,7 @@ export function EnquiryForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} data-re-ignore="true" className="space-y-4">
       {/* Honeypot */}
       <input
         type="text"

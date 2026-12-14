@@ -23,6 +23,72 @@ const enquirySchema = z.object({
   website_hp: z.string().optional(), // Honeypot field
 });
 
+async function forwardToReCrm(enquiry: {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  organisation?: string;
+  enquiry_category: string;
+  project_name?: string;
+  source_page: string;
+  domain: string;
+  message?: string;
+  metadata?: Record<string, unknown>;
+}) {
+  const reKey = process.env.RE_CRM_KEY || "fc1d581e-ece3-4e72-a19e-4a6779361a59";
+  if (!reKey) return;
+
+  const meta = enquiry.metadata || {};
+  const noteParts = [
+    enquiry.project_name ? `Project: ${enquiry.project_name}` : "",
+    `Category: ${enquiry.enquiry_category}`,
+    enquiry.source_page ? `Source: ${enquiry.source_page}` : "",
+    enquiry.organisation ? `Organisation: ${enquiry.organisation}` : "",
+    meta.investment_interest ? `Interest: ${String(meta.investment_interest)}` : "",
+    meta.land_location ? `Land Location: ${String(meta.land_location)}` : "",
+    meta.land_extent ? `Land Extent: ${String(meta.land_extent)}` : "",
+    meta.opportunity_type ? `Opportunity: ${String(meta.opportunity_type)}` : "",
+    enquiry.message ? `Message: ${enquiry.message}` : "",
+  ].filter(Boolean);
+
+  const cleanDomain = (enquiry.domain || "www.oneninerezo.com").replace(/^https?:\/\//, "").split("/")[0];
+  const origin = `https://${cleanDomain}`;
+  const pageUrl = `${origin}${enquiry.source_page.startsWith("/") ? enquiry.source_page : `/${enquiry.source_page}`}`;
+
+  try {
+    await fetch("https://re.productionx.in/api/capture", {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain",
+        Origin: origin,
+        Referer: pageUrl,
+      },
+      body: JSON.stringify({
+        key: reKey,
+        token: enquiry.id,
+        name: enquiry.name,
+        phone: enquiry.phone,
+        email: enquiry.email,
+        notes: noteParts.join(" | ").slice(0, 1000),
+        budget: "",
+        unit: "",
+        hp: "",
+        formId: "onr-enquiry-form",
+        projectId: null,
+        pageUrl,
+        pageTitle: enquiry.project_name || "One Nine Rezo",
+        first: null,
+        last: null,
+        pages: 1,
+        fillMs: 3000,
+      }),
+    });
+  } catch (err) {
+    console.error("[POST /api/enquiries] CRM forward failed:", err);
+  }
+}
+
 async function sendNotification(enquiry: Record<string, unknown>) {
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
   if (webhookUrl) {
@@ -244,7 +310,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: msg }, { status: 500 });
   }
 
-  await sendNotification(insertPayload);
+  await Promise.all([sendNotification(insertPayload), forwardToReCrm(insertPayload)]);
 
   return NextResponse.json(
     {

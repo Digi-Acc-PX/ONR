@@ -239,9 +239,9 @@ export async function POST(request: NextRequest) {
   if (error) {
     console.error("[POST /api/enquiries] Supabase insert failed:", error);
     const msg =
-      error.code === "42P01"
+      error.code === "42P01" || error.code === "PGRST205"
         ? "Database tables are not initialized yet. Please run the Supabase SQL migrations."
-        : "Unable to save enquiry.";
+        : `Unable to save enquiry (${error.code || "DB_ERROR"}).`;
     return NextResponse.json({ error: msg }, { status: 500 });
   }
 

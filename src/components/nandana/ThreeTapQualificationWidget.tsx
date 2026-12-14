@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle, ShieldCheck } from "lucide-react";
 import { NANDANA_TIERS, type PlotTier } from "@/lib/nandana/config";
 
@@ -334,6 +335,22 @@ export function ThreeTapQualificationWidget() {
               ? "Confirming..."
               : "Confirm Weekend Preview & Get Directions on WhatsApp"}
           </button>
+
+          <p className="text-center text-[11px] leading-relaxed text-[#4E5A54]">
+            By submitting, you agree to our{" "}
+            <Link href="/privacy-policy" className="font-medium text-[#1B3B2B] underline">
+              Privacy Policy
+            </Link>
+            ,{" "}
+            <Link href="/terms-and-conditions" className="font-medium text-[#1B3B2B] underline">
+              Terms &amp; Conditions
+            </Link>
+            , and{" "}
+            <Link href="/disclaimer" className="font-medium text-[#1B3B2B] underline">
+              Disclaimer
+            </Link>
+            , and consent to WhatsApp/call updates regarding your NANDANA preview.
+          </p>
         </form>
       )}
 

@@ -199,3 +199,13 @@ h1, h2, h3, h4, .font-heading {
   background: var(--cms-bg);
   color: #1d1d1f;
 }
+
+@keyframes nandana-dash {
+  to {
+    stroke-dashoffset: -104;
+  }
+}
+
+.nandana-route-arc {
+  animation: nandana-dash 3.5s linear infinite;
+}

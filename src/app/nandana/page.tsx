@@ -104,8 +104,8 @@ export default function NandanaLandingPage() {
             <a href="#living" className="hover:text-[#1B3B2B]">
               80/20 Living
             </a>
-            <a href="#interactive-3d" className="hover:text-[#1B3B2B]">
-              3D Layout
+            <a href="#corridor-map" className="hover:text-[#1B3B2B]">
+              Corridor &amp; Drive
             </a>
             <a href="#pricing" className="hover:text-[#1B3B2B]">
               Pricing
@@ -158,10 +158,10 @@ export default function NandanaLandingPage() {
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="#interactive-3d"
+                  href="#corridor-map"
                   className="inline-flex items-center gap-2 rounded-md border border-white/50 bg-[#1B3B2B]/40 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/15"
                 >
-                  Explore Interactive 3D Layout
+                  Explore Corridor &amp; Drive
                 </a>
               </div>
             </div>
@@ -230,8 +230,8 @@ export default function NandanaLandingPage() {
                 {
                   icon: Utensils,
                   title: "Farming & Pure Food",
-                  img: "/projects/nandana/usp-kitchen-garden.jpg",
-                  alt: "NANDANA stone wall cottage surrounded by organic kitchen garden produce",
+                  img: "/projects/nandana/footage/garden-kitchen-pavilion.jpg",
+                  alt: "NANDANA stone-and-teakwood Garden Kitchen pavilion with raised organic tomato and greens beds",
                   copy: "Kitchen and medicinal gardens (gongura, kothimeera, palakura, tomatoes, brinjal, cluster beans, chillies) plus optional native cow or country chickens (natu kollu) — cared for Monday–Friday by our on-site estate team.",
                 },
               ].map((usp) => {
@@ -319,34 +319,10 @@ export default function NandanaLandingPage() {
           </div>
         </section>
 
-        {/* Section 5: Interactive 3D Master Layout & Corridor Proof */}
-        <section id="interactive-3d" className="bg-white py-14 lg:py-24">
+        {/* Section 5: Interactive Visual Map Projection & Directions (#corridor-map) */}
+        <section id="corridor-map" className="bg-white py-14 lg:py-24">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
             <InteractiveLayoutAndMap />
-
-            {/* Live Daily Ecosystem Strip */}
-            <div className="mt-10 grid grid-cols-1 gap-4 rounded-xl border border-[#D6D0C4] bg-[#1B3B2B] p-6 text-white sm:grid-cols-3">
-              <div>
-                <div className="font-[family-name:var(--font-playfair)] text-lg font-semibold">
-                  20+ School Buses
-                </div>
-                <p className="mt-1 text-xs text-white/80">Passing before 8:30 AM every morning</p>
-              </div>
-              <div>
-                <div className="font-[family-name:var(--font-playfair)] text-lg font-semibold">
-                  Live Zomato Delivery
-                </div>
-                <p className="mt-1 text-xs text-white/80">10–20 min on-site delivery active today</p>
-              </div>
-              <div>
-                <div className="font-[family-name:var(--font-playfair)] text-lg font-semibold">
-                  MedPlus, Rapido &amp; Town
-                </div>
-                <p className="mt-1 text-xs text-white/80">
-                  Shadnagar Town nearby with daily local helpers
-                </p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -404,8 +380,8 @@ export default function NandanaLandingPage() {
               <div className="overflow-hidden rounded-xl border border-[#D6D0C4] bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/projects/nandana/footage/open-dining-twilight.jpg"
-                  alt="NANDANA Garden Kitchen and twilight open dining pavilion"
+                  src="/projects/nandana/footage/garden-kitchen-pavilion.jpg"
+                  alt="NANDANA stone-and-teakwood Garden Kitchen pavilion and organic beds"
                   loading="lazy"
                   className="aspect-[16/9] w-full object-cover"
                 />
@@ -578,10 +554,10 @@ export default function NandanaLandingPage() {
       {/* Sticky Bottom Mobile Bar */}
       <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#D6D0C4] bg-white/95 p-3 backdrop-blur-md md:hidden">
         <a
-          href="#interactive-3d"
+          href="#corridor-map"
           className="rounded-md border border-[#1B3B2B] py-2.5 text-center text-xs font-semibold text-[#1B3B2B]"
         >
-          3D Layout
+          Corridor &amp; Drive
         </a>
         <a
           href="#preview-booking"

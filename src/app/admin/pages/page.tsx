@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Plus, Save, Sparkles, Trash2 } from "lucide-react";
 import { BlockBuilderEditor } from "@/components/admin/BlockBuilderEditor";
+import { LivePreviewStudio } from "@/components/admin/LivePreviewStudio";
 import { LANDING_PAGE_TEMPLATES } from "@/lib/templates/cms-templates";
 import type { PageData } from "@/types/cms";
 
@@ -14,6 +15,9 @@ export default function AdminPagesManager() {
   const [selectedTemplate, setSelectedTemplate] = useState(LANDING_PAGE_TEMPLATES[0].id);
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const [previewKey, setPreviewKey] = useState(0);
+  const [studioMode, setStudioMode] = useState<"split" | "preview" | "edit">("split");
+  const [showNewForm, setShowNewForm] = useState(false);
 
   async function loadPages(syncDefaults = false) {
     try {
@@ -71,7 +75,8 @@ export default function AdminPagesManager() {
     if (res.ok && data.page) {
       setPages(pages.map((p) => (p.id === data.page.id ? data.page : p)));
       setSelected(data.page);
-      setMessage("Page saved successfully.");
+      setPreviewKey((k) => k + 1);
+      setMessage("Page saved & live preview updated.");
     } else {
       setMessage(data.error || "Failed to save page.");
     }
@@ -90,100 +95,145 @@ export default function AdminPagesManager() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Visual Studio Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/90 bg-white px-5 py-4 shadow-xs">
         <div>
-          <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-            Pages &amp; Landing Pages
-          </h1>
-          <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-            Edit corporate pages, legal pages, or create new custom landing pages.
+          <div className="flex items-center gap-2">
+            <h1 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)]">
+              Pages Visual Studio
+            </h1>
+            <span className="rounded-full bg-[#EEF4EA] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F5736]">
+              Live Frontend Preview
+            </span>
+          </div>
+          <p className="mt-0.5 text-xs text-[var(--onr-secondary-text)]">
+            Edit corporate pages, legal pages, or custom landing pages alongside their live view.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => loadPages(true)}
-          className="inline-flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
+            {(
+              [
+                ["split", "Split Studio"],
+                ["edit", "Editor Only"],
+                ["preview", "Full Preview"],
+              ] as const
+            ).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setStudioMode(mode)}
+                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                  studioMode === mode
+                    ? "bg-white text-[var(--onr-deep-blue)] shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => loadPages(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[var(--onr-deep-blue)]" /> Sync Default Pages
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowNewForm((s) => !s)}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#1c4362]"
+          >
+            <Plus className="h-3.5 w-3.5" /> New Page
+          </button>
+        </div>
+      </div>
+
+      {/* Optional Inline Create Page Bar */}
+      {showNewForm && (
+        <form
+          onSubmit={(e) => {
+            createPage(e);
+            setShowNewForm(false);
+          }}
+          className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
         >
-          <Sparkles className="h-4 w-4 text-[var(--onr-deep-blue)]" /> Sync Default Pages
-        </button>
+          <input
+            type="text"
+            required
+            value={newTitle}
+            onChange={(e) => setNewTitle(e.target.value)}
+            placeholder="Page Title (e.g., Monsoon Retreat)"
+            className="min-w-[200px] flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          />
+          <input
+            type="text"
+            required
+            value={newSlug}
+            onChange={(e) => setNewSlug(e.target.value)}
+            placeholder="url-slug"
+            className="min-w-[160px] flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          />
+          <button
+            type="submit"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-xs font-semibold text-white"
+          >
+            <Plus className="h-3.5 w-3.5" /> Create Landing Page
+          </button>
+        </form>
+      )}
+
+      {/* Horizontal Page Switcher Strip */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        {pages.map((p) => {
+          const isActive = selected?.id === p.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => setSelected(p)}
+              className={`shrink-0 rounded-xl border px-3.5 py-2 text-left transition-all ${
+                isActive
+                  ? "border-[var(--onr-deep-blue)] bg-[var(--onr-deep-blue)] text-white shadow-sm"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+              }`}
+            >
+              <div className="text-xs font-semibold">{p.title}</div>
+              <div className={`text-[10px] ${isActive ? "text-slate-200" : "text-slate-400"}`}>
+                /{p.slug}
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {message && (
-        <div className="rounded-sm border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
+        <div className="rounded-xl border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
           {message}
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-4">
-          <div className="rounded-sm border border-slate-200 bg-white p-4">
-            <h2 className="font-heading mb-3 text-sm font-semibold text-[var(--onr-dark-text)]">
-              All Pages
-            </h2>
-            <div className="space-y-1">
-              {pages.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setSelected(p)}
-                  className={`flex w-full items-center justify-between rounded-sm px-3 py-2 text-left text-sm ${
-                    selected?.id === p.id
-                      ? "bg-[var(--onr-light-blue)] font-medium text-[var(--onr-deep-blue)]"
-                      : "text-slate-700 hover:bg-slate-50"
-                  }`}
-                >
-                  <span>{p.title}</span>
-                  <span className="text-[11px] text-slate-400">/{p.slug}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <form onSubmit={createPage} className="rounded-sm border border-slate-200 bg-white p-4 space-y-3">
-            <h3 className="font-heading text-sm font-semibold text-[var(--onr-dark-text)]">
-              Create Landing Page
-            </h3>
-            <input
-              type="text"
-              required
-              value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-              placeholder="Page Title"
-              className="w-full rounded-sm border border-slate-300 px-3 py-1.5 text-sm"
-            />
-            <input
-              type="text"
-              required
-              value={newSlug}
-              onChange={(e) => setNewSlug(e.target.value)}
-              placeholder="url-slug"
-              className="w-full rounded-sm border border-slate-300 px-3 py-1.5 text-sm"
-            />
-            <button
-              type="submit"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--onr-deep-blue)] px-3 py-2 text-xs font-medium text-white"
-            >
-              <Plus className="h-3.5 w-3.5" /> Add Page
-            </button>
-          </form>
-        </div>
-
-        <div className="lg:col-span-8">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+        {studioMode !== "preview" && (
+        <div className={studioMode === "split" ? "xl:col-span-5" : "xl:col-span-12"}>
           {selected && (
-            <div className="space-y-5 rounded-sm border border-slate-200 bg-white p-6">
+            <div className="space-y-5 rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
                   <h2 className="font-heading text-lg font-semibold text-[var(--onr-dark-text)]">
                     {selected.title}
                   </h2>
-                  <p className="text-xs text-slate-400">URL: /{selected.slug}</p>
+                  <p className="text-xs text-slate-400">
+                    Live URL: <code className="text-[var(--onr-deep-blue)]">/{selected.slug}</code>
+                  </p>
                 </div>
                 <div className="flex items-center gap-2">
                   {!selected.is_system_page && (
                     <button
                       type="button"
                       onClick={deleteSelected}
-                      className="rounded-sm border border-red-200 p-2 text-red-600 hover:bg-red-50"
+                      className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -192,10 +242,10 @@ export default function AdminPagesManager() {
                     type="button"
                     onClick={saveSelected}
                     disabled={saving}
-                    className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-xs font-medium text-white hover:bg-[#1c4362]"
                   >
-                    <Save className="h-4 w-4" />
-                    {saving ? "Saving..." : "Save Page"}
+                    <Save className="h-3.5 w-3.5" />
+                    {saving ? "Saving..." : "Save & Update Live"}
                   </button>
                 </div>
               </div>
@@ -285,6 +335,22 @@ export default function AdminPagesManager() {
             </div>
           )}
         </div>
+        )}
+
+        {studioMode !== "edit" && selected && (
+          <div className={studioMode === "split" ? "xl:col-span-7" : "xl:col-span-12"}>
+            <LivePreviewStudio
+              url={`/${selected.slug}`}
+              title={selected.title}
+              refreshKey={previewKey}
+              isPublished={selected.is_published}
+              expanded={studioMode === "preview"}
+              onToggleExpand={() =>
+                setStudioMode(studioMode === "preview" ? "split" : "preview")
+              }
+            />
+          </div>
+        )}
       </div>
     </div>
   );

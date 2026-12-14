@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Copy, ExternalLink, Plus, Save, Sparkles, Trash2 } from "lucide-react";
+import { Copy, Eye, Plus, Save, Sparkles, Trash2 } from "lucide-react";
 import { BlockBuilderEditor } from "@/components/admin/BlockBuilderEditor";
+import { LivePreviewStudio } from "@/components/admin/LivePreviewStudio";
 import { MediaDropzone } from "@/components/admin/MediaDropzone";
 import { PROJECT_TEMPLATES } from "@/lib/templates/cms-templates";
 import type { Project, ProjectRelationshipType } from "@/types/cms";
@@ -53,6 +54,10 @@ function slugify(input: string) {
     .replace(/^-+|-+$/g, "");
 }
 
+function getProjectLiveUrl(slug: string) {
+  return slug === "nandana" ? "/nandana" : `/projects/${slug}`;
+}
+
 export default function AdminProjectsPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [selected, setSelected] = useState<Project | null>(null);
@@ -61,6 +66,8 @@ export default function AdminProjectsPage() {
   const [selectedProjTemplate, setSelectedProjTemplate] = useState(PROJECT_TEMPLATES[0].id);
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
+  const [previewKey, setPreviewKey] = useState(0);
+  const [studioMode, setStudioMode] = useState<"split" | "preview" | "edit">("split");
 
   async function loadProjects(syncDefaults = false) {
     try {
@@ -166,10 +173,12 @@ export default function AdminProjectsPage() {
       setProjects(projects.map((p) => (p.id === data.project.id ? data.project : p)));
     }
     setSelected(data.project);
+    setPreviewKey((k) => k + 1);
+    const liveUrl = getProjectLiveUrl(data.project.slug);
     setMessage({
       type: "ok",
       text: isPublished
-        ? `Published! Live landing page available at /projects/${data.project.slug}`
+        ? `Published! Live page updated at ${liveUrl}`
         : "Project draft saved.",
     });
   }
@@ -207,38 +216,116 @@ export default function AdminProjectsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-5">
+      {/* Visual Studio Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/90 bg-white px-5 py-4 shadow-xs">
         <div>
-          <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-            Project CMS &amp; Landing Page Manager
-          </h1>
-          <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-            Every project automatically gets its own dedicated landing page at{" "}
-            <code>/projects/project-slug</code>.
+          <div className="flex items-center gap-2">
+            <h1 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)]">
+              Project Visual Studio
+            </h1>
+            <span className="rounded-full bg-[#EEF4EA] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F5736]">
+              Live Frontend Preview
+            </span>
+          </div>
+          <p className="mt-0.5 text-xs text-[var(--onr-secondary-text)]">
+            Edit project content on the left and inspect the live frontend experience on the right.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
+            {(
+              [
+                ["split", "Split Studio"],
+                ["edit", "Editor Only"],
+                ["preview", "Full Preview"],
+              ] as const
+            ).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setStudioMode(mode)}
+                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                  studioMode === mode
+                    ? "bg-white text-[var(--onr-deep-blue)] shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={() => loadProjects(true)}
-            className="inline-flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
-            <Sparkles className="h-4 w-4 text-[var(--onr-deep-blue)]" /> Sync NANDANA &amp; Defaults
+            <Sparkles className="h-3.5 w-3.5 text-[var(--onr-deep-blue)]" /> Sync NANDANA &amp; Defaults
           </button>
           <button
             type="button"
             onClick={startNew}
-            className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white hover:bg-[#1c4362]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#1c4362]"
           >
-            <Plus className="h-4 w-4" /> Add New Project
+            <Plus className="h-3.5 w-3.5" /> New Project
           </button>
         </div>
       </div>
 
+      {/* Horizontal Project Switcher Strip */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        {projects.map((p) => {
+          const isActive = selected?.id === p.id;
+          const liveUrl = getProjectLiveUrl(p.slug);
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => {
+                setCreating(false);
+                setSelected(p);
+                setMessage(null);
+              }}
+              className={`group flex shrink-0 items-center gap-2.5 rounded-xl border px-3.5 py-2 text-left transition-all ${
+                isActive
+                  ? "border-[var(--onr-deep-blue)] bg-[var(--onr-deep-blue)] text-white shadow-sm"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+              }`}
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  p.is_published ? "bg-emerald-400" : "bg-amber-400"
+                }`}
+              />
+              <div>
+                <div className="text-xs font-semibold">{p.name}</div>
+                <div
+                  className={`text-[10px] ${
+                    isActive ? "text-slate-200" : "text-slate-400"
+                  }`}
+                >
+                  {liveUrl}
+                </div>
+              </div>
+              {p.slug === "nandana" && (
+                <span
+                  className={`rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase ${
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "bg-[#EEF4EA] text-[#3F5736]"
+                  }`}
+                >
+                  Flagship
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
       {message && (
         <div
-          className={`rounded-sm border px-4 py-3 text-sm ${
+          className={`rounded-xl border px-4 py-3 text-sm ${
             message.type === "ok"
               ? "border-[#78966B]/40 bg-[#EEF4EA] text-[#2f4527]"
               : "border-red-300 bg-red-50 text-red-800"
@@ -248,107 +335,64 @@ export default function AdminProjectsPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Project Sidebar List */}
-        <div className="space-y-2 lg:col-span-4">
-          {projects.map((p) => (
-            <div
-              key={p.id}
-              onClick={() => {
-                setCreating(false);
-                setSelected(p);
-                setMessage(null);
-              }}
-              className={`cursor-pointer rounded-sm border p-4 transition-colors ${
-                selected?.id === p.id
-                  ? "border-[var(--onr-deep-blue)] bg-[var(--onr-light-blue)]/40"
-                  : "border-slate-200 bg-white hover:border-slate-300"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="font-heading text-sm font-semibold text-[var(--onr-dark-text)]">
-                    {p.name}
-                  </div>
-                  <div className="mt-0.5 text-xs text-slate-500">
-                    {p.slug === "nandana" ? "/nandana" : `/projects/${p.slug}`} • {p.category}
-                  </div>
-                </div>
-                <span
-                  className={`rounded-sm px-2 py-0.5 text-[10px] font-semibold uppercase ${
-                    p.is_published
-                      ? "bg-[#EEF4EA] text-[#3F5736]"
-                      : "bg-slate-100 text-slate-600"
-                  }`}
-                >
-                  {p.is_published ? "Published" : "Draft"}
-                </span>
-              </div>
-              <div className="mt-3 flex items-center gap-3 border-t border-slate-100 pt-2 text-xs">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDuplicate(p);
-                  }}
-                  className="inline-flex items-center gap-1 text-slate-500 hover:text-[var(--onr-deep-blue)]"
-                >
-                  <Copy className="h-3 w-3" /> Duplicate
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDelete(p);
-                  }}
-                  className="inline-flex items-center gap-1 text-red-500 hover:text-red-700"
-                >
-                  <Trash2 className="h-3 w-3" /> Delete
-                </button>
-                {p.is_published && (
-                  <Link
-                    href={p.slug === "nandana" ? "/nandana" : `/projects/${p.slug}`}
-                    target="_blank"
-                    onClick={(e) => e.stopPropagation()}
-                    className="ml-auto inline-flex items-center gap-1 font-medium text-[var(--onr-deep-blue)] hover:underline"
-                  >
-                    Landing Page <ExternalLink className="h-3 w-3" />
-                  </Link>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Tabbed Project Editor */}
-        <div className="lg:col-span-8">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+        {/* Visual Editor Pane */}
+        {studioMode !== "preview" && (
+        <div className={studioMode === "split" ? "xl:col-span-5" : "xl:col-span-12"}>
           {selected && (
-            <div className="space-y-5 rounded-sm border border-slate-200 bg-white p-6">
+            <div className="space-y-5 rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
               {/* Header Actions */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                  <h2 className="font-heading text-lg font-semibold text-[var(--onr-dark-text)]">
-                    {creating ? "Create New Project" : selected.name}
-                  </h2>
-                  <p className="text-xs text-slate-400">
-                    Landing URL: <code>/projects/{selected.slug}</code>
+                  <div className="flex items-center gap-2">
+                    <h2 className="font-heading text-lg font-semibold text-[var(--onr-dark-text)]">
+                      {creating ? "Create New Project" : selected.name}
+                    </h2>
+                    {selected.slug === "nandana" && (
+                      <span className="rounded-full bg-[#EEF4EA] px-2 py-0.5 text-[10px] font-semibold text-[#3F5736]">
+                        Dedicated Route
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    Live URL: <code className="font-mono text-[var(--onr-deep-blue)]">{getProjectLiveUrl(selected.slug)}</code>
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {!creating && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleDuplicate(selected)}
+                        title="Duplicate project"
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                      >
+                        <Copy className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(selected)}
+                        title="Delete project"
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </>
+                  )}
                   {!creating && selected.is_published && (
                     <Link
-                      href={`/projects/${selected.slug}`}
+                      href={getProjectLiveUrl(selected.slug)}
                       target="_blank"
-                      className="inline-flex items-center gap-1.5 rounded-sm border border-slate-300 px-3 py-2 text-xs font-medium text-[var(--onr-deep-blue)] hover:bg-slate-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-[var(--onr-deep-blue)] hover:bg-slate-50"
                     >
-                      View Live Page <ExternalLink className="h-3.5 w-3.5" />
+                      <Eye className="h-3.5 w-3.5" /> Live
                     </Link>
                   )}
                   <button
                     type="button"
                     onClick={() => handleSave(false)}
                     disabled={saving}
-                    className="rounded-sm border border-slate-300 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                   >
                     Save Draft
                   </button>
@@ -356,10 +400,10 @@ export default function AdminProjectsPage() {
                     type="button"
                     onClick={() => handleSave(true)}
                     disabled={saving}
-                    className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-xs font-medium text-white hover:bg-[#1c4362]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#1c4362]"
                   >
                     <Save className="h-3.5 w-3.5" />
-                    {saving ? "Saving..." : "Publish Project"}
+                    {saving ? "Saving..." : "Save & Update Live"}
                   </button>
                 </div>
               </div>
@@ -917,31 +961,50 @@ export default function AdminProjectsPage() {
                         + Add Image
                       </button>
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       {(selected.gallery || []).map((g, idx) => (
-                        <div key={idx} className="grid grid-cols-12 gap-2">
-                          <input
-                            type="text"
-                            placeholder="Image URL (/projects/...)"
-                            value={g.url}
-                            onChange={(e) => {
-                              const next = [...selected.gallery];
-                              next[idx] = { ...next[idx], url: e.target.value };
-                              setSelected({ ...selected, gallery: next });
-                            }}
-                            className="col-span-6 rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
-                          />
-                          <input
-                            type="text"
-                            placeholder="Alt description"
-                            value={g.alt}
-                            onChange={(e) => {
-                              const next = [...selected.gallery];
-                              next[idx] = { ...next[idx], alt: e.target.value };
-                              setSelected({ ...selected, gallery: next });
-                            }}
-                            className="col-span-5 rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
-                          />
+                        <div
+                          key={idx}
+                          className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/60 p-2"
+                        >
+                          <div className="h-12 w-16 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-white">
+                            {g.url ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={g.url}
+                                alt={g.alt || "Gallery preview"}
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <div className="flex h-full w-full items-center justify-center text-[10px] text-slate-400">
+                                No img
+                              </div>
+                            )}
+                          </div>
+                          <div className="grid flex-1 grid-cols-1 gap-1.5 sm:grid-cols-2">
+                            <input
+                              type="text"
+                              placeholder="Image URL (/projects/...)"
+                              value={g.url}
+                              onChange={(e) => {
+                                const next = [...selected.gallery];
+                                next[idx] = { ...next[idx], url: e.target.value };
+                                setSelected({ ...selected, gallery: next });
+                              }}
+                              className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                            />
+                            <input
+                              type="text"
+                              placeholder="Caption / Alt description"
+                              value={g.alt}
+                              onChange={(e) => {
+                                const next = [...selected.gallery];
+                                next[idx] = { ...next[idx], alt: e.target.value };
+                                setSelected({ ...selected, gallery: next });
+                              }}
+                              className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                            />
+                          </div>
                           <button
                             type="button"
                             onClick={() =>
@@ -1298,6 +1361,24 @@ export default function AdminProjectsPage() {
             </div>
           )}
         </div>
+        )}
+
+        {/* Live Frontend Preview Studio Pane */}
+        {studioMode !== "edit" && selected && !creating && (
+          <div className={studioMode === "split" ? "xl:col-span-7" : "xl:col-span-12"}>
+            <LivePreviewStudio
+              url={getProjectLiveUrl(selected.slug)}
+              title={selected.name}
+              refreshKey={previewKey}
+              isPublished={selected.is_published}
+              badgeText={selected.slug === "nandana" ? "Flagship Route" : undefined}
+              expanded={studioMode === "preview"}
+              onToggleExpand={() =>
+                setStudioMode(studioMode === "preview" ? "split" : "preview")
+              }
+            />
+          </div>
+        )}
       </div>
     </div>
   );

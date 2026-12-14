@@ -21,15 +21,27 @@ export function Navbar({ settings }: NavbarProps) {
   const isFloating = headerStyle === "minimal-floating";
   const isTopbarSplit = headerStyle === "topbar-split";
   const isCentered = headerStyle === "centered";
+  const isGlassPill = headerStyle === "glass-pill";
+  const isEditorialUnderline = headerStyle === "editorial-underline";
+  const isSplitUtility = headerStyle === "split-utility";
+  const isBrutalistBar = headerStyle === "brutalist-bar";
 
   const headerSurface = isDarkContrast
     ? "bg-[#0F172A]/95 border-white/15 text-white"
+    : isBrutalistBar
+    ? "bg-[var(--onr-white)] border-b-2 border-[var(--onr-dark-text)] text-[var(--onr-dark-text)]"
     : headerStyle === "elevated"
-    ? "bg-[var(--onr-light-blue)]/95 border-[var(--onr-primary-blue)]/35 text-[var(--onr-dark-text)]"
+    ? "bg-[var(--onr-light-blue)]/95 border-[var(--onr-primary-blue)]/35 text-[var(--onr-dark-text)] shadow-sm"
+    : isGlassPill
+    ? "bg-[var(--onr-white)]/70 border-[var(--onr-hairline)]/60 text-[var(--onr-dark-text)] backdrop-blur-xl"
     : "bg-[var(--onr-white)]/92 border-[var(--onr-hairline)]/80 text-[var(--onr-dark-text)]";
 
   const navLinkClass = isDarkContrast
     ? "whitespace-nowrap text-sm font-medium text-white/85 transition-colors hover:text-white"
+    : isEditorialUnderline
+    ? "whitespace-nowrap border-b border-transparent pb-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--onr-dark-text)] transition-all hover:border-[var(--onr-deep-blue)] hover:text-[var(--onr-deep-blue)]"
+    : isBrutalistBar
+    ? "whitespace-nowrap text-xs font-bold uppercase tracking-[0.12em] text-[var(--onr-dark-text)] transition-colors hover:text-[var(--onr-deep-blue)]"
     : "whitespace-nowrap text-sm font-medium text-[var(--onr-dark-text)] transition-colors hover:text-[var(--onr-deep-blue)]";
 
   const secondaryCtaClass = isDarkContrast
@@ -73,25 +85,51 @@ export function Navbar({ settings }: NavbarProps) {
         }`}
         style={isFloating ? { borderRadius: "var(--onr-radius, 0.75rem)" } : undefined}
       >
-        <Link href="/" className="flex shrink-0 items-center gap-3 focus:outline-none">
-          <BrandLogo
-            src={settings.logo_light_url || "/brand/ONR_Logo.png"}
-            alt={settings.company_name}
-            tone={isDarkContrast || isDarkTheme ? "paper" : "ink"}
-          />
-        </Link>
+        <div className="flex items-center gap-8">
+          <Link href="/" className="flex shrink-0 items-center gap-3 focus:outline-none">
+            <BrandLogo
+              src={settings.logo_light_url || "/brand/ONR_Logo.png"}
+              alt={settings.company_name}
+              tone={isDarkContrast || isDarkTheme ? "paper" : "ink"}
+            />
+          </Link>
+
+          {isSplitUtility && (
+            <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary Navigation">
+              {settings.navigation.map((item) => (
+                <Link key={item.href + item.label} href={item.href} className={navLinkClass}>
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+        </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary Navigation">
-          {settings.navigation.map((item) => (
-            <Link key={item.href + item.label} href={item.href} className={navLinkClass}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        {!isSplitUtility && (
+          <nav
+            className={`hidden items-center lg:flex ${
+              isGlassPill
+                ? "gap-5 rounded-full border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)]/90 px-6 py-2 shadow-sm"
+                : "gap-6"
+            }`}
+            aria-label="Primary Navigation"
+          >
+            {settings.navigation.map((item) => (
+              <Link key={item.href + item.label} href={item.href} className={navLinkClass}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        )}
 
         {/* Desktop CTAs */}
         <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+          {isSplitUtility && settings.contact_details?.phone && (
+            <span className="mr-2 hidden text-xs font-medium text-[var(--onr-secondary-text)] xl:inline">
+              {settings.contact_details.phone}
+            </span>
+          )}
           {settings.header_ctas?.secondary?.label && (
             <Link
               href={settings.header_ctas.secondary.href || "/projects"}

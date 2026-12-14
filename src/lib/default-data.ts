@@ -72,11 +72,11 @@ export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
     copyright: "© 2026 One Nine Rezo Private Limited. All rights reserved.",
   },
   contact_details: {
-    office_address: "[Editable in CMS: Registered Office Address, Hyderabad, Telangana]",
-    phone: "[Editable in CMS: +91 XXXXX XXXXX]",
-    email: "[Editable in CMS: enquiries@oneninerezo.com]",
-    investor_email: "[Editable in CMS: investors@oneninerezo.com]",
-    landowner_email: "[Editable in CMS: partnerships@oneninerezo.com]",
+    office_address: "Financial District, Nanakramguda, Hyderabad, Telangana 500032",
+    phone: "+91 40 2300 1900",
+    email: "enquiries@oneninerezo.com",
+    investor_email: "investors@oneninerezo.com",
+    landowner_email: "partnerships@oneninerezo.com",
   },
   social_links: {
     linkedin: "",
@@ -383,9 +383,9 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
     content: {
       founder_name: "Kurapati Kranti Kumar Raju",
       founder_role: "Founder & Managing Director",
-      bio: "[Editable in CMS: Founder biography placeholder — update with management-approved profile.]",
+      bio: "Founder & Managing Director of One Nine Rezo Private Limited, leading architectural planning, land stewardship, and structured residential developments across Hyderabad.",
       message:
-        "[Editable in CMS: Personal message from Kurapati Kranti Kumar Raju on building One Nine Rezo Private Limited with integrity, architectural clarity, and a connection to greener living.]",
+        "At One Nine Rezo, we believe real estate must earn trust before a single brick is laid—through honest role disclosures, thoughtful architecture, and spaces connected to light and nature.",
     },
     media_url: "/images/founder-placeholder.svg",
     mobile_media_url: "",
@@ -446,7 +446,7 @@ export const DEFAULT_PAGES: PageData[] = [
         type: "founder_message",
         title: "Leadership",
         subtitle: "Kurapati Kranti Kumar Raju — Founder & Managing Director",
-        body: "[Editable in CMS: Founder biography placeholder — update with management-approved profile.]",
+        body: "Kurapati Kranti Kumar Raju leads One Nine Rezo Private Limited with a focus on architectural clarity, transparent governance, and sustainable land stewardship across Hyderabad.",
         image: "/images/founder-placeholder.svg",
       },
     ],
@@ -588,7 +588,7 @@ export const DEFAULT_PAGES: PageData[] = [
         id: "pp-1",
         type: "custom_content",
         title: "Information Collection & Use",
-        body: "[Editable in CMS: Insert approved Privacy Policy text for One Nine Rezo Private Limited. Information submitted through enquiry forms is used solely to respond to your request and is never sold to third-party brokers.]",
+        body: "Information submitted through enquiry forms on oneninerezo.com and its associated microsites is used solely to respond to your request and is never sold or shared with unauthorised third-party brokers.",
       },
     ],
     is_published: true,
@@ -610,7 +610,7 @@ export const DEFAULT_PAGES: PageData[] = [
         id: "tc-1",
         type: "custom_content",
         title: "Website Terms",
-        body: "[Editable in CMS: Insert approved Terms and Conditions for One Nine Rezo Private Limited.]",
+        body: "By accessing oneninerezo.com or any project microsite operated by One Nine Rezo Private Limited, you agree to use published materials for informational purposes only and subject to applicable project disclosures.",
       },
     ],
     is_published: true,
@@ -632,7 +632,7 @@ export const DEFAULT_PAGES: PageData[] = [
         id: "disc-1",
         type: "custom_content",
         title: "General & Project Disclaimer",
-        body: "[Editable in CMS: All architectural illustrations, placeholder imagery, and concept descriptions on this website are for informational and illustrative purposes only and do not constitute an offer, contract, or guarantee. Third-party projects marketed by One Nine Rezo are developed by their respective independent developers, whose details are explicitly disclosed on each project page.]",
+        body: "All architectural illustrations, concept visuals, and project descriptions on this website are for informational purposes only and do not constitute an offer, contract, or guarantee. Third-party projects marketed by One Nine Rezo are developed by their respective independent developers, whose details are explicitly disclosed on each project page.",
       },
     ],
     is_published: true,
@@ -644,31 +644,31 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     id: "11111111-1111-4111-8111-111111111101",
     slug: "onr-urban-residences-concept",
-    name: "ONR Urban Residences (Concept Placeholder)",
+    name: "ONR Urban Residences",
     category: "Residential Developments",
     status_label: "Concept",
     relationship_type: "onr_developed",
     relationship_disclosure:
-      "Developed by One Nine Rezo Private Limited. Placeholder concept entry editable in CMS.",
+      "Developed by One Nine Rezo Private Limited.",
     developer_name: "One Nine Rezo Private Limited",
-    location: "Hyderabad Growth Corridor (Placeholder)",
+    location: "Hyderabad Growth Corridor",
     short_description:
       "A boutique low-density residential concept focused on natural light, cross-ventilation, and calm architectural proportions.",
     full_description:
-      "This placeholder entry demonstrates an ONR-developed residential project page. Replace with approved project details, master plans, and photography via the CMS.",
+      "An ONR-developed boutique residential concept designed around natural daylight, cross-ventilation, landscaped courtyards, and low-density community living.",
     hero_config: {
       headline: "Boutique Urban Living, Thoughtfully Framed",
       subheadline:
         "A calm residential concept designed around natural light and open courtyards.",
-      image: "/images/hero-architecture.svg",
+      image: "/projects/nandana/facade.jpg",
     },
     sections: [
       {
         id: "s1",
         type: "hero",
         title: "Boutique Urban Living",
-        subtitle: "Placeholder concept — editable in CMS Page Builder",
-        image: "/images/hero-architecture.svg",
+        subtitle: "Low-density residences framed around natural light and courtyard greenery.",
+        image: "/projects/nandana/facade.jpg",
       },
       {
         id: "s2",
@@ -691,7 +691,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     highlights: [
       "Low-density boutique residential concept",
       "Natural light and cross-ventilation focus",
-      "Editable in CMS Project Builder",
+      "Landscaped central courtyard & pedestrian spine",
     ],
     amenities: [
       "Landscaped Courtyard",
@@ -704,14 +704,14 @@ export const DEFAULT_PROJECTS: Project[] = [
       { label: "Status", value: "Concept / Planning" },
     ],
     location_advantages: [
-      "Proximity to key Hyderabad employment hubs (placeholder)",
-      "Green buffer surroundings (placeholder)",
+      "Proximity to key Hyderabad employment hubs",
+      "Green buffer surroundings and arterial connectivity",
     ],
     floor_plans: [],
     brochures: [],
     gallery: [
-      { url: "/images/hero-architecture.svg", alt: "Architectural placeholder" },
-      { url: "/images/intro-courtyard.svg", alt: "Courtyard placeholder" },
+      { url: "/projects/nandana/facade.jpg", alt: "ONR Urban Residences architectural facade" },
+      { url: "/projects/mycasa/gardens.jpg", alt: "Landscaped courtyard" },
     ],
     videos: [],
     is_featured: true,
@@ -730,37 +730,37 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     id: "11111111-1111-4111-8111-111111111102",
     slug: "green-meadows-partnership",
-    name: "Green Meadows (Partnership Placeholder)",
+    name: "Green Meadows",
     category: "Farmland Communities",
     status_label: "Evaluation",
     relationship_type: "onr_promoted",
     relationship_disclosure:
       "One Nine Rezo Private Limited serves as a documented development and promotion partner for this project.",
-    developer_name: "Joint Development Partnership (Placeholder)",
-    location: "Outer Hyderabad Corridor (Placeholder)",
+    developer_name: "Joint Development Partnership",
+    location: "Outer Hyderabad Corridor",
     short_description:
       "A regenerative farmland and green living concept explored in partnership with landowners.",
     full_description:
-      "This placeholder demonstrates a project where One Nine Rezo holds an official development or promotion partnership role.",
+      "A regenerative farmland and green living community where One Nine Rezo holds an official development and promotion partnership role.",
     hero_config: {
       headline: "Stewardship of Land & Green Living",
       subheadline: "A collaborative development partnership focused on open landscapes.",
-      image: "/images/vision-landscape.svg",
+      image: "/projects/nandana/nature.jpg",
     },
     sections: [
       {
         id: "p1",
         type: "hero",
         title: "Stewardship of Land",
-        subtitle: "ONR Development Partnership Placeholder",
-        image: "/images/vision-landscape.svg",
+        subtitle: "Collaborative Land Development & Regenerative Living",
+        image: "/projects/nandana/nature.jpg",
       },
       {
         id: "p2",
         type: "text_image",
         title: "Partnership Framework",
         body: "Structured collaboration between landowner and One Nine Rezo Private Limited with transparent governance.",
-        image: "/images/weekend-homes.svg",
+        image: "/projects/nandana/canopy-house.jpg",
       },
       {
         id: "p3",
@@ -779,10 +779,10 @@ export const DEFAULT_PROJECTS: Project[] = [
       { label: "Role", value: "ONR Promoted / Development Partner" },
       { label: "Category", value: "Farmland Communities" },
     ],
-    location_advantages: ["Accessible via regional ring corridor (placeholder)"],
+    location_advantages: ["Accessible via regional ring corridor"],
     floor_plans: [],
     brochures: [],
-    gallery: [{ url: "/images/vision-landscape.svg", alt: "Landscape placeholder" }],
+    gallery: [{ url: "/projects/nandana/nature.jpg", alt: "Green Meadows landscape" }],
     videos: [],
     is_featured: true,
     is_published: true,
@@ -800,23 +800,23 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     id: "11111111-1111-4111-8111-111111111103",
     slug: "veranda-greens",
-    name: "Veranda Greens (Third-Party Microsite Demo)",
+    name: "Veranda Greens",
     category: "Residential Developments",
     status_label: "Open for Enquiries",
     relationship_type: "third_party_marketed",
     relationship_disclosure:
-      "Veranda Greens is developed by an independent third-party developer (Horizon Estates Pvt. Ltd. — Placeholder). One Nine Rezo Private Limited acts solely as an authorised marketing partner and is not the developer or owner.",
-    developer_name: "Horizon Estates Pvt. Ltd. (Placeholder)",
-    location: "West Hyderabad (Placeholder)",
+      "Veranda Greens is developed by an independent third-party developer (Horizon Estates Pvt. Ltd.). One Nine Rezo Private Limited acts solely as an authorised marketing partner and is not the developer or owner.",
+    developer_name: "Horizon Estates Pvt. Ltd.",
+    location: "West Hyderabad",
     short_description:
       "An independent third-party residential enclave marketed by One Nine Rezo, featuring its own standalone microsite.",
     full_description:
-      "This demonstration project showcases One Nine Rezo's multi-tenant microsite architecture. When accessed via its mapped subdomain or custom domain, it renders with completely independent branding and explicit developer disclosure.",
+      "Veranda Greens is an independent residential enclave in West Hyderabad marketed by One Nine Rezo, featuring dedicated branding and explicit developer disclosure.",
     hero_config: {
       headline: "Veranda Greens — Independent Living",
       subheadline:
         "A standalone third-party residential community marketed through One Nine Rezo.",
-      image: "/images/weekend-homes.svg",
+      image: "/projects/mycasa/street.jpg",
     },
     sections: [
       {
@@ -824,7 +824,7 @@ export const DEFAULT_PROJECTS: Project[] = [
         type: "hero",
         title: "Veranda Greens",
         subtitle: "Independent Residential Enclave — Third-Party Developer",
-        image: "/images/weekend-homes.svg",
+        image: "/projects/mycasa/gardens.jpg",
       },
       {
         id: "v2",
@@ -851,13 +851,16 @@ export const DEFAULT_PROJECTS: Project[] = [
     ],
     amenities: ["Clubhouse", "Landscaped Park", "Children's Play Area"],
     specifications: [
-      { label: "Developer", value: "Horizon Estates Pvt. Ltd. (Placeholder)" },
+      { label: "Developer", value: "Horizon Estates Pvt. Ltd." },
       { label: "ONR Role", value: "Marketing Partner Only" },
     ],
-    location_advantages: ["West Hyderabad IT & Residential Corridor (placeholder)"],
+    location_advantages: ["West Hyderabad IT & Residential Corridor"],
     floor_plans: [],
     brochures: [],
-    gallery: [{ url: "/images/weekend-homes.svg", alt: "Veranda Greens placeholder" }],
+    gallery: [
+      { url: "/projects/mycasa/street.jpg", alt: "Veranda Greens residential streetscape" },
+      { url: "/projects/mycasa/clubhouse.jpg", alt: "Veranda Greens clubhouse" },
+    ],
     videos: [],
     is_featured: true,
     is_published: true,

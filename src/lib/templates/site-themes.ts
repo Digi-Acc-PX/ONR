@@ -5,7 +5,12 @@ export type HeroVariant =
   | "split-left"
   | "full-bleed"
   | "editorial-stacked"
-  | "asymmetric";
+  | "asymmetric"
+  | "duotone-frame"
+  | "cinematic-overlay"
+  | "minimal-typographic"
+  | "bento-showcase"
+  | "architectural-grid";
 
 export type HeaderStyle =
   | "classic"
@@ -13,7 +18,11 @@ export type HeaderStyle =
   | "elevated"
   | "minimal-floating"
   | "topbar-split"
-  | "dark-contrast";
+  | "dark-contrast"
+  | "glass-pill"
+  | "editorial-underline"
+  | "split-utility"
+  | "brutalist-bar";
 
 export type FontPairing =
   | "modern-sans"
@@ -35,7 +44,12 @@ export type SectionStyle =
   | "card-framed"
   | "brutalist-grid"
   | "asymmetric-magazine"
-  | "minimal-lined";
+  | "minimal-lined"
+  | "tinted-bands"
+  | "bento-modular"
+  | "split-sticky"
+  | "monolith-contrast"
+  | "gallery-canvas";
 
 export type FooterStyle =
   | "multi-column"
@@ -152,7 +166,7 @@ export const SITE_THEMES: SiteTheme[] = [
     headerStyle: "topbar-split",
     heroVariant: "split-left",
     titleBarStyle: "accent-stripe",
-    sectionStyle: "editorial-alternating",
+    sectionStyle: "tinted-bands",
     footerStyle: "multi-column",
     buttonRadius: "0.75rem",
     cardStyle: "tinted",
@@ -175,7 +189,7 @@ export const SITE_THEMES: SiteTheme[] = [
     tagline: "Space Grotesk brutalist typography, hard 0px edges, exposed structural grids.",
     isDark: false,
     fontPairing: "swiss-grotesk",
-    headerStyle: "dark-contrast",
+    headerStyle: "brutalist-bar",
     heroVariant: "asymmetric",
     titleBarStyle: "architectural-grid",
     sectionStyle: "brutalist-grid",
@@ -202,7 +216,7 @@ export const SITE_THEMES: SiteTheme[] = [
     isDark: false,
     fontPairing: "modern-sans",
     headerStyle: "elevated",
-    heroVariant: "split-right",
+    heroVariant: "duotone-frame",
     titleBarStyle: "minimal-hairline",
     sectionStyle: "minimal-lined",
     footerStyle: "minimal-editorial",
@@ -227,10 +241,10 @@ export const SITE_THEMES: SiteTheme[] = [
     tagline: "Moody architectural dark teal, burnished copper, full-bleed hero & glass panels.",
     isDark: true,
     fontPairing: "swiss-grotesk",
-    headerStyle: "minimal-floating",
-    heroVariant: "full-bleed",
+    headerStyle: "glass-pill",
+    heroVariant: "cinematic-overlay",
     titleBarStyle: "dark-band",
-    sectionStyle: "card-framed",
+    sectionStyle: "monolith-contrast",
     footerStyle: "dark-monolith",
     buttonRadius: "0.75rem",
     cardStyle: "glass",
@@ -253,10 +267,10 @@ export const SITE_THEMES: SiteTheme[] = [
     tagline: "Earthy parchment editorial layout, serif headings, warm tinted cards & centred footer.",
     isDark: false,
     fontPairing: "editorial-serif",
-    headerStyle: "centered",
-    heroVariant: "editorial-stacked",
+    headerStyle: "editorial-underline",
+    heroVariant: "minimal-typographic",
     titleBarStyle: "centered-monument",
-    sectionStyle: "asymmetric-magazine",
+    sectionStyle: "split-sticky",
     footerStyle: "centered-brand",
     buttonRadius: "0.375rem",
     cardStyle: "tinted",
@@ -280,9 +294,9 @@ export const SITE_THEMES: SiteTheme[] = [
     isDark: false,
     fontPairing: "humanist-display",
     headerStyle: "dark-contrast",
-    heroVariant: "split-left",
+    heroVariant: "bento-showcase",
     titleBarStyle: "accent-stripe",
-    sectionStyle: "card-framed",
+    sectionStyle: "bento-modular",
     footerStyle: "dark-monolith",
     buttonRadius: "9999px",
     cardStyle: "elevated",
@@ -305,10 +319,10 @@ export const SITE_THEMES: SiteTheme[] = [
     tagline: "Museum-grade black & gallery white, luxury serif, razor-sharp 0px grid lines.",
     isDark: false,
     fontPairing: "luxury-serif",
-    headerStyle: "topbar-split",
-    heroVariant: "asymmetric",
+    headerStyle: "split-utility",
+    heroVariant: "architectural-grid",
     titleBarStyle: "architectural-grid",
-    sectionStyle: "minimal-lined",
+    sectionStyle: "gallery-canvas",
     footerStyle: "bordered-grid",
     buttonRadius: "0px",
     cardStyle: "brutalist",

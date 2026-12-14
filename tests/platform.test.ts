@@ -98,6 +98,7 @@ describe("Multi-Domain & Subdomain Resolution", () => {
 
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
 import {
+  HEADER_TEMPLATES,
   HOMEPAGE_TEMPLATES,
   LANDING_PAGE_TEMPLATES,
   PROJECT_TEMPLATES,
@@ -118,19 +119,26 @@ describe("YouTube Embed & CMS Template Library", () => {
     expect(getEmbedVideoUrl("/videos/tour.mp4")).toBeNull();
   });
 
-  it("provides 5 templates each for sections, homepages, landing pages, and projects", () => {
-    expect(SECTION_TEMPLATES).toHaveLength(5);
-    expect(HOMEPAGE_TEMPLATES).toHaveLength(5);
-    expect(LANDING_PAGE_TEMPLATES).toHaveLength(5);
-    expect(PROJECT_TEMPLATES).toHaveLength(5);
+  it("provides 10 templates each for sections, homepages, landing pages, projects, and headers", () => {
+    expect(SECTION_TEMPLATES).toHaveLength(10);
+    expect(HOMEPAGE_TEMPLATES).toHaveLength(10);
+    expect(LANDING_PAGE_TEMPLATES).toHaveLength(10);
+    expect(PROJECT_TEMPLATES).toHaveLength(10);
+    expect(HEADER_TEMPLATES).toHaveLength(10);
   });
 });
 
 import { SITE_THEMES } from "@/lib/templates/site-themes";
 
 describe("Site-Wide UI/UX Themes", () => {
-  it("provides 10 complete site-wide themes with header, button radius, and palette", () => {
+  it("provides 10 distinct site-wide themes with unique headers, heroes, and sections", () => {
     expect(SITE_THEMES).toHaveLength(10);
+    const headers = new Set(SITE_THEMES.map((t) => t.headerStyle));
+    const heroes = new Set(SITE_THEMES.map((t) => t.heroVariant));
+    const sections = new Set(SITE_THEMES.map((t) => t.sectionStyle));
+    expect(headers.size).toBe(10);
+    expect(heroes.size).toBe(10);
+    expect(sections.size).toBe(10);
     for (const theme of SITE_THEMES) {
       expect(theme.colors.primary_blue).toBeTruthy();
       expect(theme.colors.deep_blue).toBeTruthy();

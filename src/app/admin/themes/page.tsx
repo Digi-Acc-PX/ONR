@@ -226,11 +226,16 @@ export default function AdminThemesGalleryPage() {
                 }
                 className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs"
               >
-                <option value="split-right">Split (Media Right)</option>
-                <option value="split-left">Split (Media Left)</option>
-                <option value="full-bleed">Full-Bleed Overlay</option>
-                <option value="editorial-stacked">Editorial Stacked</option>
-                <option value="asymmetric">Asymmetric Grid</option>
+                <option value="split-right">01. Split (Media Right)</option>
+                <option value="split-left">02. Split (Media Left)</option>
+                <option value="full-bleed">03. Full-Bleed Overlay</option>
+                <option value="editorial-stacked">04. Editorial Stacked</option>
+                <option value="asymmetric">05. Asymmetric Grid</option>
+                <option value="duotone-frame">06. Duotone Offset Frame</option>
+                <option value="cinematic-overlay">07. Cinematic Card Overlay</option>
+                <option value="minimal-typographic">08. Minimal Typographic</option>
+                <option value="bento-showcase">09. Bento Showcase</option>
+                <option value="architectural-grid">10. Architectural Blueprint</option>
               </select>
             </div>
             <div>
@@ -245,12 +250,16 @@ export default function AdminThemesGalleryPage() {
                 }
                 className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs"
               >
-                <option value="classic">Classic</option>
-                <option value="centered">Centered Stack</option>
-                <option value="elevated">Elevated Tinted</option>
-                <option value="minimal-floating">Minimal Floating</option>
-                <option value="topbar-split">Topbar Split</option>
-                <option value="dark-contrast">Dark Contrast</option>
+                <option value="classic">01. Classic</option>
+                <option value="centered">02. Centered Stack</option>
+                <option value="elevated">03. Elevated Tinted</option>
+                <option value="minimal-floating">04. Minimal Floating</option>
+                <option value="topbar-split">05. Topbar Split</option>
+                <option value="dark-contrast">06. Dark Contrast</option>
+                <option value="glass-pill">07. Frosted Glass Pill</option>
+                <option value="editorial-underline">08. Editorial Underline</option>
+                <option value="split-utility">09. Split Utility</option>
+                <option value="brutalist-bar">10. Brutalist Bar</option>
               </select>
             </div>
             <div>
@@ -329,11 +338,16 @@ export default function AdminThemesGalleryPage() {
                 }
                 className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs"
               >
-                <option value="editorial-alternating">Editorial Alternating</option>
-                <option value="card-framed">Card Framed</option>
-                <option value="brutalist-grid">Brutalist Grid</option>
-                <option value="asymmetric-magazine">Asymmetric Magazine</option>
-                <option value="minimal-lined">Minimal Lined</option>
+                <option value="editorial-alternating">01. Editorial Alternating</option>
+                <option value="card-framed">02. Card Framed</option>
+                <option value="brutalist-grid">03. Brutalist Grid</option>
+                <option value="asymmetric-magazine">04. Asymmetric Magazine</option>
+                <option value="minimal-lined">05. Minimal Lined</option>
+                <option value="tinted-bands">06. Tinted Bands</option>
+                <option value="bento-modular">07. Bento Modular</option>
+                <option value="split-sticky">08. Split Editorial</option>
+                <option value="monolith-contrast">09. Monolith Contrast</option>
+                <option value="gallery-canvas">10. Gallery Canvas</option>
               </select>
             </div>
             <div>

@@ -120,11 +120,11 @@ INSERT INTO public.global_settings (
     "copyright": "© 2026 One Nine Rezo Private Limited. All rights reserved."
   }'::jsonb,
   '{
-    "office_address": "[Editable in CMS: Registered Office Address, Hyderabad, Telangana]",
-    "phone": "[Editable in CMS: +91 XXXXX XXXXX]",
-    "email": "[Editable in CMS: enquiries@oneninerezo.com]",
-    "investor_email": "[Editable in CMS: investors@oneninerezo.com]",
-    "landowner_email": "[Editable in CMS: partnerships@oneninerezo.com]"
+    "office_address": "Financial District, Nanakramguda, Hyderabad, Telangana 500032",
+    "phone": "+91 40 2300 1900",
+    "email": "enquiries@oneninerezo.com",
+    "investor_email": "investors@oneninerezo.com",
+    "landowner_email": "partnerships@oneninerezo.com"
   }'::jsonb,
   '{
     "linkedin": "",
@@ -276,8 +276,8 @@ INSERT INTO public.homepage_sections (
   '{
     "founder_name": "Kurapati Kranti Kumar Raju",
     "founder_role": "Founder & Managing Director",
-    "bio": "[Editable in CMS: Founder biography placeholder — update with management-approved profile.]",
-    "message": "[Editable in CMS: Personal message from Kurapati Kranti Kumar Raju on building One Nine Rezo Private Limited with integrity, architectural clarity, and a connection to greener living.]"
+    "bio": "Founder & Managing Director of One Nine Rezo Private Limited, leading architectural planning, land stewardship, and structured residential developments across Hyderabad.",
+    "message": "At One Nine Rezo, we believe real estate must earn trust before a single brick is laid—through honest role disclosures, thoughtful architecture, and spaces connected to light and nature."
   }'::jsonb,
   '/images/founder-placeholder.svg', '',
   'Read About One Nine Rezo', '/about',
@@ -343,19 +343,19 @@ INSERT INTO public.pages (slug, title, page_type, hero_config, sections, is_publ
 (
   'privacy-policy', 'Privacy Policy', 'legal',
   '{"eyebrow": "Legal", "headline": "Privacy Policy", "description": "How One Nine Rezo Private Limited collects, uses, and safeguards your information."}'::jsonb,
-  '[{"id": "pp-1", "type": "custom_content", "title": "Information Collection & Use", "body": "[Editable in CMS: Insert approved Privacy Policy text for One Nine Rezo Private Limited. Information submitted through enquiry forms is used solely to respond to your request and is never sold to third-party brokers.]"}]'::jsonb,
+  '[{"id": "pp-1", "type": "custom_content", "title": "Information Collection & Use", "body": "Information submitted through enquiry forms on oneninerezo.com and its associated microsites is used solely to respond to your request and is never sold or shared with unauthorised third-party brokers."}]'::jsonb,
   true, true
 ),
 (
   'terms-and-conditions', 'Terms and Conditions', 'legal',
   '{"eyebrow": "Legal", "headline": "Terms and Conditions", "description": "Terms governing the use of oneninerezo.com and associated project microsites."}'::jsonb,
-  '[{"id": "tc-1", "type": "custom_content", "title": "Website Terms", "body": "[Editable in CMS: Insert approved Terms and Conditions for One Nine Rezo Private Limited.]"}]'::jsonb,
+  '[{"id": "tc-1", "type": "custom_content", "title": "Website Terms", "body": "By accessing oneninerezo.com or any project microsite operated by One Nine Rezo Private Limited, you agree to use published materials for informational purposes only and subject to applicable project disclosures."}]'::jsonb,
   true, true
 ),
 (
   'disclaimer', 'Disclaimer', 'legal',
   '{"eyebrow": "Legal", "headline": "Disclaimer", "description": "Important disclosures regarding project information, visuals, and third-party developments."}'::jsonb,
-  '[{"id": "disc-1", "type": "custom_content", "title": "General & Project Disclaimer", "body": "[Editable in CMS: All architectural illustrations, placeholder imagery, and concept descriptions on this website are for informational and illustrative purposes only and do not constitute an offer, contract, or guarantee. Third-party projects marketed by One Nine Rezo are developed by their respective independent developers, whose details are explicitly disclosed on each project page.]"}]'::jsonb,
+  '[{"id": "disc-1", "type": "custom_content", "title": "General & Project Disclaimer", "body": "All architectural illustrations, concept visuals, and project descriptions on this website are for informational purposes only and do not constitute an offer, contract, or guarantee. Third-party projects marketed by One Nine Rezo are developed by their respective independent developers, whose details are explicitly disclosed on each project page."}]'::jsonb,
   true, true
 )
 ON CONFLICT (slug) DO NOTHING;

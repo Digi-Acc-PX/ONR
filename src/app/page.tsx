@@ -30,19 +30,30 @@ export default async function HomePage() {
   const sectionStyle = typo.section_style || "editorial-alternating";
   const isBrutalist = sectionStyle === "brutalist-grid";
   const isMinimalLined = sectionStyle === "minimal-lined";
-  const isCardFramed = sectionStyle === "card-framed";
-  const isAsymmetricMag = sectionStyle === "asymmetric-magazine";
+  const isCardFramed = sectionStyle === "card-framed" || sectionStyle === "bento-modular";
+  const isAsymmetricMag = sectionStyle === "asymmetric-magazine" || sectionStyle === "split-sticky";
+  const isTintedBands = sectionStyle === "tinted-bands";
+  const isMonolith = sectionStyle === "monolith-contrast";
+  const isGalleryCanvas = sectionStyle === "gallery-canvas";
 
   const altSurface = isMinimalLined
     ? "border-b border-[var(--onr-hairline)] bg-[var(--onr-white)]"
     : isBrutalist
     ? "border-b-2 border-[var(--onr-dark-text)] bg-[var(--onr-soft-bg)]"
+    : isTintedBands
+    ? "border-y border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]/45"
+    : isMonolith
+    ? "border-y border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)]"
+    : isGalleryCanvas
+    ? "bg-[var(--onr-white)] py-4"
     : "border-y border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)]";
 
   const baseSurface = isBrutalist
     ? "border-b-2 border-[var(--onr-dark-text)] bg-[var(--onr-white)]"
     : isMinimalLined
     ? "border-b border-[var(--onr-hairline)] bg-[var(--onr-white)]"
+    : isTintedBands
+    ? "bg-[var(--onr-light-green)]/35"
     : "bg-[var(--onr-white)]";
 
   function renderSection(section: HomepageSection) {
@@ -55,12 +66,244 @@ export default async function HomePage() {
         const isFullBleed = heroVariant === "full-bleed";
         const isStacked = heroVariant === "editorial-stacked";
         const isAsymmetric = heroVariant === "asymmetric";
+        const isDuotoneFrame = heroVariant === "duotone-frame";
+        const isCinematicOverlay = heroVariant === "cinematic-overlay";
+        const isMinimalTypographic = heroVariant === "minimal-typographic";
+        const isBentoShowcase = heroVariant === "bento-showcase";
+        const isArchGrid = heroVariant === "architectural-grid";
         const heroPad =
           content.sectionHeight === "compact"
             ? "pb-12 pt-10 lg:pb-16 lg:pt-14"
             : content.sectionHeight === "tall"
             ? "pb-28 pt-20 lg:pb-36 lg:pt-28"
             : "pb-20 pt-14 lg:pb-28 lg:pt-20";
+
+        if (isCinematicOverlay) {
+          return (
+            <section key={section.id} className="bg-[var(--onr-white)] px-4 py-8 sm:px-6 lg:px-8">
+              <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-slate-950 text-white shadow-xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={section.media_url || "/projects/nandana/hero.jpg"}
+                  alt={section.title}
+                  className="h-[68vh] min-h-[460px] w-full object-cover opacity-55"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/55 to-transparent" />
+                <div className="absolute inset-0 flex items-end p-8 sm:p-12 lg:p-16">
+                  <div className="max-w-2xl rounded-xl border border-white/15 bg-slate-950/60 p-7 backdrop-blur-md">
+                    {Boolean(content.eyebrow) && (
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--onr-primary-blue)]">
+                        {String(content.eyebrow)}
+                      </p>
+                    )}
+                    <h1 className="display-lg mt-3 text-white">{section.title}</h1>
+                    <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
+                      {section.subtitle}
+                    </p>
+                    <div className="mt-7 flex flex-wrap gap-3">
+                      {section.cta_primary_label && (
+                        <Link href={section.cta_primary_href || "/projects"} className="btn btn-solid">
+                          {section.cta_primary_label}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      )}
+                      {section.cta_secondary_label && (
+                        <Link
+                          href={section.cta_secondary_href || "/landowners"}
+                          className="btn border-white/40 bg-white/10 text-white hover:bg-white/20"
+                        >
+                          {section.cta_secondary_label}
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (isMinimalTypographic) {
+          return (
+            <section key={section.id} className="border-b border-[var(--onr-hairline)] bg-[var(--onr-white)] py-20 lg:py-28">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                {Boolean(content.eyebrow) && <p className="eyebrow">{String(content.eyebrow)}</p>}
+                <h1 className="display-xl mt-5 max-w-4xl text-[var(--onr-dark-text)]">
+                  {section.title}
+                </h1>
+                <div className="mt-10 grid grid-cols-1 gap-8 border-t border-[var(--onr-hairline)] pt-8 lg:grid-cols-12 lg:items-center">
+                  <p className="text-base leading-relaxed text-[var(--onr-secondary-text)] lg:col-span-6">
+                    {section.subtitle}
+                  </p>
+                  <div className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
+                    {section.cta_primary_label && (
+                      <Link href={section.cta_primary_href || "/projects"} className="btn btn-solid">
+                        {section.cta_primary_label}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    )}
+                    {section.cta_secondary_label && (
+                      <Link href={section.cta_secondary_href || "/landowners"} className="btn btn-line">
+                        {section.cta_secondary_label}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+                <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {[
+                    section.media_url || "/projects/nandana/hero.jpg",
+                    "/projects/mycasa/gardens.jpg",
+                    "/projects/nandana/canopy-house.jpg",
+                  ].map((imgUrl, idx) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={idx}
+                      src={imgUrl}
+                      alt={section.title}
+                      className="onr-card aspect-[16/10] w-full object-cover"
+                    />
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (isBentoShowcase) {
+          return (
+            <section key={section.id} className="bg-[var(--onr-soft-bg)] py-14 lg:py-20">
+              <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+                <div className="onr-card flex flex-col justify-between p-8 sm:p-10 lg:col-span-6">
+                  <div>
+                    {Boolean(content.eyebrow) && <p className="eyebrow">{String(content.eyebrow)}</p>}
+                    <h1 className="display-lg mt-4 text-[var(--onr-dark-text)]">{section.title}</h1>
+                    <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
+                      {section.subtitle}
+                    </p>
+                  </div>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {section.cta_primary_label && (
+                      <Link href={section.cta_primary_href || "/projects"} className="btn btn-solid">
+                        {section.cta_primary_label}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    )}
+                    {section.cta_secondary_label && (
+                      <Link href={section.cta_secondary_href || "/landowners"} className="btn btn-line">
+                        {section.cta_secondary_label}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-5 lg:col-span-6">
+                  <div className="onr-card col-span-2 overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={section.media_url || "/projects/nandana/hero.jpg"}
+                      alt={section.title}
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                  </div>
+                  <div className="onr-card bg-[var(--onr-light-blue)]/60 p-5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+                      Transparent Roles
+                    </p>
+                    <p className="mt-1.5 text-xs text-[var(--onr-secondary-text)]">
+                      Clear developer &amp; marketing attribution on every project.
+                    </p>
+                  </div>
+                  <div className="onr-card bg-[var(--onr-light-green)]/70 p-5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-nature-green)]">
+                      Biophilic Planning
+                    </p>
+                    <p className="mt-1.5 text-xs text-[var(--onr-secondary-text)]">
+                      Homes shaped around daylight, ventilation, and native greenery.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (isArchGrid) {
+          return (
+            <section key={section.id} className="border-b-2 border-[var(--onr-dark-text)] bg-[var(--onr-white)]">
+              <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12 lg:divide-x-2 lg:divide-[var(--onr-dark-text)]">
+                <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-6">
+                  <div>
+                    <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]">
+                      [ ONR / ARCHITECTURAL MONOGRAPH ]
+                    </p>
+                    <h1 className="display-xl mt-6 text-[var(--onr-dark-text)]">{section.title}</h1>
+                    <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
+                      {section.subtitle}
+                    </p>
+                  </div>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {section.cta_primary_label && (
+                      <Link href={section.cta_primary_href || "/projects"} className="btn btn-solid">
+                        {section.cta_primary_label}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    )}
+                    {section.cta_secondary_label && (
+                      <Link href={section.cta_secondary_href || "/landowners"} className="btn btn-line">
+                        {section.cta_secondary_label}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+                <div className="p-6 sm:p-8 lg:col-span-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={section.media_url || "/projects/nandana/hero.jpg"}
+                    alt={section.title}
+                    className="aspect-[4/3] w-full border-2 border-[var(--onr-dark-text)] object-cover"
+                  />
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (isDuotoneFrame) {
+          return (
+            <section key={section.id} className="bg-[var(--onr-soft-bg)] py-16 lg:py-24">
+              <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+                <div className="lg:col-span-6">
+                  {Boolean(content.eyebrow) && <p className="eyebrow">{String(content.eyebrow)}</p>}
+                  <h1 className="display-xl mt-4 text-[var(--onr-dark-text)]">{section.title}</h1>
+                  <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
+                    {section.subtitle}
+                  </p>
+                  <div className="mt-8 flex flex-wrap gap-3.5">
+                    {section.cta_primary_label && (
+                      <Link href={section.cta_primary_href || "/projects"} className="btn btn-solid">
+                        {section.cta_primary_label}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    )}
+                    {section.cta_secondary_label && (
+                      <Link href={section.cta_secondary_href || "/landowners"} className="btn btn-line">
+                        {section.cta_secondary_label}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+                <div className="relative lg:col-span-6">
+                  <div className="absolute -inset-3 translate-x-2 translate-y-2 rounded-lg border-2 border-[var(--onr-primary-blue)]/40" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={section.media_url || "/projects/nandana/hero.jpg"}
+                    alt={section.title}
+                    className="onr-card relative aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+              </div>
+            </section>
+          );
+        }
 
         if (isFullBleed) {
           return (

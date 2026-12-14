@@ -104,6 +104,79 @@ export const SECTION_TEMPLATES: SectionTemplate[] = [
       backgroundColor: "#F7FAFC",
     },
   },
+  {
+    id: "sec-tpl-features-grid",
+    name: "Architectural Highlights Grid",
+    description: "Structured 4-column feature checklist for project or corporate pillars.",
+    block: {
+      type: "features",
+      title: "Core Architectural Principles",
+      subtitle: "Every detail planned for longevity, light, and daily comfort.",
+      items: [
+        "Cross-ventilated spatial orientation",
+        "Low-density master planning",
+        "Native tree-lined pedestrian avenues",
+        "Transparent governance & documentation",
+      ],
+      backgroundColor: "#FFFFFF",
+    },
+  },
+  {
+    id: "sec-tpl-specs-table",
+    name: "Technical Specifications Matrix",
+    description: "Clean specification table for materials, structure, and finishes.",
+    block: {
+      type: "specifications",
+      title: "Material & Engineering Specifications",
+      specs: [
+        { label: "Structure", value: "Earthquake-resistant RCC framed structure" },
+        { label: "Flooring", value: "Natural stone & vitrified large-format tiles" },
+        { label: "Windows", value: "UPVC / Anodized aluminium with double glazing" },
+        { label: "Water & Energy", value: "Rainwater harvesting & solar-ready provisions" },
+      ],
+    },
+  },
+  {
+    id: "sec-tpl-gallery-strip",
+    name: "Curated Photography Gallery",
+    description: "Multi-image architectural photography showcase with lightbox support.",
+    block: {
+      type: "image_gallery",
+      title: "Spaces & Perspectives",
+      subtitle: "Architectural studies, landscaped courtyards, and finished environments.",
+      images: [
+        { url: "/projects/nandana/hero.jpg", alt: "Nandana landscape view" },
+        { url: "/projects/mycasa/gardens.jpg", alt: "Landscaped central gardens" },
+        { url: "/projects/nandana/canopy-house.jpg", alt: "Canopy house architecture" },
+      ],
+    },
+  },
+  {
+    id: "sec-tpl-location-map",
+    name: "Location & Connectivity Band",
+    description: "Neighbourhood connectivity highlights paired with map coordinates.",
+    block: {
+      type: "location_map",
+      title: "Location & Arterial Connectivity",
+      body: "Positioned along high-growth residential corridors with direct access to ORR, employment hubs, and green belts.",
+      backgroundColor: "#EAF5FC",
+    },
+  },
+  {
+    id: "sec-tpl-cta-banner",
+    name: "Full-Width Statement CTA",
+    description: "High-contrast closing call-to-action band for site visits or partnerships.",
+    block: {
+      type: "cta",
+      title: "Experience the Development in Person",
+      subtitle: "Schedule a private walkthrough with our planning and advisory team.",
+      ctaLabel: "Schedule Site Visit",
+      ctaHref: "#enquiry",
+      backgroundColor: "#24547A",
+      textColor: "#FFFFFF",
+      textAlignment: "center",
+    },
+  },
 ];
 
 /* ============================================================================
@@ -366,6 +439,58 @@ export const HOMEPAGE_TEMPLATES: HomepageTemplate[] = [
         final_cta: { contentPatch: { layoutMode: "centered-statement", backgroundColor: "#09090B", textColor: "#FFFFFF" } },
       }),
   },
+  {
+    id: "home-obsidian-luxury",
+    name: "6. Obsidian & Champagne Luxury",
+    description: "Dark evening luxury canvas with warm champagne accents and cinematic full-bleed framing.",
+    sections: () =>
+      cloneSections(["hero", "intro", "portfolio", "why_onr", "founder", "final_cta"], {
+        hero: { contentPatch: { layoutMode: "centered-statement", backgroundColor: "#0B111E", textColor: "#F8FAFC", sectionHeight: "tall" } },
+        intro: { contentPatch: { layoutMode: "split-right", backgroundColor: "#121A2B", textColor: "#F8FAFC" } },
+        portfolio: { contentPatch: { layoutMode: "panoramic-stack", backgroundColor: "#0B111E", textColor: "#F8FAFC" } },
+      }),
+  },
+  {
+    id: "home-terracotta-warm",
+    name: "7. Terracotta & Limestone Editorial",
+    description: "Warm Mediterranean limestone tones with centered editorial storytelling and weekend retreats.",
+    sections: () =>
+      cloneSections(["hero", "vision", "weekend_homes", "portfolio", "founder", "final_cta"], {
+        hero: { contentPatch: { layoutMode: "centered-statement", backgroundColor: "#FCF9F5", textColor: "#2D241E" } },
+        vision: { contentPatch: { layoutMode: "split-left", backgroundColor: "#F4EDE4", textColor: "#2D241E" } },
+        weekend_homes: { contentPatch: { layoutMode: "split-right", backgroundColor: "#EBF0E6", textColor: "#2D241E" } },
+      }),
+  },
+  {
+    id: "home-swiss-brutalist",
+    name: "8. Cobalt Swiss Structural Grid",
+    description: "Architectural grid discipline with crisp borders, direct portfolio, and investor clarity.",
+    sections: () =>
+      cloneSections(["hero", "portfolio", "approach", "investors", "landowners", "final_cta"], {
+        hero: { contentPatch: { layoutMode: "split-right", backgroundColor: "#FFFFFF", textColor: "#0B0F19" } },
+        approach: { contentPatch: { layoutMode: "feature-cards", backgroundColor: "#F4F6FA", textColor: "#0B0F19" } },
+      }),
+  },
+  {
+    id: "home-nordic-minimal",
+    name: "9. Nordic Ice & Slate Minimal",
+    description: "Restrained Scandinavian composition with airy whitespace and focused 5-section flow.",
+    sections: () =>
+      cloneSections(["hero", "intro", "portfolio", "why_onr", "final_cta"], {
+        hero: { contentPatch: { layoutMode: "split-right", backgroundColor: "#F8FAFC", textColor: "#0F172A" } },
+        intro: { contentPatch: { layoutMode: "split-left", backgroundColor: "#EFF4F9", textColor: "#0F172A" } },
+      }),
+  },
+  {
+    id: "home-land-stewardship",
+    name: "10. Land Stewardship & Farmland",
+    description: "Nature-first layout highlighting weekend retreats, ecological vision, and landowner JVs.",
+    sections: () =>
+      cloneSections(["hero", "vision", "weekend_homes", "landowners", "founder", "final_cta"], {
+        hero: { contentPatch: { layoutMode: "split-left", backgroundColor: "#FAF9F6", textColor: "#182822" } },
+        vision: { contentPatch: { layoutMode: "split-right", backgroundColor: "#DFF0E8", textColor: "#182822" } },
+      }),
+  },
 ];
 
 /* ============================================================================
@@ -512,6 +637,154 @@ export const LANDING_PAGE_TEMPLATES: PageTemplate[] = [
       },
     ],
   },
+  {
+    id: "lp-weekend-retreat",
+    name: "6. Weekend Retreat & Farmland",
+    description: "Biophilic retreat landing page with nature narrative, amenities, and interest form.",
+    blocks: () => [
+      {
+        id: `blk-${Date.now()}-1`,
+        type: "hero",
+        title: "Unhurried Living Amidst Mature Trees",
+        subtitle: "Low-density weekend homes and regenerative farmland within reach of Hyderabad.",
+        image: "/projects/nandana/nature.jpg",
+        ctaLabel: "Register Interest",
+        ctaHref: "#enquiry",
+      },
+      {
+        id: `blk-${Date.now()}-2`,
+        type: "features",
+        title: "Retreat Highlights",
+        items: ["Native tree canopy", "Walkable trail network", "Rainwater harvesting", "Managed community maintenance"],
+      },
+      {
+        id: `blk-${Date.now()}-3`,
+        type: "enquiry_form",
+        title: "Request Retreat Concept Note",
+        enquiryCategory: "weekend_homes",
+      },
+    ],
+  },
+  {
+    id: "lp-joint-development",
+    name: "7. Landowner Joint Development",
+    description: "Structured JD/JV proposal page with governance pillars and document upload.",
+    blocks: () => [
+      {
+        id: `blk-${Date.now()}-1`,
+        type: "hero",
+        title: "Unlock Your Land's Long-Term Value",
+        subtitle: "Transparent joint development and joint venture partnerships with One Nine Rezo.",
+        image: "/projects/mycasa/gardens.jpg",
+        ctaLabel: "Submit Land Details",
+        ctaHref: "#enquiry",
+      },
+      {
+        id: `blk-${Date.now()}-2`,
+        type: "specifications",
+        title: "Partnership Models",
+        specs: [
+          { label: "Joint Development (JD)", value: "Revenue or area-share model" },
+          { label: "Joint Venture (JV)", value: "Co-investment & shared governance" },
+          { label: "Development Management", value: "End-to-end planning & execution" },
+        ],
+      },
+      {
+        id: `blk-${Date.now()}-3`,
+        type: "enquiry_form",
+        title: "Share Land Parcel Details",
+        enquiryCategory: "landowner",
+      },
+    ],
+  },
+  {
+    id: "lp-investor-brief",
+    name: "8. Investor & Capital Brief",
+    description: "Institutional-grade capital brief with thesis, governance, and partner enquiry.",
+    blocks: () => [
+      {
+        id: `blk-${Date.now()}-1`,
+        type: "hero",
+        title: "Disciplined Real Estate Capital",
+        subtitle: "Curated residential and land opportunities backed by clear legal and architectural due diligence.",
+        image: "/projects/nandana/facade.jpg",
+        ctaLabel: "Request Brief",
+        ctaHref: "#enquiry",
+      },
+      {
+        id: `blk-${Date.now()}-2`,
+        type: "features",
+        title: "Investment Principles",
+        items: ["Clear title & regulatory diligence", "Transparent role disclosure", "Low-density high-livability planning", "Structured reporting cadence"],
+      },
+      {
+        id: `blk-${Date.now()}-3`,
+        type: "enquiry_form",
+        title: "Discuss Capital Partnership",
+        enquiryCategory: "investor",
+      },
+    ],
+  },
+  {
+    id: "lp-video-showcase",
+    name: "9. Architectural Film & Walkthrough",
+    description: "Video-first landing page pairing a widescreen film with gallery and lead capture.",
+    blocks: () => [
+      {
+        id: `blk-${Date.now()}-1`,
+        type: "video",
+        title: "Architectural Walkthrough",
+        subtitle: "Explore spatial flow, natural light, and landscape integration.",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      },
+      {
+        id: `blk-${Date.now()}-2`,
+        type: "image_gallery",
+        title: "Still Frames & Perspectives",
+        images: [
+          { url: "/projects/nandana/hero.jpg", alt: "Aerial perspective" },
+          { url: "/projects/mycasa/clubhouse.jpg", alt: "Clubhouse pavilion" },
+        ],
+      },
+      {
+        id: `blk-${Date.now()}-3`,
+        type: "enquiry_form",
+        title: "Book a Private Viewing",
+        enquiryCategory: "project",
+      },
+    ],
+  },
+  {
+    id: "lp-press-governance",
+    name: "10. Governance & Corporate Profile",
+    description: "Clean corporate profile page for disclosures, leadership, and media enquiries.",
+    blocks: () => [
+      {
+        id: `blk-${Date.now()}-1`,
+        type: "text_image",
+        title: "Stewardship & Accountability",
+        body: "One Nine Rezo Private Limited states its exact role—Developer, Development Partner, or Marketing Partner—plainly on every development.",
+        image: "/projects/mycasa/street.jpg",
+      },
+      {
+        id: `blk-${Date.now()}-2`,
+        type: "specifications",
+        title: "Corporate Details",
+        specs: [
+          { label: "Entity", value: "One Nine Rezo Private Limited" },
+          { label: "Headquarters", value: "Hyderabad, Telangana" },
+          { label: "Leadership", value: "Kurapati Kranti Kumar Raju" },
+        ],
+      },
+      {
+        id: `blk-${Date.now()}-3`,
+        type: "cta",
+        title: "Connect With Our Corporate Team",
+        ctaLabel: "Contact Office",
+        ctaHref: "/contact",
+      },
+    ],
+  },
 ];
 
 /* ============================================================================
@@ -632,7 +905,7 @@ export const PROJECT_TEMPLATES: PageTemplate[] = [
         title: "Technical Specifications",
         specs: [
           { label: "Structure", value: "[Editable in CMS]" },
-          { label: "Flooring", value: "[Editable in CMS]" },
+          { label: "Flooring", value: "Italian Marble & Engineered Wood" },
         ],
       },
       {
@@ -643,38 +916,169 @@ export const PROJECT_TEMPLATES: PageTemplate[] = [
       },
     ],
   },
+  {
+    id: "proj-villa-enclave",
+    name: "6. Gated Villa Community",
+    description: "Triplex & duplex villa showcase with clubhouse, specs, and site-visit booking.",
+    blocks: () => [
+      {
+        id: `pblk-${Date.now()}-1`,
+        type: "hero",
+        title: "Private Villa Living",
+        subtitle: "Spacious courtyards, double-height living volumes, and landscaped streets.",
+        image: "/projects/mycasa/street.jpg",
+      },
+      {
+        id: `pblk-${Date.now()}-2`,
+        type: "features",
+        title: "Villa Community Features",
+        items: ["100% Vaastu-compliant plans", "Dedicated clubhouse & pool", "Underground utilities", "24/7 gated security"],
+      },
+      {
+        id: `pblk-${Date.now()}-3`,
+        type: "enquiry_form",
+        title: "Schedule a Villa Tour",
+        enquiryCategory: "project",
+      },
+    ],
+  },
+  {
+    id: "proj-farmland-plots",
+    name: "7. Managed Farmland & Plots",
+    description: "Ecological farmland layout with plantation highlights and connectivity map.",
+    blocks: () => [
+      {
+        id: `pblk-${Date.now()}-1`,
+        type: "hero",
+        title: "Managed Farmland Sanctuaries",
+        subtitle: "Fertile soils, native fruit orchards, and weekend pavilion access.",
+        image: "/projects/nandana/nature.jpg",
+      },
+      {
+        id: `pblk-${Date.now()}-2`,
+        type: "location_map",
+        title: "Corridor & Access",
+        body: "Situated along key regional growth corridors with all-weather approach roads.",
+      },
+      {
+        id: `pblk-${Date.now()}-3`,
+        type: "enquiry_form",
+        title: "Request Plot Layout & Pricing",
+        enquiryCategory: "project",
+      },
+    ],
+  },
+  {
+    id: "proj-boutique-apartments",
+    name: "8. Boutique Low-Rise Apartments",
+    description: "Intimate urban residences focused on daylight, acoustics, and low density.",
+    blocks: () => [
+      {
+        id: `pblk-${Date.now()}-1`,
+        type: "text_image",
+        title: "Only 2 Residences Per Floor",
+        subtitle: "Designed for privacy, cross-breeze, and zero shared walls.",
+        image: "/projects/nandana/facade.jpg",
+      },
+      {
+        id: `pblk-${Date.now()}-2`,
+        type: "specifications",
+        title: "Residence Specifications",
+        specs: [
+          { label: "Typology", value: "3 & 4 BHK Boutique Homes" },
+          { label: "Ceiling Height", value: "10.5 ft clear floor-to-ceiling" },
+          { label: "Parking", value: "EV-ready covered stilt & basement" },
+        ],
+      },
+      {
+        id: `pblk-${Date.now()}-3`,
+        type: "enquiry_form",
+        title: "Request Floor Plans",
+        enquiryCategory: "project",
+      },
+    ],
+  },
+  {
+    id: "proj-third-party-microsite",
+    name: "9. Third-Party Partner Microsite",
+    description: "Standalone microsite blueprint with explicit developer & marketing role disclosure.",
+    blocks: () => [
+      {
+        id: `pblk-${Date.now()}-1`,
+        type: "hero",
+        title: "Curated Partner Development",
+        subtitle: "Marketed exclusively by One Nine Rezo with transparent developer attribution.",
+        image: "/projects/mycasa/clubhouse.jpg",
+      },
+      {
+        id: `pblk-${Date.now()}-2`,
+        type: "image_gallery",
+        title: "Project Gallery",
+        images: [
+          { url: "/projects/mycasa/gardens.jpg", alt: "Gardens" },
+          { url: "/projects/mycasa/yoga-deck.jpg", alt: "Wellness deck" },
+        ],
+      },
+      {
+        id: `pblk-${Date.now()}-3`,
+        type: "enquiry_form",
+        title: "Connect With Marketing Desk",
+        enquiryCategory: "project",
+      },
+    ],
+  },
+  {
+    id: "proj-upcoming-teaser",
+    name: "10. Upcoming Concept Teaser",
+    description: "Pre-launch teaser page to collect early-access registrations cleanly.",
+    blocks: () => [
+      {
+        id: `pblk-${Date.now()}-1`,
+        type: "hero",
+        title: "Coming Soon — New Architectural Concept",
+        subtitle: "Register for early previews, master-plan updates, and priority discussions.",
+        image: "/projects/nandana/canopy-house.jpg",
+      },
+      {
+        id: `pblk-${Date.now()}-2`,
+        type: "enquiry_form",
+        title: "Join Priority Preview List",
+        enquiryCategory: "project",
+      },
+    ],
+  },
 ];
 
 /* ============================================================================
  * 5. HEADER TEMPLATES, BRAND PALETTE PRESETS & SECTION DESIGN THEMES
  * ========================================================================== */
 export interface HeaderTemplate {
-  id: "classic" | "centered" | "minimal" | "elevated";
+  id:
+    | "classic"
+    | "centered"
+    | "elevated"
+    | "minimal-floating"
+    | "topbar-split"
+    | "dark-contrast"
+    | "glass-pill"
+    | "editorial-underline"
+    | "split-utility"
+    | "brutalist-bar";
   name: string;
   description: string;
 }
 
 export const HEADER_TEMPLATES: HeaderTemplate[] = [
-  {
-    id: "classic",
-    name: "Classic Architectural",
-    description: "Logo left, centered links, primary CTA right.",
-  },
-  {
-    id: "centered",
-    name: "Centered Editorial",
-    description: "Centered logo above clean single-row navigation.",
-  },
-  {
-    id: "minimal",
-    name: "Minimal Studio",
-    description: "Logo left with right-aligned links and subtle CTA.",
-  },
-  {
-    id: "elevated",
-    name: "Soft Sky Bar",
-    description: "Tinted daylight header with crisp hairline border.",
-  },
+  { id: "classic", name: "01. Classic Architectural", description: "Logo left, centered links, primary CTA right." },
+  { id: "centered", name: "02. Centered Editorial", description: "Centered logo above clean single-row navigation." },
+  { id: "elevated", name: "03. Elevated Tinted Bar", description: "Soft sky-blue header with subtle shadow & border." },
+  { id: "minimal-floating", name: "04. Minimal Floating", description: "Detached rounded floating bar with backdrop blur." },
+  { id: "topbar-split", name: "05. Topbar Split", description: "Motto & contact utility strip above main navigation." },
+  { id: "dark-contrast", name: "06. Dark Contrast", description: "Obsidian header with crisp white links & button." },
+  { id: "glass-pill", name: "07. Frosted Glass Pill", description: "Translucent pill navigation cluster centered in header." },
+  { id: "editorial-underline", name: "08. Editorial Underline", description: "Uppercase tracked links with hover underline rule." },
+  { id: "split-utility", name: "09. Split Utility", description: "Brand + links left, direct phone & CTA right." },
+  { id: "brutalist-bar", name: "10. Brutalist Grid Bar", description: "Sharp 0px structural bar with bold 2px border." },
 ];
 
 export const BRAND_THEME_PRESETS = [

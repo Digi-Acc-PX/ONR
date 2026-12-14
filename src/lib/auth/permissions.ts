@@ -54,6 +54,19 @@ export async function getCurrentUserProfile(): Promise<UserProfile | null> {
     return profile as UserProfile;
   }
 
+  const isDefaultAdmin = user.email?.toLowerCase() === "admin@oneninerezo.com";
+  const fallbackAdminProfile: UserProfile | null = isDefaultAdmin && user.email
+    ? {
+        id: user.id,
+        email: user.email,
+        full_name:
+          (user.user_metadata?.full_name as string | undefined) || "Super Administrator",
+        role: "super_admin",
+        assigned_project_ids: [],
+        is_active: true,
+      }
+    : null;
+
   // Auto-provision Super Admin profile if this is admin@oneninerezo.com or the very first CMS user
   try {
     const admin = createAdminSupabase();
@@ -71,8 +84,14 @@ export async function getCurrentUserProfile(): Promise<UserProfile | null> {
       .from("user_profiles")
       .select("id", { count: "exact", head: true });
 
-    const isDefaultAdmin = user.email?.toLowerCase() === "admin@oneninerezo.com";
     if ((count === 0 || isDefaultAdmin) && user.email) {
+      // Remove any stale row with the same email from a deleted auth user so UNIQUE(email) never blocks upsert
+      await admin
+        .from("user_profiles")
+        .delete()
+        .eq("email", user.email)
+        .neq("id", user.id);
+
       const { data: created } = await admin
         .from("user_profiles")
         .upsert(
@@ -94,10 +113,10 @@ export async function getCurrentUserProfile(): Promise<UserProfile | null> {
       }
     }
   } catch {
-    // Fall back to null if service role key is missing or DB is uninitialized
+    // Fall back below if service role key is missing or DB is uninitialized
   }
 
-  return null;
+  return fallbackAdminProfile;
 }
 
 export async function requirePermission(permission: Permission): Promise<{

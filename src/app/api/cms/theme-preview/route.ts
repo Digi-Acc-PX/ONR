@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requirePermission } from "@/lib/auth/permissions";
-import { SITE_THEMES } from "@/lib/templates/site-themes";
+import { getGlobalSettings } from "@/lib/data/cms-queries";
+import { SITE_THEMES, type SiteTheme } from "@/lib/templates/site-themes";
 
 export async function POST(request: NextRequest) {
   const auth = await requirePermission("settings.manage");
@@ -9,7 +10,12 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.json();
-  const theme = SITE_THEMES.find((t) => t.id === body.themeId);
+  const settings = await getGlobalSettings();
+  const seoExtra = (settings.seo_defaults || {}) as Record<string, unknown>;
+  const customThemes = Array.isArray(seoExtra.saved_themes)
+    ? (seoExtra.saved_themes as SiteTheme[])
+    : [];
+  const theme = [...SITE_THEMES, ...customThemes].find((t) => t.id === body.themeId);
   if (!theme) {
     return NextResponse.json({ error: "Theme not found." }, { status: 404 });
   }

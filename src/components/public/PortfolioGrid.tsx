@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, ChevronDown, ChevronUp, MapPin } from "lucide-react";
 import type { Project } from "@/types/cms";
 import { RelationshipBadge } from "./RelationshipBadge";
@@ -28,8 +29,18 @@ export function PortfolioGrid({
   initialLimit,
   layoutVariant = "grid",
 }: PortfolioGridProps) {
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const searchParams = useSearchParams();
+  const urlCategory = searchParams.get("category");
+  const [selectedCategory, setSelectedCategory] = useState(
+    urlCategory && categories.includes(urlCategory) ? urlCategory : "All"
+  );
   const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    if (urlCategory && categories.includes(urlCategory)) {
+      setSelectedCategory(urlCategory);
+    }
+  }, [urlCategory, categories]);
 
   const filtered =
     selectedCategory === "All"

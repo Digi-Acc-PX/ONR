@@ -2,6 +2,19 @@
 
 import React, { useState } from "react";
 
+declare global {
+  interface Window {
+    REbyPX?: {
+      capture?: (payload: {
+        name?: string;
+        phone?: string;
+        email?: string;
+        notes?: string;
+      }) => void;
+    };
+  }
+}
+
 interface EnquiryFormProps {
   category: "general" | "project" | "weekend_homes" | "investor" | "landowner" | "partnership";
   projectId?: string;
@@ -107,6 +120,24 @@ export function EnquiryForm({
           text: data.error || "Unable to submit your enquiry. Please check your details.",
         });
       } else {
+        const noteParts = [
+          projectName ? `Project: ${projectName}` : "",
+          `Category: ${category}`,
+          sourcePage ? `Source: ${sourcePage}` : "",
+          organisation ? `Organisation: ${organisation}` : "",
+          investmentInterest ? `Interest: ${investmentInterest}` : "",
+          landLocation ? `Land Location: ${landLocation}` : "",
+          landExtent ? `Land Extent: ${landExtent}` : "",
+          message ? `Message: ${message}` : "",
+        ].filter(Boolean);
+
+        window.REbyPX?.capture?.({
+          name,
+          phone,
+          email,
+          notes: noteParts.join(" | "),
+        });
+
         setStatusMessage({
           type: "success",
           text: data.message || "Thank you. Your enquiry has been submitted.",
@@ -145,6 +176,11 @@ export function EnquiryForm({
         aria-hidden="true"
       />
 
+      {/* Hidden CRM attribution fields */}
+      <input type="hidden" name="project_name" value={projectName || ""} />
+      <input type="hidden" name="enquiry_category" value={category} />
+      <input type="hidden" name="source_page" value={sourcePage} />
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
@@ -152,6 +188,7 @@ export function EnquiryForm({
           </label>
           <input
             type="text"
+            name="name"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -165,6 +202,7 @@ export function EnquiryForm({
           </label>
           <input
             type="tel"
+            name="phone"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -175,12 +213,19 @@ export function EnquiryForm({
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
+        <div
+          className={
+            category !== "investor" && category !== "landowner" && category !== "partnership"
+              ? "sm:col-span-2"
+              : ""
+          }
+        >
           <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
             Email Address *
           </label>
           <input
             type="email"
+            name="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -274,6 +319,7 @@ export function EnquiryForm({
         </label>
         <textarea
           rows={3}
+          name="message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share any context or questions..."

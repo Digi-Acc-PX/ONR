@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
+import { hasPermission, recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
@@ -14,13 +14,10 @@ export async function PATCH(
   const { id } = await context.params;
   const body = await request.json();
 
-  if (body.is_published && !body.relationship_type) {
+  if (body.is_published === true && !hasPermission(auth.profile.role, "projects.publish")) {
     return NextResponse.json(
-      {
-        error:
-          "A project relationship (ONR Developed, ONR Promoted, or Third-Party Marketed) must be assigned before publishing.",
-      },
-      { status: 400 }
+      { error: "Insufficient permissions: requires projects.publish" },
+      { status: 403 }
     );
   }
 
@@ -28,9 +25,18 @@ export async function PATCH(
     const store = getDemoStore();
     const idx = store.projects.findIndex((p) => p.id === id);
     if (idx === -1) return NextResponse.json({ error: "Project not found." }, { status: 404 });
+    const merged = { ...store.projects[idx], ...body };
+    if (merged.is_published && !merged.relationship_type) {
+      return NextResponse.json(
+        {
+          error:
+            "A project relationship (ONR Developed, ONR Promoted, or Third-Party Marketed) must be assigned before publishing.",
+        },
+        { status: 400 }
+      );
+    }
     store.projects[idx] = {
-      ...store.projects[idx],
-      ...body,
+      ...merged,
       id,
       updated_at: new Date().toISOString(),
     };
@@ -46,6 +52,28 @@ export async function PATCH(
   }
 
   const supabase = await createServerSupabase();
+  const { data: existing, error: fetchErr } = await supabase
+    .from("projects")
+    .select("is_published, relationship_type")
+    .eq("id", id)
+    .single();
+  if (fetchErr || !existing) {
+    return NextResponse.json({ error: "Project not found." }, { status: 404 });
+  }
+
+  const nextPublished = body.is_published !== undefined ? Boolean(body.is_published) : existing.is_published;
+  const nextRelationship =
+    body.relationship_type !== undefined ? body.relationship_type : existing.relationship_type;
+
+  if (nextPublished && !nextRelationship) {
+    return NextResponse.json(
+      {
+        error:
+          "A project relationship (ONR Developed, ONR Promoted, or Third-Party Marketed) must be assigned before publishing.",
+      },
+      { status: 400 }
+    );
+  }
   const { data, error } = await supabase
     .from("projects")
     .update({

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { getGlobalSettings, getProjects } from "@/lib/data/cms-queries";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
@@ -31,7 +31,9 @@ export default async function ProjectsListingPage() {
 
           <section className="py-16">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <PortfolioGrid projects={projects} />
+              <Suspense fallback={null}>
+                <PortfolioGrid projects={projects} />
+              </Suspense>
             </div>
           </section>
         </main>

@@ -14,6 +14,18 @@ export async function PATCH(
   const { id } = await context.params;
   const body = await request.json();
 
+  if (!isSupabaseConfigured()) {
+    const store = getDemoStore();
+    const idx = store.media.findIndex((m) => m.id === id);
+    if (idx === -1) return NextResponse.json({ error: "Media item not found." }, { status: 404 });
+    store.media[idx] = {
+      ...store.media[idx],
+      alt_text: body.alt_text !== undefined ? String(body.alt_text) : store.media[idx].alt_text,
+      description: body.description !== undefined ? String(body.description) : store.media[idx].description,
+    };
+    return NextResponse.json({ media: store.media[idx] });
+  }
+
   const supabase = await createServerSupabase();
   const { data, error } = await supabase
     .from("media")

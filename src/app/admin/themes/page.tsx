@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Check, Edit3, Eye, Monitor, Palette, Save, Smartphone, Trash2, X } from "lucide-react";
 import { DEFAULT_GLOBAL_SETTINGS } from "@/lib/default-data";
+import type { GlobalSettings } from "@/types/cms";
 import {
   SITE_THEMES,
   type CardStyle,
@@ -26,6 +27,7 @@ const PREVIEW_ROUTES = [
 
 export default function AdminThemesGalleryPage() {
   const [themes, setThemes] = useState<SiteTheme[]>(SITE_THEMES);
+  const [currentSettings, setCurrentSettings] = useState<GlobalSettings>(DEFAULT_GLOBAL_SETTINGS);
   const [activeThemeId, setActiveThemeId] = useState<string>("daylight-monograph");
   const [editingTheme, setEditingTheme] = useState<SiteTheme | null>(null);
   const [previewTheme, setPreviewTheme] = useState<SiteTheme | null>(null);
@@ -35,18 +37,42 @@ export default function AdminThemesGalleryPage() {
   const [applying, setApplying] = useState(false);
   const [message, setMessage] = useState("");
 
+  useEffect(() => {
+    fetch("/api/cms/settings")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data?.settings) return;
+        const s = data.settings as GlobalSettings;
+        setCurrentSettings(s);
+        const seoExtra = (s.seo_defaults || {}) as Record<string, unknown>;
+        const customThemes = Array.isArray(seoExtra.saved_themes)
+          ? (seoExtra.saved_themes as SiteTheme[])
+          : [];
+        const allThemes = [...customThemes, ...SITE_THEMES];
+        setThemes(allThemes);
+        const matched = allThemes.find(
+          (t) =>
+            t.colors.deep_blue === s.brand_colors?.deep_blue &&
+            t.colors.pure_white === s.brand_colors?.pure_white &&
+            t.heroVariant === ((s.typography as Record<string, string>)?.hero_variant || "split-right")
+        );
+        if (matched) setActiveThemeId(matched.id);
+      })
+      .catch(() => {});
+  }, []);
+
   async function persistSavedThemes(nextThemes: SiteTheme[], activeTheme?: SiteTheme) {
     const customOnly = nextThemes.filter((t) => t.isCustom);
     const target = activeTheme || nextThemes.find((t) => t.id === activeThemeId) || SITE_THEMES[0];
-    const payload = {
-      ...DEFAULT_GLOBAL_SETTINGS,
+    const payload: GlobalSettings = {
+      ...currentSettings,
       brand_colors: target.colors,
       header_ctas: {
-        ...DEFAULT_GLOBAL_SETTINGS.header_ctas,
+        ...currentSettings.header_ctas,
         style: target.headerStyle,
-      },
+      } as GlobalSettings["header_ctas"],
       typography: {
-        ...DEFAULT_GLOBAL_SETTINGS.typography,
+        ...currentSettings.typography,
         button_radius: target.buttonRadius,
         hero_variant: target.heroVariant,
         card_style: target.cardStyle,
@@ -56,17 +82,21 @@ export default function AdminThemesGalleryPage() {
         footer_style: target.footerStyle,
         is_dark: target.isDark ? "true" : "false",
         hairline_color: target.hairlineColor || "#DCE6EE",
-      },
+      } as GlobalSettings["typography"],
       seo_defaults: {
-        ...DEFAULT_GLOBAL_SETTINGS.seo_defaults,
+        ...currentSettings.seo_defaults,
         saved_themes: customOnly,
-      },
+      } as GlobalSettings["seo_defaults"],
     };
-    return fetch("/api/cms/settings", {
+    const res = await fetch("/api/cms/settings", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    if (res.ok) {
+      setCurrentSettings(payload);
+    }
+    return res;
   }
 
   async function openPreview(theme: SiteTheme) {
@@ -392,8 +422,8 @@ export default function AdminThemesGalleryPage() {
                 style={{ backgroundColor: theme.colors.pure_white }}
               >
                 <div
-                  className={`mb-3 flex items-center justify-between px-2.5 py-1.5 ${
-                    theme.headerStyle === "centered" ? "flex-col gap-1" : ""
+                  className={`mb-3 flex h-10 items-center justify-between px-2.5 ${
+                    theme.headerStyle === "centered" ? "flex-col justify-center gap-1" : ""
                   }`}
                   style={{
                     backgroundColor:
@@ -556,10 +586,15 @@ export default function AdminThemesGalleryPage() {
                   <button
                     type="button"
                     onClick={() => applyTheme(theme)}
-                    disabled={applying}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[var(--onr-deep-blue)] px-2.5 py-2 text-xs font-medium text-white hover:bg-[#1c4362]"
+                    disabled={applying || isActive}
+                    className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-medium ${
+                      isActive
+                        ? "cursor-default bg-[#EEF4EA] text-[#2f4527]"
+                        : "bg-[var(--onr-deep-blue)] text-white hover:bg-[#1c4362]"
+                    }`}
                   >
-                    <Palette className="h-3.5 w-3.5" /> Apply
+                    {isActive ? <Check className="h-3.5 w-3.5" /> : <Palette className="h-3.5 w-3.5" />}
+                    {isActive ? "Applied" : "Apply"}
                   </button>
                 </div>
               </div>

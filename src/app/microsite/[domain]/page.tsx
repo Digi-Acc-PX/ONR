@@ -20,8 +20,9 @@ export async function generateMetadata({
   if (!project) return { title: "Microsite Not Found" };
 
   const seo = await getSeoMetadata("microsite", project.id);
+  const pageTitle = seo?.seo_title || project.name;
   return {
-    title: seo?.seo_title || project.name,
+    title: { absolute: pageTitle },
     description: seo?.meta_description || project.short_description,
     openGraph: {
       title: seo?.og_title || project.name,

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Compass, Eye, Layers, ShieldCheck } from "lucide-react";
 import { getGlobalSettings, getHomepageSections, getProjects } from "@/lib/data/cms-queries";
@@ -522,13 +522,15 @@ export default async function HomePage() {
                 )}
               </div>
 
-              <PortfolioGrid
-                projects={projects}
-                categories={(content.categories as string[]) || undefined}
-                initialLimit={2}
-                showFilters={false}
-                layoutVariant={isAsymmetricMag ? "rows" : isCardFramed ? "bento" : "grid"}
-              />
+              <Suspense fallback={null}>
+                <PortfolioGrid
+                  projects={projects}
+                  categories={(content.categories as string[]) || undefined}
+                  initialLimit={2}
+                  showFilters={false}
+                  layoutVariant={isAsymmetricMag ? "rows" : isCardFramed ? "bento" : "grid"}
+                />
+              </Suspense>
             </div>
           </section>
         );
@@ -976,7 +978,7 @@ export default async function HomePage() {
                   src={section.media_url || "/images/founder-placeholder.svg"}
                   alt={String(content.founder_name || settings.founder_name)}
                   loading="lazy"
-                  className="onr-card w-full object-cover"
+                  className="onr-card aspect-[4/5] w-full object-cover"
                 />
               </div>
               <div className="lg:col-span-8">

@@ -2,6 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
+import { getGlobalSettings } from "@/lib/data/cms-queries";
+
+export async function GET() {
+  const auth = await requirePermission("settings.manage");
+  if (!auth.authorized) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
+  }
+  const settings = await getGlobalSettings();
+  return NextResponse.json({ settings });
+}
 
 export async function PUT(request: NextRequest) {
   const auth = await requirePermission("settings.manage");

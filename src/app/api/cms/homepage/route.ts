@@ -73,11 +73,13 @@ export async function PUT(request: NextRequest) {
     };
 
     if (s.id && !String(s.id).startsWith("sec-") && !String(s.id).startsWith("new-")) {
-      await supabase.from("homepage_sections").update(payload).eq("id", s.id);
+      const { error: updErr } = await supabase.from("homepage_sections").update(payload).eq("id", s.id);
+      if (updErr) return NextResponse.json({ error: updErr.message }, { status: 500 });
     } else {
-      await supabase
+      const { error: upsErr } = await supabase
         .from("homepage_sections")
         .upsert(payload, { onConflict: "section_key" });
+      if (upsErr) return NextResponse.json({ error: upsErr.message }, { status: 500 });
     }
   }
 

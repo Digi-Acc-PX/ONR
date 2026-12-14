@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import crypto from "crypto";
 import { z } from "zod";
 import { checkRateLimit, hashIp } from "@/lib/security/rate-limit";
 import { createAdminSupabase, createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
@@ -214,7 +215,9 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  const enquiryId = crypto.randomUUID();
   const insertPayload = {
+    id: enquiryId,
     name: parsed.data.name,
     phone: parsed.data.phone,
     email: parsed.data.email,
@@ -230,11 +233,7 @@ export async function POST(request: NextRequest) {
     ip_hash: hashIp(ip),
   };
 
-  const { data, error } = await admin
-    .from("enquiries")
-    .insert(insertPayload)
-    .select()
-    .single();
+  const { error } = await admin.from("enquiries").insert(insertPayload);
 
   if (error) {
     console.error("[POST /api/enquiries] Supabase insert failed:", error);
@@ -245,12 +244,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: msg }, { status: 500 });
   }
 
-  await sendNotification(data);
+  await sendNotification(insertPayload);
 
   return NextResponse.json(
     {
       success: true,
-      id: data.id,
+      id: enquiryId,
       message: "Thank you. Your enquiry has been recorded and will be reviewed by our team.",
     },
     { status: 201 }

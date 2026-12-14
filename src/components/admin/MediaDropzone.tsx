@@ -1,0 +1,147 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+import { FileText, Image as ImageIcon, Link2, Trash2, UploadCloud } from "lucide-react";
+
+interface MediaDropzoneProps {
+  label: string;
+  value: string;
+  onChange: (url: string) => void;
+  fileType?: "image" | "video" | "pdf" | "brochure" | "floor_plan" | "document";
+  accept?: string;
+  hint?: string;
+}
+
+export function MediaDropzone({
+  label,
+  value,
+  onChange,
+  fileType = "image",
+  accept = "image/*",
+  hint = "Drag & drop or click to upload",
+}: MediaDropzoneProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [showUrlInput, setShowUrlInput] = useState(false);
+  const [error, setError] = useState("");
+
+  async function uploadFile(file: File) {
+    setUploading(true);
+    setError("");
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("file_type", fileType);
+      fd.append("alt_text", file.name);
+      fd.append("is_private", "false");
+
+      const res = await fetch("/api/cms/media", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok || !data.media?.public_url) {
+        setError(data.error || "Upload failed.");
+      } else {
+        onChange(data.media.public_url);
+      }
+    } catch {
+      setError("Upload failed.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function handleDrop(e: React.DragEvent) {
+    e.preventDefault();
+    setDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) uploadFile(file);
+  }
+
+  const isImage = fileType === "image" && value && !value.endsWith(".pdf");
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <label className="block text-xs font-medium text-slate-600">{label}</label>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowUrlInput((v) => !v)}
+            className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-[var(--onr-deep-blue)]"
+          >
+            <Link2 className="h-3 w-3" /> {showUrlInput ? "Hide URL" : "Paste URL"}
+          </button>
+          {value && (
+            <button
+              type="button"
+              onClick={() => onChange("")}
+              className="inline-flex items-center gap-1 text-[11px] text-red-500 hover:text-red-700"
+            >
+              <Trash2 className="h-3 w-3" /> Remove
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={handleDrop}
+        onClick={() => inputRef.current?.click()}
+        className={`group relative flex cursor-pointer items-center gap-4 rounded-lg border-2 border-dashed p-3 transition-colors ${
+          dragging
+            ? "border-[var(--onr-deep-blue)] bg-[var(--onr-light-blue)]/60"
+            : "border-slate-300 bg-slate-50/70 hover:border-[var(--onr-primary-blue)] hover:bg-white"
+        }`}
+      >
+        <input
+          ref={inputRef}
+          type="file"
+          accept={accept}
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) uploadFile(f);
+          }}
+        />
+
+        {/* Preview Thumbnail */}
+        <div className="flex h-14 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white">
+          {isImage ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={value} alt={label} className="h-full w-full object-contain p-1" />
+          ) : value ? (
+            <FileText className="h-6 w-6 text-[var(--onr-deep-blue)]" />
+          ) : (
+            <ImageIcon className="h-6 w-6 text-slate-300" />
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--onr-dark-text)]">
+            <UploadCloud className="h-4 w-4 text-[var(--onr-deep-blue)]" />
+            <span>{uploading ? "Uploading..." : hint}</span>
+          </div>
+          <p className="mt-0.5 truncate text-[11px] text-slate-400">
+            {value ? (value.startsWith("data:") ? "Uploaded file ready" : value) : "No file selected"}
+          </p>
+        </div>
+      </div>
+
+      {showUrlInput && (
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="https://... or /images/..."
+          className="w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs"
+        />
+      )}
+
+      {error && <p className="text-[11px] text-red-600">{error}</p>}
+    </div>
+  );
+}

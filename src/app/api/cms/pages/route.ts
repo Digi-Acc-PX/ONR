@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
+import { DEFAULT_PAGES } from "@/lib/default-data";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   const auth = await requirePermission("content.edit");
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
@@ -11,13 +12,34 @@ export async function GET() {
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ pages: getDemoStore().pages });
   }
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
+  const syncDefaults = request.nextUrl.searchParams.get("sync") === "defaults";
+
   const { data, error } = await supabase
     .from("pages")
     .select("*")
     .order("is_system_page", { ascending: false })
     .order("title", { ascending: true });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  if (!data || data.length === 0 || syncDefaults) {
+    const existingSlugs = new Set((data || []).map((p: { slug: string }) => p.slug));
+    const toInsert = DEFAULT_PAGES.filter((p) => !existingSlugs.has(p.slug)).map((p) => {
+      const { id, ...rest } = p;
+      void id;
+      return rest;
+    });
+    if (toInsert.length > 0) {
+      await supabase.from("pages").upsert(toInsert, { onConflict: "slug" });
+      const { data: refreshed } = await supabase
+        .from("pages")
+        .select("*")
+        .order("is_system_page", { ascending: false })
+        .order("title", { ascending: true });
+      return NextResponse.json({ pages: refreshed || data || [] });
+    }
+  }
+
   return NextResponse.json({ pages: data });
 }
 
@@ -48,7 +70,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ page: newPage }, { status: 201 });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("pages")
     .insert({

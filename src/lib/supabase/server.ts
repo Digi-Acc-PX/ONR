@@ -53,3 +53,16 @@ export function createAdminSupabase() {
     },
   });
 }
+
+/**
+ * Server-only Supabase client for CMS operations after `requirePermission()` has verified auth.
+ * Uses Service Role key when available so CMS reads/writes are not blocked by missing table GRANTs,
+ * falling back to the user's SSR client otherwise.
+ */
+export async function createCmsSupabase() {
+  try {
+    return createAdminSupabase();
+  } catch {
+    return await createServerSupabase();
+  }
+}

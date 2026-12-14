@@ -642,6 +642,92 @@ export const DEFAULT_PAGES: PageData[] = [
 
 export const DEFAULT_PROJECTS: Project[] = [
   {
+    id: "11111111-1111-4111-8111-111111111100",
+    slug: "nandana",
+    name: "NANDANA",
+    category: "Weekend Homes",
+    status_label: "Open for Previews",
+    relationship_type: "onr_developed",
+    relationship_disclosure:
+      "Developed and marketed by One Nine Rezo Private Limited.",
+    developer_name: "One Nine Rezo Private Limited",
+    location: "Eadulapally, 7 km from Shadnagar (ORR South)",
+    short_description:
+      "60-acre compound-walled weekend cottage estate with 80% living soil & orchard and 20% private biophilic cottage living — 30–40 min signal-free from Wipro Circle.",
+    full_description:
+      "NANDANA is a 60-acre gated weekend cottage community of 221 plots at Eadulapally (7 km from Shadnagar). Designed around an 80/20 Earth-to-Cottage ratio, every 400, 666.66, or 1,000 sq. yd. plot combines private orchard land, a biophilic plunge pool, and a live Garden Kitchen.",
+    hero_config: {
+      headline: "When was the last time your family walked barefoot on real earth?",
+      subheadline:
+        "Meet NANDANA — a 60-acre compound-walled estate of private weekend cottages where 80% stays living soil, air, and orchard, and 20% is your home.",
+      image: "/projects/nandana/footage/hero-morning-sky.jpg",
+    },
+    sections: [
+      {
+        id: "n1",
+        type: "hero",
+        title: "An Extended Home for a Weekend",
+        subtitle: "60-acre compound-walled estate at Eadulapally, 7 km from Shadnagar.",
+        image: "/projects/nandana/footage/hero-morning-sky.jpg",
+      },
+      {
+        id: "n2",
+        type: "features",
+        title: "Estate Highlights",
+        items: [
+          "80% Earth · 20% Private Cottage Footprint",
+          "Live Garden Kitchen & Organic Produce Beds",
+          "Private Biophilic Plunge Pool Option",
+          "30–40 min Signal-Free Drive from Wipro Circle via ORR Exit 1",
+        ],
+      },
+    ],
+    highlights: [
+      "60-acre compound-walled estate with 221 cottage plots",
+      "400, 666.66 & 1,000 sq. yd. plot configurations",
+      "80% living soil & fruit orchard, 20% private cottage",
+      "30 min to Shamshabad Airport (RGIA) · 10 min to ORR Exit 1",
+    ],
+    amenities: [
+      "Garden Kitchen & Farm-to-Table Pavilion",
+      "Private Biophilic Plunge Pools",
+      "Pickleball & Outdoor Sports Courts",
+      "24/7 Compound-Walled Security",
+    ],
+    specifications: [
+      { label: "Total Estate Area", value: "60 Acres · 221 Plots" },
+      { label: "Plot Sizes", value: "400 / 666.66 / 1,000 sq. yd." },
+      { label: "Location", value: "Eadulapally, Shadnagar Corridor" },
+      { label: "Role", value: "ONR Developed" },
+    ],
+    location_advantages: [
+      "30–40 min signal-free from Wipro Circle / Financial District",
+      "30 min from Rajiv Gandhi International Airport (RGIA)",
+      "10 min from ORR Exit 1 · 7 km from Shadnagar Town",
+      "Near Kanha Shanti Vanam, AdaniConneX & Symbiosis University",
+    ],
+    floor_plans: [],
+    brochures: [],
+    gallery: [
+      { url: "/projects/nandana/footage/hero-morning-sky.jpg", alt: "NANDANA orchard morning view" },
+      { url: "/projects/nandana/footage/garden-kitchen.jpg", alt: "NANDANA Garden Kitchen" },
+      { url: "/projects/nandana/footage/plunge-pool-8020.jpg", alt: "NANDANA 80/20 plunge pool" },
+    ],
+    videos: [],
+    is_featured: true,
+    is_published: true,
+    is_microsite_enabled: true,
+    microsite_branding: {
+      logo_url: "",
+      primary_color: "#1B3B2B",
+      accent_color: "#A67C00",
+      background_color: "#F7F5EF",
+      text_color: "#1E2622",
+      show_onr_attribution: true,
+      attribution_text: "Developed by One Nine Rezo Private Limited",
+    },
+  },
+  {
     id: "11111111-1111-4111-8111-111111111101",
     slug: "onr-urban-residences-concept",
     name: "ONR Urban Residences",

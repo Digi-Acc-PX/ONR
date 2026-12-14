@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 import { getGlobalSettings } from "@/lib/data/cms-queries";
 
@@ -30,7 +30,7 @@ export async function PUT(request: NextRequest) {
     });
     return NextResponse.json({ settings: store.settings });
   }
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
 
   const { data, error } = await supabase
     .from("global_settings")

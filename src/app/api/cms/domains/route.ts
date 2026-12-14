@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 export async function GET() {
@@ -11,7 +11,7 @@ export async function GET() {
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ domains: getDemoStore().domains });
   }
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("domains")
     .select("*, project:projects(id, name, slug, is_microsite_enabled)")
@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ domain: created }, { status: 201 });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("domains")
     .insert({

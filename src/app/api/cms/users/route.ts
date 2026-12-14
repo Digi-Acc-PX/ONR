@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createAdminSupabase, createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createAdminSupabase, createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 export async function GET() {
@@ -12,7 +12,7 @@ export async function GET() {
     const store = getDemoStore();
     return NextResponse.json({ users: store.users, auditLogs: store.auditLogs });
   }
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const [{ data: users }, { data: logs }] = await Promise.all([
     supabase.from("user_profiles").select("*").order("created_at", { ascending: false }),
     supabase
@@ -135,7 +135,7 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ user: store.users[idx] });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("user_profiles")
     .update({

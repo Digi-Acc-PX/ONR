@@ -161,7 +161,7 @@ export function PortfolioGrid({
 
                   <div className="mt-5 border-t border-[var(--onr-hairline)] pt-4">
                     <Link
-                      href={`/projects/${project.slug}`}
+                      href={project.slug === "nandana" ? "/nandana" : `/projects/${project.slug}`}
                       className="inline-flex items-center gap-2 text-sm font-medium text-[var(--onr-deep-blue)] transition-colors hover:text-[var(--onr-primary-blue)]"
                     >
                       View Development

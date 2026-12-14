@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { z } from "zod";
 import { checkRateLimit, hashIp } from "@/lib/security/rate-limit";
-import { createAdminSupabase, createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createAdminSupabase, createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { requirePermission } from "@/lib/auth/permissions";
 import { getDemoStore } from "@/lib/data/demo-store";
 
@@ -134,7 +134,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ enquiries: items });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
 
   let query = supabase
     .from("enquiries")

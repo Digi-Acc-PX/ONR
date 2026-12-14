@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 const updateSchema = z.object({
@@ -53,7 +53,7 @@ export async function PATCH(
     return NextResponse.json({ enquiry: store.enquiries[idx] });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data: existing, error: fetchErr } = await supabase
     .from("enquiries")
     .select("notes, status, assigned_to")

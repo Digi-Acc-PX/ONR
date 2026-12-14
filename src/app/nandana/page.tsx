@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Compass, Leaf, ShieldCheck, Sun, Utensils } from "lucide-react";
 import { NANDANA_CONFIG, NANDANA_FAQS } from "@/lib/nandana/config";
+import { getProjectBySlug } from "@/lib/data/cms-queries";
 import { PricingCalculator } from "@/components/nandana/PricingCalculator";
 import { ThreeTapQualificationWidget } from "@/components/nandana/ThreeTapQualificationWidget";
 import {
@@ -24,7 +25,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function NandanaLandingPage() {
+export const dynamic = "force-dynamic";
+
+export default async function NandanaLandingPage() {
+  const cmsProject = await getProjectBySlug("nandana", true);
+  const heroImage =
+    cmsProject?.hero_config?.image || "/projects/nandana/footage/hero-morning-sky.jpg";
+  const heroHeadline =
+    cmsProject?.hero_config?.headline ||
+    "When was the last time your family walked barefoot on real earth?";
+  const heroSubheadline =
+    cmsProject?.hero_config?.subheadline ||
+    "Meet NANDANA — a 60-acre compound-walled estate of private weekend cottages where 80% stays living soil, air, and orchard, and 20% is your home.";
   const residenceSchema = {
     "@context": "https://schema.org",
     "@type": "Residence",
@@ -126,7 +138,7 @@ export default function NandanaLandingPage() {
         <section className="relative flex min-h-[76vh] items-center overflow-hidden bg-[#1B3B2B] text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/projects/nandana/footage/hero-morning-sky.jpg"
+            src={heroImage}
             alt="NANDANA 60-acre estate morning sky masterplan"
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -143,11 +155,10 @@ export default function NandanaLandingPage() {
                 EADULAPALLY · 7 KM FROM SHADNAGAR · 30–40 MIN SIGNAL-FREE FROM WIPRO CIRCLE
               </p>
               <h1 className="mt-5 font-[family-name:var(--font-playfair)] text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                When was the last time your family walked barefoot on real earth?
+                {heroHeadline}
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#F7F5EF]/90 sm:text-lg">
-                Meet <strong>NANDANA</strong> — a 60-acre compound-walled estate of private weekend
-                cottages where 80% stays living soil, air, and orchard, and 20% is your home.
+                {heroSubheadline}
               </p>
               <div className="mt-9 flex flex-wrap gap-3.5">
                 <a

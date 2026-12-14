@@ -62,15 +62,30 @@ export default function AdminProjectsPage() {
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    fetch("/api/cms/projects")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.projects) {
-          setProjects(d.projects);
-          if (d.projects[0]) setSelected(d.projects[0]);
+  async function loadProjects(syncDefaults = false) {
+    try {
+      const url = syncDefaults ? "/api/cms/projects?sync=defaults" : "/api/cms/projects";
+      const r = await fetch(url);
+      const d = await r.json();
+      if (!r.ok) {
+        setMessage({ type: "err", text: d.error || "Failed to load projects." });
+        return;
+      }
+      if (d.projects) {
+        setProjects(d.projects);
+        if (d.projects[0] && !selected) setSelected(d.projects[0]);
+        if (syncDefaults) {
+          setMessage({ type: "ok", text: "Synced default projects (including NANDANA) into CMS." });
         }
-      });
+      }
+    } catch {
+      setMessage({ type: "err", text: "Unable to load projects from CMS API." });
+    }
+  }
+
+  useEffect(() => {
+    loadProjects(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function startNew() {
@@ -203,13 +218,22 @@ export default function AdminProjectsPage() {
             <code>/projects/project-slug</code>.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={startNew}
-          className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white hover:bg-[#1c4362]"
-        >
-          <Plus className="h-4 w-4" /> Add New Project
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => loadProjects(true)}
+            className="inline-flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <Sparkles className="h-4 w-4 text-[var(--onr-deep-blue)]" /> Sync NANDANA &amp; Defaults
+          </button>
+          <button
+            type="button"
+            onClick={startNew}
+            className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white hover:bg-[#1c4362]"
+          >
+            <Plus className="h-4 w-4" /> Add New Project
+          </button>
+        </div>
       </div>
 
       {message && (
@@ -247,7 +271,7 @@ export default function AdminProjectsPage() {
                     {p.name}
                   </div>
                   <div className="mt-0.5 text-xs text-slate-500">
-                    /projects/{p.slug} • {p.category}
+                    {p.slug === "nandana" ? "/nandana" : `/projects/${p.slug}`} • {p.category}
                   </div>
                 </div>
                 <span
@@ -283,7 +307,7 @@ export default function AdminProjectsPage() {
                 </button>
                 {p.is_published && (
                   <Link
-                    href={`/projects/${p.slug}`}
+                    href={p.slug === "nandana" ? "/nandana" : `/projects/${p.slug}`}
                     target="_blank"
                     onClick={(e) => e.stopPropagation()}
                     className="ml-auto inline-flex items-center gap-1 font-medium text-[var(--onr-deep-blue)] hover:underline"

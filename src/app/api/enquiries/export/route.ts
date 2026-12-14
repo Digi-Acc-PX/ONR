@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 function csvEscape(val: unknown): string {
@@ -18,7 +18,7 @@ export async function GET() {
   if (!isSupabaseConfigured()) {
     data = getDemoStore().enquiries as unknown as Array<Record<string, unknown>>;
   } else {
-    const supabase = await createServerSupabase();
+    const supabase = await createCmsSupabase();
     const res = await supabase
       .from("enquiries")
       .select("*")

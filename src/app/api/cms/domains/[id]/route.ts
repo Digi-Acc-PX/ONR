@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 export async function PATCH(
@@ -22,7 +22,7 @@ export async function PATCH(
     return NextResponse.json({ domain: store.domains[idx] });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("domains")
     .update({
@@ -62,7 +62,7 @@ export async function DELETE(
     store.domains = store.domains.filter((d) => d.id !== id);
     return NextResponse.json({ success: true });
   }
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { error } = await supabase.from("domains").delete().eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 

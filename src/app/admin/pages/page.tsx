@@ -15,15 +15,27 @@ export default function AdminPagesManager() {
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
 
+  async function loadPages(syncDefaults = false) {
+    try {
+      const r = await fetch(syncDefaults ? "/api/cms/pages?sync=defaults" : "/api/cms/pages");
+      const d = await r.json();
+      if (!r.ok) {
+        setMessage(d.error || "Failed to load pages.");
+        return;
+      }
+      if (d.pages) {
+        setPages(d.pages);
+        if (d.pages[0] && !selected) setSelected(d.pages[0]);
+        if (syncDefaults) setMessage("Default pages synced into CMS.");
+      }
+    } catch {
+      setMessage("Unable to load pages from CMS API.");
+    }
+  }
+
   useEffect(() => {
-    fetch("/api/cms/pages")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.pages) {
-          setPages(d.pages);
-          if (d.pages[0]) setSelected(d.pages[0]);
-        }
-      });
+    loadPages(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function createPage(e: React.FormEvent) {
@@ -78,13 +90,22 @@ export default function AdminPagesManager() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-          Pages &amp; Landing Pages
-        </h1>
-        <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-          Edit corporate pages, legal pages, or create new custom landing pages.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
+            Pages &amp; Landing Pages
+          </h1>
+          <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
+            Edit corporate pages, legal pages, or create new custom landing pages.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => loadPages(true)}
+          className="inline-flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+        >
+          <Sparkles className="h-4 w-4 text-[var(--onr-deep-blue)]" /> Sync Default Pages
+        </button>
       </div>
 
       {message && (

@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import {
   createAdminSupabase,
+  createCmsSupabase,
   createServerSupabase,
   isSupabaseConfigured,
 } from "@/lib/supabase/server";
@@ -170,7 +171,7 @@ export async function recordAuditLog(params: {
     return;
   }
   try {
-    const supabase = await createServerSupabase();
+    const supabase = await createCmsSupabase();
     await supabase.from("audit_logs").insert({
       user_id: params.userId ?? null,
       user_email: params.userEmail,

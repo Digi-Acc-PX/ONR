@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 export async function GET() {
@@ -11,7 +11,7 @@ export async function GET() {
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ seo: getDemoStore().seo });
   }
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("seo_metadata")
     .select("*")
@@ -52,7 +52,7 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ seo: record });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("seo_metadata")
     .upsert(

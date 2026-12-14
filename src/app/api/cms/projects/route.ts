@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
+import { DEFAULT_PROJECTS } from "@/lib/default-data";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   const auth = await requirePermission("projects.edit");
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
@@ -11,12 +12,28 @@ export async function GET() {
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ projects: getDemoStore().projects });
   }
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
+  const syncDefaults = request.nextUrl.searchParams.get("sync") === "defaults";
+
   const { data, error } = await supabase
     .from("projects")
     .select("*")
     .order("created_at", { ascending: false });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  if (!data || data.length === 0 || syncDefaults) {
+    const existingSlugs = new Set((data || []).map((p: { slug: string }) => p.slug));
+    const toInsert = DEFAULT_PROJECTS.filter((p) => !existingSlugs.has(p.slug));
+    if (toInsert.length > 0) {
+      await supabase.from("projects").upsert(toInsert, { onConflict: "slug" });
+      const { data: refreshed } = await supabase
+        .from("projects")
+        .select("*")
+        .order("created_at", { ascending: false });
+      return NextResponse.json({ projects: refreshed || data || [] });
+    }
+  }
+
   return NextResponse.json({ projects: data });
 }
 
@@ -63,7 +80,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ project: newProj }, { status: 201 });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("projects")
     .insert({

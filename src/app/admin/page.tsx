@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Building2, FileText, Image as ImageIcon, Inbox, LayoutTemplate, Plus } from "lucide-react";
 import { getCurrentUserProfile } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +24,7 @@ export default async function AdminDashboardPage() {
     allEnquiries = store.enquiries;
     logs = store.auditLogs.slice(0, 8);
   } else {
-    const supabase = await createServerSupabase();
+    const supabase = await createCmsSupabase();
     const [{ data: projects }, { data: enquiries }, { data: auditRows }] = await Promise.all([
       supabase.from("projects").select("id, name, is_published, updated_at"),
       supabase.from("enquiries").select("id, status, project_name, created_at").order("created_at", { ascending: false }),

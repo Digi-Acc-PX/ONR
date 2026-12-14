@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createAdminSupabase, createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createAdminSupabase, createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 export async function GET(request: NextRequest) {
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ media: items });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   let query = supabase.from("media").select("*").order("created_at", { ascending: false });
   if (fileType && fileType !== "all") query = query.eq("file_type", fileType);
   if (q) {
@@ -105,7 +105,7 @@ export async function POST(request: NextRequest) {
     publicUrl = urlData.publicUrl;
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("media")
     .insert({

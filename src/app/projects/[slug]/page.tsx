@@ -1,5 +1,5 @@
 import React from "react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Download, ExternalLink, FileText, MapPin } from "lucide-react";
@@ -48,6 +48,9 @@ export default async function ProjectLandingPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "nandana") {
+    redirect("/nandana");
+  }
   const [settings, project] = await Promise.all([
     getGlobalSettings(),
     getProjectBySlug(slug, true),

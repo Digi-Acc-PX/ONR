@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createAdminSupabase, createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createAdminSupabase, createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 export async function PATCH(
@@ -26,7 +26,7 @@ export async function PATCH(
     return NextResponse.json({ media: store.media[idx] });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("media")
     .update({
@@ -56,7 +56,7 @@ export async function DELETE(
     store.media = store.media.filter((m) => m.id !== id);
     return NextResponse.json({ success: true });
   }
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
 
   const { data: item } = await supabase.from("media").select("*").eq("id", id).single();
   if (!item) return NextResponse.json({ error: "Media item not found." }, { status: 404 });

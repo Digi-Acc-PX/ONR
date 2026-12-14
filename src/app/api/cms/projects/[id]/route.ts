@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hasPermission, recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 export async function PATCH(
@@ -51,7 +51,7 @@ export async function PATCH(
     return NextResponse.json({ project: store.projects[idx] });
   }
 
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
   const { data: existing, error: fetchErr } = await supabase
     .from("projects")
     .select("is_published, relationship_type")
@@ -115,7 +115,7 @@ export async function DELETE(
     store.projects = store.projects.filter((p) => p.id !== id);
     return NextResponse.json({ success: true });
   }
-  const supabase = await createServerSupabase();
+  const supabase = await createCmsSupabase();
 
   const { error } = await supabase.from("projects").delete().eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

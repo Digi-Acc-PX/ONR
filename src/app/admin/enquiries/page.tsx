@@ -228,16 +228,49 @@ export default function AdminEnquiriesPage() {
                 </div>
               )}
 
-              {selected.metadata && Object.keys(selected.metadata).length > 0 && (
-                <div className="rounded-sm border border-slate-200 p-4 text-xs">
-                  <div className="mb-2 font-semibold uppercase tracking-wider text-slate-500">
-                    Additional Details
+              {selected.metadata && Object.keys(selected.metadata).length > 0 && (() => {
+                const entries = Object.entries(selected.metadata).filter(([k, v]) => {
+                  if (v === null || v === undefined || v === "") return false;
+                  if (k === "submitted_at_iso" || k === "document_path") return false;
+                  if (k === "utm" && typeof v === "object") {
+                    return Object.values(v as Record<string, unknown>).some(Boolean);
+                  }
+                  return true;
+                });
+                if (entries.length === 0) return null;
+                return (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs">
+                    <div className="mb-3 font-semibold uppercase tracking-wider text-slate-500">
+                      Lead Qualification &amp; Additional Details
+                    </div>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {entries.map(([key, val]) => {
+                        const label = key
+                          .replace(/_/g, " ")
+                          .replace(/\b\w/g, (c) => c.toUpperCase());
+                        const displayVal =
+                          typeof val === "object" && val !== null
+                            ? Object.entries(val as Record<string, unknown>)
+                                .filter(([, x]) => Boolean(x))
+                                .map(([uk, uv]) => `${uk}: ${String(uv)}`)
+                                .join(" · ")
+                            : String(val);
+                        return (
+                          <div
+                            key={key}
+                            className="rounded-lg border border-slate-200/80 bg-white px-3 py-2"
+                          >
+                            <div className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
+                              {label}
+                            </div>
+                            <div className="mt-0.5 font-medium text-slate-800">{displayVal}</div>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <pre className="whitespace-pre-wrap text-slate-700">
-                    {JSON.stringify(selected.metadata, null, 2)}
-                  </pre>
-                </div>
-              )}
+                );
+              })()}
 
               {/* Notes */}
               <div className="border-t border-slate-100 pt-4">

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Plus, Save, Sparkles, Trash2 } from "lucide-react";
 import { BlockBuilderEditor } from "@/components/admin/BlockBuilderEditor";
+import { InteractivePageCanvas } from "@/components/admin/InteractivePageCanvas";
 import { LivePreviewStudio } from "@/components/admin/LivePreviewStudio";
 import { LANDING_PAGE_TEMPLATES } from "@/lib/templates/cms-templates";
 import type { PageData } from "@/types/cms";
@@ -347,6 +348,11 @@ export default function AdminPagesManager() {
               expanded={studioMode === "preview"}
               onToggleExpand={() =>
                 setStudioMode(studioMode === "preview" ? "split" : "preview")
+              }
+              onSave={saveSelected}
+              saving={saving}
+              interactiveCanvas={
+                <InteractivePageCanvas page={selected} onChange={setSelected} />
               }
             />
           </div>

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Copy, Eye, Plus, Save, Sparkles, Trash2 } from "lucide-react";
 import { BlockBuilderEditor } from "@/components/admin/BlockBuilderEditor";
+import { InteractiveProjectCanvas } from "@/components/admin/InteractiveProjectCanvas";
 import { LivePreviewStudio } from "@/components/admin/LivePreviewStudio";
 import { MediaDropzone } from "@/components/admin/MediaDropzone";
 import { PROJECT_TEMPLATES } from "@/lib/templates/cms-templates";
@@ -1375,6 +1376,106 @@ export default function AdminProjectsPage() {
               expanded={studioMode === "preview"}
               onToggleExpand={() =>
                 setStudioMode(studioMode === "preview" ? "split" : "preview")
+              }
+              onSave={() => handleSave(selected.is_published)}
+              saving={saving}
+              designBar={
+                <div className="flex flex-wrap items-center gap-4 text-xs">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-medium text-slate-500">Hero Layout:</span>
+                    {(
+                      [
+                        ["background", "Full Background"],
+                        ["right", "Media Right"],
+                        ["left", "Media Left"],
+                      ] as const
+                    ).map(([pos, label]) => (
+                      <button
+                        key={pos}
+                        type="button"
+                        onClick={() =>
+                          setSelected({
+                            ...selected,
+                            hero_config: { ...selected.hero_config, image_position: pos },
+                          })
+                        }
+                        className={`rounded-md px-2 py-1 font-medium transition-colors ${
+                          (selected.hero_config?.image_position || "background") === pos
+                            ? "bg-[var(--onr-deep-blue)] text-white"
+                            : "bg-white text-slate-600 hover:bg-slate-100"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-slate-500">Theme:</span>
+                    <label className="inline-flex items-center gap-1 text-[11px] text-slate-600">
+                      Primary
+                      <input
+                        type="color"
+                        value={
+                          selected.microsite_branding?.primary_color ||
+                          (selected.slug === "nandana" ? "#1B3B2B" : "#24547A")
+                        }
+                        onChange={(e) =>
+                          setSelected({
+                            ...selected,
+                            microsite_branding: {
+                              ...selected.microsite_branding,
+                              primary_color: e.target.value,
+                            },
+                          })
+                        }
+                        className="h-5 w-6 cursor-pointer rounded border border-slate-300"
+                      />
+                    </label>
+                    <label className="inline-flex items-center gap-1 text-[11px] text-slate-600">
+                      Accent
+                      <input
+                        type="color"
+                        value={
+                          selected.microsite_branding?.accent_color ||
+                          (selected.slug === "nandana" ? "#A67C00" : "#78966B")
+                        }
+                        onChange={(e) =>
+                          setSelected({
+                            ...selected,
+                            microsite_branding: {
+                              ...selected.microsite_branding,
+                              accent_color: e.target.value,
+                            },
+                          })
+                        }
+                        className="h-5 w-6 cursor-pointer rounded border border-slate-300"
+                      />
+                    </label>
+                    <label className="inline-flex items-center gap-1 text-[11px] text-slate-600">
+                      Canvas
+                      <input
+                        type="color"
+                        value={
+                          selected.microsite_branding?.background_color ||
+                          (selected.slug === "nandana" ? "#F7F5EF" : "#FFFFFF")
+                        }
+                        onChange={(e) =>
+                          setSelected({
+                            ...selected,
+                            microsite_branding: {
+                              ...selected.microsite_branding,
+                              background_color: e.target.value,
+                            },
+                          })
+                        }
+                        className="h-5 w-6 cursor-pointer rounded border border-slate-300"
+                      />
+                    </label>
+                  </div>
+                </div>
+              }
+              interactiveCanvas={
+                <InteractiveProjectCanvas project={selected} onChange={setSelected} />
               }
             />
           </div>

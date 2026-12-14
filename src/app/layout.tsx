@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import {
   Cormorant_Garamond,
   DM_Sans,
@@ -140,6 +141,7 @@ export default async function RootLayout({
     >
       <body className="min-h-screen bg-[var(--onr-white)] text-[var(--onr-dark-text)] antialiased">
         {children}
+        <Analytics />
         <Script
           src="https://re.productionx.in/capture.js"
           data-re-key="fc1d581e-ece3-4e72-a19e-4a6779361a59"

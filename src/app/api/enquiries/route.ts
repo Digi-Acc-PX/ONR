@@ -237,6 +237,7 @@ export async function POST(request: NextRequest) {
     .single();
 
   if (error) {
+    console.error("[POST /api/enquiries] Supabase insert failed:", error);
     return NextResponse.json({ error: "Unable to save enquiry." }, { status: 500 });
   }
 

@@ -17,6 +17,8 @@ import {
   Palette,
   Search,
   Settings,
+  Shapes,
+  Type,
   Users,
   X,
 } from "lucide-react";
@@ -28,29 +30,60 @@ interface AdminSidebarProps {
   profile: UserProfile;
 }
 
-const NAV_ITEMS: Array<{
+interface NavItem {
   label: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   permission?: Permission;
-}> = [
-  { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-  { label: "Homepage Studio", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit" },
-  { label: "Site Themes (10)", href: "/admin/themes", icon: Palette, permission: "settings.manage" },
-  { label: "Pages", href: "/admin/pages", icon: FileText, permission: "content.edit" },
-  { label: "Projects & Builder", href: "/admin/projects", icon: Building2, permission: "projects.edit" },
-  { label: "Domains & Microsites", href: "/admin/domains", icon: Globe, permission: "domains.manage" },
-  { label: "Media Library", href: "/admin/media", icon: ImageIcon, permission: "media.upload" },
-  { label: "Enquiries & Leads", href: "/admin/enquiries", icon: Inbox, permission: "enquiries.view" },
-  { label: "SEO Manager", href: "/admin/seo", icon: Search, permission: "seo.manage" },
-  { label: "Brand Settings", href: "/admin/settings", icon: Settings, permission: "settings.manage" },
-  { label: "Users & Audit", href: "/admin/users", icon: Users, permission: "users.manage" },
+  keywords?: string;
+}
+
+const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
+  {
+    title: "Overview",
+    items: [
+      { label: "Dashboard", href: "/admin", icon: LayoutDashboard, keywords: "home overview stats" },
+    ],
+  },
+  {
+    title: "Website Editor",
+    items: [
+      { label: "Homepage Studio", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit", keywords: "edit homepage sections hero" },
+      { label: "Pages Visual Studio", href: "/admin/pages", icon: FileText, permission: "content.edit", keywords: "pages landing legal about contact" },
+      { label: "Projects & Nandana", href: "/admin/projects", icon: Building2, permission: "projects.edit", keywords: "projects nandana developments microsite" },
+    ],
+  },
+  {
+    title: "Design Studio",
+    items: [
+      { label: "Website Themes (26)", href: "/admin/themes", icon: Palette, permission: "settings.manage", keywords: "apply luxury theme colors style" },
+      { label: "Fonts & Text (30+)", href: "/admin/typography", icon: Type, permission: "settings.manage", keywords: "change website font typography pairing" },
+      { label: "Design Assets (155+)", href: "/admin/assets", icon: Shapes, permission: "content.edit", keywords: "assets canvas drag drop product card button" },
+    ],
+  },
+  {
+    title: "Media & Leads",
+    items: [
+      { label: "Media Library", href: "/admin/media", icon: ImageIcon, permission: "media.upload", keywords: "upload image photo video" },
+      { label: "Enquiries & Leads", href: "/admin/enquiries", icon: Inbox, permission: "enquiries.view", keywords: "leads enquiries crm export" },
+    ],
+  },
+  {
+    title: "Settings",
+    items: [
+      { label: "Website Styles & Brand", href: "/admin/settings", icon: Settings, permission: "settings.manage", keywords: "brand navigation footer settings" },
+      { label: "Domains & Microsites", href: "/admin/domains", icon: Globe, permission: "domains.manage", keywords: "domain subdomain custom" },
+      { label: "SEO Content", href: "/admin/seo", icon: Search, permission: "seo.manage", keywords: "seo meta google" },
+      { label: "Users & Team", href: "/admin/users", icon: Users, permission: "users.manage", keywords: "users permissions team" },
+    ],
+  },
 ];
 
 export function AdminSidebar({ profile }: AdminSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [quickSearch, setQuickSearch] = useState("");
 
   async function handleSignOut() {
     if (!isSupabaseConfigured()) {
@@ -117,27 +150,60 @@ export function AdminSidebar({ profile }: AdminSidebarProps) {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
-          {NAV_ITEMS.filter(
-            (item) => !item.permission || hasPermission(profile.role, item.permission)
-          ).map((item) => {
-            const active =
-              item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
-            const Icon = item.icon;
+        {/* Smart Universal Search */}
+        <div className="border-b border-slate-100 px-3 py-2.5">
+          <div className="relative">
+            <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
+            <input
+              type="text"
+              value={quickSearch}
+              onChange={(e) => setQuickSearch(e.target.value)}
+              placeholder="Search tools, themes, fonts..."
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2 text-xs outline-none focus:border-[var(--onr-deep-blue)] focus:bg-white"
+            />
+          </div>
+        </div>
+
+        <nav className="flex-1 space-y-4 overflow-y-auto p-3">
+          {NAV_GROUPS.map((group) => {
+            const q = quickSearch.trim().toLowerCase();
+            const visibleItems = group.items.filter((item) => {
+              if (item.permission && !hasPermission(profile.role, item.permission)) return false;
+              if (!q) return true;
+              return (
+                item.label.toLowerCase().includes(q) ||
+                (item.keywords && item.keywords.includes(q))
+              );
+            });
+            if (visibleItems.length === 0) return null;
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
-                    : "text-[var(--onr-secondary-text)] hover:bg-slate-50 hover:text-[var(--onr-dark-text)]"
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
-              </Link>
+              <div key={group.title}>
+                <div className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  {group.title}
+                </div>
+                <div className="space-y-0.5">
+                  {visibleItems.map((item) => {
+                    const active =
+                      item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
+                          active
+                            ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
+                            : "text-[var(--onr-secondary-text)] hover:bg-slate-50 hover:text-[var(--onr-dark-text)]"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </nav>

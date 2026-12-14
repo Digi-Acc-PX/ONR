@@ -129,16 +129,18 @@ describe("YouTube Embed & CMS Template Library", () => {
 });
 
 import { SITE_THEMES } from "@/lib/templates/site-themes";
+import { FONT_PAIRING_TEMPLATES, FONT_SCALE_PRESETS } from "@/lib/templates/typography-library";
+import { DESIGN_ASSETS_CATALOG } from "@/lib/assets/asset-catalog";
 
 describe("Site-Wide UI/UX Themes", () => {
-  it("provides 10 distinct site-wide themes with unique headers, heroes, and sections", () => {
-    expect(SITE_THEMES).toHaveLength(10);
+  it("provides 25+ curated site-wide themes with complete design tokens", () => {
+    expect(SITE_THEMES.length).toBeGreaterThanOrEqual(25);
     const headers = new Set(SITE_THEMES.map((t) => t.headerStyle));
     const heroes = new Set(SITE_THEMES.map((t) => t.heroVariant));
     const sections = new Set(SITE_THEMES.map((t) => t.sectionStyle));
-    expect(headers.size).toBe(10);
-    expect(heroes.size).toBe(10);
-    expect(sections.size).toBe(10);
+    expect(headers.size).toBeGreaterThanOrEqual(10);
+    expect(heroes.size).toBeGreaterThanOrEqual(10);
+    expect(sections.size).toBeGreaterThanOrEqual(10);
     for (const theme of SITE_THEMES) {
       expect(theme.colors.primary_blue).toBeTruthy();
       expect(theme.colors.deep_blue).toBeTruthy();
@@ -146,5 +148,24 @@ describe("Site-Wide UI/UX Themes", () => {
       expect(theme.headerStyle).toBeTruthy();
       expect(theme.buttonRadius).toBeTruthy();
     }
+  });
+});
+
+describe("Typography Studio & Design Asset Library", () => {
+  it("provides at least 30 font pairing templates and 6 scale presets", () => {
+    expect(FONT_PAIRING_TEMPLATES.length).toBeGreaterThanOrEqual(30);
+    expect(FONT_SCALE_PRESETS.length).toBeGreaterThanOrEqual(6);
+    for (const tpl of FONT_PAIRING_TEMPLATES) {
+      expect(tpl.headingFont).toBeTruthy();
+      expect(tpl.bodyFont).toBeTruthy();
+    }
+  });
+
+  it("provides at least 150 unique design assets across all 12 categories", () => {
+    expect(DESIGN_ASSETS_CATALOG.length).toBeGreaterThanOrEqual(150);
+    const ids = new Set(DESIGN_ASSETS_CATALOG.map((a) => a.id));
+    expect(ids.size).toBe(DESIGN_ASSETS_CATALOG.length);
+    const categories = new Set(DESIGN_ASSETS_CATALOG.map((a) => a.category));
+    expect(categories.size).toBe(12);
   });
 });

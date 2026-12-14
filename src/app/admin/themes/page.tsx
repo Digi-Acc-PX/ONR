@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Check, Edit3, Eye, Monitor, Palette, Save, Smartphone, Trash2, X } from "lucide-react";
+import { Check, Edit3, Eye, Heart, Monitor, Palette, Save, Search, Smartphone, Trash2, Undo2, X } from "lucide-react";
 import { DEFAULT_GLOBAL_SETTINGS } from "@/lib/default-data";
 import type { GlobalSettings } from "@/types/cms";
 import {
@@ -36,6 +36,10 @@ export default function AdminThemesGalleryPage() {
   const [iframeKey, setIframeKey] = useState(0);
   const [applying, setApplying] = useState(false);
   const [message, setMessage] = useState("");
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<"all" | "favorites" | "light" | "dark" | "custom">("all");
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [undoSettings, setUndoSettings] = useState<GlobalSettings | null>(null);
 
   useEffect(() => {
     fetch("/api/cms/settings")
@@ -57,6 +61,9 @@ export default function AdminThemesGalleryPage() {
             t.heroVariant === ((s.typography as Record<string, string>)?.hero_variant || "split-right")
         );
         if (matched) setActiveThemeId(matched.id);
+        if (Array.isArray(seoExtra.favorite_themes)) {
+          setFavorites(seoExtra.favorite_themes as string[]);
+        }
       })
       .catch(() => {});
   }, []);
@@ -119,6 +126,7 @@ export default function AdminThemesGalleryPage() {
   }
 
   async function applyTheme(theme: SiteTheme) {
+    setUndoSettings(currentSettings);
     setApplying(true);
     setMessage("");
     const res = await persistSavedThemes(themes, theme);
@@ -132,6 +140,26 @@ export default function AdminThemesGalleryPage() {
     } else {
       setMessage("Failed to apply theme.");
     }
+  }
+
+  async function undoThemeChange() {
+    if (!undoSettings) return;
+    setApplying(true);
+    const res = await fetch("/api/cms/settings", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(undoSettings),
+    });
+    setApplying(false);
+    if (res.ok) {
+      setCurrentSettings(undoSettings);
+      setUndoSettings(null);
+      setMessage("Reverted to previous website theme.");
+    }
+  }
+
+  function toggleFavoriteTheme(id: string) {
+    setFavorites((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }
 
   async function saveCustomizedTheme() {
@@ -162,13 +190,63 @@ export default function AdminThemesGalleryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-          Site-Wide UI/UX Themes ({themes.length})
-        </h1>
-        <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-          10 distinct layouts, colour worlds, hero structures, and card styles. Customize and save any theme, preview the entire site, and apply when ready.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
+            Website Themes Library ({themes.length})
+          </h1>
+          <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
+            26+ curated website themes with distinct color worlds, hero structures, and card styles. Preview live, customize, or apply in one click while keeping all your content.
+          </p>
+        </div>
+        {undoSettings && (
+          <button
+            type="button"
+            onClick={undoThemeChange}
+            disabled={applying}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <Undo2 className="h-3.5 w-3.5" /> Undo Theme Change
+          </button>
+        )}
+      </div>
+
+      {/* Search & Filter Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              ["all", `All (${themes.length})`],
+              ["favorites", `Favorites (${favorites.length})`],
+              ["light", "Light"],
+              ["dark", "Dark"],
+              ["custom", "My Themes"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setFilter(key)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                filter === key
+                  ? "bg-[var(--onr-deep-blue)] text-white"
+                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="relative min-w-[240px] max-w-xs flex-1">
+          <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search themes (e.g., Luxury, SaaS, Minimal)..."
+            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs outline-none focus:border-[var(--onr-deep-blue)]"
+          />
+        </div>
       </div>
 
       {message && (
@@ -419,8 +497,25 @@ export default function AdminThemesGalleryPage() {
 
       {/* Themes Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {themes.map((theme) => {
+        {themes
+          .filter((t) => {
+            if (filter === "favorites" && !favorites.includes(t.id)) return false;
+            if (filter === "light" && t.isDark) return false;
+            if (filter === "dark" && !t.isDark) return false;
+            if (filter === "custom" && !t.isCustom) return false;
+            if (search.trim()) {
+              const q = search.trim().toLowerCase();
+              return (
+                t.name.toLowerCase().includes(q) ||
+                t.tagline.toLowerCase().includes(q) ||
+                t.heroVariant.toLowerCase().includes(q)
+              );
+            }
+            return true;
+          })
+          .map((theme) => {
           const isActive = activeThemeId === theme.id;
+          const isFav = favorites.includes(theme.id);
           return (
             <div
               key={theme.id}
@@ -546,6 +641,16 @@ export default function AdminThemesGalleryPage() {
                       <Check className="h-3 w-3" /> Active
                     </span>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => toggleFavoriteTheme(theme.id)}
+                    title={isFav ? "Remove from Favorites" : "Add to Favorites"}
+                    className={`rounded-full p-1.5 transition ${
+                      isFav ? "text-rose-500" : "text-slate-400 hover:bg-slate-100 hover:text-rose-500"
+                    }`}
+                  >
+                    <Heart className={`h-4 w-4 ${isFav ? "fill-rose-500" : ""}`} />
+                  </button>
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-500">

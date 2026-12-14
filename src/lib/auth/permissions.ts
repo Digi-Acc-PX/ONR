@@ -1,10 +1,23 @@
 import { cookies } from "next/headers";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import {
+  createAdminSupabase,
+  createServerSupabase,
+  isSupabaseConfigured,
+} from "@/lib/supabase/server";
 import { ROLE_PERMISSIONS, hasPermission } from "@/lib/auth/rbac";
 import { getDemoStore } from "@/lib/data/demo-store";
 import type { Permission, UserProfile } from "@/types/cms";
 
 export { ROLE_PERMISSIONS, hasPermission };
+
+export async function getCurrentAuthUser() {
+  if (!isSupabaseConfigured()) return null;
+  const supabase = await createServerSupabase();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  return user ?? null;
+}
 
 export async function getCurrentUserProfile(): Promise<UserProfile | null> {
   if (!isSupabaseConfigured()) {
@@ -37,7 +50,54 @@ export async function getCurrentUserProfile(): Promise<UserProfile | null> {
     .eq("is_active", true)
     .single();
 
-  return (profile as UserProfile | null) ?? null;
+  if (profile) {
+    return profile as UserProfile;
+  }
+
+  // Auto-provision Super Admin profile if this is admin@oneninerezo.com or the very first CMS user
+  try {
+    const admin = createAdminSupabase();
+    const { data: existingById } = await admin
+      .from("user_profiles")
+      .select("*")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (existingById) {
+      return existingById.is_active ? (existingById as UserProfile) : null;
+    }
+
+    const { count } = await admin
+      .from("user_profiles")
+      .select("id", { count: "exact", head: true });
+
+    const isDefaultAdmin = user.email?.toLowerCase() === "admin@oneninerezo.com";
+    if ((count === 0 || isDefaultAdmin) && user.email) {
+      const { data: created } = await admin
+        .from("user_profiles")
+        .upsert(
+          {
+            id: user.id,
+            email: user.email,
+            full_name:
+              (user.user_metadata?.full_name as string | undefined) || "Super Administrator",
+            role: "super_admin",
+            is_active: true,
+          },
+          { onConflict: "id" }
+        )
+        .select("*")
+        .single();
+
+      if (created) {
+        return created as UserProfile;
+      }
+    }
+  } catch {
+    // Fall back to null if service role key is missing or DB is uninitialized
+  }
+
+  return null;
 }
 
 export async function requirePermission(permission: Permission): Promise<{

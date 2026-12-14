@@ -1,13 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Building2, CheckCircle2, Globe, Layers, Lock, ShieldCheck } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -36,8 +34,7 @@ export default function AdminLoginPage() {
           setLoading(false);
           return;
         }
-        router.push("/admin");
-        router.refresh();
+        window.location.assign("/admin");
         return;
       }
 
@@ -53,8 +50,7 @@ export default function AdminLoginPage() {
         return;
       }
 
-      router.push("/admin");
-      router.refresh();
+      window.location.assign("/admin");
     } catch {
       setError("Authentication failed. Please check your credentials.");
       setLoading(false);

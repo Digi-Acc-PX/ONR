@@ -31,10 +31,13 @@ export const NANDANA_CONFIG = {
     process.env.NEXT_PUBLIC_NANDANA_DEVELOPER_NAME || "One Nine Rezo Private Limited",
   contactPhone: process.env.NEXT_PUBLIC_NANDANA_CONTACT_PHONE || "+91 40 2300 1900",
   websiteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://oneninerezo.com",
-  privatePreviewCta: process.env.NEXT_PUBLIC_PRIVATE_PREVIEW_CTA || "Book Weekend Preview",
+  privatePreviewCta:
+    process.env.NEXT_PUBLIC_PRIVATE_PREVIEW_CTA || "Book Garden Kitchen Preview",
   lpNumber: process.env.NEXT_PUBLIC_NANDANA_LP_NO || "",
   reraNumber: process.env.NEXT_PUBLIC_NANDANA_RERA_NO || "",
   embed3dUrl: process.env.NEXT_PUBLIC_NANDANA_3D_URL || "",
+  lat: Number(process.env.NEXT_PUBLIC_NANDANA_LAT || "17.1145"),
+  lng: Number(process.env.NEXT_PUBLIC_NANDANA_LNG || "78.2035"),
 };
 
 export const NANDANA_TIERS: PlotTier[] = [

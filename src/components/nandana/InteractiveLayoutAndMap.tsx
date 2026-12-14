@@ -1,17 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bus, ChevronDown, Clock, MapPin, Navigation, ShoppingBag } from "lucide-react";
-import { NANDANA_FAQS, type LandmarkPopup } from "@/lib/nandana/config";
+import { NANDANA_CONFIG, NANDANA_FAQS, type LandmarkPopup } from "@/lib/nandana/config";
+import "leaflet/dist/leaflet.css";
 
 interface MapNode extends LandmarkPopup {
   id: string;
   shortLabel: string;
-  x: number;
-  y: number;
-  pathD: string;
+  lat: number;
+  lng: number;
+  routeWaypoints: Array<[number, number]>;
   highlight: string;
 }
+
+const NANDANA_COORDS: [number, number] = [NANDANA_CONFIG.lat, NANDANA_CONFIG.lng];
 
 const MAP_NODES: MapNode[] = [
   {
@@ -20,10 +23,18 @@ const MAP_NODES: MapNode[] = [
     shortLabel: "Wipro Circle",
     driveTime: "30–40 min (Signal-Free)",
     category: "Commute",
-    x: 130,
-    y: 68,
-    pathD: "M 130 68 Q 230 145, 420 330",
-    highlight: "Signal-free ORR South express corridor straight to Eadulapally.",
+    lat: 17.4192,
+    lng: 78.3428,
+    routeWaypoints: [
+      [17.4192, 78.3428],
+      [17.345, 78.328],
+      [17.255, 78.32],
+      [17.206, 78.368],
+      [17.162, 78.282],
+      [17.129, 78.228],
+      NANDANA_COORDS,
+    ],
+    highlight: "Signal-free ORR South expressway straight to ORR Exit 1 and Eadulapally.",
   },
   {
     id: "orr",
@@ -31,21 +42,33 @@ const MAP_NODES: MapNode[] = [
     shortLabel: "ORR South",
     driveTime: "20–25 min",
     category: "Commute",
-    x: 270,
-    y: 118,
-    pathD: "M 270 118 Q 340 215, 420 330",
-    highlight: "Multi-lane high-speed ring road access without city bottlenecking.",
+    lat: 17.255,
+    lng: 78.32,
+    routeWaypoints: [
+      [17.255, 78.32],
+      [17.206, 78.368],
+      [17.162, 78.282],
+      [17.129, 78.228],
+      NANDANA_COORDS,
+    ],
+    highlight: "Multi-lane high-speed ring road access without city traffic lights.",
   },
   {
     id: "rgia",
     name: "Shamshabad Airport (RGIA)",
-    shortLabel: "Airport (RGIA)",
+    shortLabel: "RGIA Airport",
     driveTime: "30 min",
     category: "Commute",
-    x: 560,
-    y: 86,
-    pathD: "M 560 86 Q 500 205, 420 330",
-    highlight: "Direct 30-minute drive for NRIs and frequent flyers.",
+    lat: 17.2403,
+    lng: 78.4294,
+    routeWaypoints: [
+      [17.2403, 78.4294],
+      [17.206, 78.368],
+      [17.162, 78.282],
+      [17.129, 78.228],
+      NANDANA_COORDS,
+    ],
+    highlight: "Direct 30-minute airport drive via ORR Exit 1 and NH-44 corridor.",
   },
   {
     id: "orr-exit-1",
@@ -53,21 +76,31 @@ const MAP_NODES: MapNode[] = [
     shortLabel: "ORR Exit 1",
     driveTime: "10 min",
     category: "Commute",
-    x: 365,
-    y: 205,
-    pathD: "M 365 205 Q 395 268, 420 330",
-    highlight: "Final 10-minute green approach off ORR Exit 1.",
+    lat: 17.206,
+    lng: 78.368,
+    routeWaypoints: [
+      [17.206, 78.368],
+      [17.162, 78.282],
+      [17.129, 78.228],
+      NANDANA_COORDS,
+    ],
+    highlight: "Final 10-minute green approach off ORR Exit 1 toward Eadulapally.",
   },
   {
     id: "statue-isha",
     name: "Statue of Equality & Upcoming Isha Foundation",
-    shortLabel: "Statue of Equality / Isha",
+    shortLabel: "Statue of Equality",
     driveTime: "Corridor Spiritual Anchors",
     category: "Lifestyle",
-    x: 645,
-    y: 188,
-    pathD: "M 645 188 Q 535 260, 420 330",
-    highlight: "Cultural & spiritual landmarks anchoring the southern green belt.",
+    lat: 17.1865,
+    lng: 78.332,
+    routeWaypoints: [
+      [17.1865, 78.332],
+      [17.162, 78.282],
+      [17.129, 78.228],
+      NANDANA_COORDS,
+    ],
+    highlight: "Cultural and spiritual landmarks anchoring the southern green belt.",
   },
   {
     id: "kanha",
@@ -75,10 +108,15 @@ const MAP_NODES: MapNode[] = [
     shortLabel: "Kanha Shanti Vanam",
     driveTime: "Nearby Wellness & Sports Hub",
     category: "Lifestyle",
-    x: 165,
-    y: 245,
-    pathD: "M 165 245 Q 290 290, 420 330",
-    highlight: "Quiet wellness sanctuary and international sports hub nearby.",
+    lat: 17.1635,
+    lng: 78.268,
+    routeWaypoints: [
+      [17.1635, 78.268],
+      [17.139, 78.248],
+      [17.129, 78.228],
+      NANDANA_COORDS,
+    ],
+    highlight: "Quiet wellness sanctuary and international sports hub minutes away.",
   },
   {
     id: "pg",
@@ -86,9 +124,13 @@ const MAP_NODES: MapNode[] = [
     shortLabel: "P&G Campus",
     driveTime: "Corridor Anchor",
     category: "Growth",
-    x: 615,
-    y: 295,
-    pathD: "M 615 295 Q 520 315, 420 330",
+    lat: 17.139,
+    lng: 78.248,
+    routeWaypoints: [
+      [17.139, 78.248],
+      [17.129, 78.228],
+      NANDANA_COORDS,
+    ],
     highlight: "Global manufacturing campus anchoring regional infrastructure.",
   },
   {
@@ -97,16 +139,23 @@ const MAP_NODES: MapNode[] = [
     shortLabel: "AdaniConneX 406 MW",
     driveTime: "Corridor Anchor (Shadnagar / Mekaguda)",
     category: "Growth",
-    x: 210,
-    y: 365,
-    pathD: "M 210 365 Q 315 352, 420 330",
-    highlight: "Hyperscale digital infrastructure & industrial growth corridor.",
+    lat: 17.071,
+    lng: 78.205,
+    routeWaypoints: [
+      [17.071, 78.205],
+      [17.095, 78.208],
+      NANDANA_COORDS,
+    ],
+    highlight: "Hyperscale digital infrastructure & industrial growth corridor near Shadnagar.",
   },
 ];
 
 export function InteractiveLayoutAndMap() {
   const [selectedId, setSelectedId] = useState<string>("wipro");
   const [categoryFilter, setCategoryFilter] = useState<"All" | LandmarkPopup["category"]>("All");
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const mapInstanceRef = useRef<import("leaflet").Map | null>(null);
+  const layerGroupRef = useRef<import("leaflet").LayerGroup | null>(null);
 
   const activeNode = MAP_NODES.find((n) => n.id === selectedId) || MAP_NODES[0];
   const visibleNodes =
@@ -114,8 +163,120 @@ export function InteractiveLayoutAndMap() {
       ? MAP_NODES
       : MAP_NODES.filter((n) => n.category === categoryFilter);
 
-  const googleMapsUrl =
-    "https://www.google.com/maps/dir/?api=1&destination=Eadulapally,Nandigama+Mandal,Telangana";
+  const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${NANDANA_CONFIG.lat},${NANDANA_CONFIG.lng}`;
+
+  // Initialize Leaflet map with CartoDB Positron light tiles
+  useEffect(() => {
+    let mounted = true;
+
+    async function initMap() {
+      const container = mapContainerRef.current;
+      if (!container || mapInstanceRef.current) return;
+
+      const L = (await import("leaflet")).default;
+      if (!mounted) return;
+
+      const map = L.map(container, {
+        center: [17.24, 78.29],
+        zoom: 10,
+        scrollWheelZoom: false,
+        attributionControl: true,
+      });
+
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        attribution: "&copy; OpenStreetMap &copy; CARTO",
+        subdomains: "abcd",
+        maxZoom: 18,
+      }).addTo(map);
+
+      const group = L.layerGroup().addTo(map);
+      mapInstanceRef.current = map;
+      layerGroupRef.current = group;
+    }
+
+    initMap();
+
+    return () => {
+      mounted = false;
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+        layerGroupRef.current = null;
+      }
+    };
+  }, []);
+
+  // Update markers & road-following polyline when activeNode or filter changes
+  useEffect(() => {
+    let cancelled = false;
+
+    async function renderLayers() {
+      const map = mapInstanceRef.current;
+      const group = layerGroupRef.current;
+      if (!map || !group) {
+        // Retry briefly if dynamic Leaflet import is still settling
+        const t = setTimeout(renderLayers, 150);
+        return () => clearTimeout(t);
+      }
+
+      const L = (await import("leaflet")).default;
+      if (cancelled) return;
+
+      group.clearLayers();
+
+      // Road-following polyline for selected landmark
+      const activeLine = L.polyline(activeNode.routeWaypoints, {
+        color: "#A67C00",
+        weight: 4,
+        opacity: 0.95,
+        dashArray: "8 6",
+      }).addTo(group);
+
+      // Landmark markers
+      visibleNodes.forEach((node) => {
+        const isActive = node.id === activeNode.id;
+        const icon = L.divIcon({
+          className: "nandana-map-pin",
+          html: `<div style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:4px 10px;border-radius:9999px;font-size:11px;font-weight:600;background:${
+            isActive ? "#1B3B2B" : "#FFFFFF"
+          };color:${isActive ? "#FFFFFF" : "#1E2622"};border:2px solid ${
+            isActive ? "#A67C00" : "#1B3B2B"
+          };box-shadow:0 2px 6px rgba(0,0,0,0.16);cursor:pointer;">
+            <span style="width:7px;height:7px;border-radius:9999px;background:${
+              isActive ? "#A67C00" : "#1B3B2B"
+            };"></span>
+            ${node.shortLabel}
+          </div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 14],
+        });
+
+        const marker = L.marker([node.lat, node.lng], { icon }).addTo(group);
+        marker.on("click", () => setSelectedId(node.id));
+      });
+
+      // NANDANA destination pin
+      const nandanaIcon = L.divIcon({
+        className: "nandana-map-pin",
+        html: `<div style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:0.08em;background:#1B3B2B;color:#FFFFFF;border:2px solid #A67C00;box-shadow:0 4px 12px rgba(27,59,43,0.35);">
+          <span style="width:8px;height:8px;border-radius:9999px;background:#A67C00;"></span>
+          NANDANA
+        </div>`,
+        iconSize: [0, 0],
+        iconAnchor: [48, 16],
+      });
+      L.marker(NANDANA_COORDS, { icon: nandanaIcon, zIndexOffset: 500 }).addTo(group);
+
+      const bounds = activeLine.getBounds().pad(0.22);
+      map.fitBounds(bounds, { animate: true, maxZoom: 12 });
+    }
+
+    renderLayers();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeNode, visibleNodes]);
 
   return (
     <div className="space-y-8">
@@ -137,7 +298,8 @@ export function InteractiveLayoutAndMap() {
               type="button"
               onClick={() => {
                 setCategoryFilter(cat);
-                const first = cat === "All" ? MAP_NODES[0] : MAP_NODES.find((n) => n.category === cat);
+                const first =
+                  cat === "All" ? MAP_NODES[0] : MAP_NODES.find((n) => n.category === cat);
                 if (first) setSelectedId(first.id);
               }}
               className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
@@ -152,172 +314,21 @@ export function InteractiveLayoutAndMap() {
         </div>
       </div>
 
-      {/* Interactive Map Projection + Route Info Card */}
+      {/* Real Live Roads Leaflet Map + Route Info Card */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-        {/* Stylized SVG Map Projection */}
-        <div className="relative overflow-hidden rounded-xl border border-[#D6D0C4] bg-[#F7F5EF] p-4 shadow-sm sm:p-6 lg:col-span-8">
-          <div className="mb-3 flex items-center justify-between text-[11px] font-medium text-[#4E5A54]">
-            <span>Interactive Corridor Map Projection (Click any landmark node)</span>
+        <div className="relative overflow-hidden rounded-xl border border-[#D6D0C4] bg-[#F7F5EF] shadow-sm lg:col-span-8">
+          <div className="flex items-center justify-between border-b border-[#D6D0C4] bg-[#F7F5EF] px-4 py-2.5 text-[11px] font-medium text-[#4E5A54]">
+            <span>Live Corridor Roads (ORR South, NH-44, ORR Exit 1, Shadnagar, Eadulapally)</span>
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               <span className="h-2 w-2 rounded-full bg-[#A67C00]" />
-              Golden Harvest Route Arc
+              Active Route Polyline
             </span>
           </div>
-
-          <svg
-            viewBox="0 0 760 420"
-            className="h-auto w-full select-none rounded-lg border border-[#D6D0C4]/80 bg-[#F7F5EF]"
-            role="img"
-            aria-label="Interactive map projection from South Hyderabad and ORR Exit 1 to NANDANA"
-          >
-            <defs>
-              <pattern id="nandana-grid" width="38" height="38" patternUnits="userSpaceOnUse">
-                <path
-                  d="M 38 0 L 0 0 0 38"
-                  fill="none"
-                  stroke="#D6D0C4"
-                  strokeWidth="0.6"
-                  strokeOpacity="0.55"
-                />
-              </pattern>
-            </defs>
-
-            {/* Subtle Topographic Grid */}
-            <rect width="760" height="420" fill="url(#nandana-grid)" />
-
-            {/* Stylized ORR Corridor Curve */}
-            <path
-              d="M 40 135 Q 340 85, 720 140"
-              fill="none"
-              stroke="#1B3B2B"
-              strokeOpacity="0.16"
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-            <text
-              x="445"
-              y="102"
-              fill="#4E5A54"
-              fontSize="10"
-              fontWeight="600"
-              letterSpacing="1.4"
-            >
-              OUTER RING ROAD (ORR SOUTH)
-            </text>
-
-            {/* Route Arcs */}
-            {MAP_NODES.map((node) => {
-              const isVisible =
-                categoryFilter === "All" || node.category === categoryFilter;
-              const isActive = node.id === activeNode.id;
-              if (!isVisible) return null;
-              return (
-                <path
-                  key={`arc-${node.id}`}
-                  d={node.pathD}
-                  fill="none"
-                  stroke={isActive ? "#A67C00" : "#1B3B2B"}
-                  strokeOpacity={isActive ? 1 : 0.22}
-                  strokeWidth={isActive ? 3.5 : 1.5}
-                  strokeDasharray={isActive ? "8 5" : "none"}
-                  className={isActive ? "nandana-route-arc" : ""}
-                />
-              );
-            })}
-
-            {/* Clickable Landmark Nodes */}
-            {visibleNodes.map((node) => {
-              const isActive = node.id === activeNode.id;
-              return (
-                <g
-                  key={node.id}
-                  onClick={() => setSelectedId(node.id)}
-                  className="cursor-pointer"
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setSelectedId(node.id);
-                    }
-                  }}
-                >
-                  {isActive && (
-                    <circle
-                      cx={node.x}
-                      cy={node.y}
-                      r="16"
-                      fill="#A67C00"
-                      fillOpacity="0.18"
-                    />
-                  )}
-                  <circle
-                    cx={node.x}
-                    cy={node.y}
-                    r={isActive ? 8 : 6}
-                    fill={isActive ? "#A67C00" : "#FFFFFF"}
-                    stroke="#1B3B2B"
-                    strokeWidth="2.5"
-                  />
-                  <rect
-                    x={node.x - 68}
-                    y={node.y + 12}
-                    width="136"
-                    height="22"
-                    rx="4"
-                    fill={isActive ? "#1B3B2B" : "#FFFFFF"}
-                    stroke={isActive ? "#1B3B2B" : "#D6D0C4"}
-                    strokeWidth="1"
-                  />
-                  <text
-                    x={node.x}
-                    y={node.y + 26}
-                    textAnchor="middle"
-                    fontSize="10"
-                    fontWeight="600"
-                    fill={isActive ? "#FFFFFF" : "#1E2622"}
-                  >
-                    {node.shortLabel}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* Destination: NANDANA */}
-            <g>
-              <circle cx="420" cy="330" r="28" fill="#1B3B2B" fillOpacity="0.12" />
-              <circle cx="420" cy="330" r="14" fill="#1B3B2B" stroke="#A67C00" strokeWidth="3" />
-              <rect
-                x="342"
-                y="354"
-                width="156"
-                height="34"
-                rx="6"
-                fill="#1B3B2B"
-              />
-              <text
-                x="420"
-                y="370"
-                textAnchor="middle"
-                fontSize="12"
-                fontWeight="700"
-                letterSpacing="2"
-                fill="#FFFFFF"
-              >
-                NANDANA
-              </text>
-              <text
-                x="420"
-                y="382"
-                textAnchor="middle"
-                fontSize="8.5"
-                fill="#F7F5EF"
-                opacity="0.85"
-              >
-                Eadulapally · 7 km from Shadnagar
-              </text>
-            </g>
-          </svg>
+          <div
+            ref={mapContainerRef}
+            className="h-[380px] w-full sm:h-[440px]"
+            aria-label="Interactive corridor map showing real Hyderabad roads to NANDANA"
+          />
         </div>
 
         {/* Compact Route Info Card */}

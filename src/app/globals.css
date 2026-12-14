@@ -209,3 +209,11 @@ h1, h2, h3, h4, .font-heading {
 .nandana-route-arc {
   animation: nandana-dash 3.5s linear infinite;
 }
+
+/* Remove browser focus ring on interactive Leaflet map pins */
+.leaflet-container .leaflet-marker-icon:focus,
+.leaflet-container .leaflet-interactive:focus,
+.nandana-map-pin:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

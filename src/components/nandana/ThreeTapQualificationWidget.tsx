@@ -50,8 +50,15 @@ export function ThreeTapQualificationWidget() {
 
   async function handleFinalSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitting(true);
     setError("");
+
+    const digits = whatsappPhone.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      setError("Please enter a valid 10-digit Indian mobile number starting with 6–9.");
+      return;
+    }
+
+    setSubmitting(true);
 
     const searchParams =
       typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
@@ -60,9 +67,7 @@ export function ThreeTapQualificationWidget() {
       project: "NANDANA" as const,
       source_host: typeof window !== "undefined" ? window.location.host : "oneninerezo.com",
       lead_name: leadName.trim(),
-      whatsapp_phone: whatsappPhone.startsWith("+")
-        ? whatsappPhone.trim()
-        : `+91${whatsappPhone.replace(/\D/g, "").slice(-10)}`,
+      whatsapp_phone: `+91${digits}`,
       qualification_status: "QUALIFIED_FAMILY" as const,
       selected_tier: selectedTier,
       preferred_slot: preferredSlot,
@@ -288,16 +293,28 @@ export function ThreeTapQualificationWidget() {
             </div>
             <div>
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4E5A54]">
-                WhatsApp Number (+91) *
+                WhatsApp Number (10-digit Indian Mobile) *
               </label>
-              <input
-                type="tel"
-                required
-                value={whatsappPhone}
-                onChange={(e) => setWhatsappPhone(e.target.value)}
-                placeholder="+91 98480 00000"
-                className="w-full rounded-md border border-[#D6D0C4] bg-white px-3.5 py-2.5 text-sm text-[#1E2622] focus:border-[#1B3B2B] focus:outline-none"
-              />
+              <div className="flex overflow-hidden rounded-md border border-[#D6D0C4] bg-white focus-within:border-[#1B3B2B]">
+                <span className="flex items-center border-r border-[#D6D0C4] bg-[#F7F5EF] px-3 text-sm font-medium text-[#4E5A54]">
+                  +91
+                </span>
+                <input
+                  type="tel"
+                  required
+                  inputMode="numeric"
+                  pattern="[6-9][0-9]{9}"
+                  maxLength={10}
+                  value={whatsappPhone}
+                  onChange={(e) => {
+                    setWhatsappPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
+                    if (error) setError("");
+                  }}
+                  placeholder="9848000000"
+                  title="Enter a valid 10-digit Indian mobile number starting with 6-9"
+                  className="w-full bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#1E2622] focus:outline-none"
+                />
+              </div>
             </div>
           </div>
 
@@ -313,7 +330,9 @@ export function ThreeTapQualificationWidget() {
             className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#1B3B2B] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#254F3A] disabled:opacity-60"
           >
             <MessageCircle className="h-4 w-4" />
-            {submitting ? "Confirming..." : "Confirm & Open 3D Layout on WhatsApp"}
+            {submitting
+              ? "Confirming..."
+              : "Confirm Weekend Preview & Get Directions on WhatsApp"}
           </button>
         </form>
       )}

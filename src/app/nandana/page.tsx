@@ -223,8 +223,8 @@ export default function NandanaLandingPage() {
                 {
                   icon: Sun,
                   title: "Pure Air & Vitamin D Sunlight",
-                  img: "/projects/nandana/footage/morning-mist-spine.jpg",
-                  alt: "NANDANA 6 AM morning mist and pure sunlight along the green spine",
+                  img: "/projects/nandana/usp-sunlight.jpg",
+                  alt: "NANDANA morning sunlight streaming through orchard trees onto an empty cottage veranda",
                   copy: "Zero urban pollution addressing apartment oxygen fatigue and India's 95% Vitamin D deficit, with open sunrises, sunsets, moon, and stargazing.",
                 },
                 {
@@ -361,8 +361,8 @@ export default function NandanaLandingPage() {
               <div className="overflow-hidden rounded-xl border border-[#D6D0C4] bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/projects/nandana/footage/pickleball-cricket.jpg"
-                  alt="NANDANA Pickleball Courts and Box Cricket Zone"
+                  src="/projects/nandana/footage/empty-sports-courts.jpg"
+                  alt="NANDANA empty outdoor Pickleball Courts and Box Cricket Zone surrounded by orchard trees"
                   loading="lazy"
                   className="aspect-[16/9] w-full object-cover"
                 />

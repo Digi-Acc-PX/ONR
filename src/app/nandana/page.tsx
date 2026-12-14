@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "NANDANA — An Extended Home for a Weekend",
     description:
       "60-acre compound-walled estate of private weekend cottages at Eadulapally, 7 km from Shadnagar. 80% living soil & orchard, 20% your home.",
-    images: ["/projects/nandana/hero.jpg"],
+    images: ["/projects/nandana/footage/hero-morning-sky.jpg"],
   },
 };
 
@@ -126,8 +126,8 @@ export default function NandanaLandingPage() {
         <section className="relative flex min-h-[76vh] items-center overflow-hidden bg-[#1B3B2B] text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/projects/nandana/hero.jpg"
-            alt="NANDANA sunlit orchard canopy and weekend cottage estate"
+            src="/projects/nandana/footage/hero-morning-sky.jpg"
+            alt="NANDANA 60-acre estate morning sky masterplan"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div
@@ -216,22 +216,22 @@ export default function NandanaLandingPage() {
                 {
                   icon: Leaf,
                   title: "Earth & Barefoot Soil",
-                  img: "/projects/nandana/nature.jpg",
-                  alt: "NANDANA sunlit orchard and living soil",
+                  img: "/projects/nandana/footage/entry-gateway.jpg",
+                  alt: "NANDANA compound-walled estate avenue and living soil",
                   copy: "800 sq. yd. of open earth on a standard 1,000 sq. yd. plot, natural stone walls, and sand pits (iska tinnelu) so children play barefoot away from screens.",
                 },
                 {
                   icon: Sun,
                   title: "Pure Air & Vitamin D Sunlight",
-                  img: "/projects/nandana/canopy-house.jpg",
-                  alt: "NANDANA morning sunlight over private cottage canopy",
+                  img: "/projects/nandana/footage/morning-mist-spine.jpg",
+                  alt: "NANDANA 6 AM morning mist and pure sunlight along the green spine",
                   copy: "Zero urban pollution addressing apartment oxygen fatigue and India's 95% Vitamin D deficit, with open sunrises, sunsets, moon, and stargazing.",
                 },
                 {
                   icon: Utensils,
                   title: "Farming & Pure Food",
-                  img: "/projects/nandana/facade.jpg",
-                  alt: "NANDANA stone wall cottage surrounded by kitchen gardens",
+                  img: "/projects/nandana/usp-kitchen-garden.jpg",
+                  alt: "NANDANA stone wall cottage surrounded by organic kitchen garden produce",
                   copy: "Kitchen and medicinal gardens (gongura, kothimeera, palakura, tomatoes, brinjal, cluster beans, chillies) plus optional native cow or country chickens (natu kollu) — cared for Monday–Friday by our on-site estate team.",
                 },
               ].map((usp) => {
@@ -310,10 +310,10 @@ export default function NandanaLandingPage() {
             <div className="lg:col-span-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/projects/nandana/layout-west.jpg"
-                alt="NANDANA 80/20 cottage architecture and private biophilic plunge pool"
+                src="/projects/nandana/footage/private-plunge-pool.jpg"
+                alt="NANDANA 800 sq. yd. private garden and biophilic plunge pool"
                 loading="lazy"
-                className="aspect-[4/3] w-full rounded-xl border border-[#D6D0C4] object-cover shadow-sm"
+                className="aspect-[16/9] w-full rounded-xl border border-[#D6D0C4] object-cover shadow-sm"
               />
             </div>
           </div>
@@ -363,35 +363,62 @@ export default function NandanaLandingPage() {
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="rounded-xl border border-[#D6D0C4] bg-white p-6">
-                <Compass className="h-5 w-5 text-[#A67C00]" />
-                <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
-                  2-Cottage Clubhouse (200&apos; × 180&apos;)
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A54]">
-                  Stay rooms and swimming pool built for family Mehndis, Sangeets, birthdays, and
-                  pool gatherings, plus Open Dining, VIP Lounge, and Indoor Games.
-                </p>
+              <div className="overflow-hidden rounded-xl border border-[#D6D0C4] bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/projects/nandana/footage/clubhouse-aerial.jpg"
+                  alt="NANDANA 2-Cottage Clubhouse and swimming pool aerial"
+                  loading="lazy"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                <div className="p-6">
+                  <Compass className="h-5 w-5 text-[#A67C00]" />
+                  <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
+                    2-Cottage Clubhouse (200&apos; × 180&apos;)
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A54]">
+                    Stay rooms and swimming pool built for family Mehndis, Sangeets, birthdays, and
+                    pool gatherings, plus Open Dining, VIP Lounge, and Indoor Games.
+                  </p>
+                </div>
               </div>
-              <div className="rounded-xl border border-[#D6D0C4] bg-white p-6">
-                <ShieldCheck className="h-5 w-5 text-[#A67C00]" />
-                <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
-                  Active Sports &amp; Landmarks
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A54]">
-                  2 Pickleball Courts, Box Cricket (78&apos; × 138&apos;), Basketball Court,
-                  Elevated +1 360° Watchtower, and a landscaped Entrance Arch.
-                </p>
+              <div className="overflow-hidden rounded-xl border border-[#D6D0C4] bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/projects/nandana/footage/pickleball-cricket.jpg"
+                  alt="NANDANA Pickleball Courts and Box Cricket Zone"
+                  loading="lazy"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                <div className="p-6">
+                  <ShieldCheck className="h-5 w-5 text-[#A67C00]" />
+                  <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
+                    Active Sports &amp; Landmarks
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A54]">
+                    2 Pickleball Courts, Box Cricket (78&apos; × 138&apos;), Basketball Court,
+                    Elevated +1 360° Watchtower, and a landscaped Entrance Arch.
+                  </p>
+                </div>
               </div>
-              <div className="rounded-xl border border-[#D6D0C4] bg-white p-6">
-                <Utensils className="h-5 w-5 text-[#A67C00]" />
-                <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
-                  Garden Kitchen
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A54]">
-                  Organic vegetable beds serving fresh pluck-and-cook food{" "}
-                  <strong>complimentary to every visiting family</strong>, whether they buy or not.
-                </p>
+              <div className="overflow-hidden rounded-xl border border-[#D6D0C4] bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/projects/nandana/footage/open-dining-twilight.jpg"
+                  alt="NANDANA Garden Kitchen and twilight open dining pavilion"
+                  loading="lazy"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                <div className="p-6">
+                  <Utensils className="h-5 w-5 text-[#A67C00]" />
+                  <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
+                    Garden Kitchen
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A54]">
+                    Organic vegetable beds serving fresh pluck-and-cook food{" "}
+                    <strong>complimentary to every visiting family</strong>, whether they buy or not.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -513,9 +540,25 @@ export default function NandanaLandingPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[11px] text-[#F7F5EF]/70">
-            <div className="space-x-4">
-              <span>LP No.: {NANDANA_CONFIG.lpNumber}</span>
-              <span>RERA No.: {NANDANA_CONFIG.reraNumber}</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {NANDANA_CONFIG.lpNumber || NANDANA_CONFIG.reraNumber ? (
+                <>
+                  {NANDANA_CONFIG.lpNumber && <span>LP No.: {NANDANA_CONFIG.lpNumber}</span>}
+                  {NANDANA_CONFIG.lpNumber && NANDANA_CONFIG.reraNumber && (
+                    <span aria-hidden className="text-white/40">
+                      ·
+                    </span>
+                  )}
+                  {NANDANA_CONFIG.reraNumber && (
+                    <span>RERA No.: {NANDANA_CONFIG.reraNumber}</span>
+                  )}
+                </>
+              ) : (
+                <span>
+                  Plot-specific title, NALA &amp; statutory approvals available for review at site
+                  advisory
+                </span>
+              )}
             </div>
             <div className="flex gap-5">
               <Link href="/privacy-policy" className="hover:text-white">

@@ -133,10 +133,12 @@ export function ThreeTapQualificationWidget() {
             <button
               type="button"
               onClick={() => handlePurpose(true)}
-              className="flex flex-col items-start rounded-lg border-2 border-[#1B3B2B] bg-[#F7F5EF] p-5 text-left transition-all hover:bg-[#1B3B2B] hover:text-white group"
+              className="group flex flex-col items-start rounded-lg border-2 border-[#1B3B2B] bg-[#F7F5EF] p-5 text-left text-[#1E2622] transition-all hover:bg-[#1B3B2B] hover:text-white"
             >
-              <span className="text-base font-semibold">Personal Family Weekend Home</span>
-              <span className="mt-1.5 text-xs opacity-80">
+              <span className="text-base font-semibold text-[#1E2622] transition-colors group-hover:text-white">
+                Personal Family Weekend Home
+              </span>
+              <span className="mt-1.5 text-xs text-[#4E5A54] transition-colors group-hover:text-[#F7F5EF]">
                 Extended weekend living, barefoot earth, organic kitchen garden &amp; family privacy.
               </span>
             </button>

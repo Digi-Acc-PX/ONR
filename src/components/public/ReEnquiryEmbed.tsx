@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 export function ReEnquiryEmbed() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/admin")) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/nandana")) {
     return null;
   }
 

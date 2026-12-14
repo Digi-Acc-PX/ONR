@@ -13,6 +13,7 @@ import {
 
 export function InteractiveLayoutAndMap() {
   const [activeTierId, setActiveTierId] = useState<PlotTier["id"]>("signature_1000");
+  const [viewMode, setViewMode] = useState<"cad" | "3d">("cad");
   const [activeCategory, setActiveCategory] = useState<"All" | LandmarkPopup["category"]>("All");
   const [selectedLandmark, setSelectedLandmark] = useState<LandmarkPopup>(LANDMARK_POPUPS[3]);
   const [viewerVisible, setViewerVisible] = useState(false);
@@ -59,7 +60,27 @@ export function InteractiveLayoutAndMap() {
               Interactive 3D Master Layout
             </h3>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="mr-2 inline-flex rounded-md border border-[#D6D0C4] bg-[#F7F5EF] p-0.5">
+              <button
+                type="button"
+                onClick={() => setViewMode("cad")}
+                className={`rounded px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  viewMode === "cad" ? "bg-white text-[#1B3B2B] shadow-xs" : "text-[#4E5A54]"
+                }`}
+              >
+                Master / CAD
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("3d")}
+                className={`rounded px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  viewMode === "3d" ? "bg-white text-[#1B3B2B] shadow-xs" : "text-[#4E5A54]"
+                }`}
+              >
+                3D View
+              </button>
+            </div>
             {NANDANA_TIERS.map((tier) => (
               <button
                 key={tier.id}
@@ -78,7 +99,7 @@ export function InteractiveLayoutAndMap() {
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-          <div className="overflow-hidden rounded-lg border border-[#D6D0C4] bg-[#F7F5EF] lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-[#D6D0C4] bg-white lg:col-span-8">
             {viewerVisible && NANDANA_CONFIG.embed3dUrl ? (
               <iframe
                 src={NANDANA_CONFIG.embed3dUrl}
@@ -89,9 +110,11 @@ export function InteractiveLayoutAndMap() {
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={activeTier.layoutImage}
-                alt={`NANDANA ${activeTier.shortLabel} master layout`}
-                className="aspect-[16/10] w-full object-cover"
+                src={viewMode === "3d" ? activeTier.renderImage : activeTier.layoutImage}
+                alt={`NANDANA ${activeTier.shortLabel} ${viewMode === "3d" ? "3D perspective" : "master layout"}`}
+                className={`aspect-[16/10] w-full bg-white ${
+                  viewMode === "3d" ? "object-cover" : "object-contain p-3"
+                }`}
               />
             )}
           </div>

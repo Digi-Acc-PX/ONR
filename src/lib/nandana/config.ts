@@ -12,6 +12,7 @@ export interface PlotTier {
   earthSqYd: number;
   cottageSqYd: number;
   layoutImage: string;
+  renderImage: string;
 }
 
 export interface LandmarkPopup {
@@ -26,12 +27,13 @@ export interface NandanaFaq {
 }
 
 export const NANDANA_CONFIG = {
-  developerName: process.env.NEXT_PUBLIC_NANDANA_DEVELOPER_NAME || "[DEVELOPER_NAME]",
-  contactPhone: process.env.NEXT_PUBLIC_NANDANA_CONTACT_PHONE || "[CONTACT_PHONE_1]",
-  websiteUrl: process.env.NEXT_PUBLIC_SITE_URL || "[WEBSITE_URL]",
+  developerName:
+    process.env.NEXT_PUBLIC_NANDANA_DEVELOPER_NAME || "One Nine Rezo Private Limited",
+  contactPhone: process.env.NEXT_PUBLIC_NANDANA_CONTACT_PHONE || "+91 40 2300 1900",
+  websiteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://oneninerezo.com",
   privatePreviewCta: process.env.NEXT_PUBLIC_PRIVATE_PREVIEW_CTA || "Book Weekend Preview",
-  lpNumber: process.env.NEXT_PUBLIC_NANDANA_LP_NO || "[HMDA / DTCP LP NO.]",
-  reraNumber: process.env.NEXT_PUBLIC_NANDANA_RERA_NO || "[RERA NO.]",
+  lpNumber: process.env.NEXT_PUBLIC_NANDANA_LP_NO || "",
+  reraNumber: process.env.NEXT_PUBLIC_NANDANA_RERA_NO || "",
   embed3dUrl: process.env.NEXT_PUBLIC_NANDANA_3D_URL || "",
 };
 
@@ -50,6 +52,7 @@ export const NANDANA_TIERS: PlotTier[] = [
     earthSqYd: 320,
     cottageSqYd: 80,
     layoutImage: "/projects/nandana/east-plan.jpg",
+    renderImage: "/projects/nandana/footage/plot-3d-siteplan.jpg",
   },
   {
     id: "mid_666",
@@ -62,9 +65,10 @@ export const NANDANA_TIERS: PlotTier[] = [
     sroRatePct: 0.076,
     estSroInr: 633308,
     buyerFit: "Upgrading West Hyderabad families",
-    earthSqYd: 533,
+    earthSqYd: 533.66,
     cottageSqYd: 133,
     layoutImage: "/projects/nandana/west-plan.jpg",
+    renderImage: "/projects/nandana/footage/private-plunge-pool.jpg",
   },
   {
     id: "signature_1000",
@@ -79,7 +83,8 @@ export const NANDANA_TIERS: PlotTier[] = [
     buyerFit: "Multi-gen, Business & NRI families",
     earthSqYd: 800,
     cottageSqYd: 200,
-    layoutImage: "/projects/nandana/layout.jpg",
+    layoutImage: "/projects/nandana/footage/masterplan-topdown.jpg",
+    renderImage: "/projects/nandana/footage/veranda-morning.jpg",
   },
 ];
 

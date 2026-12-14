@@ -36,8 +36,8 @@ export const NANDANA_CONFIG = {
   lpNumber: process.env.NEXT_PUBLIC_NANDANA_LP_NO || "",
   reraNumber: process.env.NEXT_PUBLIC_NANDANA_RERA_NO || "",
   embed3dUrl: process.env.NEXT_PUBLIC_NANDANA_3D_URL || "",
-  lat: Number(process.env.NEXT_PUBLIC_NANDANA_LAT || "17.1145"),
-  lng: Number(process.env.NEXT_PUBLIC_NANDANA_LNG || "78.2035"),
+  lat: Number(process.env.NEXT_PUBLIC_NANDANA_LAT || "17.11786"),
+  lng: Number(process.env.NEXT_PUBLIC_NANDANA_LNG || "78.19897"),
 };
 
 export const NANDANA_TIERS: PlotTier[] = [

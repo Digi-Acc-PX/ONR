@@ -2,12 +2,22 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bus, ChevronDown, Clock, MapPin, Navigation, ShoppingBag } from "lucide-react";
-import { NANDANA_CONFIG, NANDANA_FAQS, type LandmarkPopup } from "@/lib/nandana/config";
+import { NANDANA_CONFIG, NANDANA_FAQS } from "@/lib/nandana/config";
 import "leaflet/dist/leaflet.css";
 
-interface MapNode extends LandmarkPopup {
+type CorridorCategory =
+  | "Commute & NH-44"
+  | "Hospitals & Schools"
+  | "Growth Anchors"
+  | "Lifestyle";
+
+interface MapNode {
   id: string;
+  name: string;
   shortLabel: string;
+  driveTime: string;
+  badgeText: string;
+  category: CorridorCategory;
   lat: number;
   lng: number;
   routeWaypoints: Array<[number, number]>;
@@ -22,7 +32,8 @@ const MAP_NODES: MapNode[] = [
     name: "Wipro Circle / Financial District",
     shortLabel: "Wipro Circle",
     driveTime: "30–40 min (Signal-Free)",
-    category: "Commute",
+    badgeText: "30–40 min",
+    category: "Commute & NH-44",
     lat: 17.4192,
     lng: 78.3428,
     routeWaypoints: [
@@ -31,128 +42,223 @@ const MAP_NODES: MapNode[] = [
       [17.255, 78.32],
       [17.206, 78.368],
       [17.162, 78.282],
-      [17.129, 78.228],
+      [17.132, 78.225],
       NANDANA_COORDS,
     ],
     highlight: "Signal-free ORR South expressway straight to ORR Exit 1 and Eadulapally.",
-  },
-  {
-    id: "orr",
-    name: "Outer Ring Road (ORR)",
-    shortLabel: "ORR South",
-    driveTime: "20–25 min",
-    category: "Commute",
-    lat: 17.255,
-    lng: 78.32,
-    routeWaypoints: [
-      [17.255, 78.32],
-      [17.206, 78.368],
-      [17.162, 78.282],
-      [17.129, 78.228],
-      NANDANA_COORDS,
-    ],
-    highlight: "Multi-lane high-speed ring road access without city traffic lights.",
   },
   {
     id: "rgia",
     name: "Shamshabad Airport (RGIA)",
     shortLabel: "RGIA Airport",
     driveTime: "30 min",
-    category: "Commute",
+    badgeText: "30 min",
+    category: "Commute & NH-44",
     lat: 17.2403,
     lng: 78.4294,
     routeWaypoints: [
       [17.2403, 78.4294],
       [17.206, 78.368],
       [17.162, 78.282],
-      [17.129, 78.228],
+      [17.132, 78.225],
       NANDANA_COORDS,
     ],
     highlight: "Direct 30-minute airport drive via ORR Exit 1 and NH-44 corridor.",
+  },
+  {
+    id: "orr",
+    name: "Outer Ring Road (ORR)",
+    shortLabel: "ORR South",
+    driveTime: "20–25 min",
+    badgeText: "20–25 min",
+    category: "Commute & NH-44",
+    lat: 17.255,
+    lng: 78.32,
+    routeWaypoints: [
+      [17.255, 78.32],
+      [17.206, 78.368],
+      [17.162, 78.282],
+      [17.132, 78.225],
+      NANDANA_COORDS,
+    ],
+    highlight: "Multi-lane high-speed ring road access without city traffic lights.",
   },
   {
     id: "orr-exit-1",
     name: "ORR Exit 1",
     shortLabel: "ORR Exit 1",
     driveTime: "10 min",
-    category: "Commute",
+    badgeText: "10 min",
+    category: "Commute & NH-44",
     lat: 17.206,
     lng: 78.368,
     routeWaypoints: [
       [17.206, 78.368],
       [17.162, 78.282],
-      [17.129, 78.228],
+      [17.132, 78.225],
       NANDANA_COORDS,
     ],
     highlight: "Final 10-minute green approach off ORR Exit 1 toward Eadulapally.",
   },
   {
-    id: "statue-isha",
-    name: "Statue of Equality & Upcoming Isha Foundation",
-    shortLabel: "Statue of Equality",
-    driveTime: "Corridor Spiritual Anchors",
-    category: "Lifestyle",
-    lat: 17.1865,
-    lng: 78.332,
+    id: "nh44",
+    name: "NH-44 Bengaluru Highway Access",
+    shortLabel: "NH-44 Access",
+    driveTime: "~4 km · Direct Expressway Spine to Airport & ORR",
+    badgeText: "~4 km",
+    category: "Commute & NH-44",
+    lat: 17.134,
+    lng: 78.234,
     routeWaypoints: [
-      [17.1865, 78.332],
-      [17.162, 78.282],
-      [17.129, 78.228],
+      [17.134, 78.234],
+      [17.125, 78.216],
       NANDANA_COORDS,
     ],
-    highlight: "Cultural and spiritual landmarks anchoring the southern green belt.",
+    highlight: "Direct expressway spine connecting Shamshabad Airport, ORR, and Shadnagar.",
   },
   {
-    id: "kanha",
-    name: "Kanha Shanti Vanam",
-    shortLabel: "Kanha Shanti Vanam",
-    driveTime: "Nearby Wellness & Sports Hub",
-    category: "Lifestyle",
-    lat: 17.1635,
-    lng: 78.268,
+    id: "shadnagar",
+    name: "Shadnagar Railway Station (SHNR) & Town",
+    shortLabel: "Shadnagar (SHNR)",
+    driveTime: "7 km · ~10–15 min",
+    badgeText: "7 km · ~10–15m",
+    category: "Commute & NH-44",
+    lat: 17.0715,
+    lng: 78.2095,
     routeWaypoints: [
-      [17.1635, 78.268],
-      [17.139, 78.248],
-      [17.129, 78.228],
+      [17.0715, 78.2095],
+      [17.095, 78.205],
       NANDANA_COORDS,
     ],
-    highlight: "Quiet wellness sanctuary and international sports hub minutes away.",
+    highlight: "7 km to Shadnagar Town, rail connectivity, daily markets, and local helpers.",
+  },
+  {
+    id: "symbiosis",
+    name: "Symbiosis University Hyderabad (SIBM & SIT, Nandigama)",
+    shortLabel: "Symbiosis Univ.",
+    driveTime: "4.7 km · ~10 min",
+    badgeText: "4.7 km · ~10m",
+    category: "Hospitals & Schools",
+    lat: 17.1485,
+    lng: 78.2285,
+    routeWaypoints: [
+      [17.1485, 78.2285],
+      [17.134, 78.215],
+      NANDANA_COORDS,
+    ],
+    highlight: "Premier SIBM & SIT campus in Nandigama just 4.7 km from the estate.",
+  },
+  {
+    id: "pragnya",
+    name: "Pragnya Multi-Speciality Hospital (Shadnagar)",
+    shortLabel: "Pragnya Hospital",
+    driveTime: "~7 km · 24×7 Emergency, ICU & Paediatrics",
+    badgeText: "~7 km · 24×7",
+    category: "Hospitals & Schools",
+    lat: 17.0745,
+    lng: 78.2065,
+    routeWaypoints: [
+      [17.0745, 78.2065],
+      [17.098, 78.203],
+      NANDANA_COORDS,
+    ],
+    highlight: "Full 24×7 emergency care, ICU, and paediatrics within 10 minutes.",
+  },
+  {
+    id: "schools",
+    name: "Delhi World School & NATCO CBSE School",
+    shortLabel: "DWS & NATCO",
+    driveTime: "~5–7 km · + 20+ School Buses before 8:30 AM",
+    badgeText: "~5–7 km",
+    category: "Hospitals & Schools",
+    lat: 17.095,
+    lng: 78.221,
+    routeWaypoints: [
+      [17.095, 78.221],
+      [17.107, 78.21],
+      NANDANA_COORDS,
+    ],
+    highlight: "Established CBSE schools nearby plus 20+ school buses before 8:30 AM.",
+  },
+  {
+    id: "microsoft-adani",
+    name: "Microsoft Data Centre (Nandigama) & AdaniConneX 406 MW",
+    shortLabel: "Microsoft & Adani",
+    driveTime: "NH-44 Tech & Data Corridor",
+    badgeText: "Tech Corridor",
+    category: "Growth Anchors",
+    lat: 17.157,
+    lng: 78.239,
+    routeWaypoints: [
+      [17.157, 78.239],
+      [17.136, 78.218],
+      NANDANA_COORDS,
+    ],
+    highlight: "Hyperscale Microsoft & AdaniConneX 406 MW data centres anchoring NH-44 South.",
   },
   {
     id: "pg",
     name: "Procter & Gamble (P&G)",
     shortLabel: "P&G Campus",
     driveTime: "Corridor Anchor",
-    category: "Growth",
+    badgeText: "Anchor",
+    category: "Growth Anchors",
     lat: 17.139,
     lng: 78.248,
     routeWaypoints: [
       [17.139, 78.248],
-      [17.129, 78.228],
+      [17.129, 78.225],
       NANDANA_COORDS,
     ],
-    highlight: "Global manufacturing campus anchoring regional infrastructure.",
+    highlight: "Global manufacturing campus anchoring regional road & power infrastructure.",
   },
   {
-    id: "adaniconnex",
-    name: "AdaniConneX 406 MW Data Centre & Warehouses",
-    shortLabel: "AdaniConneX 406 MW",
-    driveTime: "Corridor Anchor (Shadnagar / Mekaguda)",
-    category: "Growth",
-    lat: 17.071,
-    lng: 78.205,
+    id: "kanha",
+    name: "Kanha Shanti Vanam",
+    shortLabel: "Kanha Shanti Vanam",
+    driveTime: "10.7 km · ~19 min",
+    badgeText: "10.7 km · ~19m",
+    category: "Lifestyle",
+    lat: 17.1635,
+    lng: 78.268,
     routeWaypoints: [
-      [17.071, 78.205],
-      [17.095, 78.208],
+      [17.1635, 78.268],
+      [17.142, 78.236],
+      [17.129, 78.22],
       NANDANA_COORDS,
     ],
-    highlight: "Hyperscale digital infrastructure & industrial growth corridor near Shadnagar.",
+    highlight: "Serene 1,400-acre wellness sanctuary and sports hub 10.7 km away.",
   },
+  {
+    id: "statue-isha",
+    name: "Statue of Equality & Upcoming Isha Foundation",
+    shortLabel: "Statue of Equality",
+    driveTime: "Corridor Spiritual Anchor",
+    badgeText: "Spiritual Hub",
+    category: "Lifestyle",
+    lat: 17.1865,
+    lng: 78.332,
+    routeWaypoints: [
+      [17.1865, 78.332],
+      [17.162, 78.282],
+      [17.132, 78.225],
+      NANDANA_COORDS,
+    ],
+    highlight: "Cultural and spiritual landmarks anchoring the southern green belt.",
+  },
+];
+
+const CATEGORY_TABS: Array<"All" | CorridorCategory> = [
+  "All",
+  "Commute & NH-44",
+  "Hospitals & Schools",
+  "Growth Anchors",
+  "Lifestyle",
 ];
 
 export function InteractiveLayoutAndMap() {
   const [selectedId, setSelectedId] = useState<string>("wipro");
-  const [categoryFilter, setCategoryFilter] = useState<"All" | LandmarkPopup["category"]>("All");
+  const [categoryFilter, setCategoryFilter] = useState<"All" | CorridorCategory>("All");
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<import("leaflet").Map | null>(null);
   const layerGroupRef = useRef<import("leaflet").LayerGroup | null>(null);
@@ -165,7 +271,7 @@ export function InteractiveLayoutAndMap() {
 
   const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${NANDANA_CONFIG.lat},${NANDANA_CONFIG.lng}`;
 
-  // Initialize Leaflet map with CartoDB Positron light tiles
+  // Initialize Leaflet map with free OpenStreetMap tiles (zero API key required)
   useEffect(() => {
     let mounted = true;
 
@@ -177,15 +283,14 @@ export function InteractiveLayoutAndMap() {
       if (!mounted) return;
 
       const map = L.map(container, {
-        center: [17.24, 78.29],
-        zoom: 10,
+        center: [17.22, 78.26],
+        zoom: 11,
         scrollWheelZoom: false,
         attributionControl: true,
       });
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-        attribution: "&copy; OpenStreetMap &copy; CARTO",
-        subdomains: "abcd",
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
         maxZoom: 18,
       }).addTo(map);
 
@@ -214,7 +319,6 @@ export function InteractiveLayoutAndMap() {
       const map = mapInstanceRef.current;
       const group = layerGroupRef.current;
       if (!map || !group) {
-        // Retry briefly if dynamic Leaflet import is still settling
         const t = setTimeout(renderLayers, 150);
         return () => clearTimeout(t);
       }
@@ -232,43 +336,59 @@ export function InteractiveLayoutAndMap() {
         dashArray: "8 6",
       }).addTo(group);
 
-      // Landmark markers
+      // Landmark markers: compact 12px dot pins when unselected; expanded floating pill for active node only
       visibleNodes.forEach((node) => {
         const isActive = node.id === activeNode.id;
-        const icon = L.divIcon({
-          className: "nandana-map-pin",
-          html: `<div style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:4px 10px;border-radius:9999px;font-size:11px;font-weight:600;background:${
-            isActive ? "#1B3B2B" : "#FFFFFF"
-          };color:${isActive ? "#FFFFFF" : "#1E2622"};border:2px solid ${
-            isActive ? "#A67C00" : "#1B3B2B"
-          };box-shadow:0 2px 6px rgba(0,0,0,0.16);cursor:pointer;">
-            <span style="width:7px;height:7px;border-radius:9999px;background:${
-              isActive ? "#A67C00" : "#1B3B2B"
-            };"></span>
-            ${node.shortLabel}
-          </div>`,
-          iconSize: [0, 0],
-          iconAnchor: [0, 14],
-        });
 
-        const marker = L.marker([node.lat, node.lng], { icon }).addTo(group);
-        marker.on("click", () => setSelectedId(node.id));
+        if (isActive) {
+          const activeIcon = L.divIcon({
+            className: "nandana-map-pin",
+            html: `<div style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 11px;border-radius:9999px;font-size:11px;font-weight:600;background:#1B3B2B;color:#FFFFFF;border:2px solid #A67C00;box-shadow:0 3px 10px rgba(27,59,43,0.3);cursor:pointer;">
+              <span style="width:7px;height:7px;border-radius:9999px;background:#A67C00;"></span>
+              <span>${node.shortLabel}</span>
+              <span style="opacity:0.8;font-weight:500;">· ${node.badgeText}</span>
+            </div>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 14],
+          });
+          const marker = L.marker([node.lat, node.lng], {
+            icon: activeIcon,
+            zIndexOffset: 400,
+          }).addTo(group);
+          marker.on("click", () => setSelectedId(node.id));
+        } else {
+          const dotIcon = L.divIcon({
+            className: "nandana-map-pin",
+            html: `<div style="width:12px;height:12px;border-radius:9999px;background:#1B3B2B;border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,0.3);cursor:pointer;"></div>`,
+            iconSize: [12, 12],
+            iconAnchor: [6, 6],
+          });
+          const marker = L.marker([node.lat, node.lng], { icon: dotIcon }).addTo(group);
+          marker.bindTooltip(`${node.shortLabel} (${node.badgeText})`, {
+            direction: "top",
+            offset: [0, -6],
+          });
+          marker.on("click", () => setSelectedId(node.id));
+        }
       });
 
-      // NANDANA destination pin
+      // NANDANA destination expanded pill
       const nandanaIcon = L.divIcon({
         className: "nandana-map-pin",
-        html: `<div style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:0.08em;background:#1B3B2B;color:#FFFFFF;border:2px solid #A67C00;box-shadow:0 4px 12px rgba(27,59,43,0.35);">
+        html: `<div style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:0.06em;background:#1B3B2B;color:#FFFFFF;border:2px solid #A67C00;box-shadow:0 4px 12px rgba(27,59,43,0.35);">
           <span style="width:8px;height:8px;border-radius:9999px;background:#A67C00;"></span>
-          NANDANA
+          <span>NANDANA · Eadulapally (7 km Shadnagar)</span>
         </div>`,
         iconSize: [0, 0],
-        iconAnchor: [48, 16],
+        iconAnchor: [110, 16],
       });
       L.marker(NANDANA_COORDS, { icon: nandanaIcon, zIndexOffset: 500 }).addTo(group);
 
-      const bounds = activeLine.getBounds().pad(0.22);
-      map.fitBounds(bounds, { animate: true, maxZoom: 12 });
+      map.fitBounds(activeLine.getBounds(), {
+        padding: [56, 56],
+        animate: true,
+        maxZoom: 13,
+      });
     }
 
     renderLayers();
@@ -280,7 +400,7 @@ export function InteractiveLayoutAndMap() {
 
   return (
     <div className="space-y-8">
-      {/* Header & Category Filter */}
+      {/* Header & 4-Tab Category Filter */}
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A67C00]">
@@ -292,7 +412,7 @@ export function InteractiveLayoutAndMap() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {(["All", "Commute", "Growth", "Lifestyle"] as const).map((cat) => (
+          {CATEGORY_TABS.map((cat) => (
             <button
               key={cat}
               type="button"
@@ -302,7 +422,7 @@ export function InteractiveLayoutAndMap() {
                   cat === "All" ? MAP_NODES[0] : MAP_NODES.find((n) => n.category === cat);
                 if (first) setSelectedId(first.id);
               }}
-              className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 categoryFilter === cat
                   ? "border-[#1B3B2B] bg-[#1B3B2B] text-white"
                   : "border-[#D6D0C4] bg-[#F7F5EF] text-[#4E5A54] hover:border-[#1B3B2B]"
@@ -314,20 +434,20 @@ export function InteractiveLayoutAndMap() {
         </div>
       </div>
 
-      {/* Real Live Roads Leaflet Map + Route Info Card */}
+      {/* Real Live Roads OpenStreetMap + Route Info Card */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-        <div className="relative overflow-hidden rounded-xl border border-[#D6D0C4] bg-[#F7F5EF] shadow-sm lg:col-span-8">
+        <div className="flex flex-col overflow-hidden rounded-xl border border-[#D6D0C4] bg-[#F7F5EF] shadow-sm lg:col-span-8">
           <div className="flex items-center justify-between border-b border-[#D6D0C4] bg-[#F7F5EF] px-4 py-2.5 text-[11px] font-medium text-[#4E5A54]">
-            <span>Live Corridor Roads (ORR South, NH-44, ORR Exit 1, Shadnagar, Eadulapally)</span>
+            <span>Real Roads: ORR South, NH-44 Bengaluru Hwy, ORR Exit 1, Shadnagar &amp; Eadulapally</span>
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               <span className="h-2 w-2 rounded-full bg-[#A67C00]" />
-              Active Route Polyline
+              Active Route
             </span>
           </div>
           <div
             ref={mapContainerRef}
-            className="h-[380px] w-full sm:h-[440px]"
-            aria-label="Interactive corridor map showing real Hyderabad roads to NANDANA"
+            className="h-full min-h-[460px] w-full flex-1"
+            aria-label="Interactive OpenStreetMap showing real Hyderabad roads to NANDANA"
           />
         </div>
 
@@ -337,7 +457,7 @@ export function InteractiveLayoutAndMap() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F5EF] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#A67C00]">
                 <MapPin className="h-3 w-3" />
-                {activeNode.category} Node
+                {activeNode.category}
               </span>
               <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#1E2622]">
                 {activeNode.name}
@@ -351,26 +471,36 @@ export function InteractiveLayoutAndMap() {
               </p>
             </div>
 
-            {/* Quick Node Selector Pills */}
+            {/* Quick Route Switch List with Commute Times */}
             <div className="border-t border-[#D6D0C4] pt-4">
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#4E5A54]">
                 Quick Route Switch
               </p>
-              <div className="flex flex-wrap gap-1.5">
-                {visibleNodes.map((n) => (
-                  <button
-                    key={`pill-${n.id}`}
-                    type="button"
-                    onClick={() => setSelectedId(n.id)}
-                    className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                      n.id === activeNode.id
-                        ? "bg-[#1B3B2B] text-white"
-                        : "bg-[#F7F5EF] text-[#1E2622] hover:bg-[#D6D0C4]/50"
-                    }`}
-                  >
-                    {n.shortLabel}
-                  </button>
-                ))}
+              <div className="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1">
+                {visibleNodes.map((n) => {
+                  const isActive = n.id === activeNode.id;
+                  return (
+                    <button
+                      key={`pill-${n.id}`}
+                      type="button"
+                      onClick={() => setSelectedId(n.id)}
+                      className={`flex items-center justify-between gap-2 rounded px-3 py-1.5 text-left text-[11px] font-medium transition-colors ${
+                        isActive
+                          ? "bg-[#1B3B2B] text-white"
+                          : "bg-[#F7F5EF] text-[#1E2622] hover:bg-[#D6D0C4]/50"
+                      }`}
+                    >
+                      <span className="truncate">{n.shortLabel}</span>
+                      <span
+                        className={`shrink-0 tabular-nums text-[10px] ${
+                          isActive ? "text-[#F7F5EF]/90" : "text-[#4E5A54]"
+                        }`}
+                      >
+                        {n.badgeText}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

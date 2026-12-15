@@ -1209,11 +1209,29 @@ export function LiveThemeStudio() {
                         ? (activeContent.heroSlides as HeroScene[])
                         : DEFAULT_HERO_SCENES;
 
-                      const saveSlides = (nextSlides: HeroScene[]) => {
-                        updateSection(activeIdx, {
+                      const saveSlides = (nextSlides: HeroScene[], syncLive = false) => {
+                        const updatedSection: HomepageSection = {
+                          ...activeSection,
                           media_url: nextSlides[0]?.image || activeSection.media_url,
                           content: { ...(activeSection.content || {}), heroSlides: nextSlides },
-                        });
+                        };
+                        const nextSections = sections.map((s, i) =>
+                          i === activeIdx ? updatedSection : s
+                        );
+                        commitSections(nextSections);
+
+                        if (syncLive) {
+                          void fetch("/api/cms/homepage", {
+                            method: "PUT",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ sections: nextSections }),
+                          }).then((r) => {
+                            if (r.ok) {
+                              setLiveRefreshKey((k) => k + 1);
+                              setToast("Hero slides synced & live preview updated.");
+                            }
+                          });
+                        }
                       };
 
                       const syncFromProjects = async () => {
@@ -1221,9 +1239,18 @@ export function LiveThemeStudio() {
                           const r = await fetch("/api/cms/projects");
                           const d = await r.json();
                           const list = Array.isArray(d.projects) ? d.projects : [];
-                          const published = list.filter(
-                            (p: { is_published?: boolean }) => p.is_published
-                          );
+                          const published = list
+                            .filter((p: { is_published?: boolean }) => p.is_published)
+                            .sort(
+                              (
+                                a: { slug: string; is_featured?: boolean },
+                                b: { slug: string; is_featured?: boolean }
+                              ) => {
+                                if (a.slug === "nandana") return -1;
+                                if (b.slug === "nandana") return 1;
+                                return Number(Boolean(b.is_featured)) - Number(Boolean(a.is_featured));
+                              }
+                            );
                           if (published.length === 0) return;
                           const synced: HeroScene[] = published.slice(0, 5).map(
                             (
@@ -1243,7 +1270,7 @@ export function LiveThemeStudio() {
                               href: p.slug === "nandana" ? "/nandana" : `/projects/${p.slug}`,
                             })
                           );
-                          saveSlides(synced);
+                          saveSlides(synced, true);
                         } catch {
                           // ignore fetch failure
                         }
@@ -1283,7 +1310,7 @@ export function LiveThemeStudio() {
                                     <button
                                       type="button"
                                       onClick={() =>
-                                        saveSlides(slides.filter((_, i) => i !== sIdx))
+                                        saveSlides(slides.filter((_, i) => i !== sIdx), true)
                                       }
                                       className="text-[10px] text-red-600 hover:underline"
                                     >
@@ -1298,7 +1325,7 @@ export function LiveThemeStudio() {
                                   onChange={(url) => {
                                     const next = [...slides];
                                     next[sIdx] = { ...slide, image: url };
-                                    saveSlides(next);
+                                    saveSlides(next, true);
                                   }}
                                 />
 
@@ -1363,7 +1390,7 @@ export function LiveThemeStudio() {
                                   location: "Hyderabad",
                                   href: "/projects",
                                 },
-                              ])
+                              ], true)
                             }
                             className="inline-flex w-full items-center justify-center gap-1 rounded border border-dashed border-slate-300 bg-white py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50"
                           >

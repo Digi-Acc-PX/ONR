@@ -1171,7 +1171,22 @@ export function LiveThemeStudio() {
                   <MediaDropzone
                     label="Section Image"
                     value={activeSection.media_url}
-                    onChange={(url) => updateSection(activeIdx, { media_url: url })}
+                    onChange={(url) => {
+                      if (activeSection.section_key === "hero") {
+                        const existingSlides: HeroScene[] = Array.isArray(activeContent.heroSlides)
+                          ? (activeContent.heroSlides as HeroScene[])
+                          : DEFAULT_HERO_SCENES;
+                        const nextSlides = existingSlides.map((s, i) =>
+                          i === 0 ? { ...s, image: url } : s
+                        );
+                        updateSection(activeIdx, {
+                          media_url: url,
+                          content: { ...(activeSection.content || {}), heroSlides: nextSlides },
+                        });
+                      } else {
+                        updateSection(activeIdx, { media_url: url });
+                      }
+                    }}
                     hint="Drop or select image"
                   />
 
@@ -1195,10 +1210,10 @@ export function LiveThemeStudio() {
                         : DEFAULT_HERO_SCENES;
 
                       const saveSlides = (nextSlides: HeroScene[]) => {
-                        updateContent(activeIdx, "heroSlides", nextSlides);
-                        if (nextSlides[0]?.image) {
-                          updateSection(activeIdx, { media_url: nextSlides[0].image });
-                        }
+                        updateSection(activeIdx, {
+                          media_url: nextSlides[0]?.image || activeSection.media_url,
+                          content: { ...(activeSection.content || {}), heroSlides: nextSlides },
+                        });
                       };
 
                       const syncFromProjects = async () => {

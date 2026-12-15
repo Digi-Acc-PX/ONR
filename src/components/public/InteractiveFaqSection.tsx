@@ -35,7 +35,7 @@ export function InteractiveFaqSection() {
 
   return (
     <section className="bg-[var(--onr-white)] py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
             Clarity &amp; Answers

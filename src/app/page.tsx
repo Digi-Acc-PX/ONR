@@ -123,7 +123,7 @@ export default async function HomePage() {
         if (isCinematicOverlay) {
           return (
             <section key={section.id} className="bg-[var(--onr-white)] px-4 py-8 sm:px-6 lg:px-8">
-              <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-slate-950 text-white shadow-xl">
+              <div className="relative mx-auto max-w-[1480px] overflow-hidden rounded-2xl bg-slate-950 text-white shadow-xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={section.media_url || "/projects/nandana/hero.jpg"}
@@ -214,7 +214,7 @@ export default async function HomePage() {
         if (isBentoShowcase) {
           return (
             <section key={section.id} className="bg-[var(--onr-soft-bg)] py-14 lg:py-20">
-              <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+              <div className="mx-auto grid max-w-[1480px] grid-cols-1 gap-5 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="onr-card flex flex-col justify-between p-8 sm:p-10 lg:col-span-6">
                   <div>
                     {Boolean(content.eyebrow) && <p className="eyebrow">{String(content.eyebrow)}</p>}
@@ -271,7 +271,7 @@ export default async function HomePage() {
         if (isArchGrid) {
           return (
             <section key={section.id} className="border-b-2 border-[var(--onr-dark-text)] bg-[var(--onr-white)]">
-              <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12 lg:divide-x-2 lg:divide-[var(--onr-dark-text)]">
+              <div className="mx-auto grid max-w-[1480px] grid-cols-1 lg:grid-cols-12 lg:divide-x-2 lg:divide-[var(--onr-dark-text)]">
                 <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-6">
                   <div>
                     <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]">
@@ -312,7 +312,7 @@ export default async function HomePage() {
         if (isDuotoneFrame) {
           return (
             <section key={section.id} className="bg-[var(--onr-soft-bg)] py-16 lg:py-16 sm:py-20">
-              <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+              <div className="mx-auto grid max-w-[1480px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="lg:col-span-6">
                   {Boolean(content.eyebrow) && <p className="eyebrow">{String(content.eyebrow)}</p>}
                   <h1 className="display-xl mt-4 text-[var(--onr-dark-text)]">{section.title}</h1>
@@ -360,7 +360,7 @@ export default async function HomePage() {
                 className="absolute inset-0 h-full w-full object-cover opacity-50"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-slate-950/30" />
-              <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:py-20 sm:px-6 lg:px-8">
+              <div className="relative z-10 mx-auto w-full max-w-[1480px] px-4 py-16 sm:py-20 sm:px-6 lg:px-8">
                 <div className="max-w-3xl">
                   {Boolean(content.eyebrow) && (
                     <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--onr-primary-blue)]">
@@ -454,7 +454,7 @@ export default async function HomePage() {
               className="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 rounded-full bg-[var(--onr-nature-green)]/15 blur-3xl"
             />
 
-            <div className={`relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${heroPad}`}>
+            <div className={`relative mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8 ${heroPad}`}>
               <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                 <div
                   className={
@@ -565,7 +565,7 @@ export default async function HomePage() {
         if (isAsymmetricMag) {
           return (
             <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
-              <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <Reveal className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 gap-8 border-b border-[var(--onr-hairline)] pb-12 lg:grid-cols-12">
                   <div className="lg:col-span-7">
                     <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onr-primary-blue)]">
@@ -620,7 +620,7 @@ export default async function HomePage() {
         if (isBrutalist) {
           return (
             <section key={section.id} className={`${baseSurface} py-20`}>
-              <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <Reveal className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 border-2 border-[var(--onr-dark-text)] lg:grid-cols-12 lg:divide-x-2 lg:divide-[var(--onr-dark-text)]">
                   <div className="flex flex-col justify-between p-8 lg:col-span-5">
                     <div>
@@ -677,7 +677,7 @@ export default async function HomePage() {
         if (isMinimalLined) {
           return (
             <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
-              <Reveal className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+              <Reveal className="mx-auto grid max-w-[1480px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="lg:col-span-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--onr-secondary-text)]">
                     01 &mdash; One Nine Rezo
@@ -722,7 +722,7 @@ export default async function HomePage() {
         return (
           <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
             <Reveal
-              className={`mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
+              className={`mx-auto grid max-w-[1480px] grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
                 isCardFramed ? "onr-card p-8 sm:p-12" : ""
               }`}
             >
@@ -786,7 +786,7 @@ export default async function HomePage() {
       case "portfolio":
         return (
           <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
               <div
                 className={`mb-12 flex flex-col justify-between gap-6 ${
                   isAsymmetricMag ? "items-center text-center" : "md:flex-row md:items-end"
@@ -863,7 +863,7 @@ export default async function HomePage() {
         if (isMinimalLined) {
           return (
             <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
-              <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+              <div className="mx-auto grid max-w-[1480px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="lg:col-span-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--onr-nature-green)]">
                     03 &mdash; Our Vision
@@ -912,7 +912,7 @@ export default async function HomePage() {
             key={section.id}
             className={`${isBrutalist ? "border-b-2 border-[var(--onr-dark-text)] bg-[var(--onr-dark-text)] text-[var(--onr-white)]" : "bg-[var(--onr-light-green)]"} py-16 sm:py-20`}
           >
-            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div className="mx-auto grid max-w-[1480px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
               <div className="lg:col-span-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -971,7 +971,7 @@ export default async function HomePage() {
         return (
           <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
             <div
-              className={`mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
+              className={`mx-auto grid max-w-[1480px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
                 isCardFramed ? "onr-card p-8 sm:p-12" : ""
               }`}
             >
@@ -1035,7 +1035,7 @@ export default async function HomePage() {
           (content.stages as Array<{ step: string; title: string; description: string }>) || [];
         return (
           <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
                   Our Approach
@@ -1079,7 +1079,7 @@ export default async function HomePage() {
         const icons = [Compass, Eye, Layers, ShieldCheck];
         return (
           <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
               <div className={isAsymmetricMag ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
                   Credibility &amp; Governance
@@ -1245,7 +1245,7 @@ export default async function HomePage() {
         if (isMinimalLined) {
           return (
             <section key={section.id} className="border-t border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16 sm:py-20">
-              <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+              <div className="mx-auto flex max-w-[1480px] flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
                 <div className="max-w-2xl">
                   <h2 className="font-heading text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
                     {section.title}

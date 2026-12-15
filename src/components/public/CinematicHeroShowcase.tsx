@@ -115,8 +115,8 @@ export function CinematicHeroShowcase({
   const active = scenes[activeIdx] || scenes[0];
 
   return (
-    <section className="bg-[var(--onr-white)] px-3 pb-10 pt-4 sm:px-6 lg:px-8">
-      <div className="relative mx-auto flex min-h-[76vh] max-w-7xl flex-col justify-between overflow-hidden rounded-2xl bg-slate-950 text-white shadow-[0_32px_80px_-28px_rgba(15,23,42,0.55)] sm:min-h-[82vh]">
+    <section className="bg-[var(--onr-white)] px-2 pb-8 pt-2 sm:px-4 lg:px-6">
+      <div className="relative mx-auto flex min-h-[80vh] w-full max-w-[1680px] flex-col justify-between overflow-hidden rounded-3xl bg-slate-950 text-white shadow-[0_32px_90px_-24px_rgba(15,23,42,0.55)] ring-1 ring-black/10 sm:min-h-[85vh]">
         {/* Crossfading Architectural Photography */}
         {scenes.map((scene, idx) => (
           // eslint-disable-next-line @next/next/no-img-element
@@ -146,7 +146,7 @@ export function CinematicHeroShowcase({
             {eyebrow}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1 rounded-full bg-black/30 p-1 ring-1 ring-white/20 backdrop-blur-2xl">
             {scenes.map((s, idx) => (
               <button
                 key={s.id}
@@ -155,10 +155,10 @@ export function CinematicHeroShowcase({
                   setActiveIdx(idx);
                   setPlaying(false);
                 }}
-                className={`rounded-full px-3 py-1 text-[11px] font-medium backdrop-blur-md transition ${
+                className={`rounded-full px-3.5 py-1.5 text-[11px] font-medium transition-all duration-300 ${
                   idx === activeIdx
                     ? "bg-white text-slate-950 shadow-sm"
-                    : "border border-white/20 bg-black/30 text-white/80 hover:bg-black/50 hover:text-white"
+                    : "text-white/80 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {s.label}
@@ -168,7 +168,7 @@ export function CinematicHeroShowcase({
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? "Pause showcase" : "Play showcase"}
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md hover:bg-black/55"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
             >
               {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
             </button>
@@ -207,10 +207,10 @@ export function CinematicHeroShowcase({
           <div className="space-y-4 lg:col-span-5">
             <p className="text-sm leading-relaxed text-white/85 sm:text-base">{subtitle}</p>
 
-            {/* Frosted Glass Architectural Proof Card */}
+            {/* Frosted Glass Architectural Proof Card (macOS Vibrancy) */}
             <Link
               href={active.href}
-              className="group flex items-center justify-between gap-4 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-md transition hover:bg-white/15"
+              className="group flex items-center justify-between gap-4 rounded-2xl bg-white/12 p-4 ring-1 ring-white/25 backdrop-blur-2xl transition-all duration-300 hover:bg-white/20"
             >
               <div className="grid grid-cols-3 gap-4 divide-x divide-white/15">
                 <div>
@@ -239,10 +239,10 @@ export function CinematicHeroShowcase({
           </div>
         </div>
 
-        {/* Nova-Inspired Floating Quick Finder Bar */}
+        {/* Apple macOS Dock-Style Frosted Quick Finder Bar */}
         <form
           onSubmit={handleFinderSubmit}
-          className="relative z-10 mx-4 mb-5 grid grid-cols-1 items-center gap-3 rounded-2xl bg-white p-3.5 text-slate-900 shadow-xl sm:mx-8 sm:mb-7 sm:grid-cols-12 sm:p-4"
+          className="relative z-10 mx-4 mb-5 grid grid-cols-1 items-center gap-3 rounded-2xl bg-white/85 p-3.5 text-slate-900 shadow-[0_24px_60px_rgba(0,0,0,0.3)] ring-1 ring-white/60 backdrop-blur-2xl sm:mx-8 sm:mb-7 sm:grid-cols-12 sm:p-4"
         >
           <div className="sm:col-span-4">
             <label className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">

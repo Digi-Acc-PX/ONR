@@ -34,7 +34,7 @@ export function Navbar({ settings }: NavbarProps) {
     ? "bg-[var(--onr-light-blue)]/95 border-[var(--onr-primary-blue)]/35 text-[var(--onr-dark-text)] shadow-sm"
     : isGlassPill
     ? "bg-[var(--onr-white)]/70 border-[var(--onr-hairline)]/60 text-[var(--onr-dark-text)] backdrop-blur-xl"
-    : "bg-[var(--onr-white)]/92 border-[var(--onr-hairline)]/80 text-[var(--onr-dark-text)]";
+    : "bg-[var(--onr-white)]/75 border-black/[0.06] text-[var(--onr-dark-text)] backdrop-blur-2xl saturate-150";
 
   const navLinkClass = isDarkContrast
     ? "whitespace-nowrap text-sm font-medium text-white/85 transition-colors hover:text-white"
@@ -64,7 +64,7 @@ export function Navbar({ settings }: NavbarProps) {
     >
       {isTopbarSplit && (
         <div className="border-b border-[var(--onr-hairline)]/70 bg-[var(--onr-soft-bg)] text-[11px] text-[var(--onr-secondary-text)]">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-[1560px] items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
             <span className="font-medium uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
               {settings.brand_motto}
             </span>
@@ -76,7 +76,7 @@ export function Navbar({ settings }: NavbarProps) {
       )}
 
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8 ${
+        className={`mx-auto flex max-w-[1560px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8 ${
           isCentered ? "lg:flex-col lg:gap-3 lg:py-4" : ""
         } ${
           isFloating

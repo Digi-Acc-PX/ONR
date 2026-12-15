@@ -49,7 +49,7 @@ export function BlendedPartnershipsSection({
           : "border-y border-[var(--onr-hairline)]"
       } bg-[var(--onr-soft-bg)] py-16 sm:py-20`}
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-[1480px] grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
         {/* Left: Blended Header + Interactive Switcher */}
         <div className="lg:col-span-5">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">

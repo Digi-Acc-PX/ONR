@@ -436,7 +436,26 @@ export const DEFAULT_PAGES: PageData[] = [
         "A Hyderabad real estate developer committed to clean-title land, honest architecture, and living environments designed for generations.",
       image: "/projects/nandana/footage/hero-morning-sky.jpg",
     },
-    sections: [],
+    sections: [
+      {
+        id: "about-vision",
+        type: "text_image",
+        title: "Building Beyond Today. Nature-Connected Living.",
+        subtitle: "Our Vision",
+        body: "We believe contemporary residential spaces should not isolate people from nature. Our vision centres on tree-lined streets, breathable layouts, natural light, and serene outdoor living spaces across Hyderabad and its emerging green corridors.",
+        image: "/projects/nandana/footage/veranda-morning.jpg",
+      },
+      {
+        id: "about-leadership",
+        type: "founder_message",
+        title: "Kranthi Kurapati",
+        subtitle: "Founder & Director",
+        body: "Leads land acquisition, masterplanning direction, landowner structuring, and long-term community delivery across One Nine Rezo's Hyderabad developments.",
+        ctaLabel:
+          "At One Nine Rezo, we build developments that stay relevant for decades — rooted in clean title, honest architecture, and thoughtful human spaces.",
+        image: "/projects/nandana/footage/veranda-morning.jpg",
+      },
+    ],
     is_published: true,
     is_system_page: true,
   },

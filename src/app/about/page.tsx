@@ -103,8 +103,51 @@ export default async function AboutPage() {
     rawHeroImg && !rawHeroImg.includes("placeholder")
       ? rawHeroImg
       : "/projects/nandana/footage/hero-morning-sky.jpg";
-  const customSections = (cmsPage?.sections || []).filter(
-    (s) => s.id !== "about-1" && s.id !== "about-2"
+
+  const sections = cmsPage?.sections || [];
+  const visionBlock = sections.find(
+    (s) => s.id === "about-vision" || s.title?.toLowerCase().includes("vision")
+  );
+  const founderBlock = sections.find(
+    (s) => s.type === "founder_message" || s.id === "about-leadership"
+  );
+
+  const visionTitle =
+    visionBlock?.title || "Building Beyond Today. Nature-Connected Living.";
+  const visionEyebrow = visionBlock?.subtitle || "Our Vision";
+  const visionBody =
+    visionBlock?.body ||
+    "We believe contemporary residential spaces should not isolate people from nature. Our vision centres on tree-lined streets, breathable layouts, natural light, and serene outdoor living spaces across Hyderabad and its emerging green corridors.";
+  const visionImage =
+    visionBlock?.image && !visionBlock.image.includes("placeholder")
+      ? visionBlock.image
+      : "/projects/nandana/footage/veranda-morning.jpg";
+
+  const founderName =
+    founderBlock?.title && !founderBlock.title.includes("Leadership")
+      ? founderBlock.title
+      : "Kranthi Kurapati";
+  const founderRole =
+    founderBlock?.subtitle && !founderBlock.subtitle.includes("Kurapati")
+      ? founderBlock.subtitle
+      : "Founder & Director";
+  const founderBio =
+    founderBlock?.body ||
+    "Leads land acquisition, masterplanning direction, landowner structuring, and long-term community delivery across One Nine Rezo's Hyderabad developments.";
+  const founderQuote =
+    founderBlock?.ctaLabel ||
+    "At One Nine Rezo, we build developments that stay relevant for decades — rooted in clean title, honest architecture, and thoughtful human spaces.";
+  const founderImage =
+    founderBlock?.image && !founderBlock.image.includes("placeholder")
+      ? founderBlock.image
+      : "/projects/nandana/footage/veranda-morning.jpg";
+
+  const customSections = sections.filter(
+    (s) =>
+      s.id !== "about-1" &&
+      s.id !== "about-2" &&
+      s.id !== visionBlock?.id &&
+      s.id !== founderBlock?.id
   );
 
   const corporationSchema = {
@@ -173,31 +216,25 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {/* Section 1B: Our Vision (Merged from /vision) */}
+        {/* Section 1B: Our Vision (Merged from /vision, editable in /admin/pages) */}
         <section id="vision" className="border-b border-[var(--onr-hairline)] bg-white py-16 lg:py-20">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-6">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-nature-green)]">
-                Our Vision
+                {visionEyebrow}
               </p>
               <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                Building Beyond Today. Nature-Connected Living.
+                {visionTitle}
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                We believe contemporary residential spaces should not isolate people from nature.
-                Our vision centres on tree-lined streets, breathable layouts, natural light, and
-                serene outdoor living spaces across Hyderabad and its emerging green corridors.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                Every development is planned with long-term livability in mind—combining responsible
-                land use, enduring architecture, and transparent stewardship for generations.
+              <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-[var(--onr-secondary-text)]">
+                {visionBody}
               </p>
             </div>
             <div className="lg:col-span-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/projects/nandana/footage/veranda-morning.jpg"
-                alt="Nature-connected morning veranda living by One Nine Rezo"
+                src={visionImage}
+                alt={visionTitle}
                 className="aspect-[16/10] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-md"
               />
             </div>
@@ -316,26 +353,26 @@ export default async function AboutPage() {
                 <div className="md:col-span-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/projects/nandana/footage/veranda-morning.jpg"
-                    alt="Kranthi Kurapati — Founder & Director, One Nine Rezo"
+                    src={founderImage}
+                    alt={`${founderName} — ${founderRole}, One Nine Rezo`}
                     className="aspect-[4/5] w-full rounded-xl object-cover shadow-sm"
                   />
                 </div>
                 <div className="md:col-span-7">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
-                    Founder &amp; Director
+                    {founderRole}
                   </p>
                   <h3 className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]">
-                    Kranthi Kurapati
+                    {founderName}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                    Leads land acquisition, masterplanning direction, landowner structuring, and
-                    long-term community delivery across One Nine Rezo&apos;s Hyderabad developments.
+                  <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[var(--onr-secondary-text)]">
+                    {founderBio}
                   </p>
-                  <blockquote className="mt-4 border-l-2 border-[var(--onr-primary-blue)] pl-4 text-sm italic text-[var(--onr-dark-text)]">
-                    &ldquo;At One Nine Rezo, we build developments that stay relevant for decades —
-                    rooted in clean title, honest architecture, and thoughtful human spaces.&rdquo;
-                  </blockquote>
+                  {founderQuote && (
+                    <blockquote className="mt-4 border-l-2 border-[var(--onr-primary-blue)] pl-4 text-sm italic text-[var(--onr-dark-text)]">
+                      &ldquo;{founderQuote}&rdquo;
+                    </blockquote>
+                  )}
                 </div>
               </div>
             </div>

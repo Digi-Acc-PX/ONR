@@ -36,7 +36,7 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <footer className={footerBg}>
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1480px] px-4 py-14 sm:px-6 lg:px-10">
         {isCenteredBrand ? (
           <div className="flex flex-col items-center text-center">
             <BrandLogo

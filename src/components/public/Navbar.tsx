@@ -42,7 +42,7 @@ export function Navbar({ settings }: NavbarProps) {
     ? "whitespace-nowrap border-b border-transparent pb-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--onr-dark-text)] transition-all hover:border-[var(--onr-deep-blue)] hover:text-[var(--onr-deep-blue)]"
     : isBrutalistBar
     ? "whitespace-nowrap text-xs font-bold uppercase tracking-[0.12em] text-[var(--onr-dark-text)] transition-colors hover:text-[var(--onr-deep-blue)]"
-    : "whitespace-nowrap text-sm font-medium text-[var(--onr-dark-text)] transition-colors hover:text-[var(--onr-deep-blue)]";
+    : "whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-[var(--onr-dark-text)] transition-colors hover:bg-black/[0.05] hover:text-[var(--onr-deep-blue)]";
 
   const secondaryCtaClass = isDarkContrast
     ? "whitespace-nowrap border border-white/30 px-3.5 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white/10 xl:px-4 xl:text-sm"

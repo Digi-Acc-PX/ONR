@@ -130,12 +130,12 @@ export function CinematicHeroShowcase({
           />
         ))}
 
-        {/* Atmospheric Architectural Gradient Overlay */}
+        {/* Atmospheric Architectural Gradient Overlay — keeps center photo clear, grounds bottom text */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(10,16,24,0.42) 0%, rgba(10,16,24,0.22) 42%, rgba(10,16,24,0.88) 100%)",
+              "linear-gradient(180deg, rgba(8,12,18,0.34) 0%, rgba(8,12,18,0.04) 38%, rgba(8,12,18,0.68) 74%, rgba(8,12,18,0.92) 100%)",
           }}
         />
 
@@ -175,8 +175,11 @@ export function CinematicHeroShowcase({
           </div>
         </div>
 
-        {/* Bottom Content Grid: Left Headline + Pill CTAs | Right Description + Frosted Stats Card */}
-        <div className="relative z-10 grid grid-cols-1 items-end gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:p-12">
+        {/* Architectural Breathing Room (keeps house/pool unobstructed) */}
+        <div className="min-h-[22vh] flex-1 sm:min-h-[30vh]" />
+
+        {/* Bottom Content Grid: Anchored cleanly at bottom above Quick Finder */}
+        <div className="relative z-10 grid grid-cols-1 items-end gap-6 px-6 pb-5 pt-4 sm:px-10 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-7">
             <h1 className="font-heading text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
               {title}

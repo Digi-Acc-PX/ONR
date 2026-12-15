@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowUpRight, MapPin, Pause, Play, Search } from "lucide-react";
 import { Magnet } from "./Magnet";
 
 interface HeroScene {
@@ -78,8 +79,24 @@ export function CinematicHeroShowcase({
       ]
     : HERO_SCENES;
 
+  const router = useRouter();
   const [activeIdx, setActiveIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [finderType, setFinderType] = useState<"all" | "weekend" | "villas" | "land">("all");
+  const [finderLocation, setFinderLocation] = useState("All Hyderabad");
+
+  function handleFinderSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (finderType === "weekend") {
+      router.push("/nandana");
+    } else if (finderType === "villas") {
+      router.push("/projects/bollinenis-mycasa");
+    } else if (finderType === "land") {
+      router.push("/#partnerships");
+    } else {
+      router.push("/projects");
+    }
+  }
 
   useEffect(() => {
     if (!playing || scenes.length <= 1) return;
@@ -221,6 +238,54 @@ export function CinematicHeroShowcase({
             </Link>
           </div>
         </div>
+
+        {/* Nova-Inspired Floating Quick Finder Bar */}
+        <form
+          onSubmit={handleFinderSubmit}
+          className="relative z-10 mx-4 mb-5 grid grid-cols-1 items-center gap-3 rounded-2xl bg-white p-3.5 text-slate-900 shadow-xl sm:mx-8 sm:mb-7 sm:grid-cols-12 sm:p-4"
+        >
+          <div className="sm:col-span-4">
+            <label className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Looking For
+            </label>
+            <select
+              value={finderType}
+              onChange={(e) => setFinderType(e.target.value as typeof finderType)}
+              className="mt-0.5 w-full bg-transparent text-xs font-semibold text-slate-900 outline-none sm:text-sm"
+            >
+              <option value="all">All Active Developments</option>
+              <option value="weekend">Weekend Cottage Estate (NANDANA)</option>
+              <option value="villas">G+2 Triplex Villas (Bollineni&apos;s MyCasa)</option>
+              <option value="land">Land &amp; Capital Partnerships</option>
+            </select>
+          </div>
+          <div className="border-t border-slate-100 pt-2 sm:col-span-5 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
+            <label className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Location Corridor
+            </label>
+            <div className="mt-0.5 flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--onr-deep-blue)]" />
+              <select
+                value={finderLocation}
+                onChange={(e) => setFinderLocation(e.target.value)}
+                className="w-full bg-transparent text-xs font-semibold text-slate-900 outline-none sm:text-sm"
+              >
+                <option value="All Hyderabad">All Hyderabad Corridors</option>
+                <option value="Shadnagar">Shadnagar · ORR Exit 1 (NANDANA)</option>
+                <option value="Isnapur">Isnapur · NH-65 (MyCasa)</option>
+                <option value="Financial District">Financial District · West</option>
+              </select>
+            </div>
+          </div>
+          <div className="sm:col-span-3">
+            <button
+              type="submit"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-3 text-xs font-semibold text-white transition hover:bg-slate-800 sm:text-sm"
+            >
+              <Search className="h-3.5 w-3.5" /> Explore
+            </button>
+          </div>
+        </form>
       </div>
     </section>
   );

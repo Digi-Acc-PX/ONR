@@ -111,7 +111,7 @@ export function PortfolioGrid({
             return (
               <article
                 key={project.id}
-                className={`onr-card group overflow-hidden hover:border-[var(--onr-primary-blue)] ${
+                className={`onr-card group overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--onr-primary-blue)] hover:shadow-xl ${
                   isRow ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
                 }`}
               >

@@ -14,6 +14,7 @@ import { InteractiveApproachTimeline } from "@/components/public/InteractiveAppr
 import { BlendedPartnershipsSection } from "@/components/public/BlendedPartnershipsSection";
 import { ArchitecturalMarquee } from "@/components/public/ArchitecturalMarquee";
 import { CinematicHeroShowcase } from "@/components/public/CinematicHeroShowcase";
+import { InteractiveFaqSection } from "@/components/public/InteractiveFaqSection";
 import { ScrollEditorialText } from "@/components/public/ScrollEditorialText";
 import { ContactDock } from "@/components/public/ContactDock";
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
@@ -1365,7 +1366,10 @@ export default async function HomePage() {
       <div className="flex min-h-screen flex-col">
         <MotionScrollProgress />
         <Navbar settings={settings} />
-        <main className="flex-1">{sections.map(renderSection)}</main>
+        <main className="flex-1">
+          {sections.map(renderSection)}
+          <InteractiveFaqSection />
+        </main>
         <Footer settings={settings} />
         <ContactDock />
       </div>

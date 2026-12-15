@@ -1,0 +1,94 @@
+"use client";
+
+import React, { useState } from "react";
+import { Minus, Plus } from "lucide-react";
+
+const HOME_FAQS = [
+  {
+    q: "What active developments are currently open for enquiries?",
+    a: "We currently feature two active developments: NANDANA (a 60-acre weekend cottage estate near Shadnagar, ORR Exit 1) and Bollineni's MyCasa (391 G+2 triplex villas at Isnapur, NH-65, presented by One Nine Rezo).",
+  },
+  {
+    q: "How does One Nine Rezo clarify its role on each project?",
+    a: "Every project page and portfolio card explicitly states our exact role—whether One Nine Rezo is the Developer, Development Partner, or Authorised Marketing Partner—along with statutory details.",
+  },
+  {
+    q: "How can I schedule a site visit or weekend preview at NANDANA?",
+    a: "Visit the NANDANA page and submit the 3-tap Garden Kitchen Preview form, or reach our desk directly at nandana@oneninerezo.com.",
+  },
+  {
+    q: "Can landowners or capital partners collaborate with One Nine Rezo?",
+    a: "Yes. Use the Capital & Land Partnerships section above to switch between Investor and Landowner Joint Development enquiries, or write to info@oneninerezo.com.",
+  },
+  {
+    q: "Where can I see your previously delivered and sold projects?",
+    a: "Click 'View Sold & Delivered Gallery (10)' inside the Developments section to browse all 10 completed residential communities across Shankarpally, Bachupally, and Mallampet.",
+  },
+  {
+    q: "Is every homepage section and project editable without coding?",
+    a: "Yes. Every headline, image, theme, font pairing, and project page is managed directly from the One Nine Rezo Visual Studio CMS.",
+  },
+];
+
+export function InteractiveFaqSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  return (
+    <section className="bg-[var(--onr-white)] py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
+            Clarity &amp; Answers
+          </p>
+          <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
+            Frequently Asked Questions
+          </h2>
+          <p className="mt-3 text-sm text-[var(--onr-secondary-text)] sm:text-base">
+            Quick answers on active developments, partnerships, and site visits.
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {HOME_FAQS.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div
+                key={idx}
+                className={`rounded-2xl border transition-all ${
+                  isOpen
+                    ? "border-[var(--onr-deep-blue)]/40 bg-[var(--onr-soft-bg)] shadow-xs"
+                    : "border-[var(--onr-hairline)] bg-[var(--onr-white)] hover:border-slate-300"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                >
+                  <span className="font-heading text-sm font-semibold text-[var(--onr-dark-text)] sm:text-base">
+                    {item.q}
+                  </span>
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors ${
+                      isOpen
+                        ? "bg-[var(--onr-deep-blue)] text-white"
+                        : "bg-[var(--onr-soft-bg)] text-[var(--onr-dark-text)]"
+                    }`}
+                  >
+                    {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+                  </span>
+                </button>
+                {isOpen && (
+                  <div className="px-5 pb-5 text-xs leading-relaxed text-[var(--onr-secondary-text)] sm:text-sm">
+                    {item.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

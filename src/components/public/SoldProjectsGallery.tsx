@@ -10,10 +10,6 @@ interface SoldProjectsGalleryProps {
   onClose: () => void;
 }
 
-function tileAspect(index: number): string {
-  return index % 5 === 2 ? "aspect-[3/4]" : index % 7 === 0 ? "aspect-square" : "aspect-[4/5]";
-}
-
 export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryProps) {
   const [areaFilter, setAreaFilter] = useState<string>("All");
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -98,38 +94,60 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
         </div>
       </div>
 
-      {/* Magazine Masonry Grid */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8">
-        <div className="columns-2 gap-3.5 [column-fill:_balance] sm:columns-3 sm:gap-4 lg:columns-4">
+      {/* 7thCreation-Style Interactive Stacked Cards */}
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-8 sm:px-8">
+        <div className="mx-auto max-w-4xl space-y-6 pb-16">
           {filtered.map((item, idx) => (
             <button
               key={item.slug}
               type="button"
               onClick={() => setActiveSlug(item.slug)}
-              style={{ breakInside: "avoid" }}
-              className="group relative mb-3.5 block w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 text-left sm:mb-4"
+              style={{ top: `${Math.min(idx * 14, 70)}px` }}
+              className="group sticky block w-full overflow-hidden rounded-2xl border border-white/15 bg-[#10141B] text-left shadow-[0_-12px_40px_rgba(0,0,0,0.65)] transition-all duration-300 hover:border-[#C6A15B]/60"
             >
-              {item.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  loading="lazy"
-                  className={`w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${tileAspect(
-                    idx
-                  )}`}
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300 backdrop-blur-sm">
-                <CheckCircle2 className="h-3 w-3" /> Sold Out
-              </span>
-              <div className="absolute inset-x-0 bottom-0 p-3.5">
-                <div className="font-heading text-sm font-semibold text-white sm:text-base">
-                  {item.name}
+              {/* Subtle top ambient spotlight */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/10 to-transparent opacity-60 transition-opacity group-hover:opacity-100"
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-12">
+                <div className="relative flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-heading text-4xl font-semibold leading-none tracking-tight text-[#C6A15B]/75 sm:text-5xl">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
+                      <CheckCircle2 className="h-3 w-3" /> Sold Out
+                    </span>
+                  </div>
+
+                  <div className="mt-6">
+                    <h3 className="font-heading text-2xl font-semibold text-white transition-colors group-hover:text-[#E8D599] sm:text-3xl">
+                      {item.name}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-white/70 sm:text-sm">
+                      {item.area} · {item.type} · {item.size}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6A15B]">
+                    <span>&#9654; Delivered &middot; View Gallery</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </div>
                 </div>
-                <div className="mt-0.5 text-[11px] text-white/70">
-                  {item.area} · {item.type} · {item.size}
+
+                <div className="relative aspect-[16/10] overflow-hidden bg-slate-900 md:col-span-5 md:aspect-auto md:min-h-[240px]">
+                  {item.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#10141B] via-transparent to-transparent opacity-60 md:opacity-80" />
                 </div>
               </div>
             </button>

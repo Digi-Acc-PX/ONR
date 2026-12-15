@@ -30,12 +30,42 @@ import {
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
 import { MediaDropzone } from "@/components/admin/MediaDropzone";
 import { BrandLogo } from "@/components/public/BrandLogo";
+import { DEFAULT_MARQUEE_TILES, type MarqueeTile } from "@/components/public/ArchitecturalMarquee";
 import type { GlobalSettings, HomepageSection } from "@/types/cms";
 
 type SelectionTarget =
   | { kind: "header" }
+  | { kind: "marquee" }
   | { kind: "footer" }
   | { kind: "section"; id: string };
+
+const SECTION_FALLBACK_MEDIA: Record<string, string> = {
+  hero: "/projects/nandana/footage/hero-morning-sky.jpg",
+  intro: "/projects/mycasa/gardens.jpg",
+  vision: "/projects/nandana/footage/veranda-morning.jpg",
+  weekend_homes: "/projects/nandana/footage/private-plunge-pool.jpg",
+  final_cta: "/projects/nandana/footage/open-dining-twilight.jpg",
+};
+
+function sanitizeSectionMedia(sec: HomepageSection): HomepageSection {
+  const url = sec.media_url || "";
+  if (
+    !url ||
+    url.includes("placeholder") ||
+    url.endsWith("hero-architecture.svg") ||
+    url.endsWith("intro-courtyard.svg") ||
+    url.endsWith("vision-landscape.svg") ||
+    url.endsWith("weekend-homes.svg") ||
+    url.endsWith("cta-greenery.svg")
+  ) {
+    return {
+      ...sec,
+      media_url:
+        SECTION_FALLBACK_MEDIA[sec.section_key] || "/projects/nandana/footage/hero-morning-sky.jpg",
+    };
+  }
+  return sec;
+}
 
 export function LiveThemeStudio() {
   const [sections, setSections] = useState<HomepageSection[]>([]);
@@ -44,6 +74,8 @@ export function LiveThemeStudio() {
   const [future, setFuture] = useState<HomepageSection[][]>([]);
   const [selection, setSelection] = useState<SelectionTarget>({ kind: "section", id: "" });
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
+  const [previewMode, setPreviewMode] = useState<"editor" | "live">("editor");
+  const [liveRefreshKey, setLiveRefreshKey] = useState(0);
   const [showTemplates, setShowTemplates] = useState(false);
   const [showSectionPicker, setShowSectionPicker] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -51,12 +83,18 @@ export function LiveThemeStudio() {
   const [toast, setToast] = useState("");
 
   useEffect(() => {
-    fetch("/api/cms/homepage")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.sections && d.sections.length > 0) {
-          setSections(d.sections);
-          setSelection({ kind: "section", id: d.sections[0].id });
+    Promise.all([
+      fetch("/api/cms/homepage").then((r) => r.json()),
+      fetch("/api/cms/settings").then((r) => r.json()).catch(() => ({})),
+    ])
+      .then(([hpData, setData]) => {
+        if (hpData?.sections && hpData.sections.length > 0) {
+          const cleaned = (hpData.sections as HomepageSection[]).map(sanitizeSectionMedia);
+          setSections(cleaned);
+          setSelection({ kind: "section", id: cleaned[0].id });
+        }
+        if (setData?.settings) {
+          setSettings(setData.settings);
         }
       })
       .finally(() => setLoading(false));
@@ -203,8 +241,11 @@ export function LiveThemeStudio() {
     setSaving(false);
     if (hpRes.ok && setRes.ok) {
       const hpData = await hpRes.json();
-      if (hpData.sections) setSections(hpData.sections);
-      setToast("Published! All live changes are now saved.");
+      if (hpData.sections) {
+        setSections((hpData.sections as HomepageSection[]).map(sanitizeSectionMedia));
+      }
+      setLiveRefreshKey((k) => k + 1);
+      setToast("Published! Live website & preview synced.");
     } else {
       setToast("Failed to publish changes.");
     }
@@ -254,8 +295,36 @@ export function LiveThemeStudio() {
           </button>
         </div>
 
-        {/* Right Controls: Viewport, Undo/Redo, Publish */}
+        {/* Right Controls: Editor/Live Toggle, Viewport, Undo/Redo, Publish */}
         <div className="flex items-center gap-2">
+          <div className="flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setPreviewMode("editor")}
+              className={`rounded px-2.5 py-1 font-medium ${
+                previewMode === "editor"
+                  ? "bg-white text-[var(--onr-deep-blue)] shadow-xs"
+                  : "text-slate-600"
+              }`}
+            >
+              Visual Editor
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPreviewMode("live");
+                setLiveRefreshKey((k) => k + 1);
+              }}
+              className={`inline-flex items-center gap-1 rounded px-2.5 py-1 font-medium ${
+                previewMode === "live"
+                  ? "bg-[var(--onr-deep-blue)] text-white shadow-xs"
+                  : "text-slate-600"
+              }`}
+            >
+              <Eye className="h-3.5 w-3.5" /> Live Site (/)
+            </button>
+          </div>
+
           <div className="hidden items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 md:flex">
             <button
               type="button"
@@ -350,13 +419,25 @@ export function LiveThemeStudio() {
           <button
             type="button"
             onClick={() => setSelection({ kind: "header" })}
-            className={`mb-4 flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-xs font-medium ${
+            className={`mb-2 flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-xs font-medium ${
               selection.kind === "header"
                 ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
                 : "text-slate-700 hover:bg-slate-50"
             }`}
           >
             <span>Navigation Header</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSelection({ kind: "marquee" })}
+            className={`mb-4 flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-xs font-medium ${
+              selection.kind === "marquee"
+                ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
+                : "text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            <span>Brand Strip (Photos &amp; Labels)</span>
           </button>
 
           <div className="mb-2 flex items-center justify-between px-2">
@@ -442,13 +523,27 @@ export function LiveThemeStudio() {
           </button>
         </aside>
 
-        {/* CENTER PANE: Live Interactive Preview Canvas */}
+        {/* CENTER PANE: Live Interactive Preview Canvas OR Real Live Route Iframe */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6">
-          <div
-            className={`mx-auto overflow-hidden rounded-lg border border-slate-300 bg-white shadow-lg transition-all ${
-              viewport === "mobile" ? "max-w-[390px]" : "w-full"
-            }`}
-          >
+          {previewMode === "live" ? (
+            <div
+              className={`mx-auto h-full min-h-[640px] overflow-hidden rounded-lg border border-slate-300 bg-white shadow-lg transition-all ${
+                viewport === "mobile" ? "max-w-[390px]" : "w-full"
+              }`}
+            >
+              <iframe
+                key={liveRefreshKey}
+                src={`/?cms_preview=${liveRefreshKey}`}
+                title="Live One Nine Rezo Website Preview"
+                className="h-full min-h-[720px] w-full border-0"
+              />
+            </div>
+          ) : (
+            <div
+              className={`mx-auto overflow-hidden rounded-lg border border-slate-300 bg-white shadow-lg transition-all ${
+                viewport === "mobile" ? "max-w-[390px]" : "w-full"
+              }`}
+            >
             {/* Live Header Preview */}
             <div
               onClick={() => setSelection({ kind: "header" })}
@@ -790,11 +885,111 @@ export function LiveThemeStudio() {
                 <span>{settings.footer_config.copyright}</span>
               </div>
             </div>
-          </div>
+            </div>
+          )}
         </div>
 
         {/* RIGHT PANE: Contextual Visual Inspector */}
         <aside className="w-80 shrink-0 overflow-y-auto border-l border-slate-200 bg-white p-4">
+          {selection.kind === "marquee" && (() => {
+            const footerMeta = (settings.footer_config || {}) as Record<string, unknown>;
+            const tiles: MarqueeTile[] = Array.isArray(footerMeta.marquee_tiles) && footerMeta.marquee_tiles.length > 0
+              ? (footerMeta.marquee_tiles as MarqueeTile[])
+              : DEFAULT_MARQUEE_TILES;
+
+            const updateTiles = (nextTiles: MarqueeTile[]) => {
+              setSettings({
+                ...settings,
+                footer_config: {
+                  ...settings.footer_config,
+                  marquee_tiles: nextTiles,
+                } as GlobalSettings["footer_config"],
+              });
+            };
+
+            return (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-heading text-sm font-semibold text-slate-900">
+                    Brand Strip (Marquee Cards)
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateTiles([
+                        ...tiles,
+                        {
+                          src: "/projects/nandana/footage/hero-morning-sky.jpg",
+                          label: "New Highlight",
+                          href: "/projects",
+                        },
+                      ])
+                    }
+                    className="text-xs font-medium text-[var(--onr-deep-blue)] hover:underline"
+                  >
+                    + Add Card
+                  </button>
+                </div>
+                <p className="text-[11px] leading-relaxed text-slate-500">
+                  Edit the scrolling photo cards and labels shown right below the Homepage Hero.
+                  Click <strong>Publish</strong> to sync live.
+                </p>
+                <div className="space-y-3">
+                  {tiles.map((tile, tIdx) => (
+                    <div
+                      key={tIdx}
+                      className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5"
+                    >
+                      <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700">
+                        <span>Card {tIdx + 1}</span>
+                        {tiles.length > 2 && (
+                          <button
+                            type="button"
+                            onClick={() => updateTiles(tiles.filter((_, i) => i !== tIdx))}
+                            className="text-red-500 hover:text-red-700"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                      </div>
+                      <MediaDropzone
+                        label="Card Photo"
+                        value={tile.src}
+                        onChange={(url) => {
+                          const next = [...tiles];
+                          next[tIdx] = { ...next[tIdx], src: url };
+                          updateTiles(next);
+                        }}
+                      />
+                      <input
+                        type="text"
+                        placeholder="Card label"
+                        value={tile.label}
+                        onChange={(e) => {
+                          const next = [...tiles];
+                          next[tIdx] = { ...next[tIdx], label: e.target.value };
+                          updateTiles(next);
+                        }}
+                        className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Link (/nandana, /projects, etc.)"
+                        value={tile.href}
+                        onChange={(e) => {
+                          const next = [...tiles];
+                          next[tIdx] = { ...next[tIdx], href: e.target.value };
+                          updateTiles(next);
+                        }}
+                        className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
+
           {selection.kind === "header" && (
             <div className="space-y-4">
               <h3 className="font-heading text-sm font-semibold text-slate-900">Header Settings</h3>

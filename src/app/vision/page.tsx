@@ -1,8 +1,5 @@
-import React from "react";
-import { CorporatePageShell } from "@/components/public/CorporatePageShell";
-
-export const metadata = { title: "Our Vision" };
+import { redirect } from "next/navigation";
 
 export default function VisionPage() {
-  return <CorporatePageShell slug="vision" heroBgClass="bg-[var(--onr-light-green)]" />;
+  redirect("/about#vision");
 }

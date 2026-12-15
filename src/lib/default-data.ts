@@ -196,7 +196,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
     video_url: "",
     overlay_opacity: 0.25,
     cta_primary_label: "Explore Our Vision",
-    cta_primary_href: "/vision",
+    cta_primary_href: "/about#vision",
     cta_secondary_label: "",
     cta_secondary_href: "",
     sort_order: 4,

@@ -12,7 +12,7 @@ import { MotionScrollProgress } from "@/components/public/MotionScrollProgress";
 import { ArchitecturalReelFrame } from "@/components/public/ArchitecturalReelFrame";
 import { InteractiveApproachTimeline } from "@/components/public/InteractiveApproachTimeline";
 import { BlendedPartnershipsSection } from "@/components/public/BlendedPartnershipsSection";
-import { ArchitecturalMarquee } from "@/components/public/ArchitecturalMarquee";
+import { ArchitecturalMarquee, type MarqueeTile } from "@/components/public/ArchitecturalMarquee";
 import { CinematicHeroShowcase } from "@/components/public/CinematicHeroShowcase";
 import { InteractiveFaqSection } from "@/components/public/InteractiveFaqSection";
 import { InteractiveSectionShell } from "@/components/public/InteractiveSectionShell";
@@ -47,6 +47,10 @@ export default async function HomePage() {
   ]);
 
   const typo = (settings.typography || {}) as Record<string, string>;
+  const footerMeta = (settings.footer_config || {}) as Record<string, unknown>;
+  const marqueeTiles = Array.isArray(footerMeta.marquee_tiles)
+    ? (footerMeta.marquee_tiles as MarqueeTile[])
+    : undefined;
   const heroVariant = typo.hero_variant || "split-right";
   const sectionStyle = typo.section_style || "editorial-alternating";
   const isBrutalist = sectionStyle === "brutalist-grid";
@@ -115,7 +119,7 @@ export default async function HomePage() {
                   "/projects/nandana/footage/hero-morning-sky.jpg"
                 )}
               />
-              <ArchitecturalMarquee />
+              <ArchitecturalMarquee tiles={marqueeTiles} />
             </React.Fragment>
           );
         }

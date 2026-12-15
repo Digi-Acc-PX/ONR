@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
@@ -96,6 +97,7 @@ export async function PUT(request: NextRequest) {
     .select("*")
     .order("sort_order", { ascending: true });
 
+  revalidatePath("/");
   return NextResponse.json({ sections: updated });
 }
 

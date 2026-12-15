@@ -3,34 +3,36 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-interface MarqueeTile {
+export interface MarqueeTile {
   src: string;
   label: string;
   href: string;
 }
 
-const ROW_1: MarqueeTile[] = [
+export const DEFAULT_MARQUEE_TILES: MarqueeTile[] = [
   { src: "/projects/nandana/footage/hero-morning-sky.jpg", label: "80% Living Soil · Nandana", href: "/nandana" },
   { src: "/projects/nandana/footage/private-plunge-pool.jpg", label: "Private Plunge Pools", href: "/nandana" },
   { src: "/projects/nandana/footage/veranda-morning.jpg", label: "Morning Verandas", href: "/nandana" },
   { src: "/projects/nandana/footage/garden-kitchen-pavilion.jpg", label: "Garden Kitchen", href: "/nandana" },
   { src: "/projects/mycasa/street.jpg", label: "Triplex Architecture · MyCasa", href: "/projects/bollinenis-mycasa" },
   { src: "/projects/nandana/footage/entry-gateway.jpg", label: "Gated Estates", href: "/nandana" },
-];
-
-const ROW_2: MarqueeTile[] = [
   { src: "/projects/nandana/footage/open-dining-twilight.jpg", label: "Starry Sky Decks", href: "/nandana" },
   { src: "/projects/nandana/footage/clubhouse-aerial.jpg", label: "Orchard Walks", href: "/nandana" },
   { src: "/projects/mycasa/gardens.jpg", label: "Central Landscaped Spine", href: "/projects/bollinenis-mycasa" },
   { src: "/projects/nandana/footage/hero-morning-sky.jpg", label: "222 Signature Plots", href: "/nandana" },
-  { src: "/projects/nandana/footage/entry-gateway.jpg", label: "30-Min Airport Access", href: "/nandana" },
+  { src: "/projects/nandana/footage/entry-gateway.jpg", label: "20–25 Min ORR Exit 15", href: "/nandana" },
   { src: "/projects/nandana/footage/veranda-morning.jpg", label: "Built for Generations", href: "/about" },
 ];
 
-export function ArchitecturalMarquee() {
+export function ArchitecturalMarquee({ tiles }: { tiles?: MarqueeTile[] }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
   const [paused, setPaused] = useState(false);
+
+  const sourceTiles = tiles && tiles.length > 0 ? tiles : DEFAULT_MARQUEE_TILES;
+  const mid = Math.ceil(sourceTiles.length / 2);
+  const baseRow1 = sourceTiles.slice(0, mid);
+  const baseRow2 = sourceTiles.slice(mid).length > 0 ? sourceTiles.slice(mid) : baseRow1;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -50,8 +52,8 @@ export function ArchitecturalMarquee() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [paused]);
 
-  const row1 = [...ROW_1, ...ROW_1, ...ROW_1];
-  const row2 = [...ROW_2, ...ROW_2, ...ROW_2];
+  const row1 = [...baseRow1, ...baseRow1, ...baseRow1];
+  const row2 = [...baseRow2, ...baseRow2, ...baseRow2];
 
   return (
     <section

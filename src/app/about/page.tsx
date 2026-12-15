@@ -154,6 +154,37 @@ export default async function AboutPage() {
           </div>
         </section>
 
+        {/* Section 1B: Our Vision (Merged from /vision) */}
+        <section id="vision" className="border-b border-[var(--onr-hairline)] bg-white py-16 lg:py-20">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-nature-green)]">
+                Our Vision
+              </p>
+              <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
+                Building Beyond Today. Nature-Connected Living.
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
+                We believe contemporary residential spaces should not isolate people from nature.
+                Our vision centres on tree-lined streets, breathable layouts, natural light, and
+                serene outdoor living spaces across Hyderabad and its emerging green corridors.
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
+                Every development is planned with long-term livability in mind—combining responsible
+                land use, enduring architecture, and transparent stewardship for generations.
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/projects/nandana/footage/veranda-morning.jpg"
+                alt="Nature-connected morning veranda living by One Nine Rezo"
+                className="aspect-[16/10] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-md"
+              />
+            </div>
+          </div>
+        </section>
+
         {/* Section 2: Company Story & Corporate Identity */}
         <section className="py-16 lg:py-20">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">

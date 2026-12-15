@@ -40,6 +40,40 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  const rows = (data || []) as Array<{
+    id: string;
+    slug: string;
+    sections?: Array<{ id?: string }>;
+  }>;
+
+  // Auto-upgrade legacy seeded "about" row (about-1 / about-2) to editable Vision & Founder blocks
+  const legacyAbout = rows.find(
+    (p) =>
+      p.slug === "about" &&
+      Array.isArray(p.sections) &&
+      !p.sections.some((s) => s.id === "about-leadership") &&
+      (p.sections.length === 0 || p.sections.some((s) => s.id === "about-1" || s.id === "about-2"))
+  );
+  if (legacyAbout) {
+    const defaultAbout = DEFAULT_PAGES.find((p) => p.slug === "about");
+    if (defaultAbout) {
+      await supabase
+        .from("pages")
+        .update({
+          hero_config: defaultAbout.hero_config,
+          sections: defaultAbout.sections,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", legacyAbout.id);
+      const { data: migrated } = await supabase
+        .from("pages")
+        .select("*")
+        .order("is_system_page", { ascending: false })
+        .order("title", { ascending: true });
+      return NextResponse.json({ pages: migrated || data });
+    }
+  }
+
   return NextResponse.json({ pages: data });
 }
 

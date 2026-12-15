@@ -123,20 +123,19 @@ export default async function AboutPage() {
       ? visionBlock.image
       : "/projects/nandana/footage/veranda-morning.jpg";
 
+  const isLegacyFounder = founderBlock?.id === "about-2";
   const founderName =
-    founderBlock?.title && !founderBlock.title.includes("Leadership")
-      ? founderBlock.title
-      : "Kranthi Kurapati";
+    founderBlock?.title && !isLegacyFounder ? founderBlock.title : "Kranthi Kurapati";
   const founderRole =
-    founderBlock?.subtitle && !founderBlock.subtitle.includes("Kurapati")
-      ? founderBlock.subtitle
-      : "Founder & Director";
+    founderBlock?.subtitle && !isLegacyFounder ? founderBlock.subtitle : "Founder & Director";
   const founderBio =
-    founderBlock?.body ||
-    "Leads land acquisition, masterplanning direction, landowner structuring, and long-term community delivery across One Nine Rezo's Hyderabad developments.";
+    founderBlock?.body && !isLegacyFounder
+      ? founderBlock.body
+      : "Leads land acquisition, masterplanning direction, landowner structuring, and long-term community delivery across One Nine Rezo's Hyderabad developments.";
   const founderQuote =
-    founderBlock?.ctaLabel ||
-    "At One Nine Rezo, we build developments that stay relevant for decades — rooted in clean title, honest architecture, and thoughtful human spaces.";
+    founderBlock?.ctaLabel && !isLegacyFounder
+      ? founderBlock.ctaLabel
+      : "At One Nine Rezo, we build developments that stay relevant for decades — rooted in clean title, honest architecture, and thoughtful human spaces.";
   const founderImage =
     founderBlock?.image && !founderBlock.image.includes("placeholder")
       ? founderBlock.image

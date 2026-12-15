@@ -40,6 +40,18 @@ export function CmsLiveEditBridge() {
     `;
     document.head.appendChild(style);
 
+    // Ensure every text/image in <main> is editable (fallback auto-tagging for elements without explicit data-cms-field)
+    const autoNodes = document.querySelectorAll(
+      "main h1, main h2, main h3, main h4, main p, main blockquote, main img"
+    );
+    let autoCounter = 0;
+    autoNodes.forEach((node) => {
+      const el = node as HTMLElement;
+      if (el.hasAttribute("data-cms-field")) return;
+      if (el.closest("form, .leaflet-container, button, select, [data-cms-ignore]")) return;
+      el.setAttribute("data-cms-field", `auto:${el.tagName.toLowerCase()}:${autoCounter++}`);
+    });
+
     // Hover label badge
     const hoverBadge = document.createElement("div");
     hoverBadge.style.cssText =

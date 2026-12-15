@@ -80,8 +80,11 @@ export function LiveThemeStudio() {
   const [future, setFuture] = useState<HomepageSection[][]>([]);
   const [selection, setSelection] = useState<SelectionTarget>({ kind: "section", id: "" });
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
-  const [previewMode, setPreviewMode] = useState<"editor" | "live">("editor");
+  const [previewMode, setPreviewMode] = useState<"editor" | "live">("live");
   const [liveRefreshKey, setLiveRefreshKey] = useState(0);
+  const [editingImage, setEditingImage] = useState<{ field: string; currentSrc: string } | null>(
+    null
+  );
   const [showTemplates, setShowTemplates] = useState(false);
   const [showSectionPicker, setShowSectionPicker] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -104,6 +107,36 @@ export function LiveThemeStudio() {
         }
       })
       .finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    function onMessage(e: MessageEvent) {
+      if (e.data?.type === "CMS_FIELD_UPDATE" && e.data.field) {
+        const field = String(e.data.field);
+        if (field.startsWith("section:")) {
+          const rest = field.slice("section:".length);
+          const dotIdx = rest.lastIndexOf(".");
+          if (dotIdx > 0) {
+            const key = rest.slice(0, dotIdx);
+            const prop = rest.slice(dotIdx + 1);
+            setSections((prev) =>
+              prev.map((s) =>
+                s.section_key === key || s.id === key ? { ...s, [prop]: e.data.value } : s
+              )
+            );
+            setToast("Edited live — click Publish to save.");
+          }
+        }
+      }
+      if (e.data?.type === "CMS_IMAGE_CLICK" && e.data.field) {
+        setEditingImage({
+          field: String(e.data.field),
+          currentSrc: String(e.data.currentSrc || ""),
+        });
+      }
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
   }, []);
 
   function commitSections(next: HomepageSection[]) {
@@ -539,7 +572,7 @@ export function LiveThemeStudio() {
             >
               <iframe
                 key={liveRefreshKey}
-                src={`/?cms_preview=${liveRefreshKey}`}
+                src={`/?cms_edit=1&cms_preview=${liveRefreshKey}`}
                 title="Live One Nine Rezo Website Preview"
                 className="h-full min-h-[720px] w-full border-0"
               />
@@ -1312,6 +1345,57 @@ export function LiveThemeStudio() {
           )}
         </aside>
       </div>
+
+      {editingImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={() => setEditingImage(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h3 className="font-heading text-base font-semibold text-slate-900">
+                  Replace Homepage Photo
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Upload a new photo or paste a URL, then click Publish.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingImage(null)}
+                className="rounded-full px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-100"
+              >
+                Close
+              </button>
+            </div>
+            <MediaDropzone
+              label="Select or Drop Photo"
+              value={editingImage.currentSrc}
+              onChange={(url) => {
+                if (!url) return;
+                const field = editingImage.field;
+                if (field.startsWith("section:")) {
+                  const rest = field.slice("section:".length);
+                  const dotIdx = rest.lastIndexOf(".");
+                  const key = dotIdx > 0 ? rest.slice(0, dotIdx) : rest;
+                  setSections((prev) =>
+                    prev.map((s) =>
+                      s.section_key === key || s.id === key ? { ...s, media_url: url } : s
+                    )
+                  );
+                }
+                setEditingImage(null);
+                setToast("Photo updated — click Publish to save live.");
+              }}
+              hint="Click or drag & drop photo"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

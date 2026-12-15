@@ -50,7 +50,7 @@ export function LivePreviewStudio({
     interactiveCanvas ? "interactive" : "live"
   );
 
-  const iframeSrc = `${url}${url.includes("?") ? "&" : "?"}cms_preview=${refreshKey}_${manualReload}`;
+  const iframeSrc = `${url}${url.includes("?") ? "&" : "?"}cms_edit=1&cms_preview=${refreshKey}_${manualReload}`;
 
   const frameWidthClass =
     viewport === "mobile"

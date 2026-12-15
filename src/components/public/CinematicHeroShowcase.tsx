@@ -164,7 +164,10 @@ export function CinematicHeroShowcase({
         {/* Bottom Content Grid: Anchored cleanly at bottom above Quick Finder */}
         <div className="relative z-10 grid grid-cols-1 items-end gap-6 px-6 pb-5 pt-4 sm:px-10 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-7">
-            <h1 className="font-heading text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1
+              data-cms-field="section:hero.title"
+              className="font-heading text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl"
+            >
               {title}
             </h1>
 
@@ -191,7 +194,12 @@ export function CinematicHeroShowcase({
           </div>
 
           <div className="space-y-4 lg:col-span-5">
-            <p className="text-sm leading-relaxed text-white/85 sm:text-base">{subtitle}</p>
+            <p
+              data-cms-field="section:hero.subtitle"
+              className="text-sm leading-relaxed text-white/85 sm:text-base"
+            >
+              {subtitle}
+            </p>
 
             {/* Frosted Glass Architectural Proof Card (macOS Vibrancy) */}
             <Link

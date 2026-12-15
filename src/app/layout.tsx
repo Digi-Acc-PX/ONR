@@ -33,6 +33,21 @@ const signatureFont = Herr_Von_Muellerhoff({
   display: "swap",
 });
 
+const PRELOADED_FONT_VARS: Record<string, string> = {
+  Inter: "var(--font-inter), system-ui, sans-serif",
+  "Plus Jakarta Sans": "var(--font-jakarta), system-ui, sans-serif",
+  "Playfair Display": "var(--font-playfair), Georgia, serif",
+  "Cormorant Garamond": "var(--font-cormorant), Georgia, serif",
+  "Space Grotesk": "var(--font-space-grotesk), system-ui, sans-serif",
+  "DM Sans": "var(--font-dm-sans), system-ui, sans-serif",
+  Outfit: "var(--font-outfit), system-ui, sans-serif",
+};
+
+function resolveFontCss(fontName: string | undefined, fallback: string): string {
+  if (!fontName) return fallback;
+  return PRELOADED_FONT_VARS[fontName] || `"${fontName}", ${fallback}`;
+}
+
 function getFontPairVars(pairing?: string): { heading: string; body: string } {
   switch (pairing) {
     case "luxury-serif":
@@ -99,6 +114,17 @@ export default async function RootLayout({
   const typo = (settings.typography || {}) as Record<string, string>;
   const fontPair = getFontPairVars(typo.font_pairing);
   const isDark = typo.is_dark === "true";
+  const resolvedHeading = resolveFontCss(typo.heading_font, fontPair.heading);
+  const resolvedBody = resolveFontCss(typo.body_font, fontPair.body);
+  const extraFonts = [typo.heading_font, typo.body_font].filter(
+    (f): f is string => Boolean(f && !PRELOADED_FONT_VARS[f])
+  );
+  const extraFontsUrl =
+    extraFonts.length > 0
+      ? `https://fonts.googleapis.com/css2?${Array.from(new Set(extraFonts))
+          .map((f) => `family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@400;500;600;700`)
+          .join("&")}&display=swap`
+      : null;
 
   const cssVars = {
     "--onr-primary-blue": c.primary_blue,
@@ -112,8 +138,8 @@ export default async function RootLayout({
     "--onr-secondary-text": c.secondary_text,
     "--onr-hairline": typo.hairline_color || (isDark ? "#263147" : "#DCE6EE"),
     "--onr-radius": typo.button_radius || "0.375rem",
-    "--onr-font-heading": fontPair.heading,
-    "--onr-font-body": fontPair.body,
+    "--onr-font-heading": resolvedHeading,
+    "--onr-font-body": resolvedBody,
   } as React.CSSProperties;
 
   const fontClasses = [
@@ -139,6 +165,7 @@ export default async function RootLayout({
       data-footer-style={typo.footer_style || "multi-column"}
     >
       <body className="min-h-screen bg-[var(--onr-white)] text-[var(--onr-dark-text)] antialiased">
+        {extraFontsUrl && <link rel="stylesheet" href={extraFontsUrl} />}
         {children}
         <Analytics />
         <ReEnquiryEmbed />

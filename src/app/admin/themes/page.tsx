@@ -158,8 +158,24 @@ export default function AdminThemesGalleryPage() {
     }
   }
 
-  function toggleFavoriteTheme(id: string) {
-    setFavorites((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  async function toggleFavoriteTheme(id: string) {
+    const nextFavs = favorites.includes(id)
+      ? favorites.filter((x) => x !== id)
+      : [...favorites, id];
+    setFavorites(nextFavs);
+    const updatedSettings: GlobalSettings = {
+      ...currentSettings,
+      seo_defaults: {
+        ...(currentSettings.seo_defaults || {}),
+        favorite_themes: nextFavs,
+      } as unknown as GlobalSettings["seo_defaults"],
+    };
+    setCurrentSettings(updatedSettings);
+    fetch("/api/cms/settings", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updatedSettings),
+    }).catch(() => {});
   }
 
   async function saveCustomizedTheme() {

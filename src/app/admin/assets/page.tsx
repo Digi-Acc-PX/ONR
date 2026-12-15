@@ -66,6 +66,7 @@ export default function DesignAssetsStudioPage() {
   const [search, setSearch] = useState("");
   const [viewLayout, setViewLayout] = useState<"grid" | "list">("grid");
   const [sortBy, setSortBy] = useState<"popular" | "recommended" | "az">("popular");
+  const [visibleCount, setVisibleCount] = useState(24);
 
   // Canvas & History
   const [canvas, setCanvas] = useState<CanvasElement[]>([]);
@@ -109,6 +110,47 @@ export default function DesignAssetsStudioPage() {
 
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [search, category, scope]);
+
+  // Keyboard shortcuts: Ctrl+Z (Undo) and Ctrl+Shift+Z / Ctrl+Y (Redo)
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) {
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) {
+          handleRedo();
+        } else {
+          handleUndo();
+        }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        handleRedo();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  // Auto-backup to localStorage so edits are never lost
+  useEffect(() => {
+    if (canvas.length === 0 && favorites.length === 0 && myAssets.length === 0) return;
+    try {
+      localStorage.setItem(
+        "onr_design_studio_v1",
+        JSON.stringify({ canvas, favorites, recentIds, myAssets, collections, uploadedAssets })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [canvas, favorites, recentIds, myAssets, collections, uploadedAssets]);
 
   // Load persisted studio state from global_settings + localStorage fallback
   useEffect(() => {
@@ -800,8 +842,9 @@ export default function DesignAssetsStudioPage() {
                 )}
               </div>
             ) : (
+              <>
               <div className={viewLayout === "grid" ? "grid grid-cols-2 gap-2.5" : "space-y-2"}>
-                {filteredAssets.map((asset) => {
+                {filteredAssets.slice(0, visibleCount).map((asset) => {
                   const isFav = favorites.includes(asset.id);
                   return (
                     <div
@@ -848,6 +891,18 @@ export default function DesignAssetsStudioPage() {
                   );
                 })}
               </div>
+              {filteredAssets.length > visibleCount && (
+                <div className="mt-3 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((c) => c + 24)}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  >
+                    Load More ({filteredAssets.length - visibleCount} remaining)
+                  </button>
+                </div>
+              )}
+              </>
             )}
           </div>
         </div>

@@ -244,6 +244,7 @@ export function AssetRenderer({
             <img
               src={p.imageUrl}
               alt={p.text || asset.name}
+              loading="lazy"
               className={`w-full rounded-lg object-cover ${compact ? "h-14" : "h-44"}`}
             />
           )}
@@ -275,6 +276,7 @@ export function AssetRenderer({
           <img
             src={p.imageUrl}
             alt={p.text || asset.name}
+            loading="lazy"
             className={`w-full rounded-lg object-cover ${compact ? "h-16" : "h-36"}`}
           />
         )}
@@ -341,6 +343,7 @@ export function AssetRenderer({
           <img
             src={p.imageUrl}
             alt={p.text || "Media"}
+            loading="lazy"
             style={{ borderRadius: `${p.borderRadius ?? 12}px` }}
             className={`mx-auto object-cover ${
               isCircle ? (compact ? "h-16 w-16" : "h-36 w-36") : compact ? "h-20 w-full" : "h-48 w-full"
@@ -378,7 +381,7 @@ export function AssetRenderer({
       >
         {(assetId === "eco-showcase" || assetId === "eco-gallery" || assetId === "eco-add-cart" || assetId === "eco-zoom") && p.imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.imageUrl} alt={p.text || "Product"} className={`w-full rounded-lg object-cover ${compact ? "h-14" : "h-36"}`} />
+          <img src={p.imageUrl} alt={p.text || "Product"} loading="lazy" className={`w-full rounded-lg object-cover ${compact ? "h-14" : "h-36"}`} />
         )}
         <div className="flex items-center justify-between gap-2">
           <span className={`font-semibold ${compact ? "text-xs line-clamp-1" : "text-sm"}`}>{p.text}</span>

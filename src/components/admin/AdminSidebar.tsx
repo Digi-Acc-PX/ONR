@@ -46,35 +46,35 @@ const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
     ],
   },
   {
-    title: "Website Editor",
+    title: "Content Management",
     items: [
-      { label: "Homepage Studio", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit", keywords: "edit homepage sections hero" },
-      { label: "Pages Visual Studio", href: "/admin/pages", icon: FileText, permission: "content.edit", keywords: "pages landing legal about contact" },
-      { label: "Projects & Nandana", href: "/admin/projects", icon: Building2, permission: "projects.edit", keywords: "projects nandana developments microsite" },
-    ],
-  },
-  {
-    title: "Design Studio",
-    items: [
-      { label: "Website Themes (26)", href: "/admin/themes", icon: Palette, permission: "settings.manage", keywords: "apply luxury theme colors style" },
-      { label: "Fonts & Text (30+)", href: "/admin/typography", icon: Type, permission: "settings.manage", keywords: "change website font typography pairing" },
-      { label: "Design Assets (155+)", href: "/admin/assets", icon: Shapes, permission: "content.edit", keywords: "assets canvas drag drop product card button" },
-    ],
-  },
-  {
-    title: "Media & Leads",
-    items: [
+      { label: "Homepage & Brand Strip", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit", keywords: "edit homepage sections hero marquee" },
+      { label: "Pages & Copy", href: "/admin/pages", icon: FileText, permission: "content.edit", keywords: "pages landing legal about contact" },
+      { label: "Developments & Gallery", href: "/admin/projects", icon: Building2, permission: "projects.edit", keywords: "projects nandana mycasa developments microsite" },
       { label: "Media Library", href: "/admin/media", icon: ImageIcon, permission: "media.upload", keywords: "upload image photo video" },
+    ],
+  },
+  {
+    title: "CRM & Enquiries",
+    items: [
       { label: "Enquiries & Leads", href: "/admin/enquiries", icon: Inbox, permission: "enquiries.view", keywords: "leads enquiries crm export" },
     ],
   },
   {
-    title: "Settings",
+    title: "Site Configuration",
     items: [
-      { label: "Website Styles & Brand", href: "/admin/settings", icon: Settings, permission: "settings.manage", keywords: "brand navigation footer settings" },
+      { label: "Brand & Navigation", href: "/admin/settings", icon: Settings, permission: "settings.manage", keywords: "brand navigation footer settings" },
+      { label: "SEO & Metadata", href: "/admin/seo", icon: Search, permission: "seo.manage", keywords: "seo meta google" },
       { label: "Domains & Microsites", href: "/admin/domains", icon: Globe, permission: "domains.manage", keywords: "domain subdomain custom" },
-      { label: "SEO Content", href: "/admin/seo", icon: Search, permission: "seo.manage", keywords: "seo meta google" },
-      { label: "Users & Team", href: "/admin/users", icon: Users, permission: "users.manage", keywords: "users permissions team" },
+      { label: "Team & Access", href: "/admin/users", icon: Users, permission: "users.manage", keywords: "users permissions team" },
+    ],
+  },
+  {
+    title: "Design System",
+    items: [
+      { label: "Themes", href: "/admin/themes", icon: Palette, permission: "settings.manage", keywords: "theme colors style" },
+      { label: "Typography", href: "/admin/typography", icon: Type, permission: "settings.manage", keywords: "font typography pairing" },
+      { label: "Asset Library", href: "/admin/assets", icon: Shapes, permission: "content.edit", keywords: "assets canvas" },
     ],
   },
 ];

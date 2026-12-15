@@ -49,60 +49,85 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-          <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-            Website Studio Dashboard
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
+            One Nine Rezo · Content Operations
+          </p>
+          <h1 className="font-heading mt-1 text-2xl font-semibold text-[var(--onr-dark-text)]">
+            CMS Dashboard
           </h1>
           <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-            Welcome back, {profile.full_name || profile.email}. Choose a step below to edit your website visually.
+            Signed in as {profile.full_name || profile.email}. Manage developments, pages, media, and enquiries.
           </p>
         </div>
-        <Link
-          href="/admin/projects"
-          className="inline-flex items-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1c4362]"
-        >
-          Open Visual Project Studio
-        </Link>
-      </div>
-
-      {/* How It Works: 3 Simple Steps */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-        <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
-          How to Use Your Studio — 3 Simple Steps
-        </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
-            href="/admin/themes"
-            className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 transition hover:border-[var(--onr-deep-blue)] hover:bg-white"
+            href="/"
+            target="_blank"
+            className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
-            <div className="text-xs font-bold text-[var(--onr-deep-blue)]">Step 1 · Pick Style</div>
-            <div className="mt-1 text-sm font-semibold text-slate-900">Choose Theme &amp; Fonts</div>
-            <p className="mt-1 text-xs text-slate-500">
-              Apply any of 26+ themes or 30+ font pairings in 1 click without losing your content.
-            </p>
+            View Live Website
           </Link>
           <Link
             href="/admin/projects"
-            className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 transition hover:border-[var(--onr-deep-blue)] hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-md bg-[var(--onr-deep-blue)] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1c4362]"
           >
-            <div className="text-xs font-bold text-[var(--onr-deep-blue)]">Step 2 · Edit Visually</div>
-            <div className="mt-1 text-sm font-semibold text-slate-900">Edit Nandana, MyCasa &amp; Pages</div>
-            <p className="mt-1 text-xs text-slate-500">
-              Click any text or photo in the live preview to update it, or drag 155+ assets in Design Assets.
-            </p>
-          </Link>
-          <Link
-            href="/admin/enquiries"
-            className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 transition hover:border-[var(--onr-deep-blue)] hover:bg-white"
-          >
-            <div className="text-xs font-bold text-[var(--onr-deep-blue)]">Step 3 · Review Leads</div>
-            <div className="mt-1 text-sm font-semibold text-slate-900">Manage Customer Enquiries</div>
-            <p className="mt-1 text-xs text-slate-500">
-              View qualified Nandana &amp; website leads, update statuses, and export CSV reports.
-            </p>
+            Manage Developments
           </Link>
         </div>
+      </div>
+
+      {/* Content Workspaces */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Link
+          href="/admin/homepage"
+          className="rounded-lg border border-slate-200 bg-white p-5 transition hover:border-[var(--onr-deep-blue)] hover:shadow-xs"
+        >
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+            <LayoutTemplate className="h-4 w-4" /> Homepage
+          </div>
+          <div className="mt-2 text-sm font-semibold text-slate-900">Sections &amp; Brand Strip</div>
+          <p className="mt-1 text-xs text-slate-500">
+            Edit hero, intro, founder note, marquee cards, and preview the live homepage.
+          </p>
+        </Link>
+        <Link
+          href="/admin/projects"
+          className="rounded-lg border border-slate-200 bg-white p-5 transition hover:border-[var(--onr-deep-blue)] hover:shadow-xs"
+        >
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+            <Building2 className="h-4 w-4" /> Developments
+          </div>
+          <div className="mt-2 text-sm font-semibold text-slate-900">Projects, Photos &amp; Video</div>
+          <p className="mt-1 text-xs text-slate-500">
+            Update Nandana, MyCasa, Vajra, Vasavi, upload photos/videos, or add YouTube links.
+          </p>
+        </Link>
+        <Link
+          href="/admin/pages"
+          className="rounded-lg border border-slate-200 bg-white p-5 transition hover:border-[var(--onr-deep-blue)] hover:shadow-xs"
+        >
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+            <FileText className="h-4 w-4" /> Pages
+          </div>
+          <div className="mt-2 text-sm font-semibold text-slate-900">About, Partnerships &amp; Legal</div>
+          <p className="mt-1 text-xs text-slate-500">
+            Edit headlines, descriptions, and custom sections on About, Contact, and Investor pages.
+          </p>
+        </Link>
+        <Link
+          href="/admin/media"
+          className="rounded-lg border border-slate-200 bg-white p-5 transition hover:border-[var(--onr-deep-blue)] hover:shadow-xs"
+        >
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+            <ImageIcon className="h-4 w-4" /> Media Library
+          </div>
+          <div className="mt-2 text-sm font-semibold text-slate-900">Upload &amp; Reuse Assets</div>
+          <p className="mt-1 text-xs text-slate-500">
+            Central repository for photography, videos, and downloadable PDF brochures.
+          </p>
+        </Link>
       </div>
 
       {/* Metrics */}

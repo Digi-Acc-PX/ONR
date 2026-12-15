@@ -60,6 +60,7 @@ const PORTFOLIO_SNAPSHOT = [
     role: "Flagship Community · Executed & Presented by One Nine Rezo",
     location: "Eadulapally, 7 km from Shadnagar",
     details: "60-acre gated weekend cottage estate · 80/20 Earth-to-Cottage living.",
+    image: "/projects/nandana/footage/hero-morning-sky.jpg",
     href: "/nandana",
   },
   {
@@ -67,6 +68,7 @@ const PORTFOLIO_SNAPSHOT = [
     role: "Signature Presentation · Presented by One Nine Rezo",
     location: "Isnapur, NH-65 · Near ORR Exit 3",
     details: "37.9 acres · 391 Phase-1 G+2 triplex villas · TG-RERA: P01100009381.",
+    image: "/projects/mycasa/street.jpg",
     href: "/projects/bollinenis-mycasa",
   },
   {
@@ -74,6 +76,7 @@ const PORTFOLIO_SNAPSHOT = [
     role: "Signature Presentation · Presented by One Nine Rezo",
     location: "Mallampet ORR Exit, Hyderabad",
     details: "60–70 residential apartments alongside Vajra Villas · Active Inventory.",
+    image: "/projects/mycasa/gardens.jpg",
     href: "/projects/vajra-residences-and-villas",
   },
   {
@@ -81,6 +84,7 @@ const PORTFOLIO_SNAPSHOT = [
     role: "Signature Presentation · Presented by One Nine Rezo",
     location: "Pragathi Nagar, Kukatpally",
     details: "10 exclusive 1,250 sq. ft 2 BHK residences · ₹80 Lakhs onwards.",
+    image: "/projects/nandana/footage/private-plunge-pool.jpg",
     href: "/projects/vasavi-enclave",
   },
 ];
@@ -360,19 +364,34 @@ export default async function AboutPage() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="group rounded-xl border border-[var(--onr-hairline)] bg-white p-6 transition-all hover:border-[var(--onr-deep-blue)] hover:shadow-md"
+                  className="group overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-white transition-all hover:-translate-y-0.5 hover:border-[var(--onr-deep-blue)] hover:shadow-lg"
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
-                    {item.role}
-                  </p>
-                  <h3 className="font-heading mt-2 text-xl font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
-                    {item.name}
-                  </h3>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-[var(--onr-secondary-text)]">
-                    <MapPin className="h-3.5 w-3.5 text-[var(--onr-primary-blue)]" />
-                    {item.location}
-                  </p>
-                  <p className="mt-3 text-sm text-[var(--onr-secondary-text)]">{item.details}</p>
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <span className="absolute bottom-3 left-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)] backdrop-blur-sm">
+                      {item.role}
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
+                        {item.name}
+                      </h3>
+                      <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[var(--onr-deep-blue)] transition-transform group-hover:translate-x-1" />
+                    </div>
+                    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--onr-secondary-text)]">
+                      <MapPin className="h-3.5 w-3.5 text-[var(--onr-primary-blue)]" />
+                      {item.location}
+                    </p>
+                    <p className="mt-3 text-sm text-[var(--onr-secondary-text)]">{item.details}</p>
+                  </div>
                 </Link>
               ))}
             </div>

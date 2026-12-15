@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { Magnet } from "./Magnet";
 
 interface HeroScene {
   id: string;
@@ -165,15 +166,17 @@ export function CinematicHeroShowcase({
             </h1>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href={primaryCtaHref}
-                className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100"
-              >
-                <span>{primaryCtaLabel}</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-white transition-transform group-hover:rotate-45">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </Link>
+              <Magnet strength={6}>
+                <Link
+                  href={primaryCtaHref}
+                  className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100"
+                >
+                  <span>{primaryCtaLabel}</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-white transition-transform group-hover:rotate-45">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              </Magnet>
 
               <Link
                 href={secondaryCtaHref}

@@ -12,7 +12,9 @@ import { MotionScrollProgress } from "@/components/public/MotionScrollProgress";
 import { ArchitecturalReelFrame } from "@/components/public/ArchitecturalReelFrame";
 import { InteractiveApproachTimeline } from "@/components/public/InteractiveApproachTimeline";
 import { BlendedPartnershipsSection } from "@/components/public/BlendedPartnershipsSection";
+import { ArchitecturalMarquee } from "@/components/public/ArchitecturalMarquee";
 import { CinematicHeroShowcase } from "@/components/public/CinematicHeroShowcase";
+import { ScrollEditorialText } from "@/components/public/ScrollEditorialText";
 import { ContactDock } from "@/components/public/ContactDock";
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
 import type { HomepageSection } from "@/types/cms";
@@ -96,20 +98,22 @@ export default async function HomePage() {
 
         if ((isCinematicOverlay || heroVariant === "split-right") && !heroEmbed && !section.video_url) {
           return (
-            <CinematicHeroShowcase
-              key={section.id}
-              eyebrow={String(content.eyebrow || "ONE NINE REZO PRIVATE LIMITED • HYDERABAD")}
-              title={section.title}
-              subtitle={section.subtitle}
-              primaryCtaLabel={section.cta_primary_label}
-              primaryCtaHref={section.cta_primary_href}
-              secondaryCtaLabel={section.cta_secondary_label}
-              secondaryCtaHref={section.cta_secondary_href}
-              primaryImage={resolveFootage(
-                section.media_url,
-                "/projects/nandana/footage/hero-morning-sky.jpg"
-              )}
-            />
+            <React.Fragment key={section.id}>
+              <CinematicHeroShowcase
+                eyebrow={String(content.eyebrow || "ONE NINE REZO PRIVATE LIMITED • HYDERABAD")}
+                title={section.title}
+                subtitle={section.subtitle}
+                primaryCtaLabel={section.cta_primary_label}
+                primaryCtaHref={section.cta_primary_href}
+                secondaryCtaLabel={section.cta_secondary_label}
+                secondaryCtaHref={section.cta_secondary_href}
+                primaryImage={resolveFootage(
+                  section.media_url,
+                  "/projects/nandana/footage/hero-morning-sky.jpg"
+                )}
+              />
+              <ArchitecturalMarquee />
+            </React.Fragment>
           );
         }
 
@@ -726,9 +730,10 @@ export default async function HomePage() {
                 <h2 className="font-heading mt-3 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
                   {section.title}
                 </h2>
-                <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                  {section.subtitle}
-                </p>
+                <ScrollEditorialText
+                  text={section.subtitle}
+                  className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]"
+                />
                 {Boolean(content.body_secondary) && (
                   <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
                     {String(content.body_secondary)}
@@ -979,9 +984,10 @@ export default async function HomePage() {
                 <h2 className="font-heading mt-4 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
                   {section.title}
                 </h2>
-                <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                  {section.subtitle}
-                </p>
+                <ScrollEditorialText
+                  text={section.subtitle}
+                  className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]"
+                />
                 {Boolean(content.note) && (
                   <p className="onr-card mt-4 bg-[var(--onr-soft-bg)] p-3.5 text-xs text-[var(--onr-secondary-text)]">
                     {String(content.note)}

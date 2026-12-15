@@ -78,18 +78,52 @@ export default function AdminPagesManager() {
       const dotIdx = rest.lastIndexOf(".");
       if (dotIdx > 0) {
         const secId = rest.slice(0, dotIdx);
-        const prop = rest.slice(dotIdx + 1) as keyof PageBlock;
+        const prop = rest.slice(dotIdx + 1);
         const sections = [...(prev.sections || [])];
-        const idx = sections.findIndex((s) => s.id === secId);
-        if (idx >= 0) {
-          sections[idx] = { ...sections[idx], [prop]: value };
-        } else {
+        let idx = sections.findIndex((s) => s.id === secId);
+        if (idx < 0) {
           sections.push({
             id: secId,
-            type: secId === "about-leadership" ? "founder_message" : "text_image",
-            [prop]: value,
+            type:
+              secId === "about-leadership"
+                ? "founder_message"
+                : secId === "about-philosophy"
+                ? "features"
+                : "text_image",
           });
+          idx = sections.length - 1;
         }
+
+        // Handle pillar_<i>_title / pillar_<i>_desc
+        const pillarMatch = prop.match(/^pillar_(\d+)_(title|desc)$/);
+        if (pillarMatch) {
+          const pIdx = Number(pillarMatch[1]);
+          const part = pillarMatch[2];
+          const items = [...(sections[idx].items || ["", "", "", "", "", ""])];
+          const cur = items[pIdx] || "";
+          const [curT, ...curRest] = cur.includes(" — ") ? cur.split(" — ") : [cur, ""];
+          const curD = curRest.join(" — ");
+          items[pIdx] = part === "title" ? `${value} — ${curD}` : `${curT} — ${value}`;
+          sections[idx] = { ...sections[idx], items };
+          return { ...prev, sections };
+        }
+
+        // Handle card_<i>_image / card_<i>_title
+        const cardMatch = prop.match(/^card_(\d+)_(image|title)$/);
+        if (cardMatch) {
+          const cIdx = Number(cardMatch[1]);
+          const part = cardMatch[2];
+          const gallery = [...(sections[idx].gallery || [{ url: "", alt: "" }, { url: "", alt: "" }, { url: "", alt: "" }, { url: "", alt: "" }])];
+          while (gallery.length <= cIdx) gallery.push({ url: "", alt: "" });
+          gallery[cIdx] = {
+            ...gallery[cIdx],
+            [part === "image" ? "url" : "alt"]: value,
+          };
+          sections[idx] = { ...sections[idx], gallery };
+          return { ...prev, sections };
+        }
+
+        sections[idx] = { ...sections[idx], [prop as keyof PageBlock]: value };
         return { ...prev, sections };
       }
     }

@@ -141,13 +141,73 @@ export default async function AboutPage() {
       ? founderBlock.image
       : "/projects/nandana/footage/veranda-morning.jpg";
 
-  const customSections = sections.filter(
-    (s) =>
-      s.id !== "about-1" &&
-      s.id !== "about-2" &&
-      s.id !== visionBlock?.id &&
-      s.id !== founderBlock?.id
-  );
+  const storyBlock = sections.find((s) => s.id === "about-story");
+  const philBlock = sections.find((s) => s.id === "about-philosophy");
+  const portfolioBlock = sections.find((s) => s.id === "about-portfolio");
+  const partnerBlock = sections.find((s) => s.id === "about-partnerships");
+  const hqBlock = sections.find((s) => s.id === "about-hq");
+  const ctaBlock = sections.find((s) => s.id === "about-cta");
+
+  const storyEyebrow = storyBlock?.subtitle || "Company Story";
+  const storyTitle = storyBlock?.title || "Selective Developments, Grounded in Accountability";
+  const storyBody =
+    storyBlock?.body ||
+    "One Nine Rezo Private Limited was established in Hyderabad with a clear conviction: meaningful real estate does not come from chasing volume—it comes from choosing the right land, planning every detail around human wellbeing, and standing behind every promise made to buyers, landowners, and capital partners.\n\nWhether executing our flagship 60-acre weekend cottage estate at Nandana or presenting select partner communities such as Bollineni's MyCasa, Vajra Residences & Villas, and Vasavi Enclave, we maintain unambiguous transparency on project roles, statutory registrations, and site realities.";
+
+  const philEyebrow = philBlock?.subtitle || "Our Philosophy";
+  const philTitle = philBlock?.title || "Six Principles That Guide Every Acre";
+  const philItems = PILLARS.map((p, idx) => {
+    const raw = philBlock?.items?.[idx];
+    if (raw && raw.includes(" — ")) {
+      const [t, ...rest] = raw.split(" — ");
+      return { title: t, description: rest.join(" — ") };
+    }
+    return p;
+  });
+
+  const portfolioEyebrow = portfolioBlock?.subtitle || "Active Developments & Presentations";
+  const portfolioTitle = portfolioBlock?.title || "Portfolio Snapshot";
+  const portfolioCards = PORTFOLIO_SNAPSHOT.map((item, idx) => {
+    const overrideImg = portfolioBlock?.gallery?.[idx]?.url;
+    const overrideTitle = portfolioBlock?.gallery?.[idx]?.alt;
+    return {
+      ...item,
+      image: overrideImg || item.image,
+      name: overrideTitle || item.name,
+    };
+  });
+
+  const partner1Title = partnerBlock?.title || "Joint Development & Land Partnerships";
+  const partner1Body =
+    partnerBlock?.body ||
+    "We partner with landowners across high-potential Hyderabad corridors on structured JD, JV, and development management frameworks built on clear title verification and transparent revenue sharing.";
+  const partner2Title = partnerBlock?.subtitle || "Structured Real Estate Participation";
+  const partner2Body =
+    partnerBlock?.ctaLabel ||
+    "Explore project-level collaboration across select residential and gated weekend estate opportunities in West and South Hyderabad with documented governance.";
+
+  const hqEyebrow = hqBlock?.subtitle || "Corporate Headquarters";
+  const hqTitle = hqBlock?.title || "Kondapur Office, Hyderabad";
+
+  const bottomCtaTitle =
+    ctaBlock?.title || "Schedule a Private Visit to Our Kondapur Office or Nandana Estate";
+  const bottomCtaSub =
+    ctaBlock?.subtitle ||
+    "Speak directly with our leadership and project team — Monday to Sunday, 10:00 AM to 7:00 PM IST.";
+
+  const knownIds = new Set([
+    "about-1",
+    "about-2",
+    visionBlock?.id,
+    founderBlock?.id,
+    "about-story",
+    "about-philosophy",
+    "about-portfolio",
+    "about-partnerships",
+    "about-hq",
+    "about-cta",
+  ]);
+  const customSections = sections.filter((s) => !knownIds.has(s.id));
 
   const corporationSchema = {
     "@context": "https://schema.org",
@@ -326,26 +386,35 @@ export default async function AboutPage() {
         </section>
 
         {/* Section 2: Company Story & Corporate Identity */}
-        <section className="py-16 lg:py-20">
+        <section
+          data-cms-section="about-story"
+          className={
+            storyBlock?.sectionHeight === "compact"
+              ? "py-10"
+              : storyBlock?.sectionHeight === "tall"
+              ? "py-24 lg:py-28"
+              : "py-16 lg:py-20"
+          }
+        >
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
-                Company Story
+              <p
+                data-cms-field="section:about-story.subtitle"
+                className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]"
+              >
+                {storyEyebrow}
               </p>
-              <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]">
-                Selective Developments, Grounded in Accountability
+              <h2
+                data-cms-field="section:about-story.title"
+                className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]"
+              >
+                {storyTitle}
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                One Nine Rezo Private Limited was established in Hyderabad with a clear conviction:
-                meaningful real estate does not come from chasing volume—it comes from choosing the
-                right land, planning every detail around human wellbeing, and standing behind every
-                promise made to buyers, landowners, and capital partners.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                Whether executing our flagship 60-acre weekend cottage estate at Nandana or
-                presenting select partner communities such as Bollineni&apos;s MyCasa, Vajra
-                Residences &amp; Villas, and Vasavi Enclave, we maintain unambiguous transparency on
-                project roles, statutory registrations, and site realities.
+              <p
+                data-cms-field="section:about-story.body"
+                className="mt-5 whitespace-pre-line text-base leading-relaxed text-[var(--onr-secondary-text)]"
+              >
+                {storyBody}
               </p>
             </div>
 
@@ -388,30 +457,51 @@ export default async function AboutPage() {
         </section>
 
         {/* Section 3: Our Philosophy & Core Pillars (3x2 Grid) */}
-        <section className="border-y border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16 lg:py-20">
+        <section
+          data-cms-section="about-philosophy"
+          className={`border-y border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] ${
+            philBlock?.sectionHeight === "compact"
+              ? "py-10"
+              : philBlock?.sectionHeight === "tall"
+              ? "py-24 lg:py-28"
+              : "py-16 lg:py-20"
+          }`}
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
-                Our Philosophy
+              <p
+                data-cms-field="section:about-philosophy.subtitle"
+                className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]"
+              >
+                {philEyebrow}
               </p>
-              <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]">
-                Six Principles That Guide Every Acre
+              <h2
+                data-cms-field="section:about-philosophy.title"
+                className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]"
+              >
+                {philTitle}
               </h2>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {PILLARS.map((pillar, idx) => (
+              {philItems.map((pillar, idx) => (
                 <div
-                  key={pillar.title}
+                  key={idx}
                   className="rounded-xl border border-[var(--onr-hairline)] bg-white p-6"
                 >
                   <span className="text-xs font-semibold tracking-widest text-[var(--onr-deep-blue)]">
                     0{idx + 1}
                   </span>
-                  <h3 className="font-heading mt-2 text-lg font-semibold text-[var(--onr-dark-text)]">
+                  <h3
+                    data-cms-field={`section:about-philosophy.pillar_${idx}_title`}
+                    className="font-heading mt-2 text-lg font-semibold text-[var(--onr-dark-text)]"
+                  >
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
+                  <p
+                    data-cms-field={`section:about-philosophy.pillar_${idx}_desc`}
+                    className="mt-2 text-sm leading-relaxed text-[var(--onr-secondary-text)]"
+                  >
                     {pillar.description}
                   </p>
                 </div>
@@ -509,15 +599,24 @@ export default async function AboutPage() {
         </section>
 
         {/* Section 5: Track Record & Portfolio Snapshot */}
-        <section className="border-y border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16 lg:py-20">
+        <section
+          data-cms-section="about-portfolio"
+          className="border-y border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16 lg:py-20"
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
-                  Active Developments &amp; Presentations
+                <p
+                  data-cms-field="section:about-portfolio.subtitle"
+                  className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]"
+                >
+                  {portfolioEyebrow}
                 </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]">
-                  Portfolio Snapshot
+                <h2
+                  data-cms-field="section:about-portfolio.title"
+                  className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]"
+                >
+                  {portfolioTitle}
                 </h2>
               </div>
               <Link href="/projects" className="text-sm font-semibold text-[var(--onr-deep-blue)] hover:underline">
@@ -526,28 +625,32 @@ export default async function AboutPage() {
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {PORTFOLIO_SNAPSHOT.map((item) => (
+              {portfolioCards.map((item, idx) => (
                 <Link
-                  key={item.name}
+                  key={item.href}
                   href={item.href}
                   className="group overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-white transition-all hover:-translate-y-0.5 hover:border-[var(--onr-deep-blue)] hover:shadow-lg"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
+                      data-cms-field={`section:about-portfolio.card_${idx}_image`}
                       src={item.image}
                       alt={item.name}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    <span className="absolute bottom-3 left-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)] backdrop-blur-sm">
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <span className="pointer-events-none absolute bottom-3 left-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)] backdrop-blur-sm">
                       {item.role}
                     </span>
                   </div>
                   <div className="p-6">
                     <div className="flex items-start justify-between gap-4">
-                      <h3 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
+                      <h3
+                        data-cms-field={`section:about-portfolio.card_${idx}_title`}
+                        className="font-heading text-xl font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]"
+                      >
                         {item.name}
                       </h3>
                       <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[var(--onr-deep-blue)] transition-transform group-hover:translate-x-1" />
@@ -565,7 +668,7 @@ export default async function AboutPage() {
         </section>
 
         {/* Section 6: Landowner & Investor Partnerships */}
-        <section className="py-16 lg:py-20">
+        <section data-cms-section="about-partnerships" className="py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-8">
@@ -573,13 +676,17 @@ export default async function AboutPage() {
                   <Trees className="h-4 w-4" />
                   For Landowners
                 </div>
-                <h3 className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]">
-                  Joint Development &amp; Land Partnerships
+                <h3
+                  data-cms-field="section:about-partnerships.title"
+                  className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]"
+                >
+                  {partner1Title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                  We partner with landowners across high-potential Hyderabad corridors on
-                  structured JD, JV, and development management frameworks built on clear title
-                  verification and transparent revenue sharing.
+                <p
+                  data-cms-field="section:about-partnerships.body"
+                  className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]"
+                >
+                  {partner1Body}
                 </p>
                 <Link
                   href="/landowners"
@@ -594,12 +701,17 @@ export default async function AboutPage() {
                   <ShieldCheck className="h-4 w-4" />
                   For Capital Partners
                 </div>
-                <h3 className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]">
-                  Structured Real Estate Participation
+                <h3
+                  data-cms-field="section:about-partnerships.subtitle"
+                  className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]"
+                >
+                  {partner2Title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                  Explore project-level collaboration across select residential and gated weekend
-                  estate opportunities in West and South Hyderabad with documented governance.
+                <p
+                  data-cms-field="section:about-partnerships.ctaLabel"
+                  className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]"
+                >
+                  {partner2Body}
                 </p>
                 <Link
                   href="/investors"
@@ -613,14 +725,23 @@ export default async function AboutPage() {
         </section>
 
         {/* Section 7: Headquarters */}
-        <section className="border-t border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16">
+        <section
+          data-cms-section="about-hq"
+          className="border-t border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16"
+        >
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
-                Corporate Headquarters
+              <p
+                data-cms-field="section:about-hq.subtitle"
+                className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]"
+              >
+                {hqEyebrow}
               </p>
-              <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]">
-                Kondapur Office, Hyderabad
+              <h2
+                data-cms-field="section:about-hq.title"
+                className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]"
+              >
+                {hqTitle}
               </h2>
               <div className="mt-5 space-y-3 text-sm text-[var(--onr-secondary-text)]">
                 <p className="flex items-start gap-2.5">
@@ -672,15 +793,20 @@ export default async function AboutPage() {
         )}
 
         {/* Section 8: Bottom CTA Band */}
-        <section className="bg-[var(--onr-deep-blue)] py-16 text-white">
+        <section data-cms-section="about-cta" className="bg-[var(--onr-deep-blue)] py-16 text-white">
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
             <div className="max-w-2xl">
-              <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
-                Schedule a Private Visit to Our Kondapur Office or Nandana Estate
+              <h2
+                data-cms-field="section:about-cta.title"
+                className="font-heading text-2xl font-semibold sm:text-3xl"
+              >
+                {bottomCtaTitle}
               </h2>
-              <p className="mt-2 text-sm text-white/80">
-                Speak directly with our leadership and project team — Monday to Sunday, 10:00 AM to
-                7:00 PM IST.
+              <p
+                data-cms-field="section:about-cta.subtitle"
+                className="mt-2 text-sm text-white/80"
+              >
+                {bottomCtaSub}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

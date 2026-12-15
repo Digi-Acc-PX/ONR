@@ -72,6 +72,7 @@ export interface PageBlock {
   items?: string[];
   specs?: Array<{ label: string; value: string }>;
   images?: Array<{ url: string; alt: string; caption?: string }>;
+  gallery?: Array<{ url: string; alt: string }>;
   downloads?: Array<{ title: string; url: string; fileType?: string }>;
   stats?: Array<{ label: string; value: string }>;
   testimonials?: Array<{ quote: string; author: string; role?: string }>;

@@ -109,6 +109,69 @@ export default function AdminPagesManager() {
           currentSrc: e.data.currentSrc || "",
         });
       }
+      if (e.data?.type === "CMS_IMAGE_STYLE" && e.data.field) {
+        const field = String(e.data.field);
+        setSelected((prev) => {
+          if (!prev) return prev;
+          const stylePatch: Record<string, unknown> = {};
+          if (e.data.imagePosition !== undefined) stylePatch.imagePosition = e.data.imagePosition;
+          if (e.data.imageScale !== undefined) stylePatch.imageScale = e.data.imageScale;
+          if (e.data.imageHeight !== undefined) stylePatch.imageHeight = e.data.imageHeight;
+          if (e.data.imageFocal !== undefined) stylePatch.imageFocal = e.data.imageFocal;
+
+          if (field.startsWith("hero.")) {
+            return {
+              ...prev,
+              hero_config: { ...(prev.hero_config || {}), ...stylePatch },
+            };
+          }
+          if (field.startsWith("section:")) {
+            const rest = field.slice("section:".length);
+            const dotIdx = rest.lastIndexOf(".");
+            const secId = dotIdx > 0 ? rest.slice(0, dotIdx) : rest;
+            const sections = [...(prev.sections || [])];
+            const idx = sections.findIndex((s) => s.id === secId);
+            if (idx >= 0) {
+              sections[idx] = { ...sections[idx], ...stylePatch };
+            } else {
+              sections.push({
+                id: secId,
+                type: secId === "about-leadership" ? "founder_message" : "text_image",
+                ...stylePatch,
+              });
+            }
+            return { ...prev, sections };
+          }
+          return prev;
+        });
+        setDirty(true);
+      }
+      if (e.data?.type === "CMS_SECTION_STYLE" && e.data.sectionId) {
+        setSelected((prev) => {
+          if (!prev) return prev;
+          const sections = [...(prev.sections || [])];
+          const idx = sections.findIndex((s) => s.id === e.data.sectionId);
+          if (idx >= 0) {
+            sections[idx] = { ...sections[idx], sectionHeight: e.data.sectionHeight };
+          }
+          return { ...prev, sections };
+        });
+        setDirty(true);
+      }
+      if (e.data?.type === "CMS_SECTION_MOVE" && e.data.sectionId) {
+        setSelected((prev) => {
+          if (!prev) return prev;
+          const sections = [...(prev.sections || [])];
+          const idx = sections.findIndex((s) => s.id === e.data.sectionId);
+          const target = idx + (Number(e.data.direction) || 0);
+          if (idx >= 0 && target >= 0 && target < sections.length) {
+            [sections[idx], sections[target]] = [sections[target], sections[idx]];
+          }
+          return { ...prev, sections };
+        });
+        setDirty(true);
+        setPreviewKey((k) => k + 1);
+      }
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);

@@ -162,7 +162,12 @@ export function BlockRenderer({
 
             case "text_image":
               return (
-                <section key={block.id} style={sectionStyle} className={heightCls}>
+                <section
+                  key={block.id}
+                  data-cms-section={block.id}
+                  style={sectionStyle}
+                  className={heightCls}
+                >
                   <div
                     className={`mx-auto grid grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${widthCls}`}
                   >
@@ -207,7 +212,12 @@ export function BlockRenderer({
                           src={block.image}
                           alt={block.title || "Section illustration"}
                           loading="lazy"
-                          className="w-full rounded-sm border border-slate-200 object-cover"
+                          style={{
+                            width: block.imageScale ? `${block.imageScale}%` : undefined,
+                            height: block.imageHeight ? `${block.imageHeight}px` : undefined,
+                            objectPosition: block.imageFocal || undefined,
+                          }}
+                          className="mx-auto w-full rounded-sm border border-slate-200 object-cover"
                         />
                       </div>
                     )}

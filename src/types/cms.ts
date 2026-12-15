@@ -80,6 +80,9 @@ export interface PageBlock {
   isHidden?: boolean;
   // Design, size, and placement controls
   imagePosition?: "left" | "right" | "top" | "background";
+  imageScale?: number;
+  imageHeight?: number;
+  imageFocal?: string;
   textAlignment?: "left" | "center" | "right";
   sectionHeight?: "compact" | "standard" | "tall" | "fullscreen";
   containerWidth?: "narrow" | "standard" | "wide" | "full";
@@ -185,6 +188,10 @@ export interface PageData {
     headline?: string;
     description?: string;
     image?: string;
+    imagePosition?: "left" | "right" | "top";
+    imageScale?: number;
+    imageHeight?: number;
+    imageFocal?: string;
   };
   sections: PageBlock[];
   is_published: boolean;

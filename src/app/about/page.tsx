@@ -182,9 +182,22 @@ export default async function AboutPage() {
 
       <main className="flex-1">
         {/* Section 1: Editorial Hero */}
-        <section className="relative overflow-hidden border-b border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16 lg:py-24">
+        <section
+          data-cms-section="hero"
+          className={`relative overflow-hidden border-b border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] ${
+            cmsPage?.hero_config?.imagePosition === "top" ? "py-14 lg:py-20" : "py-16 lg:py-24"
+          }`}
+        >
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div className="lg:col-span-6">
+            <div
+              className={
+                cmsPage?.hero_config?.imagePosition === "top"
+                  ? "order-2 lg:col-span-12"
+                  : cmsPage?.hero_config?.imagePosition === "left"
+                  ? "lg:col-span-6 lg:order-2"
+                  : "lg:col-span-6"
+              }
+            >
               <p
                 data-cms-field="hero.eyebrow"
                 className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]"
@@ -213,22 +226,59 @@ export default async function AboutPage() {
                 </Link>
               </div>
             </div>
-            <div className="lg:col-span-6">
+            <div
+              className={
+                cmsPage?.hero_config?.imagePosition === "top"
+                  ? "order-1 lg:col-span-12"
+                  : cmsPage?.hero_config?.imagePosition === "left"
+                  ? "lg:col-span-6 lg:order-1"
+                  : "lg:col-span-6"
+              }
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 data-cms-field="hero.image"
                 src={heroImage}
                 alt="Nandana 60-acre living estate by One Nine Rezo"
-                className="aspect-[16/10] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-lg"
+                style={{
+                  width: cmsPage?.hero_config?.imageScale
+                    ? `${cmsPage.hero_config.imageScale}%`
+                    : undefined,
+                  height: cmsPage?.hero_config?.imageHeight
+                    ? `${cmsPage.hero_config.imageHeight}px`
+                    : undefined,
+                  objectPosition: cmsPage?.hero_config?.imageFocal || undefined,
+                }}
+                className={`mx-auto w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-lg ${
+                  cmsPage?.hero_config?.imageHeight ? "" : "aspect-[16/10]"
+                }`}
               />
             </div>
           </div>
         </section>
 
         {/* Section 1B: Our Vision (Merged from /vision, editable in /admin/pages) */}
-        <section id="vision" className="border-b border-[var(--onr-hairline)] bg-white py-16 lg:py-20">
+        <section
+          id="vision"
+          data-cms-section={visionBlock?.id || "about-vision"}
+          className={`border-b border-[var(--onr-hairline)] bg-white ${
+            visionBlock?.sectionHeight === "compact"
+              ? "py-10"
+              : visionBlock?.sectionHeight === "tall"
+              ? "py-24 lg:py-28"
+              : "py-16 lg:py-20"
+          }`}
+        >
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div className="lg:col-span-6">
+            <div
+              className={
+                visionBlock?.imagePosition === "top"
+                  ? "order-2 lg:col-span-12"
+                  : visionBlock?.imagePosition === "left"
+                  ? "lg:col-span-6 lg:order-2"
+                  : "lg:col-span-6"
+              }
+            >
               <p
                 data-cms-field={`section:${visionBlock?.id || "about-vision"}.subtitle`}
                 className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-nature-green)]"
@@ -248,13 +298,28 @@ export default async function AboutPage() {
                 {visionBody}
               </p>
             </div>
-            <div className="lg:col-span-6">
+            <div
+              className={
+                visionBlock?.imagePosition === "top"
+                  ? "order-1 lg:col-span-12"
+                  : visionBlock?.imagePosition === "left"
+                  ? "lg:col-span-6 lg:order-1"
+                  : "lg:col-span-6"
+              }
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 data-cms-field={`section:${visionBlock?.id || "about-vision"}.image`}
                 src={visionImage}
                 alt={visionTitle}
-                className="aspect-[16/10] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-md"
+                style={{
+                  width: visionBlock?.imageScale ? `${visionBlock.imageScale}%` : undefined,
+                  height: visionBlock?.imageHeight ? `${visionBlock.imageHeight}px` : undefined,
+                  objectPosition: visionBlock?.imageFocal || undefined,
+                }}
+                className={`mx-auto w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-md ${
+                  visionBlock?.imageHeight ? "" : "aspect-[16/10]"
+                }`}
               />
             </div>
           </div>
@@ -356,7 +421,16 @@ export default async function AboutPage() {
         </section>
 
         {/* Section 4: Leadership */}
-        <section className="py-16 lg:py-20">
+        <section
+          data-cms-section={founderBlock?.id || "about-leadership"}
+          className={
+            founderBlock?.sectionHeight === "compact"
+              ? "py-10"
+              : founderBlock?.sectionHeight === "tall"
+              ? "py-24 lg:py-28"
+              : "py-16 lg:py-20"
+          }
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
@@ -369,16 +443,39 @@ export default async function AboutPage() {
 
             <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-6 sm:p-8">
               <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
-                <div className="md:col-span-5">
+                <div
+                  className={
+                    founderBlock?.imagePosition === "top"
+                      ? "order-1 md:col-span-12"
+                      : founderBlock?.imagePosition === "right"
+                      ? "md:col-span-5 md:order-2"
+                      : "md:col-span-5"
+                  }
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     data-cms-field={`section:${founderBlock?.id || "about-leadership"}.image`}
                     src={founderImage}
                     alt={`${founderName} — ${founderRole}, One Nine Rezo`}
-                    className="aspect-[4/5] w-full rounded-xl object-cover shadow-sm"
+                    style={{
+                      width: founderBlock?.imageScale ? `${founderBlock.imageScale}%` : undefined,
+                      height: founderBlock?.imageHeight ? `${founderBlock.imageHeight}px` : undefined,
+                      objectPosition: founderBlock?.imageFocal || undefined,
+                    }}
+                    className={`mx-auto w-full rounded-xl object-cover shadow-sm ${
+                      founderBlock?.imageHeight ? "" : "aspect-[4/5]"
+                    }`}
                   />
                 </div>
-                <div className="md:col-span-7">
+                <div
+                  className={
+                    founderBlock?.imagePosition === "top"
+                      ? "order-2 md:col-span-12"
+                      : founderBlock?.imagePosition === "right"
+                      ? "md:col-span-7 md:order-1"
+                      : "md:col-span-7"
+                  }
+                >
                   <p
                     data-cms-field={`section:${founderBlock?.id || "about-leadership"}.subtitle`}
                     className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]"

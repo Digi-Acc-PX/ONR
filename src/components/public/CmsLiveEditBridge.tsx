@@ -23,43 +23,371 @@ export function CmsLiveEditBridge() {
         border-radius: 4px;
       }
       img[data-cms-field]:hover {
-        filter: brightness(0.88);
+        filter: brightness(0.92);
       }
       [data-cms-field][contenteditable="true"]:focus {
         outline: 2px solid #2563EB !important;
         outline-offset: 4px !important;
         background: rgba(37, 99, 235, 0.05) !important;
       }
+      [data-cms-section] {
+        position: relative;
+      }
+      [data-cms-section]:hover {
+        outline: 1px dashed rgba(37, 99, 235, 0.45);
+        outline-offset: -2px;
+      }
     `;
     document.head.appendChild(style);
 
-    const badge = document.createElement("div");
-    badge.style.cssText =
-      "position:fixed;z-index:9999;pointer-events:none;display:none;padding:3px 8px;border-radius:6px;background:#2563EB;color:#fff;font-size:11px;font-weight:600;font-family:system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,0.2);";
-    document.body.appendChild(badge);
+    // Hover label badge
+    const hoverBadge = document.createElement("div");
+    hoverBadge.style.cssText =
+      "position:fixed;z-index:9998;pointer-events:none;display:none;padding:3px 8px;border-radius:6px;background:#2563EB;color:#fff;font-size:11px;font-weight:600;font-family:system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,0.2);";
+    document.body.appendChild(hoverBadge);
+
+    // Floating Image Toolbar + Resize Handle
+    const imgToolbar = document.createElement("div");
+    imgToolbar.style.cssText =
+      "position:fixed;z-index:9999;display:none;align-items:center;gap:4px;padding:5px 8px;border-radius:10px;background:#0F172A;color:#fff;font-size:11px;font-weight:600;font-family:system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.15);";
+    document.body.appendChild(imgToolbar);
+
+    const resizeHandle = document.createElement("div");
+    resizeHandle.title = "Drag to resize photo";
+    resizeHandle.style.cssText =
+      "position:fixed;z-index:9999;display:none;width:16px;height:16px;border-radius:4px;background:#2563EB;border:2px solid #fff;cursor:nwse-resize;box-shadow:0 2px 8px rgba(0,0,0,0.35);";
+    document.body.appendChild(resizeHandle);
+
+    // Floating Section Layout Bar
+    const secToolbar = document.createElement("div");
+    secToolbar.style.cssText =
+      "position:fixed;z-index:9997;display:none;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;background:#1E293B;color:#fff;font-size:11px;font-weight:600;font-family:system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,0.25);";
+    document.body.appendChild(secToolbar);
+
+    let selectedImg: HTMLImageElement | null = null;
+    let selectedField = "";
+    let activeSectionEl: HTMLElement | null = null;
+    let draggingCrop = false;
+
+    function mkBtn(label: string, onClick: (e: MouseEvent) => void, accent = false) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.style.cssText = `padding:3px 7px;border-radius:5px;border:none;cursor:pointer;font-size:11px;font-weight:600;background:${
+        accent ? "#2563EB" : "rgba(255,255,255,0.12)"
+      };color:#fff;white-space:nowrap;`;
+      b.onmouseenter = () => {
+        b.style.background = accent ? "#1D4ED8" : "rgba(255,255,255,0.22)";
+      };
+      b.onmouseleave = () => {
+        b.style.background = accent ? "#2563EB" : "rgba(255,255,255,0.12)";
+      };
+      b.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onClick(e);
+      };
+      return b;
+    }
+
+    function positionImgOverlay() {
+      if (!selectedImg) {
+        imgToolbar.style.display = "none";
+        resizeHandle.style.display = "none";
+        return;
+      }
+      const r = selectedImg.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) {
+        imgToolbar.style.display = "none";
+        resizeHandle.style.display = "none";
+        return;
+      }
+      imgToolbar.style.display = "flex";
+      imgToolbar.style.left = `${Math.max(8, Math.min(window.innerWidth - 360, r.left))}px`;
+      imgToolbar.style.top = `${Math.max(8, r.top - 38)}px`;
+
+      resizeHandle.style.display = "block";
+      resizeHandle.style.left = `${r.right - 8}px`;
+      resizeHandle.style.top = `${r.bottom - 8}px`;
+    }
+
+    function applyPlacementPreview(field: string, pos: "left" | "right" | "top") {
+      if (!selectedImg) return;
+      const grid = selectedImg.closest(".grid");
+      const imgCol = selectedImg.parentElement;
+      if (grid && imgCol) {
+        const cols = Array.from(grid.children) as HTMLElement[];
+        if (cols.length === 2) {
+          const textCol = cols.find((c) => c !== imgCol);
+          if (textCol) {
+            if (pos === "left") {
+              imgCol.style.order = "1";
+              textCol.style.order = "2";
+              imgCol.style.gridColumn = "";
+              textCol.style.gridColumn = "";
+            } else if (pos === "right") {
+              textCol.style.order = "1";
+              imgCol.style.order = "2";
+              imgCol.style.gridColumn = "";
+              textCol.style.gridColumn = "";
+            } else if (pos === "top") {
+              imgCol.style.order = "1";
+              textCol.style.order = "2";
+              imgCol.style.gridColumn = "1 / -1";
+              textCol.style.gridColumn = "1 / -1";
+            }
+          }
+        }
+      }
+      window.parent.postMessage(
+        { type: "CMS_IMAGE_STYLE", field, imagePosition: pos },
+        "*"
+      );
+      setTimeout(positionImgOverlay, 30);
+    }
+
+    function applyScalePreview(field: string, pct: number) {
+      if (!selectedImg) return;
+      selectedImg.style.width = `${pct}%`;
+      selectedImg.style.marginLeft = pct < 100 ? "auto" : "";
+      selectedImg.style.marginRight = pct < 100 ? "auto" : "";
+      window.parent.postMessage({ type: "CMS_IMAGE_STYLE", field, imageScale: pct }, "*");
+      setTimeout(positionImgOverlay, 30);
+    }
+
+    function selectImage(img: HTMLImageElement, field: string) {
+      selectedImg = img;
+      selectedField = field;
+      imgToolbar.innerHTML = "";
+      imgToolbar.appendChild(
+        mkBtn(
+          "Change Photo",
+          () => {
+            window.parent.postMessage(
+              { type: "CMS_IMAGE_CLICK", field, currentSrc: img.getAttribute("src") || "" },
+              "*"
+            );
+          },
+          true
+        )
+      );
+      imgToolbar.appendChild(mkBtn("Left", () => applyPlacementPreview(field, "left")));
+      imgToolbar.appendChild(mkBtn("Right", () => applyPlacementPreview(field, "right")));
+      imgToolbar.appendChild(mkBtn("Top", () => applyPlacementPreview(field, "top")));
+      imgToolbar.appendChild(mkBtn("S", () => applyScalePreview(field, 60)));
+      imgToolbar.appendChild(mkBtn("M", () => applyScalePreview(field, 80)));
+      imgToolbar.appendChild(mkBtn("L", () => applyScalePreview(field, 100)));
+      imgToolbar.appendChild(
+        mkBtn(draggingCrop ? "Done Pan" : "Pan Crop", () => {
+          draggingCrop = !draggingCrop;
+          img.style.cursor = draggingCrop ? "grab" : "pointer";
+          selectImage(img, field);
+        })
+      );
+      imgToolbar.appendChild(
+        mkBtn("Reset", () => {
+          img.style.width = "";
+          img.style.height = "";
+          img.style.maxHeight = "";
+          img.style.objectPosition = "";
+          img.style.marginLeft = "";
+          img.style.marginRight = "";
+          window.parent.postMessage(
+            {
+              type: "CMS_IMAGE_STYLE",
+              field,
+              imageScale: 100,
+              imageHeight: 0,
+              imageFocal: "50% 50%",
+              imagePosition: "right",
+            },
+            "*"
+          );
+          setTimeout(positionImgOverlay, 30);
+        })
+      );
+      positionImgOverlay();
+    }
+
+    function showSectionToolbar(sec: HTMLElement) {
+      const secId = sec.getAttribute("data-cms-section");
+      if (!secId) {
+        secToolbar.style.display = "none";
+        return;
+      }
+      activeSectionEl = sec;
+      const r = sec.getBoundingClientRect();
+      secToolbar.innerHTML = "";
+      const tag = document.createElement("span");
+      tag.textContent = secId.replace("about-", "").toUpperCase();
+      tag.style.cssText = "color:#93C5FD;font-size:10px;letter-spacing:0.08em;margin-right:4px;";
+      secToolbar.appendChild(tag);
+
+      if (secId !== "hero") {
+        secToolbar.appendChild(
+          mkBtn("↑", () => {
+            window.parent.postMessage(
+              { type: "CMS_SECTION_MOVE", sectionId: secId, direction: -1 },
+              "*"
+            );
+          })
+        );
+        secToolbar.appendChild(
+          mkBtn("↓", () => {
+            window.parent.postMessage(
+              { type: "CMS_SECTION_MOVE", sectionId: secId, direction: 1 },
+              "*"
+            );
+          })
+        );
+      }
+      secToolbar.appendChild(
+        mkBtn("Compact", () => {
+          sec.style.paddingTop = "2.5rem";
+          sec.style.paddingBottom = "2.5rem";
+          window.parent.postMessage(
+            { type: "CMS_SECTION_STYLE", sectionId: secId, sectionHeight: "compact" },
+            "*"
+          );
+        })
+      );
+      secToolbar.appendChild(
+        mkBtn("Normal", () => {
+          sec.style.paddingTop = "";
+          sec.style.paddingBottom = "";
+          window.parent.postMessage(
+            { type: "CMS_SECTION_STYLE", sectionId: secId, sectionHeight: "standard" },
+            "*"
+          );
+        })
+      );
+      secToolbar.appendChild(
+        mkBtn("Spacious", () => {
+          sec.style.paddingTop = "6rem";
+          sec.style.paddingBottom = "6rem";
+          window.parent.postMessage(
+            { type: "CMS_SECTION_STYLE", sectionId: secId, sectionHeight: "tall" },
+            "*"
+          );
+        })
+      );
+
+      secToolbar.style.display = "flex";
+      secToolbar.style.right = `${Math.max(12, window.innerWidth - r.right + 12)}px`;
+      secToolbar.style.top = `${Math.max(8, r.top + 8)}px`;
+    }
+
+    // Drag-to-resize corner handle
+    resizeHandle.addEventListener("mousedown", (e) => {
+      if (!selectedImg) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const img = selectedImg;
+      const field = selectedField;
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const startRect = img.getBoundingClientRect();
+      const parentWidth = img.parentElement?.getBoundingClientRect().width || startRect.width;
+
+      const onMove = (me: MouseEvent) => {
+        const dx = me.clientX - startX;
+        const dy = me.clientY - startY;
+        const nextW = Math.max(180, Math.min(parentWidth, startRect.width + dx));
+        const nextH = Math.max(150, Math.min(760, startRect.height + dy));
+        const pct = Math.round((nextW / parentWidth) * 100);
+        img.style.width = `${Math.min(100, Math.max(40, pct))}%`;
+        img.style.height = `${Math.round(nextH)}px`;
+        img.style.aspectRatio = "auto";
+        positionImgOverlay();
+      };
+
+      const onUp = () => {
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onUp);
+        const finalRect = img.getBoundingClientRect();
+        const pct = Math.min(
+          100,
+          Math.max(40, Math.round((finalRect.width / parentWidth) * 100))
+        );
+        window.parent.postMessage(
+          {
+            type: "CMS_IMAGE_STYLE",
+            field,
+            imageScale: pct,
+            imageHeight: Math.round(finalRect.height),
+          },
+          "*"
+        );
+      };
+
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", onUp);
+    });
 
     function onMouseOver(e: MouseEvent) {
+      const sec = (e.target as HTMLElement | null)?.closest?.("[data-cms-section]") as HTMLElement | null;
+      if (sec && sec !== activeSectionEl) {
+        showSectionToolbar(sec);
+      }
       const target = (e.target as HTMLElement | null)?.closest?.("[data-cms-field]") as HTMLElement | null;
       if (!target) {
-        badge.style.display = "none";
+        hoverBadge.style.display = "none";
         return;
       }
       const rect = target.getBoundingClientRect();
-      badge.textContent =
-        target.tagName === "IMG" ? "Click to change photo" : "Click to edit text";
-      badge.style.display = "block";
-      badge.style.left = `${Math.max(8, rect.left)}px`;
-      badge.style.top = `${Math.max(8, rect.top - 26)}px`;
+      hoverBadge.textContent =
+        target.tagName === "IMG"
+          ? "Click to resize, move, or change photo"
+          : "Click to edit text";
+      hoverBadge.style.display = "block";
+      hoverBadge.style.left = `${Math.max(8, rect.left)}px`;
+      hoverBadge.style.top = `${Math.max(8, rect.top - 26)}px`;
     }
 
     function onMouseOut(e: MouseEvent) {
       const related = (e.relatedTarget as HTMLElement | null)?.closest?.("[data-cms-field]");
-      if (!related) badge.style.display = "none";
+      if (!related) hoverBadge.style.display = "none";
+    }
+
+    function onMouseDown(e: MouseEvent) {
+      if (!draggingCrop || !selectedImg) return;
+      if (e.target !== selectedImg) return;
+      e.preventDefault();
+      const img = selectedImg;
+      const field = selectedField;
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const cur = (img.style.objectPosition || "50% 50%").split(" ");
+      const baseX = parseFloat(cur[0]) || 50;
+      const baseY = parseFloat(cur[1]) || 50;
+
+      const onMove = (me: MouseEvent) => {
+        const nx = Math.min(100, Math.max(0, Math.round(baseX - (me.clientX - startX) * 0.25)));
+        const ny = Math.min(100, Math.max(0, Math.round(baseY - (me.clientY - startY) * 0.25)));
+        img.style.objectPosition = `${nx}% ${ny}%`;
+      };
+      const onUp = () => {
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onUp);
+        window.parent.postMessage(
+          { type: "CMS_IMAGE_STYLE", field, imageFocal: img.style.objectPosition || "50% 50%" },
+          "*"
+        );
+      };
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", onUp);
     }
 
     function onClick(e: MouseEvent) {
+      if ((e.target as HTMLElement)?.closest?.("[data-cms-overlay]") || imgToolbar.contains(e.target as Node) || secToolbar.contains(e.target as Node)) {
+        return;
+      }
       const target = (e.target as HTMLElement | null)?.closest?.("[data-cms-field]") as HTMLElement | null;
-      if (!target) return;
+      if (!target) {
+        selectedImg = null;
+        positionImgOverlay();
+        return;
+      }
       const field = target.getAttribute("data-cms-field");
       if (!field) return;
 
@@ -67,16 +395,12 @@ export function CmsLiveEditBridge() {
       e.stopPropagation();
 
       if (target.tagName === "IMG") {
-        window.parent.postMessage(
-          {
-            type: "CMS_IMAGE_CLICK",
-            field,
-            currentSrc: target.getAttribute("src") || "",
-          },
-          "*"
-        );
+        selectImage(target as HTMLImageElement, field);
         return;
       }
+
+      selectedImg = null;
+      positionImgOverlay();
 
       if (target.getAttribute("contenteditable") !== "true") {
         target.setAttribute("contenteditable", "true");
@@ -84,11 +408,7 @@ export function CmsLiveEditBridge() {
 
         const syncText = () => {
           window.parent.postMessage(
-            {
-              type: "CMS_FIELD_UPDATE",
-              field,
-              value: target.innerText.trim(),
-            },
+            { type: "CMS_FIELD_UPDATE", field, value: target.innerText.trim() },
             "*"
           );
         };
@@ -105,6 +425,11 @@ export function CmsLiveEditBridge() {
       }
     }
 
+    function onScroll() {
+      positionImgOverlay();
+      if (activeSectionEl) showSectionToolbar(activeSectionEl);
+    }
+
     function onMessage(e: MessageEvent) {
       if (e.data?.type === "CMS_APPLY_IMAGE" && e.data.field && e.data.url) {
         const els = document.querySelectorAll(`img[data-cms-field="${e.data.field}"]`);
@@ -116,15 +441,22 @@ export function CmsLiveEditBridge() {
 
     document.addEventListener("mouseover", onMouseOver);
     document.addEventListener("mouseout", onMouseOut);
+    document.addEventListener("mousedown", onMouseDown);
     document.addEventListener("click", onClick, true);
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("message", onMessage);
 
     return () => {
       style.remove();
-      badge.remove();
+      hoverBadge.remove();
+      imgToolbar.remove();
+      resizeHandle.remove();
+      secToolbar.remove();
       document.removeEventListener("mouseover", onMouseOver);
       document.removeEventListener("mouseout", onMouseOut);
+      document.removeEventListener("mousedown", onMouseDown);
       document.removeEventListener("click", onClick, true);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("message", onMessage);
     };
   }, [isEditMode]);

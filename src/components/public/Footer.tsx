@@ -138,12 +138,7 @@ export function Footer({ settings }: FooterProps) {
                 </li>
                 <li>
                   <Link href="/weekend-homes" className={linkHoverCls}>
-                    Weekend Homes Concept
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/projects?category=Farmland+Communities" className={linkHoverCls}>
-                    Farmland Communities
+                    Weekend Living — Nandana
                   </Link>
                 </li>
                 <li>
@@ -172,7 +167,8 @@ export function Footer({ settings }: FooterProps) {
                   Phone:{" "}
                   {contact.phone && !contact.phone.includes("2300 1900")
                     ? contact.phone
-                    : "+91 95819 19198"}
+                    : "+91 95819 19198"}{" "}
+                  · +91 95819 51919
                 </p>
                 <p>Email: {contact.email || "info@oneninerezo.com"} · sales@oneninerezo.com</p>
                 <p className="text-xs opacity-80">

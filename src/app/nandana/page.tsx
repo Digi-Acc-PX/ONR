@@ -13,12 +13,12 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: "NANDANA — Weekend Cottages Near Shadnagar & ORR South | 80% Earth · 20% Cottage",
+    absolute: "Nandana — Weekend Cottages Near Shadnagar & ORR South | 80% Earth · 20% Cottage",
   },
   description:
-    "Explore NANDANA, a 60-acre compound-walled weekend cottage estate 30–40 minutes signal-free from Wipro Circle. 80% open earth, private plunge pools, live Garden Kitchen & sub-₹1 Cr entry.",
+    "Explore Nandana, a 60-acre compound-walled weekend cottage estate 30–40 minutes signal-free from Wipro Circle. 80% open earth, private plunge pools, live Garden Kitchen & sub-₹1 Cr entry.",
   openGraph: {
-    title: "NANDANA — An Extended Home for a Weekend",
+    title: "Nandana — An Extended Home for a Weekend",
     description:
       "60-acre compound-walled estate of private weekend cottages at Eadulapally, 7 km from Shadnagar. 80% living soil & orchard, 20% your home.",
     images: ["/projects/nandana/footage/hero-morning-sky.jpg"],
@@ -36,11 +36,11 @@ export default async function NandanaLandingPage() {
     "When was the last time your family walked barefoot on real earth?";
   const heroSubheadline =
     cmsProject?.hero_config?.subheadline ||
-    "Meet NANDANA — a 60-acre compound-walled estate of private weekend cottages where 80% stays living soil, air, and orchard, and 20% is your home.";
+    "Meet Nandana — a 60-acre compound-walled estate of private weekend cottages where 80% stays living soil, air, and orchard, and 20% is your home.";
   const residenceSchema = {
     "@context": "https://schema.org",
     "@type": "Residence",
-    name: "NANDANA",
+    name: "Nandana",
     description:
       "60-acre compound-walled weekend cottage estate with 80% open earth and 20% private cottage living.",
     address: {
@@ -116,7 +116,7 @@ export default async function NandanaLandingPage() {
               href="#top"
               className="font-[family-name:var(--font-playfair)] text-xl font-semibold tracking-[0.14em] text-[#1B3B2B]"
             >
-              NANDANA
+              Nandana
             </a>
             <Link
               href="/"
@@ -156,7 +156,7 @@ export default async function NandanaLandingPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={heroImage}
-            alt="NANDANA 60-acre estate morning sky masterplan"
+            alt="Nandana 60-acre estate morning sky masterplan"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div
@@ -245,21 +245,21 @@ export default async function NandanaLandingPage() {
                   icon: Leaf,
                   title: "Earth & Barefoot Soil",
                   img: "/projects/nandana/footage/entry-gateway.jpg",
-                  alt: "NANDANA compound-walled estate avenue and living soil",
+                  alt: "Nandana compound-walled estate avenue and living soil",
                   copy: "800 sq. yd. of open earth on a standard 1,000 sq. yd. plot, natural stone walls, and sand pits (iska tinnelu) so children play barefoot away from screens.",
                 },
                 {
                   icon: Sun,
                   title: "Pure Air & Vitamin D Sunlight",
                   img: "/projects/nandana/usp-sunlight.jpg",
-                  alt: "NANDANA morning sunlight streaming through orchard trees onto an empty cottage veranda",
+                  alt: "Nandana morning sunlight streaming through orchard trees onto an empty cottage veranda",
                   copy: "Zero urban pollution addressing apartment oxygen fatigue and India's 95% Vitamin D deficit, with open sunrises, sunsets, moon, and stargazing.",
                 },
                 {
                   icon: Utensils,
                   title: "Farming & Pure Food",
                   img: "/projects/nandana/footage/garden-kitchen-pavilion.jpg",
-                  alt: "NANDANA stone-and-teakwood Garden Kitchen pavilion with raised organic tomato and greens beds",
+                  alt: "Nandana stone-and-teakwood Garden Kitchen pavilion with raised organic tomato and greens beds",
                   copy: "Kitchen and medicinal gardens (gongura, kothimeera, palakura, tomatoes, brinjal, cluster beans, chillies) plus optional native cow or country chickens (natu kollu) — cared for Monday–Friday by our on-site estate team.",
                 },
               ].map((usp) => {
@@ -309,7 +309,7 @@ export default async function NandanaLandingPage() {
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-lg border-2 border-[#1B3B2B] bg-white p-5">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1B3B2B]">
-                    NANDANA Estate
+                    Nandana Estate
                   </span>
                   <div className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold tabular-nums text-[#1B3B2B]">
                     ~4 Cottages / Acre
@@ -339,7 +339,7 @@ export default async function NandanaLandingPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/projects/nandana/footage/private-plunge-pool.jpg"
-                alt="NANDANA 800 sq. yd. private garden and biophilic plunge pool"
+                alt="Nandana 800 sq. yd. private garden and biophilic plunge pool"
                 loading="lazy"
                 className="aspect-[16/9] w-full rounded-xl border border-[#D6D0C4] object-cover shadow-sm"
               />
@@ -371,7 +371,7 @@ export default async function NandanaLandingPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/projects/nandana/footage/clubhouse-aerial.jpg"
-                  alt="NANDANA 2-Cottage Clubhouse and swimming pool aerial"
+                  alt="Nandana 2-Cottage Clubhouse and swimming pool aerial"
                   loading="lazy"
                   className="aspect-[16/9] w-full object-cover"
                 />
@@ -390,7 +390,7 @@ export default async function NandanaLandingPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/projects/nandana/footage/empty-sports-courts.jpg"
-                  alt="NANDANA empty outdoor Pickleball Courts and Box Cricket Zone surrounded by orchard trees"
+                  alt="Nandana empty outdoor Pickleball Courts and Box Cricket Zone surrounded by orchard trees"
                   loading="lazy"
                   className="aspect-[16/9] w-full object-cover"
                 />
@@ -409,7 +409,7 @@ export default async function NandanaLandingPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/projects/nandana/footage/garden-kitchen-pavilion.jpg"
-                  alt="NANDANA stone-and-teakwood Garden Kitchen pavilion and organic beds"
+                  alt="Nandana stone-and-teakwood Garden Kitchen pavilion and organic beds"
                   loading="lazy"
                   className="aspect-[16/9] w-full object-cover"
                 />
@@ -530,7 +530,7 @@ export default async function NandanaLandingPage() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div>
               <div className="font-[family-name:var(--font-playfair)] text-xl font-semibold tracking-[0.14em] text-white">
-                NANDANA
+                Nandana
               </div>
               <p className="mt-1 text-[#F7F5EF]/75">
                 Eadulapally, Nandigama Mandal, Ranga Reddy District, Telangana

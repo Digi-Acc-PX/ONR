@@ -259,7 +259,7 @@ export function EnquiryForm({
             className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
           >
             <option value="">Select area of interest</option>
-            <option value="Nandhana Weekend Plots">Nandhana Weekend Plots</option>
+            <option value="Nandana Weekend Plots">Nandana Weekend Plots</option>
             <option value="Joint Development / Land Partnership">
               Joint Development / Land Partnership
             </option>

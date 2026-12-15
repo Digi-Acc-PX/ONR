@@ -2,8 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowUpRight, MapPin, Pause, Play, Search } from "lucide-react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { Magnet } from "./Magnet";
 
 interface HeroScene {
@@ -17,7 +16,7 @@ interface HeroScene {
 const HERO_SCENES: HeroScene[] = [
   {
     id: "nandana",
-    label: "01 · NANDANA",
+    label: "01 · Nandana",
     image: "/projects/nandana/footage/hero-morning-sky.jpg",
     location: "60-Acre Weekend Estate · Shadnagar",
     href: "/nandana",
@@ -79,24 +78,8 @@ export function CinematicHeroShowcase({
       ]
     : HERO_SCENES;
 
-  const router = useRouter();
   const [activeIdx, setActiveIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [finderType, setFinderType] = useState<"all" | "weekend" | "villas" | "land">("all");
-  const [finderLocation, setFinderLocation] = useState("All Hyderabad");
-
-  function handleFinderSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (finderType === "weekend") {
-      router.push("/nandana");
-    } else if (finderType === "villas") {
-      router.push("/projects/bollinenis-mycasa");
-    } else if (finderType === "land") {
-      router.push("/#partnerships");
-    } else {
-      router.push("/projects");
-    }
-  }
 
   useEffect(() => {
     if (!playing || scenes.length <= 1) return;
@@ -225,7 +208,7 @@ export function CinematicHeroShowcase({
                 <div className="pl-4">
                   <div className="font-heading text-xl font-semibold text-white">60 Ac</div>
                   <div className="text-[10px] uppercase tracking-wider text-white/75">
-                    NANDANA
+                    Nandana
                   </div>
                 </div>
                 <div className="pl-4">
@@ -242,53 +225,65 @@ export function CinematicHeroShowcase({
           </div>
         </div>
 
-        {/* Apple macOS Dock-Style Frosted Quick Finder Bar */}
-        <form
-          onSubmit={handleFinderSubmit}
-          className="relative z-10 mx-4 mb-5 grid grid-cols-1 items-center gap-3 rounded-2xl bg-white/85 p-3.5 text-slate-900 shadow-[0_24px_60px_rgba(0,0,0,0.3)] ring-1 ring-white/60 backdrop-blur-2xl sm:mx-8 sm:mb-7 sm:grid-cols-12 sm:p-4"
-        >
-          <div className="sm:col-span-4">
-            <label className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Looking For
-            </label>
-            <select
-              value={finderType}
-              onChange={(e) => setFinderType(e.target.value as typeof finderType)}
-              className="mt-0.5 w-full bg-transparent text-xs font-semibold text-slate-900 outline-none sm:text-sm"
+        {/* Curated Quick-Navigation Dock */}
+        <div className="relative z-10 mx-4 mb-5 grid grid-cols-1 items-stretch gap-3 rounded-2xl bg-white/90 p-3.5 text-slate-900 shadow-[0_24px_60px_rgba(0,0,0,0.3)] ring-1 ring-white/60 backdrop-blur-2xl sm:mx-8 sm:mb-7 sm:p-4 lg:grid-cols-12 lg:items-center lg:gap-0">
+          <div className="grid grid-cols-1 divide-y divide-[var(--onr-hairline)] lg:col-span-9 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            <Link
+              href="/nandana"
+              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-white/60 lg:py-1 lg:pl-2"
             >
-              <option value="all">All Active Developments</option>
-              <option value="weekend">Weekend Cottage Estate (NANDANA)</option>
-              <option value="villas">G+2 Triplex Villas (Bollineni&apos;s MyCasa)</option>
-              <option value="land">Land &amp; Capital Partnerships</option>
-            </select>
-          </div>
-          <div className="border-t border-slate-100 pt-2 sm:col-span-5 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
-            <label className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Location Corridor
-            </label>
-            <div className="mt-0.5 flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--onr-deep-blue)]" />
-              <select
-                value={finderLocation}
-                onChange={(e) => setFinderLocation(e.target.value)}
-                className="w-full bg-transparent text-xs font-semibold text-slate-900 outline-none sm:text-sm"
-              >
-                <option value="All Hyderabad">All Hyderabad Corridors</option>
-                <option value="Shadnagar">Shadnagar · ORR Exit 1 (NANDANA)</option>
-                <option value="Isnapur">Isnapur · NH-65 (MyCasa)</option>
-                <option value="Financial District">Financial District · West</option>
-              </select>
-            </div>
-          </div>
-          <div className="sm:col-span-3">
-            <button
-              type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-3 text-xs font-semibold text-white transition hover:bg-slate-800 sm:text-sm"
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+                Flagship Community
+              </span>
+              <span className="mt-0.5 text-sm font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
+                Nandana — Weekend Villas
+              </span>
+              <span className="text-xs text-[var(--onr-secondary-text)]">
+                53.6 Acres · Near Shadnagar
+              </span>
+            </Link>
+
+            <Link
+              href="/projects/bollinenis-mycasa"
+              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-white/60 lg:px-5 lg:py-1"
             >
-              <Search className="h-3.5 w-3.5" /> Explore
-            </button>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+                Signature Presentation
+              </span>
+              <span className="mt-0.5 text-sm font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
+                Bollineni&apos;s MyCasa
+              </span>
+              <span className="text-xs text-[var(--onr-secondary-text)]">
+                Isnapur, NH-65 · Presented by ONR
+              </span>
+            </Link>
+
+            <Link
+              href="/landowners"
+              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-white/60 lg:px-5 lg:py-1"
+            >
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+                Partnerships
+              </span>
+              <span className="mt-0.5 text-sm font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
+                JD/JV &amp; Co-Investment
+              </span>
+              <span className="text-xs text-[var(--onr-secondary-text)]">
+                Landowners &amp; Investors
+              </span>
+            </Link>
           </div>
-        </form>
+
+          <div className="pt-2 lg:col-span-3 lg:pl-4 lg:pt-0">
+            <Link
+              href="/contact"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--onr-deep-blue)] px-5 py-3.5 text-xs font-semibold text-white transition-all hover:opacity-90 sm:text-sm"
+            >
+              Book a Site Visit
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

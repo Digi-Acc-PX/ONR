@@ -1,8 +1,7 @@
 import React from "react";
 import { notFound, redirect } from "next/navigation";
-import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, Download, ExternalLink, FileText, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download, FileText, MapPin } from "lucide-react";
 import { getGlobalSettings, getProjectBySlug, getSeoMetadata } from "@/lib/data/cms-queries";
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
 import { Navbar } from "@/components/public/Navbar";
@@ -213,18 +212,6 @@ export default async function ProjectLandingPage({
                 )}
               </div>
 
-              {project.is_microsite_enabled && (
-                <div className="mt-4">
-                  <Link
-                    href={`/microsite/${project.slug}.oneninerezo.com`}
-                    style={{ color: primaryColor }}
-                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider hover:underline"
-                  >
-                    Open Standalone Project Microsite
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              )}
             </div>
 
             {heroPosition !== "background" && (

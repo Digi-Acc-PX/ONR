@@ -11,7 +11,7 @@ interface NavbarProps {
 }
 
 const DEVELOPMENTS_DROPDOWN = [
-  { label: "Nandhana", href: "/nandana", badge: "Flagship", subtitle: "Shadnagar · 60 Acres" },
+  { label: "Nandana", href: "/nandana", badge: "Flagship", subtitle: "Shadnagar · 60 Acres" },
   { label: "Bollineni's MyCasa", href: "/projects/bollinenis-mycasa", subtitle: "Isnapur, NH-65" },
   { label: "Vajra Residences & Villas", href: "/projects/vajra-residences-and-villas", subtitle: "Mallampet ORR Exit" },
   { label: "Vasavi Enclave", href: "/projects/vasavi-enclave", subtitle: "Pragathi Nagar" },

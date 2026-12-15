@@ -17,7 +17,7 @@ const FOCUS_AREAS = [
   },
   {
     icon: Building2,
-    title: "Nandhana & South ORR Expansion",
+    title: "Nandana & South ORR Expansion",
     desc: "Flagship weekend-living and plotted estate execution backed by clean title and transparent project-level governance.",
   },
   {

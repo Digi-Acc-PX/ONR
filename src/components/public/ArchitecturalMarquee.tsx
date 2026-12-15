@@ -10,7 +10,7 @@ interface MarqueeTile {
 }
 
 const ROW_1: MarqueeTile[] = [
-  { src: "/projects/nandana/footage/hero-morning-sky.jpg", label: "80% Living Soil · Nandhana", href: "/nandana" },
+  { src: "/projects/nandana/footage/hero-morning-sky.jpg", label: "80% Living Soil · Nandana", href: "/nandana" },
   { src: "/projects/nandana/footage/private-plunge-pool.jpg", label: "Private Plunge Pools", href: "/nandana" },
   { src: "/projects/nandana/footage/veranda-morning.jpg", label: "Morning Verandas", href: "/nandana" },
   { src: "/projects/nandana/footage/garden-kitchen-pavilion.jpg", label: "Garden Kitchen", href: "/nandana" },

@@ -349,7 +349,7 @@ export function ThreeTapQualificationWidget() {
             <Link href="/disclaimer" className="font-medium text-[#1B3B2B] underline">
               Disclaimer
             </Link>
-            , and consent to WhatsApp/call updates regarding your NANDANA preview.
+            , and consent to WhatsApp/call updates regarding your Nandana preview.
           </p>
         </form>
       )}

@@ -207,7 +207,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
     id: "sec-weekend",
     section_key: "weekend_homes",
     section_type: "weekend_homes",
-    title: "NANDANA — An Extended Home for a Weekend.",
+    title: "Nandana — An Extended Home for a Weekend.",
     subtitle:
       "A 60-acre compound-walled estate of private weekend cottages at Eadulapally, 7 km from Shadnagar, where 80% stays living soil and orchard.",
     content: {
@@ -218,7 +218,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
     mobile_media_url: "",
     video_url: "",
     overlay_opacity: 0,
-    cta_primary_label: "Explore NANDANA",
+    cta_primary_label: "Explore Nandana",
     cta_primary_href: "/nandana",
     cta_secondary_label: "Book Weekend Preview",
     cta_secondary_href: "/nandana#preview-booking",
@@ -511,10 +511,10 @@ export const DEFAULT_PAGES: PageData[] = [
     title: "Weekend Homes",
     page_type: "concept",
     hero_config: {
-      eyebrow: "Upcoming Concept",
-      headline: "A Different Way to Experience Home.",
+      eyebrow: "Back to Roots · Flagship Weekend Estate",
+      headline: "Nandana Extended Weekend Living",
       description:
-        "An evolving vision of weekend living, where open landscapes, thoughtful spaces and a closer connection with nature create room to slow down and reconnect.",
+        "A 60-acre compound-walled estate at Eadulapally, 7 km from Shadnagar, where 80% stays living soil and orchard and 20% is your private weekend cottage.",
       image: "/projects/nandana/footage/private-plunge-pool.jpg",
     },
     sections: [
@@ -522,7 +522,7 @@ export const DEFAULT_PAGES: PageData[] = [
         id: "wh-1",
         type: "text_image",
         title: "Greener Living, Unhurried Weekends",
-        body: "This upcoming concept reflects our interest in regenerative landscapes, contemporary countryside architecture, and quiet outdoor spaces. Specific project names, locations, land extents, pricing, and launch schedules are not yet announced and remain subject to formal planning.",
+        body: "30–40 minutes signal-free from Wipro Circle, Nandana pairs 400, 666.66, and 1,000 sq. yd. orchard plots with private biophilic cottage living and a live Garden Kitchen.",
         image: "/projects/nandana/footage/private-plunge-pool.jpg",
       },
     ],
@@ -646,7 +646,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     id: "11111111-1111-4111-8111-111111111100",
     slug: "nandana",
-    name: "NANDANA",
+    name: "Nandana",
     category: "Weekend Homes",
     status_label: "Open for Previews",
     relationship_type: "onr_developed",
@@ -657,11 +657,11 @@ export const DEFAULT_PROJECTS: Project[] = [
     short_description:
       "60-acre compound-walled weekend cottage estate with 80% living soil & orchard and 20% private biophilic cottage living — 30–40 min signal-free from Wipro Circle.",
     full_description:
-      "NANDANA is a 60-acre gated weekend cottage community of 221 plots at Eadulapally (7 km from Shadnagar). Designed around an 80/20 Earth-to-Cottage ratio, every 400, 666.66, or 1,000 sq. yd. plot combines private orchard land, a biophilic plunge pool, and a live Garden Kitchen.",
+      "Nandana is a 60-acre gated weekend cottage community of 221 plots at Eadulapally (7 km from Shadnagar). Designed around an 80/20 Earth-to-Cottage ratio, every 400, 666.66, or 1,000 sq. yd. plot combines private orchard land, a biophilic plunge pool, and a live Garden Kitchen.",
     hero_config: {
       headline: "When was the last time your family walked barefoot on real earth?",
       subheadline:
-        "Meet NANDANA — a 60-acre compound-walled estate of private weekend cottages where 80% stays living soil, air, and orchard, and 20% is your home.",
+        "Meet Nandana — a 60-acre compound-walled estate of private weekend cottages where 80% stays living soil, air, and orchard, and 20% is your home.",
       image: "/projects/nandana/footage/hero-morning-sky.jpg",
     },
     sections: [

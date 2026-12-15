@@ -21,7 +21,6 @@ const DEFAULT_CATEGORIES = [
   "All",
   "Residential Developments",
   "Weekend Homes",
-  "Farmland Communities",
 ];
 
 export function PortfolioGrid({

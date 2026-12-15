@@ -55,7 +55,7 @@ const PILLARS = [
 
 const PORTFOLIO_SNAPSHOT = [
   {
-    name: "Nandhana",
+    name: "Nandana",
     role: "Flagship Community · Executed & Presented by One Nine Rezo",
     location: "Eadulapally, 7 km from Shadnagar",
     details: "60-acre gated weekend cottage estate · 80/20 Earth-to-Cottage living.",
@@ -147,7 +147,7 @@ export default async function AboutPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/projects/nandana/footage/hero-morning-sky.jpg"
-                alt="Nandhana 60-acre living estate by One Nine Rezo"
+                alt="Nandana 60-acre living estate by One Nine Rezo"
                 className="aspect-[16/10] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-lg"
               />
             </div>
@@ -171,7 +171,7 @@ export default async function AboutPage() {
                 promise made to buyers, landowners, and capital partners.
               </p>
               <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                Whether executing our flagship 60-acre weekend cottage estate at Nandhana or
+                Whether executing our flagship 60-acre weekend cottage estate at Nandana or
                 presenting select partner communities such as Bollineni&apos;s MyCasa, Vajra
                 Residences &amp; Villas, and Vasavi Enclave, we maintain unambiguous transparency on
                 project roles, statutory registrations, and site realities.
@@ -202,6 +202,12 @@ export default async function AboutPage() {
                   <div className="flex justify-between gap-4 border-b border-[var(--onr-hairline)] pb-2.5">
                     <dt className="text-[var(--onr-secondary-text)]">Corporate Status</dt>
                     <dd className="text-right font-semibold text-[#1B3B2B]">Active</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--onr-secondary-text)]">Director (Statutory)</dt>
+                    <dd className="mt-0.5 text-xs font-medium text-[var(--onr-dark-text)]">
+                      Kurapati Kranti Kumar Raju · DIN: 10209539
+                    </dd>
                   </div>
                   <div>
                     <dt className="text-[var(--onr-secondary-text)]">Headquarters</dt>
@@ -249,53 +255,44 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {/* Section 4: Leadership & Board */}
+        {/* Section 4: Leadership */}
         <section className="py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
+            <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
-                Leadership &amp; Board
+                Leadership
               </p>
               <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]">
-                Board of Directors
+                Founder &amp; Director
               </h2>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-8">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
-                  Founder &amp; Director
-                </p>
-                <h3 className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]">
-                  Kranthi Kurapati
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                  Leads land acquisition, masterplanning direction, landowner structuring, and
-                  long-term community delivery across One Nine Rezo&apos;s Hyderabad developments.
-                </p>
-                <blockquote className="mt-4 border-l-2 border-[var(--onr-primary-blue)] pl-4 text-sm italic text-[var(--onr-dark-text)]">
-                  &ldquo;At One Nine Rezo, we build developments that stay relevant for decades —
-                  rooted in clean title, honest architecture, and thoughtful human spaces.&rdquo;
-                </blockquote>
-                <p className="mt-4 text-[11px] text-[var(--onr-secondary-text)]">
-                  Statutory Filing Name: Kurapati Kranti Kumar Raju · DIN: 10209539
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-8">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
-                  Managing Director
-                </p>
-                <h3 className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]">
-                  Neelakantam Sandhya Rani
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                  Oversees corporate governance, statutory compliance, financial discipline, and
-                  institutional partnerships at One Nine Rezo Private Limited.
-                </p>
-                <p className="mt-4 text-[11px] text-[var(--onr-secondary-text)]">
-                  DIN: 08214366 · Board of Directors, One Nine Rezo Private Limited
-                </p>
+            <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-6 sm:p-8">
+              <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+                <div className="md:col-span-5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/projects/nandana/footage/veranda-morning.jpg"
+                    alt="Kranthi Kurapati — Founder & Director, One Nine Rezo"
+                    className="aspect-[4/5] w-full rounded-xl object-cover shadow-sm"
+                  />
+                </div>
+                <div className="md:col-span-7">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+                    Founder &amp; Director
+                  </p>
+                  <h3 className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                    Kranthi Kurapati
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
+                    Leads land acquisition, masterplanning direction, landowner structuring, and
+                    long-term community delivery across One Nine Rezo&apos;s Hyderabad developments.
+                  </p>
+                  <blockquote className="mt-4 border-l-2 border-[var(--onr-primary-blue)] pl-4 text-sm italic text-[var(--onr-dark-text)]">
+                    &ldquo;At One Nine Rezo, we build developments that stay relevant for decades —
+                    rooted in clean title, honest architecture, and thoughtful human spaces.&rdquo;
+                  </blockquote>
+                </div>
               </div>
             </div>
           </div>
@@ -449,7 +446,7 @@ export default async function AboutPage() {
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
             <div className="max-w-2xl">
               <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
-                Schedule a Private Visit to Our Kondapur Office or Nandhana Estate
+                Schedule a Private Visit to Our Kondapur Office or Nandana Estate
               </h2>
               <p className="mt-2 text-sm text-white/80">
                 Speak directly with our leadership and project team — Monday to Sunday, 10:00 AM to
@@ -467,7 +464,7 @@ export default async function AboutPage() {
                 href="/nandana"
                 className="rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
-                Explore Nandhana
+                Explore Nandana
               </Link>
             </div>
           </div>

@@ -285,6 +285,7 @@ export function InteractiveLayoutAndMap() {
       const map = L.map(container, {
         center: [17.22, 78.26],
         zoom: 11,
+        zoomControl: false,
         scrollWheelZoom: false,
         attributionControl: true,
       });
@@ -372,12 +373,12 @@ export function InteractiveLayoutAndMap() {
         }
       });
 
-      // NANDANA destination expanded pill
+      // Nandana destination expanded pill
       const nandanaIcon = L.divIcon({
         className: "nandana-map-pin",
         html: `<div style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:0.06em;background:#1B3B2B;color:#FFFFFF;border:2px solid #A67C00;box-shadow:0 4px 12px rgba(27,59,43,0.35);">
           <span style="width:8px;height:8px;border-radius:9999px;background:#A67C00;"></span>
-          <span>NANDANA · Eadulapally (7 km Shadnagar)</span>
+          <span>Nandana · Eadulapally (7 km Shadnagar)</span>
         </div>`,
         iconSize: [0, 0],
         iconAnchor: [110, 16],
@@ -407,7 +408,7 @@ export function InteractiveLayoutAndMap() {
             Corridor &amp; Drive · Eadulapally, 7 km from Shadnagar
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
-            South Hyderabad → ORR Exit 1 → NANDANA
+            South Hyderabad → ORR Exit 1 → Nandana
           </h2>
         </div>
 
@@ -444,11 +445,31 @@ export function InteractiveLayoutAndMap() {
               Active Route
             </span>
           </div>
-          <div
-            ref={mapContainerRef}
-            className="h-full min-h-[460px] w-full flex-1"
-            aria-label="Interactive OpenStreetMap showing real Hyderabad roads to NANDANA"
-          />
+          <div className="relative flex-1">
+            <div
+              ref={mapContainerRef}
+              className="h-full min-h-[460px] w-full"
+              aria-label="Interactive OpenStreetMap showing real Hyderabad roads to Nandana"
+            />
+            <div className="absolute left-3 top-3 z-[400] flex flex-col overflow-hidden rounded-lg border border-[#D6D0C4] bg-white shadow-md">
+              <button
+                type="button"
+                onClick={() => mapInstanceRef.current?.zoomIn()}
+                aria-label="Zoom in map"
+                className="flex h-8 w-8 items-center justify-center border-b border-[#D6D0C4] text-base font-semibold text-[#1B3B2B] hover:bg-[#F7F5EF]"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                onClick={() => mapInstanceRef.current?.zoomOut()}
+                aria-label="Zoom out map"
+                className="flex h-8 w-8 items-center justify-center text-base font-semibold text-[#1B3B2B] hover:bg-[#F7F5EF]"
+              >
+                −
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Compact Route Info Card */}

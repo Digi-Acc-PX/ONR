@@ -2,16 +2,25 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Copy, Eye, Plus, Save, Sparkles, Trash2 } from "lucide-react";
+import { Compass, Copy, Eye, MapPin, Plus, Save, Sparkles, Trash2, Wind } from "lucide-react";
 import { BlockBuilderEditor } from "@/components/admin/BlockBuilderEditor";
 import { InteractiveProjectCanvas } from "@/components/admin/InteractiveProjectCanvas";
 import { LivePreviewStudio } from "@/components/admin/LivePreviewStudio";
 import { MediaDropzone } from "@/components/admin/MediaDropzone";
 import { PROJECT_TEMPLATES } from "@/lib/templates/cms-templates";
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
+import {
+  DEFAULT_SECTION_NAV,
+  generateDefaultLandmarksForLocation,
+  parseProjectDisplayConfig,
+  resolveProjectCoords,
+  type LandmarkCategory,
+  type ProjectLandmark,
+  type ProjectSectionNavConfig,
+} from "@/lib/projects/location-defaults";
 import type { Project, ProjectRelationshipType } from "@/types/cms";
 
-type EditorTab = "overview" | "details" | "media" | "builder" | "microsite";
+type EditorTab = "overview" | "details" | "location_nav" | "media" | "builder" | "microsite";
 
 const EMPTY_PROJECT: Omit<Project, "id"> = {
   slug: "",
@@ -68,6 +77,13 @@ export default function AdminProjectsPage() {
   const [selectedProjTemplate, setSelectedProjTemplate] = useState(PROJECT_TEMPLATES[0].id);
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
+  const [detectingLoc, setDetectingLoc] = useState(false);
+  const [aqiPreview, setAqiPreview] = useState<{
+    aqi: number | null;
+    category: string;
+    pm25: number | null;
+    locationLabel: string;
+  } | null>(null);
   const [previewKey, setPreviewKey] = useState(0);
   const [studioMode, setStudioMode] = useState<"split" | "preview" | "edit">("split");
 
@@ -100,13 +116,75 @@ export default function AdminProjectsPage() {
   function startNew() {
     setCreating(true);
     setTab("overview");
+    setAqiPreview(null);
+    const defaultLandmarks = generateDefaultLandmarksForLocation("Hyderabad");
     setSelected({
       id: "new",
       ...EMPTY_PROJECT,
       name: "New Development",
       slug: `project-${Date.now().toString().slice(-4)}`,
+      location: "Hyderabad, Telangana",
+      developer_details: {
+        show_aqi: true,
+        aqi_mode: "auto",
+        show_corridor_map: true,
+        show_nearby_landmarks: true,
+        section_nav: DEFAULT_SECTION_NAV,
+        nearby_landmarks: defaultLandmarks,
+      },
     });
     setMessage(null);
+  }
+
+  async function autoDetectLocationAndAqi() {
+    if (!selected) return;
+    const loc = (selected.location || "Hyderabad").trim();
+    setDetectingLoc(true);
+    try {
+      const res = await fetch(`/api/aqi?location=${encodeURIComponent(loc)}`);
+      const data = await res.json();
+      const dev = (selected.developer_details || {}) as Record<string, unknown>;
+      const resolvedLat =
+        typeof data.latitude === "number"
+          ? data.latitude
+          : typeof dev.latitude === "number"
+            ? dev.latitude
+            : resolveProjectCoords(loc).lat;
+      const resolvedLng =
+        typeof data.longitude === "number"
+          ? data.longitude
+          : typeof dev.longitude === "number"
+            ? dev.longitude
+            : resolveProjectCoords(loc).lng;
+
+      const generatedLandmarks = generateDefaultLandmarksForLocation(loc, resolvedLat, resolvedLng);
+      setAqiPreview({
+        aqi: typeof data.aqi === "number" ? data.aqi : null,
+        category: data.category || "Unavailable",
+        pm25: typeof data.pm25 === "number" ? data.pm25 : null,
+        locationLabel: data.locationLabel || loc,
+      });
+      setSelected({
+        ...selected,
+        developer_details: {
+          ...dev,
+          latitude: resolvedLat,
+          longitude: resolvedLng,
+          show_aqi: dev.show_aqi !== false,
+          show_corridor_map: dev.show_corridor_map !== false,
+          show_nearby_landmarks: dev.show_nearby_landmarks !== false,
+          nearby_landmarks: generatedLandmarks,
+        },
+      });
+      setMessage({
+        type: "ok",
+        text: `Auto-detected coordinates, AQI${typeof data.aqi === "number" ? ` (${data.aqi} · ${data.category})` : ""}, and ${generatedLandmarks.length} nearby landmarks for ${loc}.`,
+      });
+    } catch {
+      setMessage({ type: "err", text: "Could not auto-detect location/AQI right now." });
+    } finally {
+      setDetectingLoc(false);
+    }
   }
 
   function loadStarterTemplate() {
@@ -152,7 +230,24 @@ export default function AdminProjectsPage() {
     setSaving(true);
     setMessage(null);
 
-    const payload = { ...selected, is_published: isPublished };
+    const dev = (selected.developer_details || {}) as Record<string, unknown>;
+    const ensuredLandmarks =
+      Array.isArray(dev.nearby_landmarks) && dev.nearby_landmarks.length > 0
+        ? dev.nearby_landmarks
+        : generateDefaultLandmarksForLocation(
+            selected.location,
+            typeof dev.latitude === "number" ? dev.latitude : null,
+            typeof dev.longitude === "number" ? dev.longitude : null
+          );
+
+    const payload = {
+      ...selected,
+      developer_details: {
+        ...dev,
+        nearby_landmarks: ensuredLandmarks,
+      },
+      is_published: isPublished,
+    };
     const isNew = creating || selected.id === "new";
     const res = await fetch(isNew ? "/api/cms/projects" : `/api/cms/projects/${selected.id}`, {
       method: isNew ? "POST" : "PATCH",
@@ -416,6 +511,7 @@ export default function AdminProjectsPage() {
                   [
                     ["overview", "Overview & Role"],
                     ["details", "Highlights & Specs"],
+                    ["location_nav", "Map, AQI & Nav"],
                     ["media", "Gallery & Downloads"],
                     ["builder", "Page Builder"],
                     ["microsite", "Microsite"],
@@ -556,9 +652,20 @@ export default function AdminProjectsPage() {
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-slate-600">
-                        Location (Used for Live AQI)
-                      </label>
+                      <div className="mb-1 flex items-center justify-between">
+                        <label className="block text-xs font-medium text-slate-600">
+                          Location (Used for Live AQI &amp; Map) *
+                        </label>
+                        <button
+                          type="button"
+                          onClick={autoDetectLocationAndAqi}
+                          disabled={detectingLoc}
+                          className="inline-flex items-center gap-1 rounded bg-[var(--onr-light-blue)] px-2 py-0.5 text-[11px] font-semibold text-[var(--onr-deep-blue)] hover:bg-blue-100 disabled:opacity-60"
+                        >
+                          <Compass className="h-3 w-3" />
+                          {detectingLoc ? "Detecting..." : "Auto-Detect AQI & Landmarks"}
+                        </button>
+                      </div>
                       <input
                         type="text"
                         value={selected.location}
@@ -566,6 +673,13 @@ export default function AdminProjectsPage() {
                         placeholder="e.g., Shankarpally, Hyderabad"
                         className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
                       />
+                      {aqiPreview && aqiPreview.aqi !== null && (
+                        <div className="mt-1.5 inline-flex items-center gap-1.5 rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800">
+                          <Wind className="h-3 w-3" />
+                          Live AQI: {aqiPreview.aqi} ({aqiPreview.category})
+                          {aqiPreview.pm25 !== null ? ` · PM2.5: ${aqiPreview.pm25} µg/m³` : ""}
+                        </div>
+                      )}
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
@@ -943,6 +1057,420 @@ export default function AdminProjectsPage() {
                   </div>
                 </div>
               )}
+
+              {/* TAB 2B: Map, AQI & Section Navigation Customization */}
+              {tab === "location_nav" &&
+                (() => {
+                  const dev = (selected.developer_details || {}) as Record<string, unknown>;
+                  const cfg = parseProjectDisplayConfig(dev, selected.location, selected.slug);
+
+                  const updateDev = (patch: Record<string, unknown>) =>
+                    setSelected({
+                      ...selected,
+                      developer_details: { ...dev, ...patch },
+                    });
+
+                  const updateNav = (nextNav: ProjectSectionNavConfig) =>
+                    updateDev({ section_nav: nextNav });
+
+                  const updateLandmarks = (next: ProjectLandmark[]) =>
+                    updateDev({ nearby_landmarks: next });
+
+                  return (
+                    <div className="space-y-6">
+                      {/* 1. Sticky Section Navigation Bar Controls */}
+                      <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <h3 className="text-sm font-semibold text-slate-800">
+                              Sticky Section Navigation Bar
+                            </h3>
+                            <p className="text-[11px] text-slate-500">
+                              Customize, rename, or remove the top section bar (Overview, Highlights, Amenities, etc.)
+                            </p>
+                          </div>
+                          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                            <input
+                              type="checkbox"
+                              checked={cfg.sectionNav.enabled}
+                              onChange={(e) =>
+                                updateNav({ ...cfg.sectionNav, enabled: e.target.checked })
+                              }
+                            />
+                            Show Section Nav Bar
+                          </label>
+                        </div>
+
+                        {cfg.sectionNav.enabled && (
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {(
+                              [
+                                ["overview", "Overview"],
+                                ["highlights", "Highlights"],
+                                ["amenities", "Amenities"],
+                                ["gallery", "Gallery & Footage"],
+                                ["specifications", "Specifications & Location"],
+                                ["location_map", "Map & Connectivity"],
+                                ["downloads", "Brochures & Plans"],
+                                ["enquiry", "Enquire →"],
+                              ] as Array<[keyof ProjectSectionNavConfig["items"], string]>
+                            ).map(([key, fallbackLabel]) => (
+                              <div
+                                key={key}
+                                className="flex items-center gap-2 rounded border border-slate-200 bg-white px-2.5 py-1.5"
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={cfg.sectionNav.items[key]}
+                                  onChange={(e) =>
+                                    updateNav({
+                                      ...cfg.sectionNav,
+                                      items: { ...cfg.sectionNav.items, [key]: e.target.checked },
+                                    })
+                                  }
+                                />
+                                <input
+                                  type="text"
+                                  value={cfg.sectionNav.labels?.[key] ?? fallbackLabel}
+                                  onChange={(e) =>
+                                    updateNav({
+                                      ...cfg.sectionNav,
+                                      labels: {
+                                        ...(cfg.sectionNav.labels || {}),
+                                        [key]: e.target.value,
+                                      },
+                                    })
+                                  }
+                                  className="w-full text-xs text-slate-700 focus:outline-none"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 2. Air Quality Index (AQI) Controls */}
+                      <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <h3 className="text-sm font-semibold text-slate-800">
+                              Air Quality Index (AQI) Badge
+                            </h3>
+                            <p className="text-[11px] text-slate-500">
+                              Automatically fetches live AQI from project location, or set custom values.
+                            </p>
+                          </div>
+                          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                            <input
+                              type="checkbox"
+                              checked={dev.show_aqi !== false}
+                              onChange={(e) => updateDev({ show_aqi: e.target.checked })}
+                            />
+                            Show AQI Badge
+                          </label>
+                        </div>
+
+                        {dev.show_aqi !== false && (
+                          <div className="space-y-3">
+                            <div className="flex flex-wrap items-center gap-3 text-xs">
+                              <label className="inline-flex items-center gap-1.5 font-medium">
+                                <input
+                                  type="radio"
+                                  name="aqiMode"
+                                  checked={cfg.aqiMode === "auto"}
+                                  onChange={() => updateDev({ aqi_mode: "auto" })}
+                                />
+                                Auto (Live by Location: {selected.location || "Hyderabad"})
+                              </label>
+                              <label className="inline-flex items-center gap-1.5 font-medium">
+                                <input
+                                  type="radio"
+                                  name="aqiMode"
+                                  checked={cfg.aqiMode === "custom"}
+                                  onChange={() => updateDev({ aqi_mode: "custom" })}
+                                />
+                                Custom AQI Override
+                              </label>
+                            </div>
+
+                            {cfg.aqiMode === "custom" && (
+                              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                <div>
+                                  <label className="mb-1 block text-[11px] font-medium text-slate-600">
+                                    Custom AQI Value
+                                  </label>
+                                  <input
+                                    type="number"
+                                    value={cfg.customAqi ?? ""}
+                                    onChange={(e) =>
+                                      updateDev({
+                                        custom_aqi: e.target.value ? Number(e.target.value) : null,
+                                      })
+                                    }
+                                    placeholder="e.g., 42"
+                                    className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="mb-1 block text-[11px] font-medium text-slate-600">
+                                    PM2.5 (µg/m³)
+                                  </label>
+                                  <input
+                                    type="number"
+                                    step="0.1"
+                                    value={cfg.customPm25 ?? ""}
+                                    onChange={(e) =>
+                                      updateDev({
+                                        custom_pm25: e.target.value ? Number(e.target.value) : null,
+                                      })
+                                    }
+                                    placeholder="e.g., 12.4"
+                                    className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="mb-1 block text-[11px] font-medium text-slate-600">
+                                    Category Label
+                                  </label>
+                                  <input
+                                    type="text"
+                                    value={cfg.customAqiCategory}
+                                    onChange={(e) =>
+                                      updateDev({ custom_aqi_category: e.target.value })
+                                    }
+                                    placeholder="Good / Moderate / Sensitive"
+                                    className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                                  />
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 3. Visual Corridor Map & Nearby Landmarks */}
+                      <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <h3 className="text-sm font-semibold text-slate-800">
+                              Interactive Visual Map &amp; Nearby Landmarks
+                            </h3>
+                            <p className="text-[11px] text-slate-500">
+                              Financial District, Gachibowli, nearest ORR exits, schools, parks &amp; hospitals.
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+                            <label className="inline-flex items-center gap-1.5">
+                              <input
+                                type="checkbox"
+                                checked={cfg.showCorridorMap}
+                                onChange={(e) =>
+                                  updateDev({ show_corridor_map: e.target.checked })
+                                }
+                              />
+                              Show Visual Map
+                            </label>
+                            <label className="inline-flex items-center gap-1.5">
+                              <input
+                                type="checkbox"
+                                checked={cfg.showNearbyLandmarks}
+                                onChange={(e) =>
+                                  updateDev({ show_nearby_landmarks: e.target.checked })
+                                }
+                              />
+                              Show Landmarks Panel
+                            </label>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const generated = generateDefaultLandmarksForLocation(
+                                selected.location,
+                                cfg.latitude,
+                                cfg.longitude
+                              );
+                              updateLandmarks(generated);
+                              setMessage({
+                                type: "ok",
+                                text: `Generated ${generated.length} default landmarks for ${selected.location || "Hyderabad"}.`,
+                              });
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[var(--onr-deep-blue)] hover:bg-slate-50"
+                          >
+                            <Compass className="h-3.5 w-3.5" />
+                            Auto-Generate Defaults from Location
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateLandmarks([
+                                ...cfg.nearbyLandmarks,
+                                {
+                                  id: `landmark-${Date.now()}`,
+                                  name: "New Landmark",
+                                  shortLabel: "Landmark",
+                                  category: "Commute & ORR",
+                                  distance: "~5 km",
+                                  travelTime: "~10 min",
+                                  lat: cfg.latitude ?? 17.385,
+                                  lng: cfg.longitude ?? 78.4867,
+                                  highlight: "Nearby connectivity highlight.",
+                                  enabled: true,
+                                },
+                              ])
+                            }
+                            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                          >
+                            <Plus className="h-3.5 w-3.5" /> Add Landmark
+                          </button>
+                        </div>
+
+                        <div className="space-y-2.5">
+                          {cfg.nearbyLandmarks.map((lm, idx) => (
+                            <div
+                              key={lm.id}
+                              className="rounded-md border border-slate-200 bg-white p-3 space-y-2"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                                  <input
+                                    type="checkbox"
+                                    checked={lm.enabled !== false}
+                                    onChange={(e) => {
+                                      const next = [...cfg.nearbyLandmarks];
+                                      next[idx] = { ...lm, enabled: e.target.checked };
+                                      updateLandmarks(next);
+                                    }}
+                                  />
+                                  <MapPin className="h-3.5 w-3.5 text-[var(--onr-deep-blue)]" />
+                                  {lm.name || "Landmark"}
+                                </label>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    updateLandmarks(
+                                      cfg.nearbyLandmarks.filter((_, i) => i !== idx)
+                                    )
+                                  }
+                                  className="text-xs text-red-600 hover:underline"
+                                >
+                                  Remove
+                                </button>
+                              </div>
+
+                              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                                <input
+                                  type="text"
+                                  value={lm.name}
+                                  onChange={(e) => {
+                                    const next = [...cfg.nearbyLandmarks];
+                                    next[idx] = { ...lm, name: e.target.value };
+                                    updateLandmarks(next);
+                                  }}
+                                  placeholder="Full Name"
+                                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                                />
+                                <input
+                                  type="text"
+                                  value={lm.shortLabel}
+                                  onChange={(e) => {
+                                    const next = [...cfg.nearbyLandmarks];
+                                    next[idx] = { ...lm, shortLabel: e.target.value };
+                                    updateLandmarks(next);
+                                  }}
+                                  placeholder="Pin Short Label"
+                                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                                />
+                                <select
+                                  value={lm.category}
+                                  onChange={(e) => {
+                                    const next = [...cfg.nearbyLandmarks];
+                                    next[idx] = {
+                                      ...lm,
+                                      category: e.target.value as LandmarkCategory,
+                                    };
+                                    updateLandmarks(next);
+                                  }}
+                                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                                >
+                                  <option value="IT & Financial District">IT &amp; Financial District</option>
+                                  <option value="Commute & ORR">Commute &amp; ORR</option>
+                                  <option value="Schools & Colleges">Schools &amp; Colleges</option>
+                                  <option value="Hospitals">Hospitals</option>
+                                  <option value="Parks & Lifestyle">Parks &amp; Lifestyle</option>
+                                </select>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                                <input
+                                  type="text"
+                                  value={lm.distance}
+                                  onChange={(e) => {
+                                    const next = [...cfg.nearbyLandmarks];
+                                    next[idx] = { ...lm, distance: e.target.value };
+                                    updateLandmarks(next);
+                                  }}
+                                  placeholder="Distance (e.g. ~12 km)"
+                                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                                />
+                                <input
+                                  type="text"
+                                  value={lm.travelTime}
+                                  onChange={(e) => {
+                                    const next = [...cfg.nearbyLandmarks];
+                                    next[idx] = { ...lm, travelTime: e.target.value };
+                                    updateLandmarks(next);
+                                  }}
+                                  placeholder="Drive Time (e.g. ~20 min)"
+                                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                                />
+                                <input
+                                  type="number"
+                                  step="any"
+                                  value={lm.lat}
+                                  onChange={(e) => {
+                                    const next = [...cfg.nearbyLandmarks];
+                                    next[idx] = { ...lm, lat: Number(e.target.value) };
+                                    updateLandmarks(next);
+                                  }}
+                                  placeholder="Lat"
+                                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                                />
+                                <input
+                                  type="number"
+                                  step="any"
+                                  value={lm.lng}
+                                  onChange={(e) => {
+                                    const next = [...cfg.nearbyLandmarks];
+                                    next[idx] = { ...lm, lng: Number(e.target.value) };
+                                    updateLandmarks(next);
+                                  }}
+                                  placeholder="Lng"
+                                  className="rounded border border-slate-300 px-2 py-1 text-xs"
+                                />
+                              </div>
+
+                              <input
+                                type="text"
+                                value={lm.highlight}
+                                onChange={(e) => {
+                                  const next = [...cfg.nearbyLandmarks];
+                                  next[idx] = { ...lm, highlight: e.target.value };
+                                  updateLandmarks(next);
+                                }}
+                                placeholder="Short route highlight"
+                                className="w-full rounded border border-slate-300 px-2 py-1 text-xs"
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
 
               {/* TAB 3: Gallery, Floor Plans, Brochures */}
               {tab === "media" && (

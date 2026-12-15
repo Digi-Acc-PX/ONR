@@ -7,6 +7,8 @@ export interface AqiResponse {
   pm25: number | null;
   pm10: number | null;
   locationLabel: string;
+  latitude: number | null;
+  longitude: number | null;
   source: string;
 }
 
@@ -66,6 +68,8 @@ export async function GET(request: NextRequest) {
         pm25: null,
         pm10: null,
         locationLabel: resolvedName,
+        latitude: lat,
+        longitude: lon,
         source: "Open-Meteo",
       });
     }
@@ -81,6 +85,8 @@ export async function GET(request: NextRequest) {
       pm25: typeof current?.pm2_5 === "number" ? Number(current.pm2_5.toFixed(1)) : null,
       pm10: typeof current?.pm10 === "number" ? Number(current.pm10.toFixed(1)) : null,
       locationLabel: resolvedName,
+      latitude: lat,
+      longitude: lon,
       source: "Open-Meteo Air Quality",
     });
   } catch {
@@ -91,6 +97,8 @@ export async function GET(request: NextRequest) {
       pm25: null,
       pm10: null,
       locationLabel: resolvedName,
+      latitude: Number.isNaN(lat) ? null : lat,
+      longitude: Number.isNaN(lon) ? null : lon,
       source: "Open-Meteo",
     });
   }

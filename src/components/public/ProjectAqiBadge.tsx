@@ -8,12 +8,47 @@ interface ProjectAqiBadgeProps {
   location: string;
   latitude?: number | null;
   longitude?: number | null;
+  mode?: "auto" | "custom";
+  customAqi?: number | null;
+  customPm25?: number | null;
+  customCategory?: string;
 }
 
-export function ProjectAqiBadge({ location, latitude, longitude }: ProjectAqiBadgeProps) {
+function classifyCustomAqi(aqi: number): string {
+  if (aqi <= 50) return "Good";
+  if (aqi <= 100) return "Moderate";
+  if (aqi <= 150) return "Sensitive";
+  if (aqi <= 200) return "Unhealthy";
+  return "Very Unhealthy";
+}
+
+export function ProjectAqiBadge({
+  location,
+  latitude,
+  longitude,
+  mode = "auto",
+  customAqi,
+  customPm25,
+  customCategory,
+}: ProjectAqiBadgeProps) {
   const [data, setData] = useState<AqiResponse | null>(null);
 
   useEffect(() => {
+    if (mode === "custom" && typeof customAqi === "number" && !Number.isNaN(customAqi)) {
+      setData({
+        available: true,
+        aqi: Math.round(customAqi),
+        category: customCategory?.trim() || classifyCustomAqi(customAqi),
+        pm25: typeof customPm25 === "number" && !Number.isNaN(customPm25) ? customPm25 : null,
+        pm10: null,
+        locationLabel: location || "Project Site",
+        latitude: latitude ?? null,
+        longitude: longitude ?? null,
+        source: "CMS Configured",
+      });
+      return;
+    }
+
     const params = new URLSearchParams();
     if (location) params.set("location", location);
     if (typeof latitude === "number" && !Number.isNaN(latitude)) {
@@ -27,7 +62,7 @@ export function ProjectAqiBadge({ location, latitude, longitude }: ProjectAqiBad
       .then((r) => r.json())
       .then((d: AqiResponse) => setData(d))
       .catch(() => setData(null));
-  }, [location, latitude, longitude]);
+  }, [location, latitude, longitude, mode, customAqi, customPm25, customCategory]);
 
   if (!data || !data.available || data.aqi === null) {
     return (

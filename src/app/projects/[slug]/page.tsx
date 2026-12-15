@@ -10,9 +10,11 @@ import { RelationshipBadge } from "@/components/public/RelationshipBadge";
 import { BlockRenderer } from "@/components/public/BlockRenderer";
 import { EnquiryForm } from "@/components/public/EnquiryForm";
 import { ProjectAqiBadge } from "@/components/public/ProjectAqiBadge";
+import { ProjectCorridorMap } from "@/components/public/ProjectCorridorMap";
 import { MotionScrollProgress } from "@/components/public/MotionScrollProgress";
 import { InteractiveGalleryLightbox } from "@/components/public/InteractiveGalleryLightbox";
 import { ContactDock } from "@/components/public/ContactDock";
+import { parseProjectDisplayConfig } from "@/lib/projects/location-defaults";
 
 export const dynamic = "force-dynamic";
 
@@ -60,9 +62,15 @@ export default async function ProjectLandingPage({
   }
 
   const devDetails = (project.developer_details || {}) as Record<string, unknown>;
-  const showAqi = devDetails.show_aqi !== false && project.slug !== "bollinenis-mycasa";
-  const lat = typeof devDetails.latitude === "number" ? devDetails.latitude : null;
-  const lon = typeof devDetails.longitude === "number" ? devDetails.longitude : null;
+  const displayConfig = parseProjectDisplayConfig(devDetails, project.location, project.slug);
+  const showAqi = displayConfig.showAqi;
+  const lat = displayConfig.latitude;
+  const lon = displayConfig.longitude;
+  const sectionNav = displayConfig.sectionNav;
+  const navLabels = sectionNav.labels || {};
+  const hasCorridorMap =
+    displayConfig.showCorridorMap &&
+    displayConfig.nearbyLandmarks.some((l) => l.enabled !== false);
   const useCustomTheme = Boolean(devDetails.apply_custom_theme || project.is_microsite_enabled);
   const brand = project.microsite_branding;
 
@@ -165,7 +173,15 @@ export default async function ProjectLandingPage({
                     {project.location}
                   </p>
                   {showAqi && (
-                    <ProjectAqiBadge location={project.location} latitude={lat} longitude={lon} />
+                    <ProjectAqiBadge
+                      location={project.location}
+                      latitude={lat}
+                      longitude={lon}
+                      mode={displayConfig.aqiMode}
+                      customAqi={displayConfig.customAqi}
+                      customPm25={displayConfig.customPm25}
+                      customCategory={displayConfig.customAqiCategory}
+                    />
                   )}
                 </div>
               )}
@@ -260,48 +276,59 @@ export default async function ProjectLandingPage({
         </section>
 
         {/* Quick In-Page Section Nav */}
-        <nav
-          aria-label="Project sections"
-          className="sticky top-[65px] z-30 border-b border-[var(--onr-hairline)] bg-white/95 backdrop-blur"
-        >
-          <div className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 py-3 text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)] sm:px-6 lg:px-8">
-            <a href="#overview" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
-              Overview
-            </a>
-            {hasHighlights && (
-              <a href="#highlights" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
-                Highlights
-              </a>
-            )}
-            {hasAmenities && (
-              <a href="#amenities" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
-                Amenities
-              </a>
-            )}
-            {(hasGallery || hasVideos) && (
-              <a href="#gallery" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
-                Gallery &amp; Footage
-              </a>
-            )}
-            {(hasSpecs || hasLocation) && (
-              <a href="#specifications" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
-                Specifications &amp; Location
-              </a>
-            )}
-            {(hasFloorPlans || hasBrochures) && (
-              <a href="#downloads" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
-                Brochures &amp; Plans
-              </a>
-            )}
-            <a
-              href="#project-enquiry"
-              style={{ color: primaryColor }}
-              className="ml-auto whitespace-nowrap font-semibold"
-            >
-              Enquire →
-            </a>
-          </div>
-        </nav>
+        {sectionNav.enabled && (
+          <nav
+            aria-label="Project sections"
+            className="sticky top-[65px] z-30 border-b border-[var(--onr-hairline)] bg-white/95 backdrop-blur"
+          >
+            <div className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 py-3 text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)] sm:px-6 lg:px-8">
+              {sectionNav.items.overview && (
+                <a href="#overview" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
+                  {navLabels.overview || "Overview"}
+                </a>
+              )}
+              {sectionNav.items.highlights && hasHighlights && (
+                <a href="#highlights" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
+                  {navLabels.highlights || "Highlights"}
+                </a>
+              )}
+              {sectionNav.items.amenities && hasAmenities && (
+                <a href="#amenities" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
+                  {navLabels.amenities || "Amenities"}
+                </a>
+              )}
+              {sectionNav.items.gallery && (hasGallery || hasVideos) && (
+                <a href="#gallery" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
+                  {navLabels.gallery || "Gallery & Footage"}
+                </a>
+              )}
+              {sectionNav.items.specifications && (hasSpecs || hasLocation) && (
+                <a href="#specifications" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
+                  {navLabels.specifications || "Specifications & Location"}
+                </a>
+              )}
+              {sectionNav.items.location_map && hasCorridorMap && (
+                <a href="#location-map" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
+                  {navLabels.location_map || "Map & Connectivity"}
+                </a>
+              )}
+              {sectionNav.items.downloads && (hasFloorPlans || hasBrochures) && (
+                <a href="#downloads" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
+                  {navLabels.downloads || "Brochures & Plans"}
+                </a>
+              )}
+              {sectionNav.items.enquiry && (
+                <a
+                  href="#project-enquiry"
+                  style={{ color: primaryColor }}
+                  className="ml-auto whitespace-nowrap font-semibold"
+                >
+                  {navLabels.enquiry || "Enquire →"}
+                </a>
+              )}
+            </div>
+          </nav>
+        )}
 
         {/* Overview */}
         <section id="overview" className="py-16">
@@ -424,6 +451,24 @@ export default async function ProjectLandingPage({
                   </ul>
                 </div>
               )}
+            </div>
+          </section>
+        )}
+
+        {/* Interactive Corridor & Drive Map */}
+        {hasCorridorMap && (
+          <section id="location-map" className="border-t border-[var(--onr-hairline)] py-16">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <ProjectCorridorMap
+                projectName={project.name}
+                location={project.location}
+                latitude={lat}
+                longitude={lon}
+                landmarks={displayConfig.nearbyLandmarks}
+                showLandmarksList={displayConfig.showNearbyLandmarks}
+                primaryColor={primaryColor}
+                accentColor={accentColor}
+              />
             </div>
           </section>
         )}

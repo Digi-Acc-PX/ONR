@@ -31,74 +31,76 @@ const MAP_NODES: MapNode[] = [
     id: "wipro",
     name: "Wipro Circle / Financial District",
     shortLabel: "Wipro Circle",
-    driveTime: "30–40 min (Signal-Free)",
-    badgeText: "30–40 min",
+    driveTime: "~40–45 min (Signal-Free)",
+    badgeText: "~40–45 min",
     category: "Commute & NH-44",
     lat: 17.4192,
     lng: 78.3428,
     routeWaypoints: [
       [17.4192, 78.3428],
       [17.345, 78.328],
-      [17.255, 78.32],
-      [17.206, 78.368],
+      [17.2455, 78.3475],
+      [17.206, 78.32],
       [17.162, 78.282],
       [17.132, 78.225],
       NANDANA_COORDS,
     ],
-    highlight: "Signal-free ORR South expressway straight to ORR Exit 1 and Eadulapally.",
+    highlight: "Signal-free ORR expressway via ORR Exit 15 (Pedda Golconda / NH-44) to Eadulapally (~50 km).",
   },
   {
     id: "rgia",
     name: "Shamshabad Airport (RGIA)",
     shortLabel: "RGIA Airport",
-    driveTime: "30 min",
-    badgeText: "30 min",
+    driveTime: "~30 min (~28 km)",
+    badgeText: "~30 min",
     category: "Commute & NH-44",
     lat: 17.2403,
     lng: 78.4294,
     routeWaypoints: [
       [17.2403, 78.4294],
-      [17.206, 78.368],
+      [17.2455, 78.3475],
+      [17.206, 78.32],
       [17.162, 78.282],
       [17.132, 78.225],
       NANDANA_COORDS,
     ],
-    highlight: "Direct 30-minute airport drive via ORR Exit 1 and NH-44 corridor.",
+    highlight: "Direct ~30-minute airport drive via NH-44 and ORR Exit 15 (~28 km).",
   },
   {
     id: "orr",
-    name: "Outer Ring Road (ORR)",
+    name: "Outer Ring Road (ORR South)",
     shortLabel: "ORR South",
-    driveTime: "20–25 min",
-    badgeText: "20–25 min",
+    driveTime: "~20–25 min (~22 km)",
+    badgeText: "~20–25 min",
     category: "Commute & NH-44",
     lat: 17.255,
     lng: 78.32,
     routeWaypoints: [
       [17.255, 78.32],
-      [17.206, 78.368],
+      [17.2455, 78.3475],
       [17.162, 78.282],
       [17.132, 78.225],
       NANDANA_COORDS,
     ],
-    highlight: "Multi-lane high-speed ring road access without city traffic lights.",
+    highlight: "Multi-lane high-speed ring road access via ORR Exit 15 without city traffic lights.",
   },
   {
-    id: "orr-exit-1",
-    name: "ORR Exit 1",
-    shortLabel: "ORR Exit 1",
-    driveTime: "10 min",
-    badgeText: "10 min",
+    id: "orr-exit-15",
+    name: "ORR Exit 15 (Pedda Golconda / NH-44)",
+    shortLabel: "ORR Exit 15",
+    driveTime: "~20–25 min (~22 km)",
+    badgeText: "~20–25 min",
     category: "Commute & NH-44",
-    lat: 17.206,
-    lng: 78.368,
+    lat: 17.2455,
+    lng: 78.3475,
     routeWaypoints: [
-      [17.206, 78.368],
+      [17.2455, 78.3475],
+      [17.195, 78.305],
       [17.162, 78.282],
       [17.132, 78.225],
       NANDANA_COORDS,
     ],
-    highlight: "Final 10-minute green approach off ORR Exit 1 toward Eadulapally.",
+    highlight: "Direct ~22 km NH-44 expressway approach from ORR Exit 15 (Pedda Golconda) to Eadulapally.",
   },
   {
     id: "nh44",
@@ -408,7 +410,7 @@ export function InteractiveLayoutAndMap() {
             Corridor &amp; Drive · Eadulapally, 7 km from Shadnagar
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
-            South Hyderabad → ORR Exit 1 → Nandana
+            South Hyderabad → ORR Exit 15 → Nandana
           </h2>
         </div>
 
@@ -439,7 +441,7 @@ export function InteractiveLayoutAndMap() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
         <div className="flex flex-col overflow-hidden rounded-xl border border-[#D6D0C4] bg-[#F7F5EF] shadow-sm lg:col-span-8">
           <div className="flex items-center justify-between border-b border-[#D6D0C4] bg-[#F7F5EF] px-4 py-2.5 text-[11px] font-medium text-[#4E5A54]">
-            <span>Real Roads: ORR South, NH-44 Bengaluru Hwy, ORR Exit 1, Shadnagar &amp; Eadulapally</span>
+            <span>Real Roads: ORR South, NH-44 Bengaluru Hwy, ORR Exit 15, Shadnagar &amp; Eadulapally</span>
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               <span className="h-2 w-2 rounded-full bg-[#A67C00]" />
               Active Route

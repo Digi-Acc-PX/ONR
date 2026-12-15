@@ -39,21 +39,19 @@ export default function TermsPage() {
       <h2>2. Pricing, Taxes &amp; Calculator Estimates</h2>
       <ul>
         <li>
-          Displayed rates (including the inaugural <code>₹12,499/sq. yd.</code> base rate and
-          plot-plus-cottage ranges for <code>400</code>, <code>666.66</code>, and{" "}
-          <code>1,000 sq. yd.</code> tiers) are indicative and subject to availability, tranche
+          Displayed plot rates (including the inaugural <code>₹12,499/sq. yd.</code> base rate for{" "}
+          <code>400</code>, <code>666.66</code>, and <code>1,000 sq. yd.</code> open plots,
+          excluding cottage construction) are indicative and subject to availability, tranche
           transitions, and plot-specific factors (such as corner/facing or customization).
         </li>
         <li>
-          Telangana Stamp Duty &amp; Registration (<code>7.60%</code> Gram Panchayat SRO estimate),
-          GST (<code>0%</code> open plots / <code>5%</code> bundled residential / <code>18%</code>{" "}
-          standalone works contract), and illustrative home/composite loan EMI figures are
-          approximations based on prevailing rates and are subject to change by government
-          notification or lender policy.
+          Applicable statutory registration charges, taxes, and any custom cottage construction
+          pricing are extra and confirmed in writing at the time of allotment and Agreement for
+          Sale.
         </li>
       </ul>
 
-      <h2>3. Community Curated Use (NANDANA)</h2>
+      <h2>3. Community Curated Use (Nandana)</h2>
       <p>
         <strong>{LEGAL_CONFIG.projectName}</strong> is envisioned as a low-density, end-user family
         weekend cottage community. Any community bylaws, maintenance rules (including optional

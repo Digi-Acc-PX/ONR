@@ -239,7 +239,7 @@ export function CinematicHeroShowcase({
                 Nandana — Weekend Villas
               </span>
               <span className="text-xs text-[var(--onr-secondary-text)]">
-                53.6 Acres · Near Shadnagar
+                60 Acres · Near Shadnagar
               </span>
             </Link>
 

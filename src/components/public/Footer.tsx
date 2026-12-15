@@ -172,7 +172,7 @@ export function Footer({ settings }: FooterProps) {
                 </p>
                 <p>Email: {contact.email || "info@oneninerezo.com"} · sales@oneninerezo.com</p>
                 <p className="text-xs opacity-80">
-                  One Nine Rezo Private Limited · CIN: U68200TS2024PTC186711 · RoC Hyderabad
+                  One Nine Rezo Private Limited · Hyderabad, Telangana
                 </p>
               </div>
               {(social.linkedin || social.instagram || social.youtube) && (

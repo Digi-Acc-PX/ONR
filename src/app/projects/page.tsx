@@ -32,7 +32,7 @@ export default async function ProjectsListingPage() {
           <section className="py-16">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <Suspense fallback={null}>
-                <PortfolioGrid projects={projects} />
+                <PortfolioGrid projects={projects} initialLimit={0} />
               </Suspense>
             </div>
           </section>

@@ -37,15 +37,15 @@ export default function DisclaimerPage() {
         </li>
         <li>
           <strong>Corridor Distances &amp; Drive Times:</strong> Quoted distances and travel times
-          (including <code>10 min</code> to ORR Exit 1, <code>20–25 min</code> to ORR,{" "}
-          <code>30 min</code> to RGIA Airport, <code>30–40 min</code> signal-free to Wipro Circle
-          / Financial District, <code>~4 km</code> to NH-44, <code>4.7 km</code> to Symbiosis
-          University, and <code>~7 km</code> to Shadnagar / Pragnya Hospital) are indicative
-          estimates based on typical off-peak driving routes and map projections. Actual commute
-          times depend on live traffic, weather, and route conditions. Nearby third-party
-          institutions, hospitals, schools, and infrastructure projects (including AdaniConneX,
-          Microsoft Data Centre, P&amp;G, Kanha Shanti Vanam, and Statue of Equality) are
-          independent developments outside our control.
+          (including <code>~20–25 min</code> to ORR Exit 15, <code>~30 min</code> to RGIA Airport,{" "}
+          <code>~40–45 min</code> signal-free to Wipro Circle / Financial District,{" "}
+          <code>~4 km</code> to NH-44, <code>4.7 km</code> to Symbiosis University, and{" "}
+          <code>~7 km</code> to Shadnagar / Pragnya Hospital) are indicative estimates based on
+          typical off-peak driving routes and map projections. Actual commute times depend on live
+          traffic, weather, and route conditions. Nearby third-party institutions, hospitals,
+          schools, and infrastructure projects (including AdaniConneX, Microsoft Data Centre,
+          P&amp;G, Kanha Shanti Vanam, and Statue of Equality) are independent developments outside
+          our control.
         </li>
         <li>
           <strong>No Investment or Rental-Yield Guarantee:</strong>{" "}
@@ -90,11 +90,10 @@ export default function DisclaimerPage() {
           <strong>TG RERA Form-G / Form-H</strong> registration.
         </li>
         <li>
-          <strong>Home / Composite Loan Eligibility:</strong> Any mention of bank or composite home
-          loans (including illustrative 80% / 75% LTV thresholds) is purely indicative. Loan
-          sanction, LTV ratio, and interest rates are at the sole discretion of the lending
-          bank/NBFC and depend strictly on individual borrower eligibility and approved residential
-          layout title requirements for the specific plot.
+          <strong>Home / Composite Loan Eligibility:</strong> Any mention of bank or home loans
+          is purely indicative. Loan sanction, LTV ratio, and interest rates are at the sole
+          discretion of the lending bank/NBFC and depend strictly on individual borrower eligibility
+          and approved residential layout title requirements for the specific plot.
         </li>
       </ul>
 

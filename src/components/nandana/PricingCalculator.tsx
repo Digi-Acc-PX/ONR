@@ -88,16 +88,14 @@ export function PricingCalculator() {
             </span>
           </div>
           <div className="flex items-center justify-between border-b border-[#D6D0C4]/70 pb-3">
-            <span className="text-sm text-[#4E5A54]">Open Plot Value</span>
+            <span className="text-sm text-[#4E5A54]">Open Plot Value (Excl. Cottage)</span>
             <span className="font-semibold tabular-nums text-[#1E2622]">
               {formatInr(tier.plotCostInr)}
             </span>
           </div>
           <div className="flex items-center justify-between border-b border-[#D6D0C4]/70 pb-3">
-            <span className="text-sm text-[#4E5A54]">Estimated SRO Registration (7.60%)</span>
-            <span className="font-semibold tabular-nums text-[#1E2622]">
-              {formatInr(tier.estSroInr)}
-            </span>
+            <span className="text-sm text-[#4E5A54]">Cottage Construction</span>
+            <span className="font-semibold text-[#1E2622]">Add-on (Custom Configuration)</span>
           </div>
           <div className="flex items-center justify-between pt-1">
             <span className="text-sm font-medium text-[#1E2622]">Ideal Buyer Fit</span>
@@ -112,14 +110,15 @@ export function PricingCalculator() {
         <div className="flex flex-col justify-between rounded-lg border border-[#D6D0C4] bg-[#F7F5EF] p-6 lg:col-span-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4E5A54]">
-              All-In Cottage Estimate
+              Plot Price (Excluding Cottage)
             </p>
             <p className="mt-2 font-[family-name:var(--font-playfair)] text-3xl font-semibold tabular-nums text-[#1B3B2B] sm:text-4xl">
-              {tier.allInCottageDisplay}
+              {formatInr(tier.plotCostInr)}
             </p>
             <p className="mt-3 text-xs leading-relaxed text-[#4E5A54]">
-              Includes open plot at inaugural ₹12,499/sq. yd. pricing plus turnkey private weekend
-              cottage construction and biophilic landscape preparation.
+              Open plot at inaugural ₹12,499/sq. yd. pricing. Private weekend cottage construction
+              adds on separately based on your selected cottage configuration (indicative plot +
+              cottage package: {tier.allInCottageDisplay}).
             </p>
           </div>
 
@@ -131,25 +130,6 @@ export function PricingCalculator() {
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
-      </div>
-
-      {/* Required Footnotes */}
-      <div className="mt-7 space-y-1.5 border-t border-[#D6D0C4] pt-5 text-xs leading-relaxed text-[#4E5A54]">
-        <p>
-          • Telangana Gram Panchayat SRO (2026, G.O. Ms. No. 59) ={" "}
-          <span className="font-semibold tabular-nums">7.60%</span> (5.5% stamp duty + 2.0%
-          registration + 0.1% mutation) on plot value.
-        </p>
-        <p>
-          • GST: <span className="font-semibold">0%</span> on open plots ·{" "}
-          <span className="font-semibold">5%</span> (no ITC) on bundled residential construction ·{" "}
-          <span className="font-semibold">18%</span> on standalone works contracts.
-        </p>
-        <p>
-          • Illustrative Composite Loan Reference (subject to approved residential layout title
-          eligibility): up to 80% LTV for totals ≤ ₹75L (~₹52,069/mo EMI on ₹60L @ 8.5% for 20 yrs)
-          and 75% LTV above ₹75L.
-        </p>
       </div>
     </div>
   );

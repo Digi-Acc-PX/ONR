@@ -17,7 +17,7 @@ import { Footer } from "@/components/public/Footer";
 export const metadata = {
   title: "About One Nine Rezo | Real Estate Developer in Hyderabad",
   description:
-    "One Nine Rezo Private Limited (CIN: U68200TS2024PTC186711) is a Hyderabad-based real estate developer focused on clean-title land, honest architecture, and living environments designed for generations.",
+    "One Nine Rezo Private Limited is a Hyderabad-based real estate developer focused on clean-title land, honest architecture, and living environments designed for generations.",
 };
 
 const PILLARS = [
@@ -188,12 +188,6 @@ export default async function AboutPage() {
                   <div className="flex justify-between gap-4 border-b border-[var(--onr-hairline)] pb-2.5">
                     <dt className="text-[var(--onr-secondary-text)]">Legal Name</dt>
                     <dd className="text-right font-semibold">One Nine Rezo Private Limited</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 border-b border-[var(--onr-hairline)] pb-2.5">
-                    <dt className="text-[var(--onr-secondary-text)]">CIN</dt>
-                    <dd className="text-right font-mono text-xs font-semibold">
-                      U68200TS2024PTC186711
-                    </dd>
                   </div>
                   <div className="flex justify-between gap-4 border-b border-[var(--onr-hairline)] pb-2.5">
                     <dt className="text-[var(--onr-secondary-text)]">Incorporated</dt>

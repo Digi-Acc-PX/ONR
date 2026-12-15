@@ -6,15 +6,15 @@ import { Minus, Plus } from "lucide-react";
 const HOME_FAQS = [
   {
     q: "What active developments are currently open for enquiries?",
-    a: "We currently feature two active developments: NANDANA (a 60-acre weekend cottage estate near Shadnagar, ORR Exit 1) and Bollineni's MyCasa (391 G+2 triplex villas at Isnapur, NH-65, presented by One Nine Rezo).",
+    a: "We feature Nandana (a 60-acre weekend cottage estate near Shadnagar, ORR Exit 15), Bollineni's MyCasa (391 G+2 triplex villas at Isnapur, NH-65, presented by One Nine Rezo), Vajra Residences & Villas, and Vasavi Enclave.",
   },
   {
     q: "How does One Nine Rezo clarify its role on each project?",
-    a: "Every project page and portfolio card explicitly states our exact role—whether One Nine Rezo is the Developer, Development Partner, or Authorised Marketing Partner—along with statutory details.",
+    a: "Every project page and portfolio card explicitly states our exact role—whether One Nine Rezo is the Developer & Promoter or presenting an independent partner community—along with statutory details.",
   },
   {
-    q: "How can I schedule a site visit or weekend preview at NANDANA?",
-    a: "Visit the NANDANA page and submit the 3-tap Garden Kitchen Preview form, or reach our desk directly at nandana@oneninerezo.com.",
+    q: "How can I schedule a site visit or weekend preview at Nandana?",
+    a: "Visit the Nandana page and submit the 3-tap Garden Kitchen Preview form, or reach our desk directly at nandana@oneninerezo.com or +91 95819 19198.",
   },
   {
     q: "Can landowners or capital partners collaborate with One Nine Rezo?",

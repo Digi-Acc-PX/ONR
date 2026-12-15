@@ -308,7 +308,7 @@ export default async function HomePage() {
 
         if (isDuotoneFrame) {
           return (
-            <section key={section.id} className="bg-[var(--onr-soft-bg)] py-16 lg:py-24">
+            <section key={section.id} className="bg-[var(--onr-soft-bg)] py-16 lg:py-16 sm:py-20">
               <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="lg:col-span-6">
                   {Boolean(content.eyebrow) && <p className="eyebrow">{String(content.eyebrow)}</p>}
@@ -357,7 +357,7 @@ export default async function HomePage() {
                 className="absolute inset-0 h-full w-full object-cover opacity-50"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-slate-950/30" />
-              <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+              <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:py-20 sm:px-6 lg:px-8">
                 <div className="max-w-3xl">
                   {Boolean(content.eyebrow) && (
                     <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--onr-primary-blue)]">
@@ -561,7 +561,7 @@ export default async function HomePage() {
 
         if (isAsymmetricMag) {
           return (
-            <section key={section.id} className={`${baseSurface} py-24`}>
+            <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
               <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 gap-8 border-b border-[var(--onr-hairline)] pb-12 lg:grid-cols-12">
                   <div className="lg:col-span-7">
@@ -673,7 +673,7 @@ export default async function HomePage() {
 
         if (isMinimalLined) {
           return (
-            <section key={section.id} className={`${baseSurface} py-24`}>
+            <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
               <Reveal className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="lg:col-span-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--onr-secondary-text)]">
@@ -717,7 +717,7 @@ export default async function HomePage() {
 
         // Default: editorial-alternating / card-framed
         return (
-          <section key={section.id} className={`${baseSurface} py-24`}>
+          <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
             <Reveal
               className={`mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
                 isCardFramed ? "onr-card p-8 sm:p-12" : ""
@@ -782,7 +782,7 @@ export default async function HomePage() {
 
       case "portfolio":
         return (
-          <section key={section.id} className={`${altSurface} py-24`}>
+          <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div
                 className={`mb-12 flex flex-col justify-between gap-6 ${
@@ -859,7 +859,7 @@ export default async function HomePage() {
 
         if (isMinimalLined) {
           return (
-            <section key={section.id} className={`${baseSurface} py-24`}>
+            <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
               <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="lg:col-span-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--onr-nature-green)]">
@@ -907,7 +907,7 @@ export default async function HomePage() {
         return (
           <section
             key={section.id}
-            className={`${isBrutalist ? "border-b-2 border-[var(--onr-dark-text)] bg-[var(--onr-dark-text)] text-[var(--onr-white)]" : "bg-[var(--onr-light-green)]"} py-24`}
+            className={`${isBrutalist ? "border-b-2 border-[var(--onr-dark-text)] bg-[var(--onr-dark-text)] text-[var(--onr-white)]" : "bg-[var(--onr-light-green)]"} py-16 sm:py-20`}
           >
             <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
               <div className="lg:col-span-6">
@@ -966,7 +966,7 @@ export default async function HomePage() {
 
       case "weekend_homes":
         return (
-          <section key={section.id} className={`${baseSurface} py-24`}>
+          <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
             <div
               className={`mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
                 isCardFramed ? "onr-card p-8 sm:p-12" : ""
@@ -1031,7 +1031,7 @@ export default async function HomePage() {
         const stages =
           (content.stages as Array<{ step: string; title: string; description: string }>) || [];
         return (
-          <section key={section.id} className={`${altSurface} py-24`}>
+          <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
@@ -1075,7 +1075,7 @@ export default async function HomePage() {
         const pillars = (content.pillars as Array<{ title: string; description: string }>) || [];
         const icons = [Compass, Eye, Layers, ShieldCheck];
         return (
-          <section key={section.id} className={`${baseSurface} py-24`}>
+          <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className={isAsymmetricMag ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
@@ -1159,7 +1159,7 @@ export default async function HomePage() {
       case "founder":
         if (isAsymmetricMag) {
           return (
-            <section key={section.id} className={`${altSurface} py-24`}>
+            <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
               <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -1189,7 +1189,7 @@ export default async function HomePage() {
         }
 
         return (
-          <section key={section.id} className={`${altSurface} py-24`}>
+          <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
             <div
               className={`mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
                 isCardFramed ? "onr-card p-8 sm:p-12" : ""
@@ -1241,7 +1241,7 @@ export default async function HomePage() {
       case "final_cta":
         if (isMinimalLined) {
           return (
-            <section key={section.id} className="border-t border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-24">
+            <section key={section.id} className="border-t border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16 sm:py-20">
               <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
                 <div className="max-w-2xl">
                   <h2 className="font-heading text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
@@ -1310,7 +1310,7 @@ export default async function HomePage() {
         }
 
         return (
-          <section key={section.id} className="relative overflow-hidden bg-[var(--onr-deep-blue)] py-24 text-white">
+          <section key={section.id} className="relative overflow-hidden bg-[var(--onr-deep-blue)] py-16 sm:py-20 text-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={resolveFootage(section.media_url, "/projects/nandana/footage/open-dining-twilight.jpg")}

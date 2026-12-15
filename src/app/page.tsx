@@ -12,6 +12,7 @@ import { MotionScrollProgress } from "@/components/public/MotionScrollProgress";
 import { ArchitecturalReelFrame } from "@/components/public/ArchitecturalReelFrame";
 import { InteractiveApproachTimeline } from "@/components/public/InteractiveApproachTimeline";
 import { BlendedPartnershipsSection } from "@/components/public/BlendedPartnershipsSection";
+import { CinematicHeroShowcase } from "@/components/public/CinematicHeroShowcase";
 import { ContactDock } from "@/components/public/ContactDock";
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
 import type { HomepageSection } from "@/types/cms";
@@ -92,6 +93,25 @@ export default async function HomePage() {
             : content.sectionHeight === "tall"
             ? "pb-28 pt-20 lg:pb-36 lg:pt-28"
             : "pb-20 pt-14 lg:pb-28 lg:pt-20";
+
+        if ((isCinematicOverlay || heroVariant === "split-right") && !heroEmbed && !section.video_url) {
+          return (
+            <CinematicHeroShowcase
+              key={section.id}
+              eyebrow={String(content.eyebrow || "ONE NINE REZO PRIVATE LIMITED • HYDERABAD")}
+              title={section.title}
+              subtitle={section.subtitle}
+              primaryCtaLabel={section.cta_primary_label}
+              primaryCtaHref={section.cta_primary_href}
+              secondaryCtaLabel={section.cta_secondary_label}
+              secondaryCtaHref={section.cta_secondary_href}
+              primaryImage={resolveFootage(
+                section.media_url,
+                "/projects/nandana/footage/hero-morning-sky.jpg"
+              )}
+            />
+          );
+        }
 
         if (isCinematicOverlay) {
           return (

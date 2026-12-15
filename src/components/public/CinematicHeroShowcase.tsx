@@ -1,0 +1,224 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
+
+interface HeroScene {
+  id: string;
+  label: string;
+  image: string;
+  location: string;
+  href: string;
+}
+
+const HERO_SCENES: HeroScene[] = [
+  {
+    id: "nandana",
+    label: "01 · NANDANA",
+    image: "/projects/nandana/footage/hero-morning-sky.jpg",
+    location: "60-Acre Weekend Estate · Shadnagar",
+    href: "/nandana",
+  },
+  {
+    id: "mycasa",
+    label: "02 · MyCasa",
+    image: "/projects/mycasa/street.jpg",
+    location: "391 Triplex Villas · Isnapur NH-65",
+    href: "/projects/bollinenis-mycasa",
+  },
+  {
+    id: "kitchen",
+    label: "03 · Living Soil",
+    image: "/projects/nandana/footage/garden-kitchen-pavilion.jpg",
+    location: "Garden Kitchen & Organic Orchards",
+    href: "/nandana",
+  },
+  {
+    id: "plunge",
+    label: "04 · 80/20 Living",
+    image: "/projects/nandana/footage/private-plunge-pool.jpg",
+    location: "Private Biophilic Plunge Pools",
+    href: "/nandana",
+  },
+];
+
+interface CinematicHeroShowcaseProps {
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+  primaryImage?: string;
+}
+
+export function CinematicHeroShowcase({
+  eyebrow = "ONE NINE REZO PRIVATE LIMITED • HYDERABAD",
+  title,
+  subtitle,
+  primaryCtaLabel = "Explore Our Developments",
+  primaryCtaHref = "/projects",
+  secondaryCtaLabel = "Partner With Us",
+  secondaryCtaHref = "/#partnerships",
+  primaryImage,
+}: CinematicHeroShowcaseProps) {
+  const scenes = primaryImage
+    ? [
+        {
+          id: "cms-primary",
+          label: "01 · Featured",
+          image: primaryImage,
+          location: "One Nine Rezo Flagship",
+          href: "/projects",
+        },
+        ...HERO_SCENES.filter((s) => s.image !== primaryImage),
+      ]
+    : HERO_SCENES;
+
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    if (!playing || scenes.length <= 1) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = setInterval(() => {
+      setActiveIdx((i) => (i + 1) % scenes.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [playing, scenes.length]);
+
+  const active = scenes[activeIdx] || scenes[0];
+
+  return (
+    <section className="bg-[var(--onr-white)] px-3 pb-10 pt-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex min-h-[76vh] max-w-7xl flex-col justify-between overflow-hidden rounded-2xl bg-slate-950 text-white shadow-[0_32px_80px_-28px_rgba(15,23,42,0.55)] sm:min-h-[82vh]">
+        {/* Crossfading Architectural Photography */}
+        {scenes.map((scene, idx) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={scene.id}
+            src={scene.image}
+            alt={scene.label}
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ${
+              idx === activeIdx ? "scale-100 opacity-100" : "scale-105 opacity-0"
+            }`}
+          />
+        ))}
+
+        {/* Atmospheric Architectural Gradient Overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(10,16,24,0.42) 0%, rgba(10,16,24,0.22) 42%, rgba(10,16,24,0.88) 100%)",
+          }}
+        />
+
+        {/* Top Bar Inside Hero: Scene Switcher + Play/Pause */}
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            {eyebrow}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {scenes.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => {
+                  setActiveIdx(idx);
+                  setPlaying(false);
+                }}
+                className={`rounded-full px-3 py-1 text-[11px] font-medium backdrop-blur-md transition ${
+                  idx === activeIdx
+                    ? "bg-white text-slate-950 shadow-sm"
+                    : "border border-white/20 bg-black/30 text-white/80 hover:bg-black/50 hover:text-white"
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setPlaying((p) => !p)}
+              aria-label={playing ? "Pause showcase" : "Play showcase"}
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md hover:bg-black/55"
+            >
+              {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Bottom Content Grid: Left Headline + Pill CTAs | Right Description + Frosted Stats Card */}
+        <div className="relative z-10 grid grid-cols-1 items-end gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:p-12">
+          <div className="lg:col-span-7">
+            <h1 className="font-heading text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              {title}
+            </h1>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href={primaryCtaHref}
+                className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100"
+              >
+                <span>{primaryCtaLabel}</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-white transition-transform group-hover:rotate-45">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+
+              <Link
+                href={secondaryCtaHref}
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/20"
+              >
+                {secondaryCtaLabel}
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-4 lg:col-span-5">
+            <p className="text-sm leading-relaxed text-white/85 sm:text-base">{subtitle}</p>
+
+            {/* Frosted Glass Architectural Proof Card */}
+            <Link
+              href={active.href}
+              className="group flex items-center justify-between gap-4 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-md transition hover:bg-white/15"
+            >
+              <div className="grid grid-cols-3 gap-4 divide-x divide-white/15">
+                <div>
+                  <div className="font-heading text-xl font-semibold text-white">10+</div>
+                  <div className="text-[10px] uppercase tracking-wider text-white/75">
+                    Delivered
+                  </div>
+                </div>
+                <div className="pl-4">
+                  <div className="font-heading text-xl font-semibold text-white">60 Ac</div>
+                  <div className="text-[10px] uppercase tracking-wider text-white/75">
+                    NANDANA
+                  </div>
+                </div>
+                <div className="pl-4">
+                  <div className="font-heading text-xl font-semibold text-white">391</div>
+                  <div className="text-[10px] uppercase tracking-wider text-white/75">
+                    MyCasa Villas
+                  </div>
+                </div>
+              </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white transition-transform group-hover:rotate-45">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

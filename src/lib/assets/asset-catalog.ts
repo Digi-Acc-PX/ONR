@@ -82,6 +82,7 @@ const TEXT_ASSETS: DesignAssetDefinition[] = [
   makeAsset("txt-pricing", "Pricing Text", "text", "Commerce", "text_pricing", "Clear price & billing cadence typography.", ["pricing", "price", "currency"], { text: "₹12,499", subtitle: "per sq. yd. · All-inclusive", fontFamily: "Plus Jakarta Sans", fontSize: 34, fontWeight: "700", textColor: "#0F172A" }),
   makeAsset("txt-label", "Label Text", "text", "UI", "text_label", "Uppercase tracking eyebrow label.", ["label", "eyebrow", "kicker"], { text: "FEATURED RESIDENCES", fontFamily: "Inter", fontSize: 11, fontWeight: "700", letterSpacing: 2, textColor: "#24547A" }),
   makeAsset("txt-callout", "Callout Text", "text", "UI", "text_callout", "Highlighted info callout banner.", ["callout", "notice", "tip"], { text: "Limited Weekend Previews open every Saturday & Sunday.", fontFamily: "Inter", fontSize: 14, fontWeight: "500", textColor: "#1E3A8A", bgColor: "#EFF6FF", borderColor: "#BFDBFE", borderWidth: 1, borderRadius: 10, padding: 14 }),
+  makeAsset("txt-scroll-reveal", "Scroll Editorial Reveal", "text", "Motion", "text_animated", "Word-by-word scroll-driven opacity reveal for brand manifestos.", ["scroll", "reveal", "editorial", "animated", "7thcreation"], { text: "Thoughtfully envisioned developments designed around the way people want to live.", fontFamily: "Playfair Display", fontSize: 24, fontWeight: "500", textColor: "#1E293B", animation: "fade" }, { popular: true, recommended: true }),
 ];
 
 // B. Shapes & Geometric Elements (15)
@@ -131,6 +132,7 @@ const BUTTON_DEFS: Array<[string, string, AssetVariation, string, string, string
   ["btn-glass", "Glassmorphism Button", "glass", "Preview Live", "rgba(255,255,255,0.25)", "#0F172A"],
   ["btn-pill", "Pill Button", "rounded", "Schedule Tour", "#1B3B2B", "#FFFFFF"],
   ["btn-arrow", "Button with Arrow", "modern", "Continue", "#24547A", "#FFFFFF"],
+  ["btn-magnetic-pill", "Magnetic Arrow Pill CTA", "rounded", "Explore Developments", "#18181B", "#FFFFFF"],
 ];
 const BUTTON_ASSETS: DesignAssetDefinition[] = BUTTON_DEFS.map(([id, name, variation, buttonText, bgColor, textColor], i) =>
   makeAsset(
@@ -185,6 +187,8 @@ const SECTION_DEFS: Array<[string, string, string, string, string]> = [
   ["sec-stats", "Statistics Section", "By the Numbers", "4-column impact metrics row.", ""],
   ["sec-timeline", "Timeline Section", "Development Milestones", "Chronological progress roadmap.", ""],
   ["sec-cta", "Call-to-Action Section", "Book Your Private Weekend Preview", "High-contrast closing conversion banner.", ""],
+  ["sec-cinematic-hero", "Cinematic Hero Showcase", "Building Confidence. Delivering Homes.", "Full-bleed architectural stage with scene switcher & frosted stats card.", "/projects/nandana/footage/hero-morning-sky.jpg"],
+  ["sec-arch-marquee", "Architectural Footage Marquee", "Featured Estates Gallery", "Dual-row opposite-scrolling photography showcase.", "/projects/mycasa/street.jpg"],
 ];
 const SECTION_ASSETS: DesignAssetDefinition[] = SECTION_DEFS.map(([id, name, text, description, imageUrl], i) =>
   makeAsset(

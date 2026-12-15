@@ -30,6 +30,7 @@ export const NANDANA_CONFIG = {
   developerName:
     process.env.NEXT_PUBLIC_NANDANA_DEVELOPER_NAME || "One Nine Rezo Private Limited",
   contactPhone: process.env.NEXT_PUBLIC_NANDANA_CONTACT_PHONE || "+91 40 2300 1900",
+  contactEmail: process.env.NEXT_PUBLIC_NANDANA_CONTACT_EMAIL || "nandana@oneninerezo.com",
   websiteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://oneninerezo.com",
   privatePreviewCta:
     process.env.NEXT_PUBLIC_PRIVATE_PREVIEW_CTA || "Book Garden Kitchen Preview",

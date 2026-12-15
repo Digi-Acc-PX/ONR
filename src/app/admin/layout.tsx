@@ -26,12 +26,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="flex min-h-screen items-center justify-center bg-[#070B14] px-4 text-slate-100">
           <div className="w-full max-w-md rounded-xl border border-white/10 bg-white/5 p-8 text-center">
             <h1 className="font-heading text-xl font-semibold text-white">
-              CMS Profile Not Assigned
+              Access Not Assigned Yet
             </h1>
             <p className="mt-2 text-sm text-slate-400">
-              Signed in as <strong className="text-slate-200">{authUser.email}</strong>, but no
-              active role exists in <code>public.user_profiles</code> for UUID{" "}
-              <code className="break-all text-xs text-[#78B5E8]">{authUser.id}</code>.
+              You are signed in as <strong className="text-slate-200">{authUser.email}</strong>,
+              but your team role has not been activated yet. Please contact{" "}
+              <span className="text-[#78B5E8]">info@oneninerezo.com</span>.
             </p>
             <div className="mt-6 flex justify-center gap-3">
               <Link

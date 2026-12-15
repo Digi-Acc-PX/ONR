@@ -12,8 +12,8 @@ interface InteractiveProjectCanvasProps {
 
 const QUICK_IMAGES = [
   { label: "NANDANA Orchard", url: "/projects/nandana/footage/hero-morning-sky.jpg" },
-  { label: "Garden Kitchen", url: "/projects/nandana/footage/garden-kitchen.jpg" },
-  { label: "80/20 Plunge Pool", url: "/projects/nandana/footage/plunge-pool-8020.jpg" },
+  { label: "Garden Kitchen", url: "/projects/nandana/footage/garden-kitchen-pavilion.jpg" },
+  { label: "80/20 Plunge Pool", url: "/projects/nandana/footage/private-plunge-pool.jpg" },
   { label: "Estate Canopy", url: "/projects/nandana/facade.jpg" },
   { label: "MyCasa Gardens", url: "/projects/mycasa/gardens.jpg" },
   { label: "MyCasa Street", url: "/projects/mycasa/street.jpg" },
@@ -328,7 +328,7 @@ export function InteractiveProjectCanvas({
                   ...project,
                   gallery: [
                     ...(project.gallery || []),
-                    { url: "/projects/nandana/footage/garden-kitchen.jpg", alt: "New gallery photo" },
+                    { url: "/projects/nandana/footage/garden-kitchen-pavilion.jpg", alt: "New gallery photo" },
                   ],
                 })
               }

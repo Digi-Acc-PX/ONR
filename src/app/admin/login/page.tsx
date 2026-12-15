@@ -85,7 +85,7 @@ export default function AdminLoginPage() {
         setNotice(`Password recovery link sent to ${email.trim()}. Check your inbox.`);
       }
     } catch {
-      setError("Unable to send recovery email. Reset via Supabase Auth Dashboard.");
+      setError("Unable to send recovery email. Please contact info@oneninerezo.com.");
     } finally {
       setResetting(false);
     }
@@ -200,13 +200,13 @@ export default function AdminLoginPage() {
                 disabled={loading}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#24547A] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2d6796] disabled:opacity-50"
               >
-                {loading ? "Signing in..." : "Enter CMS Console"}
+                {loading ? "Signing in..." : "Open Website Studio"}
                 <ArrowRight className="h-4 w-4" />
               </button>
             </form>
 
             <p className="mt-6 text-center text-[11px] text-slate-500">
-              All CMS sessions are role-gated via Supabase RLS and logged in audit history.
+              Protected staff workspace · Need help? Contact info@oneninerezo.com
             </p>
           </div>
         </div>
@@ -216,14 +216,14 @@ export default function AdminLoginPage() {
           <div className="mx-auto w-full max-w-xl space-y-8">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#78B5E8]">
-                ONR Platform Architecture
+                One Nine Rezo Studio
               </p>
               <h2 className="font-heading mt-3 text-3xl font-semibold text-white">
-                Multi-Tenant CMS &amp; Microsite Control
+                Visual Website &amp; Project Studio
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                Manage the corporate site, 10 UI/UX themes, project landing pages, custom-domain
-                microsites, and live CRM-synced enquiries from one unified workspace.
+                Edit pages visually, switch between 26+ website themes and 30+ font pairings,
+                manage Nandana and MyCasa, and review customer enquiries in one place.
               </p>
             </div>
 
@@ -231,23 +231,23 @@ export default function AdminLoginPage() {
               {[
                 {
                   icon: Layers,
-                  title: "10 Site Themes & Studio",
-                  desc: "Live header, hero, section & palette customizer",
+                  title: "26+ Themes & 30+ Fonts",
+                  desc: "One-click look & feel updates without losing content",
                 },
                 {
                   icon: Globe,
-                  title: "Wildcard Microsites",
-                  desc: "*.oneninerezo.com & custom domain routing",
+                  title: "155+ Design Assets",
+                  desc: "Drag & drop sections, cards, buttons & galleries",
                 },
                 {
                   icon: Building2,
-                  title: "Project & Page Builder",
-                  desc: "Mandatory relationship disclosures & blocks",
+                  title: "Live Project Editor",
+                  desc: "Update Nandana, MyCasa & developments visually",
                 },
                 {
                   icon: ShieldCheck,
-                  title: "RBAC & Audit Trail",
-                  desc: "5 staff roles with Supabase RLS enforcement",
+                  title: "Leads & Team Access",
+                  desc: "Track enquiries and collaborate safely with your team",
                 },
               ].map((card) => {
                 const Icon = card.icon;
@@ -267,7 +267,7 @@ export default function AdminLoginPage() {
             <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-5 py-3.5 text-xs text-slate-300">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
               <span>
-                Environment: <strong>{configured ? "Live Supabase Connected" : "Local Preview Mode"}</strong>
+                Status: <strong>{configured ? "Live Workspace Ready" : "Local Preview Mode"}</strong>
               </span>
             </div>
           </div>

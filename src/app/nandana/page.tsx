@@ -522,6 +522,7 @@ export default async function NandanaLandingPage() {
             <div className="flex flex-wrap gap-6">
               <span>Developer: {NANDANA_CONFIG.developerName}</span>
               <span>Contact: {NANDANA_CONFIG.contactPhone}</span>
+              <span>Email: {NANDANA_CONFIG.contactEmail}</span>
               <span>Website: {NANDANA_CONFIG.websiteUrl}</span>
             </div>
           </div>

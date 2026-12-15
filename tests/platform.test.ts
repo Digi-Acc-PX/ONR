@@ -78,16 +78,16 @@ describe("Brand & CMS Seed Data", () => {
 
 describe("Multi-Domain & Subdomain Resolution", () => {
   it("resolves mapped third-party subdomain microsite", async () => {
-    const project = await getProjectByDomain("veranda-greens.oneninerezo.com");
+    const project = await getProjectByDomain("mycasa.oneninerezo.com");
     expect(project).not.toBeNull();
-    expect(project?.slug).toBe("veranda-greens");
+    expect(project?.slug).toBe("bollinenis-mycasa");
     expect(project?.relationship_type).toBe("third_party_marketed");
   });
 
   it("resolves local subdomain preview host", async () => {
-    const project = await getProjectByDomain("veranda-greens.localhost:3000");
+    const project = await getProjectByDomain("bollinenis-mycasa.localhost:3000");
     expect(project).not.toBeNull();
-    expect(project?.slug).toBe("veranda-greens");
+    expect(project?.slug).toBe("bollinenis-mycasa");
   });
 
   it("returns null for unmapped hosts", async () => {

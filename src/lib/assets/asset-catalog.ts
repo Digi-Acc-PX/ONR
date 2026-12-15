@@ -166,8 +166,8 @@ const BUTTON_ASSETS: DesignAssetDefinition[] = BUTTON_DEFS.map(([id, name, varia
 // D. Website Sections & Layouts (20)
 const SECTION_DEFS: Array<[string, string, string, string, string]> = [
   ["sec-hero", "Hero Section", "When was the last time you felt truly at home?", "Full-width flagship banner with headline, subtitle, and primary action.", "/projects/nandana/footage/hero-morning-sky.jpg"],
-  ["sec-split-hero", "Split Hero Section", "Modern Living, Thoughtfully Designed", "Two-column hero pairing editorial copy with architectural photography.", "/projects/nandana/footage/plunge-pool-8020.jpg"],
-  ["sec-image-hero", "Image Hero Section", "Spaces Built for Generations", "Immersive full-bleed photographic hero with subtle overlay.", "/projects/nandana/footage/garden-kitchen.jpg"],
+  ["sec-split-hero", "Split Hero Section", "Modern Living, Thoughtfully Designed", "Two-column hero pairing editorial copy with architectural photography.", "/projects/nandana/footage/private-plunge-pool.jpg"],
+  ["sec-image-hero", "Image Hero Section", "Spaces Built for Generations", "Immersive full-bleed photographic hero with subtle overlay.", "/projects/nandana/footage/garden-kitchen-pavilion.jpg"],
   ["sec-video-hero", "Video Hero Section", "Experience the Estate in Motion", "Cinematic video showcase header with play overlay.", "/projects/nandana/footage/hero-morning-sky.jpg"],
   ["sec-navbar", "Navigation Bar", "ONE NINE REZO", "Clean responsive top navigation header with CTA button.", ""],
   ["sec-mega-menu", "Mega Menu", "Explore Developments & Services", "Multi-column structured navigation dropdown bar.", ""],
@@ -217,7 +217,7 @@ const SECTION_ASSETS: DesignAssetDefinition[] = SECTION_DEFS.map(([id, name, tex
 
 // E. Cards & Containers (15)
 const CARD_DEFS: Array<[string, string, string, string, string]> = [
-  ["crd-product", "Product Card", "Artisan Stoneware Lamp", "₹4,990", "/projects/nandana/footage/garden-kitchen.jpg"],
+  ["crd-product", "Product Card", "Artisan Stoneware Lamp", "₹4,990", "/projects/nandana/footage/garden-kitchen-pavilion.jpg"],
   ["crd-service", "Service Card", "Architectural Masterplanning", "End-to-end site & landscape design.", ""],
   ["crd-profile", "Profile Card", "Vikramaditya Rao", "Principal Architect · Hyderabad", ""],
   ["crd-testimonial", "Testimonial Card", "\"Calm, sunlit, and effortless to maintain.\"", "Meera & Karthik · Plot Owners", ""],
@@ -226,8 +226,8 @@ const CARD_DEFS: Array<[string, string, string, string, string]> = [
   ["crd-feature", "Feature Card", "Signal-Free 30 Min Drive", "Direct ORR Exit 1 connectivity.", ""],
   ["crd-glass", "Glass Card", "Glassmorphism Highlight", "Frosted translucent surface card.", ""],
   ["crd-gradient", "Gradient Card", "Gradient Spotlight Card", "Vibrant hero callout container.", ""],
-  ["crd-image", "Image Card", "Orchard Pavilion", "60-acre living soil sanctuary.", "/projects/nandana/footage/plunge-pool-8020.jpg"],
-  ["crd-horizontal", "Horizontal Card", "Garden Kitchen Pavilion", "Organic farm-to-table dining.", "/projects/nandana/footage/garden-kitchen.jpg"],
+  ["crd-image", "Image Card", "Orchard Pavilion", "60-acre living soil sanctuary.", "/projects/nandana/footage/private-plunge-pool.jpg"],
+  ["crd-horizontal", "Horizontal Card", "Garden Kitchen Pavilion", "Organic farm-to-table dining.", "/projects/nandana/footage/garden-kitchen-pavilion.jpg"],
   ["crd-stats", "Statistics Card", "221 Plots", "Low-density gated community", ""],
   ["crd-notification", "Notification Card", "Preview Confirmed", "Saturday 10:30 AM slot reserved.", ""],
   ["crd-review", "Review Card", "4.9 / 5.0 Verified Rating", "Based on 120+ family visits", ""],
@@ -307,14 +307,14 @@ const ILLUSTRATION_ASSETS: DesignAssetDefinition[] = ILLUSTRATION_DEFS.map(([id,
 // G. Image & Media Placeholders (10)
 const IMAGE_DEFS: Array<[string, string, string, number]> = [
   ["img-standard", "Standard Image Placeholder", "/projects/nandana/footage/hero-morning-sky.jpg", 12],
-  ["img-fullwidth", "Full-Width Image Placeholder", "/projects/nandana/footage/garden-kitchen.jpg", 8],
-  ["img-circular", "Circular Image Placeholder", "/projects/nandana/footage/plunge-pool-8020.jpg", 999],
+  ["img-fullwidth", "Full-Width Image Placeholder", "/projects/nandana/footage/garden-kitchen-pavilion.jpg", 8],
+  ["img-circular", "Circular Image Placeholder", "/projects/nandana/footage/private-plunge-pool.jpg", 999],
   ["img-product", "Product Image Placeholder", "/projects/nandana/facade.jpg", 12],
   ["img-team", "Team Member Placeholder", "/projects/mycasa/gardens.jpg", 999],
   ["img-video", "Video Placeholder", "/projects/nandana/footage/hero-morning-sky.jpg", 12],
   ["img-bg", "Background Image Placeholder", "/projects/mycasa/street.jpg", 8],
-  ["img-gallery", "Gallery Placeholder", "/projects/nandana/footage/garden-kitchen.jpg", 12],
-  ["img-before-after", "Before & After Placeholder", "/projects/nandana/footage/plunge-pool-8020.jpg", 12],
+  ["img-gallery", "Gallery Placeholder", "/projects/nandana/footage/garden-kitchen-pavilion.jpg", 12],
+  ["img-before-after", "Before & After Placeholder", "/projects/nandana/footage/private-plunge-pool.jpg", 12],
   ["img-device", "Device Mockup Placeholder", "/projects/nandana/footage/hero-morning-sky.jpg", 16],
 ];
 const IMAGE_ASSETS: DesignAssetDefinition[] = IMAGE_DEFS.map(([id, name, imageUrl, borderRadius], i) =>
@@ -362,7 +362,7 @@ const ECOM_ASSETS: DesignAssetDefinition[] = ECOM_DEFS.map(([id, name, text, pri
       reviewCount: 128,
       variants: ["Small", "Medium", "Large"],
       buttonText: "Add to Cart",
-      imageUrl: "/projects/nandana/footage/garden-kitchen.jpg",
+      imageUrl: "/projects/nandana/footage/garden-kitchen-pavilion.jpg",
       bgColor: "#FFFFFF",
       textColor: "#0F172A",
       borderColor: "#E2E8F0",

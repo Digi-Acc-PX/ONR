@@ -26,10 +26,35 @@ export function MediaDropzone({
   const [showUrlInput, setShowUrlInput] = useState(false);
   const [error, setError] = useState("");
 
-  async function uploadFile(file: File) {
+  async function compressImageIfNeeded(file: File): Promise<File> {
+    if (!file.type.startsWith("image/") || file.type === "image/svg+xml" || file.size <= 1.5 * 1024 * 1024) {
+      return file;
+    }
+    try {
+      const bitmap = await createImageBitmap(file);
+      const maxDim = 1920;
+      const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return file;
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/jpeg", 0.85)
+      );
+      if (!blob) return file;
+      return new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" });
+    } catch {
+      return file;
+    }
+  }
+
+  async function uploadFile(rawFile: File) {
     setUploading(true);
     setError("");
     try {
+      const file = await compressImageIfNeeded(rawFile);
       const fd = new FormData();
       fd.append("file", file);
       fd.append("file_type", fileType);
@@ -37,14 +62,20 @@ export function MediaDropzone({
       fd.append("is_private", "false");
 
       const res = await fetch("/api/cms/media", { method: "POST", body: fd });
-      const data = await res.json();
+      const text = await res.text();
+      let data: { media?: { public_url?: string }; error?: string } = {};
+      try {
+        data = JSON.parse(text);
+      } catch {
+        // Non-JSON response (e.g. 413 Request Entity Too Large)
+      }
       if (!res.ok || !data.media?.public_url) {
-        setError(data.error || "Upload failed.");
+        setError(data.error || `Upload failed (${res.status}).`);
       } else {
         onChange(data.media.public_url);
       }
     } catch {
-      setError("Upload failed.");
+      setError("Upload failed. Please try a smaller image or paste a URL.");
     } finally {
       setUploading(false);
     }

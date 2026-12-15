@@ -1,10 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { CheckCircle2, FileText } from "lucide-react";
-import { getEmbedVideoUrl } from "@/lib/media/video-utils";
+import { getEmbedVideoUrl, isVideoUrl } from "@/lib/media/video-utils";
 import type { PageBlock, Project } from "@/types/cms";
 import { EnquiryForm } from "./EnquiryForm";
 import { PortfolioGrid } from "./PortfolioGrid";
+import { SmartMedia } from "./SmartMedia";
 
 interface BlockRendererProps {
   blocks: PageBlock[];
@@ -196,7 +197,7 @@ export function BlockRenderer({
                         </p>
                       )}
                     </div>
-                    {block.image && (
+                    {(block.image || block.videoUrl) && (
                       <div
                         className={
                           block.imagePosition === "top"
@@ -206,24 +207,35 @@ export function BlockRenderer({
                             : "lg:col-span-6"
                         }
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          data-cms-field={`section:${block.id}.image`}
-                          src={block.image}
-                          alt={block.title || "Section illustration"}
-                          loading="lazy"
-                          style={{
-                            width: block.imageScale ? `${block.imageScale}%` : undefined,
-                            height: block.imageHeight ? `${block.imageHeight}px` : undefined,
-                            opacity:
-                              block.imageOpacity !== undefined
-                                ? block.imageOpacity / 100
-                                : undefined,
-                            filter: block.imageBlur ? `blur(${block.imageBlur}px)` : undefined,
-                            objectPosition: block.imageFocal || undefined,
-                          }}
-                          className="mx-auto w-full rounded-sm border border-slate-200 object-cover"
-                        />
+                        {block.videoUrl || isVideoUrl(block.image) ? (
+                          <div className="aspect-video overflow-hidden rounded-sm border border-slate-200 bg-black">
+                            <SmartMedia
+                              src={block.image}
+                              videoUrl={block.videoUrl}
+                              alt={block.title || "Section media"}
+                              className="h-full w-full object-cover"
+                            />
+                          </div>
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            data-cms-field={`section:${block.id}.image`}
+                            src={block.image}
+                            alt={block.title || "Section illustration"}
+                            loading="lazy"
+                            style={{
+                              width: block.imageScale ? `${block.imageScale}%` : undefined,
+                              height: block.imageHeight ? `${block.imageHeight}px` : undefined,
+                              opacity:
+                                block.imageOpacity !== undefined
+                                  ? block.imageOpacity / 100
+                                  : undefined,
+                              filter: block.imageBlur ? `blur(${block.imageBlur}px)` : undefined,
+                              objectPosition: block.imageFocal || undefined,
+                            }}
+                            className="mx-auto w-full rounded-sm border border-slate-200 object-cover"
+                          />
+                        )}
                       </div>
                     )}
                   </div>
@@ -234,14 +246,25 @@ export function BlockRenderer({
               return (
                 <section key={block.id} style={sectionStyle} className={heightCls}>
                   <div className={`mx-auto px-4 sm:px-6 lg:px-8 ${widthCls}`}>
-                    {block.image && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={block.image}
-                        alt={block.title || "Architectural landscape"}
-                        loading="lazy"
-                        className="max-h-[560px] w-full rounded-sm border border-slate-200 object-cover"
-                      />
+                    {(block.image || block.videoUrl) && (
+                      block.videoUrl || isVideoUrl(block.image) ? (
+                        <div className="aspect-video max-h-[560px] w-full overflow-hidden rounded-sm border border-slate-200 bg-black">
+                          <SmartMedia
+                            src={block.image}
+                            videoUrl={block.videoUrl}
+                            alt={block.title || "Section media"}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={block.image}
+                          alt={block.title || "Architectural landscape"}
+                          loading="lazy"
+                          className="max-h-[560px] w-full rounded-sm border border-slate-200 object-cover"
+                        />
+                      )
                     )}
                     {block.title && (
                       <p className={`mt-3 text-sm opacity-75 ${alignCls}`}>{block.title}</p>

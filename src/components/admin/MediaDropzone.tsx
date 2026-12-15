@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { FileText, Image as ImageIcon, Link2, Trash2, UploadCloud } from "lucide-react";
+import { FileText, Film, Image as ImageIcon, Link2, Trash2, UploadCloud } from "lucide-react";
+import { getEmbedVideoUrl, isDirectVideoUrl } from "@/lib/media/video-utils";
 
 interface MediaDropzoneProps {
   label: string;
@@ -17,9 +18,16 @@ export function MediaDropzone({
   value,
   onChange,
   fileType = "image",
-  accept = "image/*",
-  hint = "Drag & drop or click to upload",
+  accept,
+  hint = "Drop or select photo / video",
 }: MediaDropzoneProps) {
+  const effectiveAccept =
+    accept ||
+    (fileType === "image"
+      ? "image/*,video/*"
+      : fileType === "video"
+        ? "video/*"
+        : "*/*");
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -54,10 +62,11 @@ export function MediaDropzone({
     setUploading(true);
     setError("");
     try {
-      const file = await compressImageIfNeeded(rawFile);
+      const isVideoUpload = rawFile.type.startsWith("video/");
+      const file = isVideoUpload ? rawFile : await compressImageIfNeeded(rawFile);
       const fd = new FormData();
       fd.append("file", file);
-      fd.append("file_type", fileType);
+      fd.append("file_type", isVideoUpload ? "video" : fileType);
       fd.append("alt_text", file.name);
       fd.append("is_private", "false");
 
@@ -88,7 +97,14 @@ export function MediaDropzone({
     if (file) uploadFile(file);
   }
 
-  const isImage = fileType === "image" && value && !value.endsWith(".pdf");
+  const isDirectVid = Boolean(value && isDirectVideoUrl(value));
+  const isEmbedVid = Boolean(value && getEmbedVideoUrl(value));
+  const isImage =
+    fileType === "image" &&
+    Boolean(value) &&
+    !value.endsWith(".pdf") &&
+    !isDirectVid &&
+    !isEmbedVid;
 
   return (
     <div className="space-y-2">
@@ -100,7 +116,7 @@ export function MediaDropzone({
             onClick={() => setShowUrlInput((v) => !v)}
             className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-[var(--onr-deep-blue)]"
           >
-            <Link2 className="h-3 w-3" /> {showUrlInput ? "Hide URL" : "Paste URL"}
+            <Link2 className="h-3 w-3" /> {showUrlInput ? "Hide URL" : "Paste Photo / Video URL"}
           </button>
           {value && (
             <button
@@ -131,7 +147,7 @@ export function MediaDropzone({
         <input
           ref={inputRef}
           type="file"
-          accept={accept}
+          accept={effectiveAccept}
           className="hidden"
           onChange={(e) => {
             const f = e.target.files?.[0];
@@ -141,7 +157,14 @@ export function MediaDropzone({
 
         {/* Preview Thumbnail */}
         <div className="flex h-14 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white">
-          {isImage ? (
+          {isDirectVid ? (
+            <video src={value} muted playsInline className="h-full w-full object-cover" />
+          ) : isEmbedVid ? (
+            <div className="flex flex-col items-center justify-center text-[var(--onr-deep-blue)]">
+              <Film className="h-5 w-5" />
+              <span className="mt-0.5 text-[9px] font-semibold">VIDEO</span>
+            </div>
+          ) : isImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={value} alt={label} className="h-full w-full object-contain p-1" />
           ) : value ? (
@@ -167,7 +190,7 @@ export function MediaDropzone({
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="https://... or /images/..."
+          placeholder="Paste image URL, YouTube/Vimeo link, or .mp4 URL..."
           className="w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs"
         />
       )}

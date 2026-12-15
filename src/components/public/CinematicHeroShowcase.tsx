@@ -4,11 +4,14 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { Magnet } from "./Magnet";
+import { SmartMedia } from "./SmartMedia";
+import { isVideoUrl } from "@/lib/media/video-utils";
 
 export interface HeroScene {
   id: string;
   label: string;
   image: string;
+  videoUrl?: string;
   location: string;
   href: string;
 }
@@ -105,18 +108,43 @@ export function CinematicHeroShowcase({
   return (
     <section className="bg-[var(--onr-white)] px-2 pb-8 pt-2 sm:px-4 lg:px-6">
       <div className="relative mx-auto flex min-h-[80vh] w-full max-w-[1680px] flex-col justify-between overflow-hidden rounded-3xl bg-slate-950 text-white shadow-[0_32px_90px_-24px_rgba(15,23,42,0.55)] ring-1 ring-black/10 sm:min-h-[85vh]">
-        {/* Crossfading Architectural Photography */}
-        {scenes.map((scene, idx) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={scene.id}
-            src={scene.image}
-            alt={scene.label}
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ${
-              idx === activeIdx ? "scale-100 opacity-100" : "scale-105 opacity-0"
-            }`}
-          />
-        ))}
+        {/* Crossfading Architectural Photography & Video */}
+        {scenes.map((scene, idx) => {
+          const isCurrent = idx === activeIdx;
+          const hasVideo = Boolean(scene.videoUrl || isVideoUrl(scene.image));
+          if (hasVideo) {
+            return (
+              <div
+                key={scene.id}
+                className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${
+                  isCurrent ? "opacity-100 z-0" : "opacity-0 pointer-events-none"
+                }`}
+              >
+                {isCurrent && (
+                  <SmartMedia
+                    src={scene.image}
+                    videoUrl={scene.videoUrl}
+                    alt={scene.label}
+                    autoPlayVideo
+                    controls={false}
+                    className="h-full w-full object-cover"
+                  />
+                )}
+              </div>
+            );
+          }
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={scene.id}
+              src={scene.image}
+              alt={scene.label}
+              className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ${
+                isCurrent ? "scale-100 opacity-100" : "scale-105 opacity-0"
+              }`}
+            />
+          );
+        })}
 
         {/* Atmospheric Architectural Gradient Overlay — keeps center photo clear, grounds bottom text */}
         <div

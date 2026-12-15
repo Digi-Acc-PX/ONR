@@ -302,7 +302,10 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                 </div>
               )}
 
-              {(block.type === "video" || block.type === "hero") && (
+              {(block.type === "video" ||
+                block.type === "hero" ||
+                block.type === "text_image" ||
+                block.type === "full_width_image") && (
                 <div className="mt-3">
                   <label className="mb-1 block text-[11px] font-medium text-slate-500">
                     YouTube Link or Direct Video URL
@@ -311,7 +314,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     type="text"
                     value={block.videoUrl || ""}
                     onChange={(e) => updateBlock(index, { videoUrl: e.target.value })}
-                    placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..."
+                    placeholder="https://www.youtube.com/watch?v=... or .mp4 URL"
                     className="w-full rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
                   />
                 </div>

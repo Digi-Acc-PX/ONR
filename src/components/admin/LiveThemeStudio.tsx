@@ -1253,13 +1253,25 @@ export function LiveThemeStudio() {
                                 </div>
 
                                 <MediaDropzone
-                                  label={`Slide ${sIdx + 1} Photo`}
+                                  label={`Slide ${sIdx + 1} Photo / Video`}
                                   value={slide.image}
                                   onChange={(url) => {
                                     const next = [...slides];
                                     next[sIdx] = { ...slide, image: url };
                                     saveSlides(next);
                                   }}
+                                />
+
+                                <input
+                                  type="text"
+                                  value={slide.videoUrl || ""}
+                                  onChange={(e) => {
+                                    const next = [...slides];
+                                    next[sIdx] = { ...slide, videoUrl: e.target.value };
+                                    saveSlides(next);
+                                  }}
+                                  placeholder="Optional Video URL (YouTube, Vimeo, or .mp4)"
+                                  className="w-full rounded border border-slate-300 px-2 py-1 text-xs"
                                 />
 
                                 <input

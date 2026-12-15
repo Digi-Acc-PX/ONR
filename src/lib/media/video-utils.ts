@@ -37,3 +37,28 @@ export function getEmbedVideoUrl(rawUrl?: string): string | null {
 
   return null;
 }
+
+/**
+ * Checks whether a URL points directly to a video file (.mp4, .webm, .mov, etc.).
+ */
+export function isDirectVideoUrl(rawUrl?: string): boolean {
+  if (!rawUrl) return false;
+  const url = rawUrl.trim().toLowerCase();
+  if (!url) return false;
+  if (url.startsWith("data:video/")) return true;
+  const cleanPath = url.split("?")[0].split("#")[0];
+  return (
+    cleanPath.endsWith(".mp4") ||
+    cleanPath.endsWith(".webm") ||
+    cleanPath.endsWith(".mov") ||
+    cleanPath.endsWith(".m4v") ||
+    cleanPath.endsWith(".ogg")
+  );
+}
+
+/**
+ * Returns true if the URL is either an embeddable YouTube/Vimeo video or a direct video file.
+ */
+export function isVideoUrl(rawUrl?: string): boolean {
+  return Boolean(getEmbedVideoUrl(rawUrl) || isDirectVideoUrl(rawUrl));
+}

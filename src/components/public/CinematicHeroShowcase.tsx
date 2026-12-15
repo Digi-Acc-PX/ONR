@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { Magnet } from "./Magnet";
 
-interface HeroScene {
+export interface HeroScene {
   id: string;
   label: string;
   image: string;
@@ -13,7 +13,7 @@ interface HeroScene {
   href: string;
 }
 
-const HERO_SCENES: HeroScene[] = [
+export const DEFAULT_HERO_SCENES: HeroScene[] = [
   {
     id: "nandana",
     label: "01 · Nandana",
@@ -53,6 +53,7 @@ interface CinematicHeroShowcaseProps {
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
   primaryImage?: string;
+  scenes?: HeroScene[];
 }
 
 export function CinematicHeroShowcase({
@@ -64,19 +65,23 @@ export function CinematicHeroShowcase({
   secondaryCtaLabel = "Partner With Us",
   secondaryCtaHref = "/#partnerships",
   primaryImage,
+  scenes: customScenes,
 }: CinematicHeroShowcaseProps) {
-  const scenes = primaryImage
-    ? [
-        {
-          id: "cms-primary",
-          label: "01 · Featured",
-          image: primaryImage,
-          location: "One Nine Rezo Flagship",
-          href: "/projects",
-        },
-        ...HERO_SCENES.filter((s) => s.image !== primaryImage),
-      ]
-    : HERO_SCENES;
+  const scenes =
+    customScenes && customScenes.length > 0
+      ? customScenes.filter((s) => s && s.image)
+      : primaryImage
+        ? [
+            {
+              id: "cms-primary",
+              label: "01 · Featured",
+              image: primaryImage,
+              location: "One Nine Rezo Flagship",
+              href: "/projects",
+            },
+            ...DEFAULT_HERO_SCENES.filter((s) => s.image !== primaryImage),
+          ]
+        : DEFAULT_HERO_SCENES;
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [playing, setPlaying] = useState(true);

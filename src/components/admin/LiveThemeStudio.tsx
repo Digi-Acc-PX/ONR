@@ -28,6 +28,7 @@ import {
   type HomepageSectionBlueprint,
 } from "@/lib/templates/cms-templates";
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
+import { DEFAULT_HERO_SCENES, type HeroScene } from "@/components/public/CinematicHeroShowcase";
 import { MediaDropzone } from "@/components/admin/MediaDropzone";
 import { BrandLogo } from "@/components/public/BrandLogo";
 import { DEFAULT_MARQUEE_TILES, type MarqueeTile } from "@/components/public/ArchitecturalMarquee";
@@ -1161,6 +1162,164 @@ export function LiveThemeStudio() {
                       className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs"
                     />
                   </div>
+
+                  {activeSection.section_key === "hero" &&
+                    (() => {
+                      const slides: HeroScene[] = Array.isArray(activeContent.heroSlides)
+                        ? (activeContent.heroSlides as HeroScene[])
+                        : DEFAULT_HERO_SCENES;
+
+                      const saveSlides = (nextSlides: HeroScene[]) => {
+                        updateContent(activeIdx, "heroSlides", nextSlides);
+                        if (nextSlides[0]?.image) {
+                          updateSection(activeIdx, { media_url: nextSlides[0].image });
+                        }
+                      };
+
+                      const syncFromProjects = async () => {
+                        try {
+                          const r = await fetch("/api/cms/projects");
+                          const d = await r.json();
+                          const list = Array.isArray(d.projects) ? d.projects : [];
+                          const published = list.filter(
+                            (p: { is_published?: boolean }) => p.is_published
+                          );
+                          if (published.length === 0) return;
+                          const synced: HeroScene[] = published.slice(0, 5).map(
+                            (
+                              p: {
+                                id: string;
+                                name: string;
+                                slug: string;
+                                location?: string;
+                                hero_config?: { image?: string };
+                              },
+                              idx: number
+                            ) => ({
+                              id: p.id || `proj-${idx}`,
+                              label: `0${idx + 1} · ${p.name}`,
+                              image: p.hero_config?.image || "/projects/nandana/footage/hero-morning-sky.jpg",
+                              location: p.location || "Hyderabad",
+                              href: p.slug === "nandana" ? "/nandana" : `/projects/${p.slug}`,
+                            })
+                          );
+                          saveSlides(synced);
+                        } catch {
+                          // ignore fetch failure
+                        }
+                      };
+
+                      return (
+                        <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <div>
+                              <div className="text-xs font-semibold text-slate-800">
+                                Hero Showcase Slides ({slides.length})
+                              </div>
+                              <p className="text-[10px] text-slate-500">
+                                Controls all 01–04+ top-right hero pills &amp; images
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => void syncFromProjects()}
+                              className="rounded border border-slate-300 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--onr-deep-blue)] hover:bg-slate-50"
+                            >
+                              Sync from Projects
+                            </button>
+                          </div>
+
+                          <div className="space-y-2.5">
+                            {slides.map((slide, sIdx) => (
+                              <div
+                                key={slide.id || sIdx}
+                                className="space-y-2 rounded-md border border-slate-200 bg-white p-2.5"
+                              >
+                                <div className="flex items-center justify-between">
+                                  <span className="text-[11px] font-semibold text-slate-700">
+                                    Slide {sIdx + 1}
+                                  </span>
+                                  {slides.length > 1 && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        saveSlides(slides.filter((_, i) => i !== sIdx))
+                                      }
+                                      className="text-[10px] text-red-600 hover:underline"
+                                    >
+                                      Remove
+                                    </button>
+                                  )}
+                                </div>
+
+                                <MediaDropzone
+                                  label={`Slide ${sIdx + 1} Photo`}
+                                  value={slide.image}
+                                  onChange={(url) => {
+                                    const next = [...slides];
+                                    next[sIdx] = { ...slide, image: url };
+                                    saveSlides(next);
+                                  }}
+                                />
+
+                                <input
+                                  type="text"
+                                  value={slide.label}
+                                  onChange={(e) => {
+                                    const next = [...slides];
+                                    next[sIdx] = { ...slide, label: e.target.value };
+                                    saveSlides(next);
+                                  }}
+                                  placeholder="Pill Label (e.g. 01 · Nandana)"
+                                  className="w-full rounded border border-slate-300 px-2 py-1 text-xs"
+                                />
+                                <input
+                                  type="text"
+                                  value={slide.location}
+                                  onChange={(e) => {
+                                    const next = [...slides];
+                                    next[sIdx] = { ...slide, location: e.target.value };
+                                    saveSlides(next);
+                                  }}
+                                  placeholder="Location / Caption"
+                                  className="w-full rounded border border-slate-300 px-2 py-1 text-xs"
+                                />
+                                <input
+                                  type="text"
+                                  value={slide.href}
+                                  onChange={(e) => {
+                                    const next = [...slides];
+                                    next[sIdx] = { ...slide, href: e.target.value };
+                                    saveSlides(next);
+                                  }}
+                                  placeholder="Link (/nandana or /projects/...)"
+                                  className="w-full rounded border border-slate-300 px-2 py-1 text-xs"
+                                />
+                              </div>
+                            ))}
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              saveSlides([
+                                ...slides,
+                                {
+                                  id: `slide-${Date.now()}`,
+                                  label: `0${slides.length + 1} · Feature`,
+                                  image: "/projects/nandana/footage/hero-morning-sky.jpg",
+                                  location: "Hyderabad",
+                                  href: "/projects",
+                                },
+                              ])
+                            }
+                            className="inline-flex w-full items-center justify-center gap-1 rounded border border-dashed border-slate-300 bg-white py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50"
+                          >
+                            <Plus className="h-3 w-3" /> Add Hero Slide
+                          </button>
+                        </div>
+                      );
+                    })()}
                 </>
               ) : (
                 <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600">

@@ -13,7 +13,7 @@ import { ArchitecturalReelFrame } from "@/components/public/ArchitecturalReelFra
 import { InteractiveApproachTimeline } from "@/components/public/InteractiveApproachTimeline";
 import { BlendedPartnershipsSection } from "@/components/public/BlendedPartnershipsSection";
 import { ArchitecturalMarquee, type MarqueeTile } from "@/components/public/ArchitecturalMarquee";
-import { CinematicHeroShowcase } from "@/components/public/CinematicHeroShowcase";
+import { CinematicHeroShowcase, type HeroScene } from "@/components/public/CinematicHeroShowcase";
 import { InteractiveFaqSection } from "@/components/public/InteractiveFaqSection";
 import { InteractiveSectionShell } from "@/components/public/InteractiveSectionShell";
 import { Magnet } from "@/components/public/Magnet";
@@ -118,6 +118,11 @@ export default async function HomePage() {
                   section.media_url,
                   "/projects/nandana/footage/hero-morning-sky.jpg"
                 )}
+                scenes={
+                  Array.isArray(content.heroSlides)
+                    ? (content.heroSlides as HeroScene[])
+                    : undefined
+                }
               />
               <ArchitecturalMarquee tiles={marqueeTiles} />
             </React.Fragment>

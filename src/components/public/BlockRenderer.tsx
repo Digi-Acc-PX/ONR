@@ -114,9 +114,18 @@ export function BlockRenderer({
                           : "lg:col-span-12"
                       } ${alignCls}`}
                     >
-                      {block.title && <h2 className={headingCls}>{block.title}</h2>}
+                      {block.title && (
+                        <h2 data-cms-field={`section:${block.id}.title`} className={headingCls}>
+                          {block.title}
+                        </h2>
+                      )}
                       {block.subtitle && (
-                        <p className="mt-4 text-base leading-relaxed opacity-80">{block.subtitle}</p>
+                        <p
+                          data-cms-field={`section:${block.id}.subtitle`}
+                          className="mt-4 text-base leading-relaxed opacity-80"
+                        >
+                          {block.subtitle}
+                        </p>
                       )}
                       {block.ctaLabel && block.ctaHref && (
                         <Link
@@ -140,6 +149,7 @@ export function BlockRenderer({
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
+                          data-cms-field={`section:${block.id}.image`}
                           src={block.image}
                           alt={block.title || "Architectural view"}
                           className="w-full rounded-sm border border-slate-200 object-cover"
@@ -167,9 +177,16 @@ export function BlockRenderer({
                           : "lg:col-span-12"
                       } ${alignCls}`}
                     >
-                      {block.title && <h2 className={headingCls}>{block.title}</h2>}
+                      {block.title && (
+                        <h2 data-cms-field={`section:${block.id}.title`} className={headingCls}>
+                          {block.title}
+                        </h2>
+                      )}
                       {block.body && (
-                        <p className="mt-4 whitespace-pre-line text-base leading-relaxed opacity-80">
+                        <p
+                          data-cms-field={`section:${block.id}.body`}
+                          className="mt-4 whitespace-pre-line text-base leading-relaxed opacity-80"
+                        >
                           {block.body}
                         </p>
                       )}
@@ -186,6 +203,7 @@ export function BlockRenderer({
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
+                          data-cms-field={`section:${block.id}.image`}
                           src={block.image}
                           alt={block.title || "Section illustration"}
                           loading="lazy"

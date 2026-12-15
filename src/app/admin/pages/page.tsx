@@ -1,12 +1,26 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Plus, Save, Sparkles, Trash2 } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ExternalLink,
+  Monitor,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Save,
+  SlidersHorizontal,
+  Smartphone,
+  Sparkles,
+  Tablet,
+  Trash2,
+  X,
+} from "lucide-react";
 import { BlockBuilderEditor } from "@/components/admin/BlockBuilderEditor";
-import { InteractivePageCanvas } from "@/components/admin/InteractivePageCanvas";
-import { LivePreviewStudio } from "@/components/admin/LivePreviewStudio";
+import { MediaDropzone } from "@/components/admin/MediaDropzone";
 import { LANDING_PAGE_TEMPLATES } from "@/lib/templates/cms-templates";
-import type { PageData } from "@/types/cms";
+import type { PageBlock, PageData } from "@/types/cms";
+
+type ViewportMode = "desktop" | "tablet" | "mobile";
 
 export default function AdminPagesManager() {
   const [pages, setPages] = useState<PageData[]>([]);
@@ -15,10 +29,16 @@ export default function AdminPagesManager() {
   const [newSlug, setNewSlug] = useState("");
   const [selectedTemplate, setSelectedTemplate] = useState(LANDING_PAGE_TEMPLATES[0].id);
   const [message, setMessage] = useState("");
+  const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [previewKey, setPreviewKey] = useState(0);
-  const [studioMode, setStudioMode] = useState<"split" | "preview" | "edit">("split");
+  const [viewport, setViewport] = useState<ViewportMode>("desktop");
+  const [showInspector, setShowInspector] = useState(false);
   const [showNewForm, setShowNewForm] = useState(false);
+  const [editingImage, setEditingImage] = useState<{ field: string; currentSrc: string } | null>(
+    null
+  );
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   async function loadPages(syncDefaults = false) {
     try {
@@ -29,8 +49,9 @@ export default function AdminPagesManager() {
         return;
       }
       if (d.pages) {
-        setPages(d.pages);
-        if (d.pages[0] && !selected) setSelected(d.pages[0]);
+        const visiblePages = (d.pages as PageData[]).filter((p) => p.slug !== "vision");
+        setPages(visiblePages);
+        if (visiblePages[0] && !selected) setSelected(visiblePages[0]);
         if (syncDefaults) setMessage("Default pages synced into CMS.");
       }
     } catch {
@@ -41,6 +62,56 @@ export default function AdminPagesManager() {
   useEffect(() => {
     loadPages(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function applyFieldToPage(prev: PageData, field: string, value: string): PageData {
+    if (field.startsWith("hero.")) {
+      const key = field.replace("hero.", "") as "eyebrow" | "headline" | "description" | "image";
+      return {
+        ...prev,
+        hero_config: { ...(prev.hero_config || {}), [key]: value },
+      };
+    }
+
+    if (field.startsWith("section:")) {
+      const rest = field.slice("section:".length);
+      const dotIdx = rest.lastIndexOf(".");
+      if (dotIdx > 0) {
+        const secId = rest.slice(0, dotIdx);
+        const prop = rest.slice(dotIdx + 1) as keyof PageBlock;
+        const sections = [...(prev.sections || [])];
+        const idx = sections.findIndex((s) => s.id === secId);
+        if (idx >= 0) {
+          sections[idx] = { ...sections[idx], [prop]: value };
+        } else {
+          sections.push({
+            id: secId,
+            type: secId === "about-leadership" ? "founder_message" : "text_image",
+            [prop]: value,
+          });
+        }
+        return { ...prev, sections };
+      }
+    }
+
+    return prev;
+  }
+
+  useEffect(() => {
+    function onMessage(e: MessageEvent) {
+      if (e.data?.type === "CMS_FIELD_UPDATE" && e.data.field) {
+        setSelected((prev) => (prev ? applyFieldToPage(prev, e.data.field, e.data.value) : prev));
+        setDirty(true);
+      }
+      if (e.data?.type === "CMS_IMAGE_CLICK" && e.data.field) {
+        setEditingImage({
+          field: e.data.field,
+          currentSrc: e.data.currentSrc || "",
+        });
+      }
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
   }, []);
 
   async function createPage(e: React.FormEvent) {
@@ -56,6 +127,7 @@ export default function AdminPagesManager() {
       setSelected(data.page);
       setNewTitle("");
       setNewSlug("");
+      setDirty(false);
       setMessage("Landing page created.");
     } else {
       setMessage(data.error || "Failed to create page.");
@@ -76,8 +148,9 @@ export default function AdminPagesManager() {
     if (res.ok && data.page) {
       setPages(pages.map((p) => (p.id === data.page.id ? data.page : p)));
       setSelected(data.page);
+      setDirty(false);
       setPreviewKey((k) => k + 1);
-      setMessage("Page saved & live preview updated.");
+      setMessage("Saved & published to live website.");
     } else {
       setMessage(data.error || "Failed to save page.");
     }
@@ -91,67 +164,110 @@ export default function AdminPagesManager() {
       const remaining = pages.filter((p) => p.id !== selected.id);
       setPages(remaining);
       setSelected(remaining[0] || null);
+      setDirty(false);
     }
   }
 
+  function handleApplyImage(url: string) {
+    if (!editingImage || !url) return;
+    setSelected((prev) => (prev ? applyFieldToPage(prev, editingImage.field, url) : prev));
+    setDirty(true);
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: "CMS_APPLY_IMAGE", field: editingImage.field, url },
+      "*"
+    );
+    setEditingImage(null);
+  }
+
+  const frameWidthClass =
+    viewport === "mobile"
+      ? "w-[390px] max-w-full"
+      : viewport === "tablet"
+      ? "w-[768px] max-w-full"
+      : "w-full";
+
   return (
-    <div className="space-y-6">
-      {/* Visual Studio Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/90 bg-white px-5 py-4 shadow-xs">
+    <div className="space-y-4">
+      {/* Top Studio Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3.5 shadow-xs">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)]">
-              Pages Visual Studio
+            <h1 className="font-heading text-lg font-semibold text-[var(--onr-dark-text)]">
+              Live Page Editor
             </h1>
-            <span className="rounded-full bg-[#EEF4EA] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F5736]">
-              Live Frontend Preview
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF4EA] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F5736]">
+              <Pencil className="h-3 w-3" /> Click any text or photo on the page to edit
             </span>
+            {dirty && (
+              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                Unsaved edits
+              </span>
+            )}
           </div>
-          <p className="mt-0.5 text-xs text-[var(--onr-secondary-text)]">
-            Edit corporate pages, legal pages, or custom landing pages alongside their live view.
-          </p>
         </div>
+
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
+          {/* Viewport Switcher */}
+          <div className="hidden items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 sm:flex">
             {(
               [
-                ["split", "Split Studio"],
-                ["edit", "Editor Only"],
-                ["preview", "Full Preview"],
+                ["desktop", Monitor, "Desktop"],
+                ["tablet", Tablet, "Tablet"],
+                ["mobile", Smartphone, "Mobile"],
               ] as const
-            ).map(([mode, label]) => (
+            ).map(([mode, Icon, label]) => (
               <button
                 key={mode}
                 type="button"
-                onClick={() => setStudioMode(mode)}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                  studioMode === mode
+                onClick={() => setViewport(mode)}
+                title={label}
+                className={`rounded-md p-1.5 transition-colors ${
+                  viewport === mode
                     ? "bg-white text-[var(--onr-deep-blue)] shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    : "text-slate-500 hover:text-slate-800"
                 }`}
               >
-                {label}
+                <Icon className="h-3.5 w-3.5" />
               </button>
             ))}
           </div>
+
           <button
             type="button"
-            onClick={() => loadPages(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            onClick={() => setShowInspector((s) => !s)}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+              showInspector
+                ? "border-[var(--onr-deep-blue)] bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
+                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
           >
-            <Sparkles className="h-3.5 w-3.5 text-[var(--onr-deep-blue)]" /> Sync Default Pages
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            {showInspector ? "Hide Sections" : "Page Settings & Sections"}
           </button>
+
           <button
             type="button"
             onClick={() => setShowNewForm((s) => !s)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#1c4362]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
             <Plus className="h-3.5 w-3.5" /> New Page
           </button>
+
+          {selected && (
+            <button
+              type="button"
+              onClick={saveSelected}
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#15803D] disabled:opacity-60"
+            >
+              <Save className="h-3.5 w-3.5" />
+              {saving ? "Publishing..." : "Save & Publish"}
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Optional Inline Create Page Bar */}
+      {/* Optional Create New Page Bar */}
       {showNewForm && (
         <form
           onSubmit={(e) => {
@@ -180,12 +296,12 @@ export default function AdminPagesManager() {
             type="submit"
             className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-xs font-semibold text-white"
           >
-            <Plus className="h-3.5 w-3.5" /> Create Landing Page
+            <Plus className="h-3.5 w-3.5" /> Create Page
           </button>
         </form>
       )}
 
-      {/* Horizontal Page Switcher Strip */}
+      {/* Horizontal Page Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         {pages.map((p) => {
           const isActive = selected?.id === p.id;
@@ -193,10 +309,14 @@ export default function AdminPagesManager() {
             <button
               key={p.id}
               type="button"
-              onClick={() => setSelected(p)}
-              className={`shrink-0 rounded-xl border px-3.5 py-2 text-left transition-all ${
+              onClick={() => {
+                setSelected(p);
+                setDirty(false);
+                setPreviewKey((k) => k + 1);
+              }}
+              className={`shrink-0 rounded-lg border px-3.5 py-2 text-left transition-all ${
                 isActive
-                  ? "border-[var(--onr-deep-blue)] bg-[var(--onr-deep-blue)] text-white shadow-sm"
+                  ? "border-[var(--onr-deep-blue)] bg-[var(--onr-deep-blue)] text-white shadow-xs"
                   : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
               }`}
             >
@@ -210,55 +330,93 @@ export default function AdminPagesManager() {
       </div>
 
       {message && (
-        <div className="rounded-xl border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
+        <div className="rounded-lg border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
           {message}
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        {studioMode !== "preview" && (
-        <div className={studioMode === "split" ? "xl:col-span-5" : "xl:col-span-12"}>
-          {selected && (
-            <div className="space-y-5 rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div>
-                  <h2 className="font-heading text-lg font-semibold text-[var(--onr-dark-text)]">
-                    {selected.title}
-                  </h2>
-                  <p className="text-xs text-slate-400">
-                    Live URL: <code className="text-[var(--onr-deep-blue)]">/{selected.slug}</code>
-                  </p>
+      {/* Main Wix-Style Workspace */}
+      {selected && (
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+          {/* Live Interactive Frontend Page (Full width by default, 8 cols if inspector open) */}
+          <div className={showInspector ? "xl:col-span-8" : "xl:col-span-12"}>
+            <div className="flex h-[78vh] min-h-[680px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
+              {/* Browser Frame Bar */}
+              <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-2">
+                <div className="flex items-center gap-2 text-xs text-slate-600">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <span className="font-mono text-[11px] text-slate-700">/{selected.slug}</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  {!selected.is_system_page && (
-                    <button
-                      type="button"
-                      onClick={deleteSelected}
-                      className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  )}
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={saveSelected}
-                    disabled={saving}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-xs font-medium text-white hover:bg-[#1c4362]"
+                    onClick={() => setPreviewKey((k) => k + 1)}
+                    title="Reload preview"
+                    className="rounded-md border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50"
                   >
-                    <Save className="h-3.5 w-3.5" />
-                    {saving ? "Saving..." : "Save & Update Live"}
+                    <RefreshCw className="h-3.5 w-3.5" />
                   </button>
+                  <a
+                    href={`/${selected.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  >
+                    Open Live <ExternalLink className="h-3 w-3" />
+                  </a>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {/* Exact Live Page Iframe with Wix-Style Click-to-Edit */}
+              <div className="flex flex-1 justify-center overflow-auto p-3 sm:p-5">
+                <div
+                  className={`h-full overflow-hidden rounded-lg border border-slate-300 bg-white shadow-lg transition-all duration-200 ${frameWidthClass}`}
+                >
+                  <iframe
+                    ref={iframeRef}
+                    key={`${selected.id}-${previewKey}`}
+                    src={`/${selected.slug}?cms_edit=1&k=${previewKey}`}
+                    title={selected.title}
+                    className="h-full w-full border-0"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Optional Collapsible Page Settings & Sections Drawer */}
+          {showInspector && (
+            <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs xl:col-span-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h2 className="font-heading text-sm font-semibold text-[var(--onr-dark-text)]">
+                    {selected.title} — Settings &amp; Sections
+                  </h2>
+                  <p className="text-[11px] text-slate-500">Add blocks, reorder, or edit metadata</p>
+                </div>
+                {!selected.is_system_page && (
+                  <button
+                    type="button"
+                    onClick={deleteSelected}
+                    className="rounded border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                    title="Delete Page"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-3">
                 <div>
                   <label className="mb-1 block text-xs font-medium text-slate-600">Page Title</label>
                   <input
                     type="text"
                     value={selected.title}
-                    onChange={(e) => setSelected({ ...selected, title: e.target.value })}
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    onChange={(e) => {
+                      setSelected({ ...selected, title: e.target.value });
+                      setDirty(true);
+                    }}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
                   />
                 </div>
                 <div>
@@ -268,44 +426,43 @@ export default function AdminPagesManager() {
                   <input
                     type="text"
                     value={selected.hero_config?.headline || ""}
-                    onChange={(e) =>
+                    onChange={(e) => {
                       setSelected({
                         ...selected,
                         hero_config: { ...selected.hero_config, headline: e.target.value },
-                      })
-                    }
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                      });
+                      setDirty(true);
+                    }}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-slate-600">
+                    Hero Description
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={selected.hero_config?.description || ""}
+                    onChange={(e) => {
+                      setSelected({
+                        ...selected,
+                        hero_config: { ...selected.hero_config, description: e.target.value },
+                      });
+                      setDirty(true);
+                    }}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">
-                  Hero Description
-                </label>
-                <textarea
-                  rows={2}
-                  value={selected.hero_config?.description || ""}
-                  onChange={(e) =>
-                    setSelected({
-                      ...selected,
-                      hero_config: { ...selected.hero_config, description: e.target.value },
-                    })
-                  }
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-
-              <div>
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-heading text-sm font-semibold text-[var(--onr-dark-text)]">
-                    Page Sections Builder
-                  </h3>
-                  <div className="flex items-center gap-2">
+              <div className="border-t border-slate-100 pt-3">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-slate-700">Page Sections</span>
+                  <div className="flex items-center gap-1.5">
                     <select
                       value={selectedTemplate}
                       onChange={(e) => setSelectedTemplate(e.target.value)}
-                      className="rounded-sm border border-slate-300 bg-white px-2.5 py-1 text-xs"
+                      className="rounded border border-slate-300 bg-white px-2 py-1 text-[11px]"
                     >
                       {LANDING_PAGE_TEMPLATES.map((tpl) => (
                         <option key={tpl.id} value={tpl.id}>
@@ -319,45 +476,65 @@ export default function AdminPagesManager() {
                         const tpl = LANDING_PAGE_TEMPLATES.find((t) => t.id === selectedTemplate);
                         if (tpl) {
                           setSelected({ ...selected, sections: tpl.blocks() });
+                          setDirty(true);
                           setMessage(`Applied "${tpl.name}" template.`);
                         }
                       }}
-                      className="inline-flex items-center gap-1 rounded-sm border border-[var(--onr-deep-blue)] px-2.5 py-1 text-xs font-medium text-[var(--onr-deep-blue)] hover:bg-[var(--onr-light-blue)]"
+                      className="inline-flex items-center gap-1 rounded border border-[var(--onr-deep-blue)] px-2 py-1 text-[11px] font-medium text-[var(--onr-deep-blue)]"
                     >
-                      <Sparkles className="h-3 w-3" /> Apply Template
+                      <Sparkles className="h-3 w-3" /> Apply
                     </button>
                   </div>
                 </div>
                 <BlockBuilderEditor
                   blocks={selected.sections || []}
-                  onChange={(sections) => setSelected({ ...selected, sections })}
+                  onChange={(sections) => {
+                    setSelected({ ...selected, sections });
+                    setDirty(true);
+                  }}
                 />
               </div>
             </div>
           )}
         </div>
-        )}
+      )}
 
-        {studioMode !== "edit" && selected && (
-          <div className={studioMode === "split" ? "xl:col-span-7" : "xl:col-span-12"}>
-            <LivePreviewStudio
-              url={`/${selected.slug}`}
-              title={selected.title}
-              refreshKey={previewKey}
-              isPublished={selected.is_published}
-              expanded={studioMode === "preview"}
-              onToggleExpand={() =>
-                setStudioMode(studioMode === "preview" ? "split" : "preview")
-              }
-              onSave={saveSelected}
-              saving={saving}
-              interactiveCanvas={
-                <InteractivePageCanvas page={selected} onChange={setSelected} />
-              }
+      {/* Floating Change Photo Modal when user clicks an image on the live page */}
+      {editingImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={() => setEditingImage(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h3 className="font-heading text-base font-semibold text-slate-900">
+                  Replace Photo
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Upload a new image or paste a URL — updates live immediately.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingImage(null)}
+                className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <MediaDropzone
+              label="Select or Drop New Photo"
+              value={editingImage.currentSrc}
+              onChange={handleApplyImage}
+              hint="Click or drag & drop photo"
             />
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

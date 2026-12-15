@@ -22,16 +22,25 @@ export function PageTitleBar({
       <section className="border-b border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-20 text-center sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           {eyebrow && (
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--onr-deep-blue)]">
+            <p
+              data-cms-field="hero.eyebrow"
+              className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--onr-deep-blue)]"
+            >
               {eyebrow}
             </p>
           )}
-          <h1 className="font-heading mt-4 text-4xl font-semibold text-[var(--onr-dark-text)] sm:text-5xl">
+          <h1
+            data-cms-field="hero.headline"
+            className="font-heading mt-4 text-4xl font-semibold text-[var(--onr-dark-text)] sm:text-5xl"
+          >
             {headline}
           </h1>
           <div className="mx-auto mt-6 h-0.5 w-16 bg-[var(--onr-primary-blue)]" />
           {description && (
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg">
+            <p
+              data-cms-field="hero.description"
+              className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg"
+            >
               {description}
             </p>
           )}
@@ -142,17 +151,26 @@ export function PageTitleBar({
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-end gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-7">
           {eyebrow && (
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
+            <p
+              data-cms-field="hero.eyebrow"
+              className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]"
+            >
               {eyebrow}
             </p>
           )}
-          <h1 className="font-heading mt-3 text-4xl font-semibold text-[var(--onr-dark-text)] sm:text-5xl">
+          <h1
+            data-cms-field="hero.headline"
+            className="font-heading mt-3 text-4xl font-semibold text-[var(--onr-dark-text)] sm:text-5xl"
+          >
             {headline}
           </h1>
         </div>
         {description && (
           <div className="lg:col-span-5">
-            <p className="text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg">
+            <p
+              data-cms-field="hero.description"
+              className="text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg"
+            >
               {description}
             </p>
           </div>

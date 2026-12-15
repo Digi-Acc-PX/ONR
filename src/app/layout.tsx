@@ -1,6 +1,8 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { ReEnquiryEmbed } from "@/components/public/ReEnquiryEmbed";
+import { CmsLiveEditBridge } from "@/components/public/CmsLiveEditBridge";
 import {
   Cormorant_Garamond,
   DM_Sans,
@@ -167,6 +169,9 @@ export default async function RootLayout({
       <body className="min-h-screen bg-[var(--onr-white)] text-[var(--onr-dark-text)] antialiased">
         {extraFontsUrl && <link rel="stylesheet" href={extraFontsUrl} />}
         {children}
+        <Suspense fallback={null}>
+          <CmsLiveEditBridge />
+        </Suspense>
         <Analytics />
         <ReEnquiryEmbed />
       </body>

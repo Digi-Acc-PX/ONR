@@ -185,13 +185,22 @@ export default async function AboutPage() {
         <section className="relative overflow-hidden border-b border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16 lg:py-24">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]">
+              <p
+                data-cms-field="hero.eyebrow"
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]"
+              >
                 {heroEyebrow}
               </p>
-              <h1 className="font-heading mt-3 text-4xl font-semibold tracking-tight text-[var(--onr-dark-text)] sm:text-5xl">
+              <h1
+                data-cms-field="hero.headline"
+                className="font-heading mt-3 text-4xl font-semibold tracking-tight text-[var(--onr-dark-text)] sm:text-5xl"
+              >
                 {heroHeadline}
               </h1>
-              <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg">
+              <p
+                data-cms-field="hero.description"
+                className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg"
+              >
                 {heroDescription}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -207,6 +216,7 @@ export default async function AboutPage() {
             <div className="lg:col-span-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                data-cms-field="hero.image"
                 src={heroImage}
                 alt="Nandana 60-acre living estate by One Nine Rezo"
                 className="aspect-[16/10] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-lg"
@@ -219,19 +229,29 @@ export default async function AboutPage() {
         <section id="vision" className="border-b border-[var(--onr-hairline)] bg-white py-16 lg:py-20">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-nature-green)]">
+              <p
+                data-cms-field={`section:${visionBlock?.id || "about-vision"}.subtitle`}
+                className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-nature-green)]"
+              >
                 {visionEyebrow}
               </p>
-              <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
+              <h2
+                data-cms-field={`section:${visionBlock?.id || "about-vision"}.title`}
+                className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl"
+              >
                 {visionTitle}
               </h2>
-              <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-[var(--onr-secondary-text)]">
+              <p
+                data-cms-field={`section:${visionBlock?.id || "about-vision"}.body`}
+                className="mt-5 whitespace-pre-line text-base leading-relaxed text-[var(--onr-secondary-text)]"
+              >
                 {visionBody}
               </p>
             </div>
             <div className="lg:col-span-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                data-cms-field={`section:${visionBlock?.id || "about-vision"}.image`}
                 src={visionImage}
                 alt={visionTitle}
                 className="aspect-[16/10] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-md"
@@ -352,23 +372,36 @@ export default async function AboutPage() {
                 <div className="md:col-span-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
+                    data-cms-field={`section:${founderBlock?.id || "about-leadership"}.image`}
                     src={founderImage}
                     alt={`${founderName} — ${founderRole}, One Nine Rezo`}
                     className="aspect-[4/5] w-full rounded-xl object-cover shadow-sm"
                   />
                 </div>
                 <div className="md:col-span-7">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+                  <p
+                    data-cms-field={`section:${founderBlock?.id || "about-leadership"}.subtitle`}
+                    className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]"
+                  >
                     {founderRole}
                   </p>
-                  <h3 className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                  <h3
+                    data-cms-field={`section:${founderBlock?.id || "about-leadership"}.title`}
+                    className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]"
+                  >
                     {founderName}
                   </h3>
-                  <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[var(--onr-secondary-text)]">
+                  <p
+                    data-cms-field={`section:${founderBlock?.id || "about-leadership"}.body`}
+                    className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[var(--onr-secondary-text)]"
+                  >
                     {founderBio}
                   </p>
                   {founderQuote && (
-                    <blockquote className="mt-4 border-l-2 border-[var(--onr-primary-blue)] pl-4 text-sm italic text-[var(--onr-dark-text)]">
+                    <blockquote
+                      data-cms-field={`section:${founderBlock?.id || "about-leadership"}.ctaLabel`}
+                      className="mt-4 border-l-2 border-[var(--onr-primary-blue)] pl-4 text-sm italic text-[var(--onr-dark-text)]"
+                    >
                       &ldquo;{founderQuote}&rdquo;
                     </blockquote>
                   )}

@@ -47,6 +47,12 @@ const SECTION_FALLBACK_MEDIA: Record<string, string> = {
   final_cta: "/projects/nandana/footage/open-dining-twilight.jpg",
 };
 
+const MEDIA_SECTION_KEYS = new Set(["hero", "intro", "vision", "weekend_homes", "founder"]);
+
+function sectionSupportsMedia(sec: HomepageSection): boolean {
+  return MEDIA_SECTION_KEYS.has(sec.section_key) || sec.section_key.startsWith("custom_");
+}
+
 function sanitizeSectionMedia(sec: HomepageSection): HomepageSection {
   const url = sec.media_url || "";
   if (
@@ -711,7 +717,7 @@ export function LiveThemeStudio() {
                             </p>
                           )}
                         </div>
-                        {(sec.media_url || sec.video_url) && (
+                        {sectionSupportsMedia(sec) && (sec.media_url || sec.video_url) && (
                           <div className="aspect-[21/9] overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
                             {embed ? (
                               <iframe src={embed} title={sec.title} className="h-full w-full" />
@@ -789,7 +795,9 @@ export function LiveThemeStudio() {
                     ) : (
                       <div
                         className={`grid items-center gap-8 ${
-                          viewport === "mobile" || (!sec.media_url && !sec.video_url)
+                          viewport === "mobile" ||
+                          !sectionSupportsMedia(sec) ||
+                          (!sec.media_url && !sec.video_url)
                             ? "grid-cols-1"
                             : "grid-cols-12"
                         }`}
@@ -797,7 +805,9 @@ export function LiveThemeStudio() {
                         <div
                           style={{ textAlign: align }}
                           className={
-                            viewport === "mobile" || (!sec.media_url && !sec.video_url)
+                            viewport === "mobile" ||
+                            !sectionSupportsMedia(sec) ||
+                            (!sec.media_url && !sec.video_url)
                               ? ""
                               : imgLeft
                               ? "col-span-6 order-2"
@@ -834,7 +844,7 @@ export function LiveThemeStudio() {
                           )}
                         </div>
 
-                        {(sec.media_url || sec.video_url) && (
+                        {sectionSupportsMedia(sec) && (sec.media_url || sec.video_url) && (
                           <div
                             className={
                               viewport === "mobile"
@@ -1097,25 +1107,34 @@ export function LiveThemeStudio() {
                 </h3>
               </div>
 
-              <MediaDropzone
-                label="Section Image"
-                value={activeSection.media_url}
-                onChange={(url) => updateSection(activeIdx, { media_url: url })}
-                hint="Drop or select image"
-              />
+              {sectionSupportsMedia(activeSection) ? (
+                <>
+                  <MediaDropzone
+                    label="Section Image"
+                    value={activeSection.media_url}
+                    onChange={(url) => updateSection(activeIdx, { media_url: url })}
+                    hint="Drop or select image"
+                  />
 
-              <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600">
-                  YouTube or Video URL
-                </label>
-                <input
-                  type="text"
-                  value={activeSection.video_url}
-                  onChange={(e) => updateSection(activeIdx, { video_url: e.target.value })}
-                  placeholder="https://youtube.com/watch?v=..."
-                  className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs"
-                />
-              </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-slate-600">
+                      YouTube or Video URL
+                    </label>
+                    <input
+                      type="text"
+                      value={activeSection.video_url}
+                      onChange={(e) => updateSection(activeIdx, { video_url: e.target.value })}
+                      placeholder="https://youtube.com/watch?v=..."
+                      className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs"
+                    />
+                  </div>
+                </>
+              ) : (
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600">
+                  This section renders structured cards/timeline on the live website (no standalone
+                  image slot). Edit its heading and description below.
+                </div>
+              )}
 
               {/* Layout Architecture */}
               <div>

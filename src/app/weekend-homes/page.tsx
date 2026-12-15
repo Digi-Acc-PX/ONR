@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getGlobalSettings } from "@/lib/data/cms-queries";
+import { getGlobalSettings, getPageBySlug } from "@/lib/data/cms-queries";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { PageTitleBar } from "@/components/public/PageTitleBar";
@@ -14,7 +14,28 @@ export const metadata = {
 };
 
 export default async function WeekendHomesPage() {
-  const settings = await getGlobalSettings();
+  const [settings, cmsPage] = await Promise.all([
+    getGlobalSettings(),
+    getPageBySlug("weekend-homes"),
+  ]);
+
+  const rawEyebrow = cmsPage?.hero_config?.eyebrow || "";
+  const eyebrow =
+    rawEyebrow && !rawEyebrow.includes("Upcoming Concept")
+      ? rawEyebrow
+      : "Back to Roots · Flagship Weekend Estate";
+
+  const rawHeadline = cmsPage?.hero_config?.headline || "";
+  const headline =
+    rawHeadline && !rawHeadline.includes("A Different Way")
+      ? rawHeadline
+      : "Nandana Extended Weekend Living";
+
+  const rawDesc = cmsPage?.hero_config?.description || "";
+  const description =
+    rawDesc && !rawDesc.includes("evolving vision")
+      ? rawDesc
+      : "A 60-acre compound-walled estate at Eadulapally, 7 km from Shadnagar — designed around an 80/20 living soil-to-cottage ratio, orchard trails, and a live Garden Kitchen.";
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-[var(--onr-dark-text)]">
@@ -23,9 +44,9 @@ export default async function WeekendHomesPage() {
       <main className="flex-1">
         <PageTitleBar
           settings={settings}
-          eyebrow="Back to Roots · Flagship Weekend Estate"
-          headline="Nandana Extended Weekend Living"
-          description="A 60-acre compound-walled estate at Eadulapally, 7 km from Shadnagar — designed around an 80/20 living soil-to-cottage ratio, orchard trails, and a live Garden Kitchen."
+          eyebrow={eyebrow}
+          headline={headline}
+          description={description}
         />
 
         <section className="bg-white py-16">

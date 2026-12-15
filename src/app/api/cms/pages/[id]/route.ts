@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
@@ -47,6 +48,13 @@ export async function PATCH(
     entityId: id,
     details: { title: data.title },
   });
+
+  revalidatePath("/");
+  revalidatePath("/about");
+  revalidatePath("/weekend-homes");
+  revalidatePath("/landowners");
+  revalidatePath("/investors");
+  revalidatePath("/contact");
 
   return NextResponse.json({ page: data });
 }

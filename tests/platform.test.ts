@@ -57,7 +57,7 @@ describe("Brand & CMS Seed Data", () => {
     expect(DEFAULT_HOMEPAGE_SECTIONS.length).toBe(11);
     const slugs = DEFAULT_PAGES.map((p) => p.slug);
     expect(slugs).toContain("about");
-    expect(slugs).toContain("vision");
+    expect(slugs).toContain("approach");
     expect(slugs).toContain("weekend-homes");
     expect(slugs).toContain("investors");
     expect(slugs).toContain("landowners");

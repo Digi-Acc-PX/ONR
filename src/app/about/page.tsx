@@ -10,9 +10,10 @@ import {
   ShieldCheck,
   Trees,
 } from "lucide-react";
-import { getGlobalSettings } from "@/lib/data/cms-queries";
+import { getGlobalSettings, getPageBySlug } from "@/lib/data/cms-queries";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
+import { BlockRenderer } from "@/components/public/BlockRenderer";
 
 export const metadata = {
   title: "About One Nine Rezo | Real Estate Developer in Hyderabad",
@@ -85,7 +86,22 @@ const PORTFOLIO_SNAPSHOT = [
 ];
 
 export default async function AboutPage() {
-  const settings = await getGlobalSettings();
+  const [settings, cmsPage] = await Promise.all([getGlobalSettings(), getPageBySlug("about")]);
+
+  const heroEyebrow = cmsPage?.hero_config?.eyebrow || "About One Nine Rezo";
+  const heroHeadline =
+    cmsPage?.hero_config?.headline || "Building Confidence. Delivering Homes.";
+  const heroDescription =
+    cmsPage?.hero_config?.description ||
+    "A Hyderabad real estate developer committed to clean-title land, honest architecture, and living environments designed for generations.";
+  const rawHeroImg = cmsPage?.hero_config?.image || "";
+  const heroImage =
+    rawHeroImg && !rawHeroImg.includes("placeholder")
+      ? rawHeroImg
+      : "/projects/nandana/footage/hero-morning-sky.jpg";
+  const customSections = (cmsPage?.sections || []).filter(
+    (s) => s.id !== "about-1" && s.id !== "about-2"
+  );
 
   const corporationSchema = {
     "@context": "https://schema.org",
@@ -124,14 +140,13 @@ export default async function AboutPage() {
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-6">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]">
-                About One Nine Rezo
+                {heroEyebrow}
               </p>
               <h1 className="font-heading mt-3 text-4xl font-semibold tracking-tight text-[var(--onr-dark-text)] sm:text-5xl">
-                Building Confidence. Delivering Homes.
+                {heroHeadline}
               </h1>
               <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg">
-                A Hyderabad real estate developer committed to clean-title land, honest
-                architecture, and living environments designed for generations.
+                {heroDescription}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/projects" className="btn btn-solid">
@@ -146,7 +161,7 @@ export default async function AboutPage() {
             <div className="lg:col-span-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/projects/nandana/footage/hero-morning-sky.jpg"
+                src={heroImage}
                 alt="Nandana 60-acre living estate by One Nine Rezo"
                 className="aspect-[16/10] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-lg"
               />
@@ -465,6 +480,11 @@ export default async function AboutPage() {
             </div>
           </div>
         </section>
+
+        {/* Custom CMS Sections added in /admin/pages */}
+        {customSections.length > 0 && (
+          <BlockRenderer blocks={customSections} sourcePage="/about" />
+        )}
 
         {/* Section 8: Bottom CTA Band */}
         <section className="bg-[var(--onr-deep-blue)] py-16 text-white">

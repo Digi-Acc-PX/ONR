@@ -430,51 +430,13 @@ export const DEFAULT_PAGES: PageData[] = [
     title: "About One Nine Rezo",
     page_type: "corporate",
     hero_config: {
-      eyebrow: "About Us",
+      eyebrow: "About One Nine Rezo",
       headline: "Building Confidence. Delivering Homes.",
       description:
-        "One Nine Rezo Private Limited is an emerging Hyderabad-based real estate developer and promoter focused on boutique urban residences, greener weekend-home communities, and transparent partnerships.",
+        "A Hyderabad real estate developer committed to clean-title land, honest architecture, and living environments designed for generations.",
+      image: "/projects/nandana/footage/hero-morning-sky.jpg",
     },
-    sections: [
-      {
-        id: "about-1",
-        type: "text_image",
-        title: "Who We Are",
-        body: "One Nine Rezo Private Limited was founded with a clear purpose: to approach real estate development with architectural thoughtfulness, transparent communication, and respect for the land. Rather than operating as a volume-driven brokerage, we focus on curated residential environments, regenerative farmland concepts, and structured joint-development partnerships.",
-        image: "/projects/mycasa/gardens.jpg",
-      },
-      {
-        id: "about-2",
-        type: "founder_message",
-        title: "Leadership",
-        subtitle: "Kurapati Kranti Kumar Raju — Founder & Managing Director",
-        body: "Kurapati Kranti Kumar Raju leads One Nine Rezo Private Limited with a focus on architectural clarity, transparent governance, and sustainable land stewardship across Hyderabad.",
-        image: "/projects/nandana/footage/veranda-morning.jpg",
-      },
-    ],
-    is_published: true,
-    is_system_page: true,
-  },
-  {
-    id: "page-vision",
-    slug: "vision",
-    title: "Our Vision",
-    page_type: "corporate",
-    hero_config: {
-      eyebrow: "Our Vision",
-      headline: "Building Beyond Today.",
-      description:
-        "Thoughtful architecture, responsible land use, and a deeper connection with the natural environment.",
-    },
-    sections: [
-      {
-        id: "vision-1",
-        type: "text_image",
-        title: "Nature-Connected Living",
-        body: "We believe contemporary residential spaces should not isolate people from nature. Our vision centres on tree-lined streets, breathable layouts, natural light, and serene outdoor living spaces across Hyderabad and its emerging green corridors.",
-        image: "/projects/nandana/footage/morning-mist-spine.jpg",
-      },
-    ],
+    sections: [],
     is_published: true,
     is_system_page: true,
   },

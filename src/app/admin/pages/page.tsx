@@ -163,6 +163,7 @@ export default function AdminPagesManager() {
           if (e.data.imageFocal !== undefined) stylePatch.imageFocal = e.data.imageFocal;
           if (e.data.imageOpacity !== undefined) stylePatch.imageOpacity = e.data.imageOpacity;
           if (e.data.imageBlur !== undefined) stylePatch.imageBlur = e.data.imageBlur;
+          if (e.data.imageOverlay !== undefined) stylePatch.imageOverlay = e.data.imageOverlay;
 
           if (field.startsWith("hero.")) {
             return {

@@ -86,6 +86,7 @@ export interface PageBlock {
   imageFocal?: string;
   imageOpacity?: number;
   imageBlur?: number;
+  imageOverlay?: "dark" | "light" | "glass" | "none";
   textAlignment?: "left" | "center" | "right";
   sectionHeight?: "compact" | "standard" | "tall" | "fullscreen";
   containerWidth?: "narrow" | "standard" | "wide" | "full";
@@ -197,6 +198,7 @@ export interface PageData {
     imageFocal?: string;
     imageOpacity?: number;
     imageBlur?: number;
+    imageOverlay?: "dark" | "light" | "glass" | "none";
   };
   sections: PageBlock[];
   is_published: boolean;

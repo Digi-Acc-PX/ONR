@@ -161,26 +161,78 @@ export function BlockRenderer({
                 </section>
               );
 
-            case "text_image":
+            case "text_image": {
+              const isBgFill = block.imagePosition === "background" && Boolean(block.image);
+              const overlayMode = block.imageOverlay || "dark";
+              const bgSectionStyle: React.CSSProperties = {
+                ...sectionStyle,
+                ...(isBgFill && overlayMode === "dark" ? { color: "#FFFFFF" } : {}),
+                ...(isBgFill && (overlayMode === "light" || overlayMode === "glass")
+                  ? { color: "#0F172A" }
+                  : {}),
+              };
               return (
                 <section
                   key={block.id}
                   data-cms-section={block.id}
-                  style={sectionStyle}
-                  className={heightCls}
+                  style={bgSectionStyle}
+                  className={`relative overflow-hidden ${heightCls}`}
                 >
+                  {isBgFill && block.image && (
+                    <div className="pointer-events-none absolute inset-0 z-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={block.image}
+                        alt={block.title || "Section background"}
+                        style={{
+                          opacity:
+                            block.imageOpacity !== undefined
+                              ? block.imageOpacity / 100
+                              : undefined,
+                          filter: block.imageBlur ? `blur(${block.imageBlur}px)` : undefined,
+                          objectPosition: block.imageFocal || undefined,
+                        }}
+                        className="h-full w-full object-cover"
+                      />
+                      {overlayMode === "dark" && (
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              "linear-gradient(120deg, rgba(8,15,26,0.84) 0%, rgba(15,23,42,0.62) 55%, rgba(15,23,42,0.42) 100%)",
+                          }}
+                        />
+                      )}
+                      {overlayMode === "light" && (
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              "linear-gradient(120deg, rgba(255,255,255,0.92) 0%, rgba(248,250,252,0.82) 60%, rgba(255,255,255,0.68) 100%)",
+                          }}
+                        />
+                      )}
+                      {overlayMode === "glass" && (
+                        <div className="absolute inset-0 bg-slate-900/20" />
+                      )}
+                    </div>
+                  )}
                   <div
-                    className={`mx-auto grid grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${widthCls}`}
+                    className={`relative z-10 mx-auto grid grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${widthCls}`}
                   >
                     <div
                       className={`${
-                        block.image
+                        (block.image || block.videoUrl) && !isBgFill
                           ? block.imagePosition === "left"
                             ? "lg:col-span-6 lg:order-2"
                             : block.imagePosition === "top"
                             ? "lg:col-span-12 lg:order-2"
                             : "lg:col-span-6"
                           : "lg:col-span-12"
+                      } ${
+                        isBgFill && overlayMode === "glass"
+                          ? "rounded-2xl bg-white/88 p-8 backdrop-blur-md shadow-lg"
+                          : ""
                       } ${alignCls}`}
                     >
                       {block.title && (
@@ -191,13 +243,13 @@ export function BlockRenderer({
                       {block.body && (
                         <p
                           data-cms-field={`section:${block.id}.body`}
-                          className="mt-4 whitespace-pre-line text-base leading-relaxed opacity-80"
+                          className="mt-4 whitespace-pre-line text-base leading-relaxed opacity-85"
                         >
                           {block.body}
                         </p>
                       )}
                     </div>
-                    {(block.image || block.videoUrl) && (
+                    {(block.image || block.videoUrl) && !isBgFill && (
                       <div
                         className={
                           block.imagePosition === "top"
@@ -241,6 +293,7 @@ export function BlockRenderer({
                   </div>
                 </section>
               );
+            }
 
             case "full_width_image":
               return (

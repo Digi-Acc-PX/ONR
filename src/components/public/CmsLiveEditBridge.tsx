@@ -125,6 +125,84 @@ export function CmsLiveEditBridge() {
       resizeHandle.style.top = `${r.bottom - 8}px`;
     }
 
+    function ensureScrim(imgCol: HTMLElement): HTMLElement {
+      let scrim = imgCol.querySelector("[data-cms-scrim='true']") as HTMLElement | null;
+      if (!scrim) {
+        scrim = document.createElement("div");
+        scrim.setAttribute("data-cms-scrim", "true");
+        scrim.style.position = "absolute";
+        scrim.style.inset = "0";
+        scrim.style.pointerEvents = "none";
+        scrim.style.zIndex = "1";
+        imgCol.appendChild(scrim);
+      }
+      return scrim;
+    }
+
+    function applyOverlayPreview(
+      field: string,
+      overlay: "dark" | "light" | "glass" | "none",
+      post = true
+    ) {
+      if (!selectedImg) return;
+      const section = selectedImg.closest("section") as HTMLElement | null;
+      const grid = selectedImg.closest(".grid") as HTMLElement | null;
+      const imgCol = selectedImg.parentElement;
+      const textCol = grid
+        ? (Array.from(grid.children).find((c) => c !== imgCol) as HTMLElement | undefined)
+        : undefined;
+
+      if (imgCol) {
+        const scrim = ensureScrim(imgCol);
+        if (overlay === "dark") {
+          scrim.style.background =
+            "linear-gradient(120deg, rgba(8,15,26,0.84) 0%, rgba(15,23,42,0.62) 55%, rgba(15,23,42,0.42) 100%)";
+          if (section) section.style.color = "#FFFFFF";
+          if (textCol) {
+            textCol.style.background = "";
+            textCol.style.backdropFilter = "";
+            textCol.style.padding = "";
+            textCol.style.borderRadius = "";
+          }
+        } else if (overlay === "light") {
+          scrim.style.background =
+            "linear-gradient(120deg, rgba(255,255,255,0.92) 0%, rgba(248,250,252,0.82) 60%, rgba(255,255,255,0.68) 100%)";
+          if (section) section.style.color = "#0F172A";
+          if (textCol) {
+            textCol.style.background = "";
+            textCol.style.backdropFilter = "";
+            textCol.style.padding = "";
+            textCol.style.borderRadius = "";
+          }
+        } else if (overlay === "glass") {
+          scrim.style.background = "rgba(15,23,42,0.18)";
+          if (section) section.style.color = "#0F172A";
+          if (textCol) {
+            textCol.style.background = "rgba(255,255,255,0.88)";
+            textCol.style.backdropFilter = "blur(12px)";
+            textCol.style.padding = "2rem";
+            textCol.style.borderRadius = "1rem";
+          }
+        } else {
+          scrim.style.background = "transparent";
+          if (section) section.style.color = "";
+          if (textCol) {
+            textCol.style.background = "";
+            textCol.style.backdropFilter = "";
+            textCol.style.padding = "";
+            textCol.style.borderRadius = "";
+          }
+        }
+      }
+
+      if (post) {
+        window.parent.postMessage(
+          { type: "CMS_IMAGE_STYLE", field, imageOverlay: overlay },
+          "*"
+        );
+      }
+    }
+
     function applyPlacementPreview(field: string, pos: "left" | "right" | "top" | "background") {
       if (!selectedImg) return;
       const section = selectedImg.closest("section") as HTMLElement | null;
@@ -149,6 +227,13 @@ export function CmsLiveEditBridge() {
           const textCol = cols.find((c) => c !== imgCol);
           if (textCol) textCol.style.gridColumn = "1 / -1";
         }
+        applyOverlayPreview(field, "dark", false);
+        window.parent.postMessage(
+          { type: "CMS_IMAGE_STYLE", field, imagePosition: pos, imageOverlay: "dark" },
+          "*"
+        );
+        setTimeout(positionImgOverlay, 30);
+        return;
       } else {
         if (imgCol) {
           imgCol.style.position = "";
@@ -156,7 +241,10 @@ export function CmsLiveEditBridge() {
           imgCol.style.zIndex = "";
           imgCol.style.width = "";
           imgCol.style.height = "";
+          const scrim = imgCol.querySelector("[data-cms-scrim='true']") as HTMLElement | null;
+          if (scrim) scrim.remove();
         }
+        if (section) section.style.color = "";
         selectedImg.style.borderRadius = "";
         if (grid && imgCol) {
           grid.style.position = "";
@@ -165,6 +253,10 @@ export function CmsLiveEditBridge() {
           if (cols.length === 2) {
             const textCol = cols.find((c) => c !== imgCol);
             if (textCol) {
+              textCol.style.background = "";
+              textCol.style.backdropFilter = "";
+              textCol.style.padding = "";
+              textCol.style.borderRadius = "";
               if (pos === "left") {
                 imgCol.style.order = "1";
                 textCol.style.order = "2";
@@ -242,6 +334,10 @@ export function CmsLiveEditBridge() {
       imgToolbar.appendChild(mkBtn("No Blur", () => applyBlurPreview(field, 0)));
       imgToolbar.appendChild(mkBtn("Soft Blur", () => applyBlurPreview(field, 6)));
       imgToolbar.appendChild(mkBtn("Glass Blur", () => applyBlurPreview(field, 14)));
+      imgToolbar.appendChild(mkBtn("Dark Scrim", () => applyOverlayPreview(field, "dark")));
+      imgToolbar.appendChild(mkBtn("Light Frost", () => applyOverlayPreview(field, "light")));
+      imgToolbar.appendChild(mkBtn("Glass Card", () => applyOverlayPreview(field, "glass")));
+      imgToolbar.appendChild(mkBtn("Clear", () => applyOverlayPreview(field, "none")));
       imgToolbar.appendChild(
         mkBtn(draggingCrop ? "Done Pan" : "Pan Crop", () => {
           draggingCrop = !draggingCrop;

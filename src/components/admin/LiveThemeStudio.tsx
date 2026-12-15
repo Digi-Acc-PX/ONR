@@ -707,16 +707,41 @@ export function LiveThemeStudio() {
                     )}
 
                     {layoutMode === "full-bleed-banner" ? (
-                      <div className="relative overflow-hidden rounded-lg">
+                      <div
+                        className={`relative overflow-hidden rounded-lg ${
+                          c.overlayStyle === "light" || c.overlayStyle === "glass"
+                            ? "text-slate-900"
+                            : "text-white"
+                        }`}
+                      >
                         {sec.media_url && (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={sec.media_url}
                             alt={sec.title}
-                            className="absolute inset-0 h-full w-full object-cover opacity-35"
+                            className="absolute inset-0 h-full w-full object-cover"
                           />
                         )}
-                        <div className="relative z-10 mx-auto max-w-2xl px-4 py-10 text-center">
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              c.overlayStyle === "light"
+                                ? "linear-gradient(120deg, rgba(255,255,255,0.92), rgba(248,250,252,0.78))"
+                                : c.overlayStyle === "glass"
+                                  ? "rgba(15,23,42,0.22)"
+                                  : c.overlayStyle === "none"
+                                    ? "transparent"
+                                    : "linear-gradient(120deg, rgba(8,15,26,0.82), rgba(15,23,42,0.58))",
+                          }}
+                        />
+                        <div
+                          className={`relative z-10 mx-auto max-w-2xl px-6 py-10 text-center ${
+                            c.overlayStyle === "glass"
+                              ? "my-4 rounded-2xl bg-white/88 backdrop-blur-md shadow-lg"
+                              : ""
+                          }`}
+                        >
                           <h2 className="font-heading text-2xl font-semibold leading-tight sm:text-3xl">
                             {sec.title}
                           </h2>
@@ -1358,6 +1383,37 @@ export function LiveThemeStudio() {
                   <option value="feature-cards">Feature / Pillar Cards</option>
                 </select>
               </div>
+
+              {activeContent.layoutMode === "full-bleed-banner" && (
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                    Fill Overlay &amp; Text Contrast
+                  </label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {(
+                      [
+                        ["dark", "Dark Scrim"],
+                        ["light", "Light Frost"],
+                        ["glass", "Glass Card"],
+                        ["none", "Clear"],
+                      ] as const
+                    ).map(([mode, label]) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => updateContent(activeIdx, "overlayStyle", mode)}
+                        className={`rounded-md border py-1.5 text-[11px] font-medium ${
+                          (activeContent.overlayStyle || "dark") === mode
+                            ? "border-[#2563EB] bg-blue-50 font-semibold text-[#1D4ED8]"
+                            : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Height */}
               <div>

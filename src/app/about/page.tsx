@@ -248,10 +248,33 @@ export default async function AboutPage() {
             cmsPage?.hero_config?.imagePosition === "top" ? "py-14 lg:py-20" : "py-16 lg:py-24"
           }`}
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          {cmsPage?.hero_config?.imagePosition === "background" && (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                data-cms-field="hero.image"
+                src={heroImage}
+                alt="Nandana 60-acre living estate by One Nine Rezo"
+                style={{
+                  opacity:
+                    cmsPage?.hero_config?.imageOpacity !== undefined
+                      ? cmsPage.hero_config.imageOpacity / 100
+                      : 0.35,
+                  filter: cmsPage?.hero_config?.imageBlur
+                    ? `blur(${cmsPage.hero_config.imageBlur}px)`
+                    : undefined,
+                  objectPosition: cmsPage?.hero_config?.imageFocal || undefined,
+                }}
+                className="absolute inset-0 z-0 h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-white/90 via-white/75 to-white/40" />
+            </>
+          )}
+          <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div
               className={
-                cmsPage?.hero_config?.imagePosition === "top"
+                cmsPage?.hero_config?.imagePosition === "top" ||
+                cmsPage?.hero_config?.imagePosition === "background"
                   ? "order-2 lg:col-span-12"
                   : cmsPage?.hero_config?.imagePosition === "left"
                   ? "lg:col-span-6 lg:order-2"
@@ -272,7 +295,7 @@ export default async function AboutPage() {
               </h1>
               <p
                 data-cms-field="hero.description"
-                className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg"
+                className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg"
               >
                 {heroDescription}
               </p>
@@ -286,34 +309,43 @@ export default async function AboutPage() {
                 </Link>
               </div>
             </div>
-            <div
-              className={
-                cmsPage?.hero_config?.imagePosition === "top"
-                  ? "order-1 lg:col-span-12"
-                  : cmsPage?.hero_config?.imagePosition === "left"
-                  ? "lg:col-span-6 lg:order-1"
-                  : "lg:col-span-6"
-              }
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                data-cms-field="hero.image"
-                src={heroImage}
-                alt="Nandana 60-acre living estate by One Nine Rezo"
-                style={{
-                  width: cmsPage?.hero_config?.imageScale
-                    ? `${cmsPage.hero_config.imageScale}%`
-                    : undefined,
-                  height: cmsPage?.hero_config?.imageHeight
-                    ? `${cmsPage.hero_config.imageHeight}px`
-                    : undefined,
-                  objectPosition: cmsPage?.hero_config?.imageFocal || undefined,
-                }}
-                className={`mx-auto w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-lg ${
-                  cmsPage?.hero_config?.imageHeight ? "" : "aspect-[16/10]"
-                }`}
-              />
-            </div>
+            {cmsPage?.hero_config?.imagePosition !== "background" && (
+              <div
+                className={
+                  cmsPage?.hero_config?.imagePosition === "top"
+                    ? "order-1 lg:col-span-12"
+                    : cmsPage?.hero_config?.imagePosition === "left"
+                    ? "lg:col-span-6 lg:order-1"
+                    : "lg:col-span-6"
+                }
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  data-cms-field="hero.image"
+                  src={heroImage}
+                  alt="Nandana 60-acre living estate by One Nine Rezo"
+                  style={{
+                    width: cmsPage?.hero_config?.imageScale
+                      ? `${cmsPage.hero_config.imageScale}%`
+                      : undefined,
+                    height: cmsPage?.hero_config?.imageHeight
+                      ? `${cmsPage.hero_config.imageHeight}px`
+                      : undefined,
+                    opacity:
+                      cmsPage?.hero_config?.imageOpacity !== undefined
+                        ? cmsPage.hero_config.imageOpacity / 100
+                        : undefined,
+                    filter: cmsPage?.hero_config?.imageBlur
+                      ? `blur(${cmsPage.hero_config.imageBlur}px)`
+                      : undefined,
+                    objectPosition: cmsPage?.hero_config?.imageFocal || undefined,
+                  }}
+                  className={`mx-auto w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-lg ${
+                    cmsPage?.hero_config?.imageHeight ? "" : "aspect-[16/10]"
+                  }`}
+                />
+              </div>
+            )}
           </div>
         </section>
 
@@ -321,7 +353,7 @@ export default async function AboutPage() {
         <section
           id="vision"
           data-cms-section={visionBlock?.id || "about-vision"}
-          className={`border-b border-[var(--onr-hairline)] bg-white ${
+          className={`relative overflow-hidden border-b border-[var(--onr-hairline)] bg-white ${
             visionBlock?.sectionHeight === "compact"
               ? "py-10"
               : visionBlock?.sectionHeight === "tall"
@@ -329,10 +361,30 @@ export default async function AboutPage() {
               : "py-16 lg:py-20"
           }`}
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          {visionBlock?.imagePosition === "background" && (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                data-cms-field={`section:${visionBlock?.id || "about-vision"}.image`}
+                src={visionImage}
+                alt={visionTitle}
+                style={{
+                  opacity:
+                    visionBlock?.imageOpacity !== undefined
+                      ? visionBlock.imageOpacity / 100
+                      : 0.3,
+                  filter: visionBlock?.imageBlur ? `blur(${visionBlock.imageBlur}px)` : undefined,
+                  objectPosition: visionBlock?.imageFocal || undefined,
+                }}
+                className="absolute inset-0 z-0 h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-white/90 via-white/80 to-white/45" />
+            </>
+          )}
+          <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div
               className={
-                visionBlock?.imagePosition === "top"
+                visionBlock?.imagePosition === "top" || visionBlock?.imagePosition === "background"
                   ? "order-2 lg:col-span-12"
                   : visionBlock?.imagePosition === "left"
                   ? "lg:col-span-6 lg:order-2"
@@ -353,35 +405,42 @@ export default async function AboutPage() {
               </h2>
               <p
                 data-cms-field={`section:${visionBlock?.id || "about-vision"}.body`}
-                className="mt-5 whitespace-pre-line text-base leading-relaxed text-[var(--onr-secondary-text)]"
+                className="mt-5 max-w-2xl whitespace-pre-line text-base leading-relaxed text-[var(--onr-secondary-text)]"
               >
                 {visionBody}
               </p>
             </div>
-            <div
-              className={
-                visionBlock?.imagePosition === "top"
-                  ? "order-1 lg:col-span-12"
-                  : visionBlock?.imagePosition === "left"
-                  ? "lg:col-span-6 lg:order-1"
-                  : "lg:col-span-6"
-              }
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                data-cms-field={`section:${visionBlock?.id || "about-vision"}.image`}
-                src={visionImage}
-                alt={visionTitle}
-                style={{
-                  width: visionBlock?.imageScale ? `${visionBlock.imageScale}%` : undefined,
-                  height: visionBlock?.imageHeight ? `${visionBlock.imageHeight}px` : undefined,
-                  objectPosition: visionBlock?.imageFocal || undefined,
-                }}
-                className={`mx-auto w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-md ${
-                  visionBlock?.imageHeight ? "" : "aspect-[16/10]"
-                }`}
-              />
-            </div>
+            {visionBlock?.imagePosition !== "background" && (
+              <div
+                className={
+                  visionBlock?.imagePosition === "top"
+                    ? "order-1 lg:col-span-12"
+                    : visionBlock?.imagePosition === "left"
+                    ? "lg:col-span-6 lg:order-1"
+                    : "lg:col-span-6"
+                }
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  data-cms-field={`section:${visionBlock?.id || "about-vision"}.image`}
+                  src={visionImage}
+                  alt={visionTitle}
+                  style={{
+                    width: visionBlock?.imageScale ? `${visionBlock.imageScale}%` : undefined,
+                    height: visionBlock?.imageHeight ? `${visionBlock.imageHeight}px` : undefined,
+                    opacity:
+                      visionBlock?.imageOpacity !== undefined
+                        ? visionBlock.imageOpacity / 100
+                        : undefined,
+                    filter: visionBlock?.imageBlur ? `blur(${visionBlock.imageBlur}px)` : undefined,
+                    objectPosition: visionBlock?.imageFocal || undefined,
+                  }}
+                  className={`mx-auto w-full rounded-2xl border border-[var(--onr-hairline)] object-cover shadow-md ${
+                    visionBlock?.imageHeight ? "" : "aspect-[16/10]"
+                  }`}
+                />
+              </div>
+            )}
           </div>
         </section>
 

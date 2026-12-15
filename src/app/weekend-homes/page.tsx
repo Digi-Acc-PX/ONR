@@ -120,6 +120,13 @@ export default async function WeekendHomesPage() {
                   style={{
                     width: spotlightBlock?.imageScale ? `${spotlightBlock.imageScale}%` : undefined,
                     height: spotlightBlock?.imageHeight ? `${spotlightBlock.imageHeight}px` : undefined,
+                    opacity:
+                      spotlightBlock?.imageOpacity !== undefined
+                        ? spotlightBlock.imageOpacity / 100
+                        : undefined,
+                    filter: spotlightBlock?.imageBlur
+                      ? `blur(${spotlightBlock.imageBlur}px)`
+                      : undefined,
                     objectPosition: spotlightBlock?.imageFocal || undefined,
                   }}
                   className={`mx-auto w-full rounded-xl object-cover shadow-md ${

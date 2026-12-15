@@ -3,11 +3,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   ExternalLink,
+  Layers,
   Monitor,
   Pencil,
   Plus,
   RefreshCw,
   Save,
+  Search,
   SlidersHorizontal,
   Smartphone,
   Sparkles,
@@ -17,6 +19,8 @@ import {
 } from "lucide-react";
 import { BlockBuilderEditor } from "@/components/admin/BlockBuilderEditor";
 import { MediaDropzone } from "@/components/admin/MediaDropzone";
+import { DESIGN_ASSETS_CATALOG } from "@/lib/assets/asset-catalog";
+import type { DesignAssetDefinition } from "@/lib/assets/asset-types";
 import { LANDING_PAGE_TEMPLATES } from "@/lib/templates/cms-templates";
 import type { PageBlock, PageData } from "@/types/cms";
 
@@ -34,11 +38,16 @@ export default function AdminPagesManager() {
   const [previewKey, setPreviewKey] = useState(0);
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [showInspector, setShowInspector] = useState(false);
+  const [showAssets, setShowAssets] = useState(false);
+  const [assetSearch, setAssetSearch] = useState("");
+  const [assetCategory, setAssetCategory] = useState<string>("all");
   const [showNewForm, setShowNewForm] = useState(false);
   const [editingImage, setEditingImage] = useState<{ field: string; currentSrc: string } | null>(
     null
   );
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const selectedRef = useRef<PageData | null>(null);
+  selectedRef.current = selected;
 
   async function loadPages(syncDefaults = false) {
     try {
@@ -152,6 +161,8 @@ export default function AdminPagesManager() {
           if (e.data.imageScale !== undefined) stylePatch.imageScale = e.data.imageScale;
           if (e.data.imageHeight !== undefined) stylePatch.imageHeight = e.data.imageHeight;
           if (e.data.imageFocal !== undefined) stylePatch.imageFocal = e.data.imageFocal;
+          if (e.data.imageOpacity !== undefined) stylePatch.imageOpacity = e.data.imageOpacity;
+          if (e.data.imageBlur !== undefined) stylePatch.imageBlur = e.data.imageBlur;
 
           if (field.startsWith("hero.")) {
             return {
@@ -206,10 +217,80 @@ export default function AdminPagesManager() {
         setDirty(true);
         setPreviewKey((k) => k + 1);
       }
+      if (e.data?.type === "CMS_DROP_ASSET" && e.data.asset) {
+        void insertAssetIntoPage(e.data.asset as DesignAssetDefinition, e.data.afterSectionId);
+      }
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, []);
+
+  async function insertAssetIntoPage(asset: DesignAssetDefinition, afterSectionId?: string) {
+    const current = selectedRef.current;
+    if (!current) return;
+
+    const idLower = asset.id.toLowerCase();
+    let blockType: PageBlock["type"] = "text_image";
+    if (asset.category === "forms") blockType = "enquiry_form";
+    else if (idLower.includes("hero")) blockType = "hero";
+    else if (idLower.includes("cta") || asset.category === "buttons") blockType = "cta";
+    else if (idLower.includes("faq")) blockType = "custom_content";
+    else if (idLower.includes("stat") || asset.category === "data") blockType = "statistics";
+    else if (idLower.includes("feature") || asset.category === "cards" || asset.category === "ecommerce") {
+      blockType = "features";
+    }
+
+    const newBlock: PageBlock = {
+      id: `asset-${asset.id}-${Date.now()}`,
+      type: blockType,
+      title: asset.defaultProps.text || asset.name,
+      subtitle: asset.defaultProps.subtitle || asset.defaultProps.badge || asset.category.toUpperCase(),
+      body: asset.defaultProps.body || asset.description,
+      image: asset.defaultProps.imageUrl || "",
+      ctaLabel: asset.defaultProps.buttonText || "",
+      ctaHref: asset.defaultProps.linkUrl || "/contact",
+      imagePosition: asset.category === "backgrounds" ? "background" : "right",
+      items: asset.defaultProps.items,
+      backgroundColor: asset.defaultProps.bgColor,
+      textColor: asset.defaultProps.textColor,
+    };
+
+    const existingSections = [...(current.sections || [])];
+    const afterIdx = afterSectionId ? existingSections.findIndex((s) => s.id === afterSectionId) : -1;
+    if (afterIdx >= 0) {
+      existingSections.splice(afterIdx + 1, 0, newBlock);
+    } else {
+      existingSections.push(newBlock);
+    }
+
+    const updatedPage: PageData = { ...current, sections: existingSections };
+    setSelected(updatedPage);
+    setDirty(true);
+    setSaving(true);
+    setMessage(`Adding "${asset.name}" to page...`);
+
+    try {
+      const res = await fetch(`/api/cms/pages/${updatedPage.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedPage),
+      });
+      const data = await res.json();
+      if (res.ok && data.page) {
+        setPages((prev) => prev.map((p) => (p.id === data.page.id ? data.page : p)));
+        setSelected(data.page);
+        setDirty(false);
+        setPreviewKey((k) => k + 1);
+        setMessage(`Added "${asset.name}" & synced live.`);
+      } else {
+        setMessage(data.error || "Added locally — click Save & Publish to sync.");
+      }
+    } catch {
+      setMessage("Added locally — click Save & Publish to sync.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function createPage(e: React.FormEvent) {
     e.preventDefault();
@@ -331,6 +412,19 @@ export default function AdminPagesManager() {
 
           <button
             type="button"
+            onClick={() => setShowAssets((s) => !s)}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+              showAssets
+                ? "border-[var(--onr-deep-blue)] bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
+                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            <Layers className="h-3.5 w-3.5" />
+            {showAssets ? "Hide Assets" : "+ Drag Assets"}
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowInspector((s) => !s)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
               showInspector
@@ -435,8 +529,110 @@ export default function AdminPagesManager() {
       {/* Main Wix-Style Workspace */}
       {selected && (
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-          {/* Live Interactive Frontend Page (Full width by default, 8 cols if inspector open) */}
-          <div className={showInspector ? "xl:col-span-8" : "xl:col-span-12"}>
+          {/* Draggable Asset Library Drawer */}
+          {showAssets && (
+            <div className="flex h-[calc(100vh-220px)] min-h-[560px] flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-xs xl:col-span-3">
+              <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div>
+                  <h2 className="font-heading text-sm font-semibold text-[var(--onr-dark-text)]">
+                    Design Asset Library
+                  </h2>
+                  <p className="text-[11px] text-slate-500">Drag onto the page or click to insert</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowAssets(false)}
+                  className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                  title="Close Assets"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="relative mb-2.5">
+                <Search className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 text-slate-400" />
+                <input
+                  type="text"
+                  value={assetSearch}
+                  onChange={(e) => setAssetSearch(e.target.value)}
+                  placeholder="Search 150+ assets..."
+                  className="w-full rounded-lg border border-slate-200 py-1.5 pr-3 pl-8 text-xs focus:border-[var(--onr-deep-blue)] focus:outline-none"
+                />
+              </div>
+
+              <div className="mb-3 flex flex-wrap gap-1">
+                {["all", "sections", "text", "cards", "images", "buttons", "forms", "backgrounds", "data"].map(
+                  (cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setAssetCategory(cat)}
+                      className={`rounded-md px-2 py-1 text-[10px] font-medium capitalize transition-colors ${
+                        assetCategory === cat
+                          ? "bg-[var(--onr-deep-blue)] text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  )
+                )}
+              </div>
+
+              <div className="flex-1 space-y-2 overflow-y-auto pr-1">
+                {DESIGN_ASSETS_CATALOG.filter((asset) => {
+                  const matchesCat = assetCategory === "all" || asset.category === assetCategory;
+                  const q = assetSearch.trim().toLowerCase();
+                  const matchesQuery =
+                    !q ||
+                    asset.name.toLowerCase().includes(q) ||
+                    asset.description.toLowerCase().includes(q) ||
+                    asset.category.toLowerCase().includes(q);
+                  return matchesCat && matchesQuery;
+                })
+                  .slice(0, 60)
+                  .map((asset) => (
+                    <div
+                      key={asset.id}
+                      draggable
+                      onDragStart={(e) => {
+                        e.dataTransfer.setData("application/x-onr-asset", JSON.stringify(asset));
+                        e.dataTransfer.effectAllowed = "copy";
+                      }}
+                      onClick={() => void insertAssetIntoPage(asset)}
+                      className="group cursor-grab rounded-lg border border-slate-200 bg-slate-50/70 p-2.5 transition-all hover:border-[var(--onr-deep-blue)] hover:bg-white hover:shadow-xs active:cursor-grabbing"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="truncate text-xs font-semibold text-slate-800 group-hover:text-[var(--onr-deep-blue)]">
+                            {asset.name}
+                          </div>
+                          <div className="line-clamp-2 text-[11px] text-slate-500">
+                            {asset.description}
+                          </div>
+                        </div>
+                        <span className="shrink-0 rounded bg-slate-200/80 px-1.5 py-0.5 text-[9px] font-medium uppercase text-slate-600">
+                          {asset.category}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          )}
+
+          {/* Live Interactive Frontend Page */}
+          <div
+            className={
+              showAssets && showInspector
+                ? "xl:col-span-5"
+                : showAssets
+                  ? "xl:col-span-9"
+                  : showInspector
+                    ? "xl:col-span-8"
+                    : "xl:col-span-12"
+            }
+          >
             <div className="flex h-[78vh] min-h-[680px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
               {/* Browser Frame Bar */}
               <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-2">

@@ -115,38 +115,72 @@ export function CmsLiveEditBridge() {
         return;
       }
       imgToolbar.style.display = "flex";
-      imgToolbar.style.left = `${Math.max(8, Math.min(window.innerWidth - 360, r.left))}px`;
-      imgToolbar.style.top = `${Math.max(8, r.top - 38)}px`;
+      imgToolbar.style.flexWrap = "wrap";
+      imgToolbar.style.maxWidth = "calc(100vw - 16px)";
+      imgToolbar.style.left = `${Math.max(8, Math.min(window.innerWidth - 520, r.left))}px`;
+      imgToolbar.style.top = `${Math.max(8, r.top - 42)}px`;
 
       resizeHandle.style.display = "block";
       resizeHandle.style.left = `${r.right - 8}px`;
       resizeHandle.style.top = `${r.bottom - 8}px`;
     }
 
-    function applyPlacementPreview(field: string, pos: "left" | "right" | "top") {
+    function applyPlacementPreview(field: string, pos: "left" | "right" | "top" | "background") {
       if (!selectedImg) return;
-      const grid = selectedImg.closest(".grid");
+      const section = selectedImg.closest("section") as HTMLElement | null;
+      const grid = selectedImg.closest(".grid") as HTMLElement | null;
       const imgCol = selectedImg.parentElement;
-      if (grid && imgCol) {
-        const cols = Array.from(grid.children) as HTMLElement[];
-        if (cols.length === 2) {
+
+      if (pos === "background" && section && imgCol) {
+        section.style.position = "relative";
+        section.style.overflow = "hidden";
+        imgCol.style.position = "absolute";
+        imgCol.style.inset = "0";
+        imgCol.style.zIndex = "0";
+        imgCol.style.width = "100%";
+        imgCol.style.height = "100%";
+        selectedImg.style.width = "100%";
+        selectedImg.style.height = "100%";
+        selectedImg.style.borderRadius = "0";
+        if (grid) {
+          grid.style.position = "relative";
+          grid.style.zIndex = "10";
+          const cols = Array.from(grid.children) as HTMLElement[];
           const textCol = cols.find((c) => c !== imgCol);
-          if (textCol) {
-            if (pos === "left") {
-              imgCol.style.order = "1";
-              textCol.style.order = "2";
-              imgCol.style.gridColumn = "";
-              textCol.style.gridColumn = "";
-            } else if (pos === "right") {
-              textCol.style.order = "1";
-              imgCol.style.order = "2";
-              imgCol.style.gridColumn = "";
-              textCol.style.gridColumn = "";
-            } else if (pos === "top") {
-              imgCol.style.order = "1";
-              textCol.style.order = "2";
-              imgCol.style.gridColumn = "1 / -1";
-              textCol.style.gridColumn = "1 / -1";
+          if (textCol) textCol.style.gridColumn = "1 / -1";
+        }
+      } else {
+        if (imgCol) {
+          imgCol.style.position = "";
+          imgCol.style.inset = "";
+          imgCol.style.zIndex = "";
+          imgCol.style.width = "";
+          imgCol.style.height = "";
+        }
+        selectedImg.style.borderRadius = "";
+        if (grid && imgCol) {
+          grid.style.position = "";
+          grid.style.zIndex = "";
+          const cols = Array.from(grid.children) as HTMLElement[];
+          if (cols.length === 2) {
+            const textCol = cols.find((c) => c !== imgCol);
+            if (textCol) {
+              if (pos === "left") {
+                imgCol.style.order = "1";
+                textCol.style.order = "2";
+                imgCol.style.gridColumn = "";
+                textCol.style.gridColumn = "";
+              } else if (pos === "right") {
+                textCol.style.order = "1";
+                imgCol.style.order = "2";
+                imgCol.style.gridColumn = "";
+                textCol.style.gridColumn = "";
+              } else if (pos === "top") {
+                imgCol.style.order = "1";
+                textCol.style.order = "2";
+                imgCol.style.gridColumn = "1 / -1";
+                textCol.style.gridColumn = "1 / -1";
+              }
             }
           }
         }
@@ -165,6 +199,18 @@ export function CmsLiveEditBridge() {
       selectedImg.style.marginRight = pct < 100 ? "auto" : "";
       window.parent.postMessage({ type: "CMS_IMAGE_STYLE", field, imageScale: pct }, "*");
       setTimeout(positionImgOverlay, 30);
+    }
+
+    function applyOpacityPreview(field: string, pct: number) {
+      if (!selectedImg) return;
+      selectedImg.style.opacity = String(pct / 100);
+      window.parent.postMessage({ type: "CMS_IMAGE_STYLE", field, imageOpacity: pct }, "*");
+    }
+
+    function applyBlurPreview(field: string, px: number) {
+      if (!selectedImg) return;
+      selectedImg.style.filter = px > 0 ? `blur(${px}px)` : "";
+      window.parent.postMessage({ type: "CMS_IMAGE_STYLE", field, imageBlur: px }, "*");
     }
 
     function selectImage(img: HTMLImageElement, field: string) {
@@ -186,9 +232,16 @@ export function CmsLiveEditBridge() {
       imgToolbar.appendChild(mkBtn("Left", () => applyPlacementPreview(field, "left")));
       imgToolbar.appendChild(mkBtn("Right", () => applyPlacementPreview(field, "right")));
       imgToolbar.appendChild(mkBtn("Top", () => applyPlacementPreview(field, "top")));
+      imgToolbar.appendChild(mkBtn("Fill", () => applyPlacementPreview(field, "background")));
       imgToolbar.appendChild(mkBtn("S", () => applyScalePreview(field, 60)));
       imgToolbar.appendChild(mkBtn("M", () => applyScalePreview(field, 80)));
       imgToolbar.appendChild(mkBtn("L", () => applyScalePreview(field, 100)));
+      imgToolbar.appendChild(mkBtn("100%", () => applyOpacityPreview(field, 100)));
+      imgToolbar.appendChild(mkBtn("70%", () => applyOpacityPreview(field, 70)));
+      imgToolbar.appendChild(mkBtn("35%", () => applyOpacityPreview(field, 35)));
+      imgToolbar.appendChild(mkBtn("No Blur", () => applyBlurPreview(field, 0)));
+      imgToolbar.appendChild(mkBtn("Soft Blur", () => applyBlurPreview(field, 6)));
+      imgToolbar.appendChild(mkBtn("Glass Blur", () => applyBlurPreview(field, 14)));
       imgToolbar.appendChild(
         mkBtn(draggingCrop ? "Done Pan" : "Pan Crop", () => {
           draggingCrop = !draggingCrop;
@@ -201,15 +254,20 @@ export function CmsLiveEditBridge() {
           img.style.width = "";
           img.style.height = "";
           img.style.maxHeight = "";
+          img.style.opacity = "";
+          img.style.filter = "";
           img.style.objectPosition = "";
           img.style.marginLeft = "";
           img.style.marginRight = "";
+          applyPlacementPreview(field, "right");
           window.parent.postMessage(
             {
               type: "CMS_IMAGE_STYLE",
               field,
               imageScale: 100,
               imageHeight: 0,
+              imageOpacity: 100,
+              imageBlur: 0,
               imageFocal: "50% 50%",
               imagePosition: "right",
             },
@@ -451,10 +509,49 @@ export function CmsLiveEditBridge() {
       }
     }
 
+    let dropHighlightSec: HTMLElement | null = null;
+    function onDragOver(e: DragEvent) {
+      e.preventDefault();
+      const sec = (e.target as HTMLElement | null)?.closest?.("[data-cms-section]") as HTMLElement | null;
+      if (dropHighlightSec && dropHighlightSec !== sec) {
+        dropHighlightSec.style.boxShadow = "";
+      }
+      if (sec) {
+        sec.style.boxShadow = "inset 0 -4px 0 #2563EB";
+        dropHighlightSec = sec;
+      }
+    }
+
+    function onDrop(e: DragEvent) {
+      e.preventDefault();
+      if (dropHighlightSec) {
+        dropHighlightSec.style.boxShadow = "";
+        dropHighlightSec = null;
+      }
+      const raw = e.dataTransfer?.getData("application/x-onr-asset");
+      if (!raw) return;
+      const sec = (e.target as HTMLElement | null)?.closest?.("[data-cms-section]") as HTMLElement | null;
+      try {
+        const asset = JSON.parse(raw);
+        window.parent.postMessage(
+          {
+            type: "CMS_DROP_ASSET",
+            asset,
+            afterSectionId: sec?.getAttribute("data-cms-section") || null,
+          },
+          "*"
+        );
+      } catch {
+        // ignore invalid drag payload
+      }
+    }
+
     document.addEventListener("mouseover", onMouseOver);
     document.addEventListener("mouseout", onMouseOut);
     document.addEventListener("mousedown", onMouseDown);
     document.addEventListener("click", onClick, true);
+    document.addEventListener("dragover", onDragOver);
+    document.addEventListener("drop", onDrop);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("message", onMessage);
 
@@ -468,6 +565,8 @@ export function CmsLiveEditBridge() {
       document.removeEventListener("mouseout", onMouseOut);
       document.removeEventListener("mousedown", onMouseDown);
       document.removeEventListener("click", onClick, true);
+      document.removeEventListener("dragover", onDragOver);
+      document.removeEventListener("drop", onDrop);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("message", onMessage);
     };

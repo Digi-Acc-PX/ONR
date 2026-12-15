@@ -84,6 +84,8 @@ export interface PageBlock {
   imageScale?: number;
   imageHeight?: number;
   imageFocal?: string;
+  imageOpacity?: number;
+  imageBlur?: number;
   textAlignment?: "left" | "center" | "right";
   sectionHeight?: "compact" | "standard" | "tall" | "fullscreen";
   containerWidth?: "narrow" | "standard" | "wide" | "full";
@@ -189,10 +191,12 @@ export interface PageData {
     headline?: string;
     description?: string;
     image?: string;
-    imagePosition?: "left" | "right" | "top";
+    imagePosition?: "left" | "right" | "top" | "background";
     imageScale?: number;
     imageHeight?: number;
     imageFocal?: string;
+    imageOpacity?: number;
+    imageBlur?: number;
   };
   sections: PageBlock[];
   is_published: boolean;

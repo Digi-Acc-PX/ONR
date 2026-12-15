@@ -215,6 +215,11 @@ export function BlockRenderer({
                           style={{
                             width: block.imageScale ? `${block.imageScale}%` : undefined,
                             height: block.imageHeight ? `${block.imageHeight}px` : undefined,
+                            opacity:
+                              block.imageOpacity !== undefined
+                                ? block.imageOpacity / 100
+                                : undefined,
+                            filter: block.imageBlur ? `blur(${block.imageBlur}px)` : undefined,
                             objectPosition: block.imageFocal || undefined,
                           }}
                           className="mx-auto w-full rounded-sm border border-slate-200 object-cover"

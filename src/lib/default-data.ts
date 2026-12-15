@@ -898,7 +898,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     status_label: "Available",
     relationship_type: "third_party_marketed",
     relationship_disclosure:
-      "Signature Presentation · Presented by One Nine Rezo. Promoter: Shangrila Infracon India Pvt. Ltd. TG-RERA: P01100009381. One Nine Rezo is not the promoter, developer or builder of this project.",
+      "Signature Presentation · Presented by One Nine Rezo. Promoter: Shangrila Infracon India Pvt. Ltd. · TG-RERA: P01100009381.",
     developer_name: "Shangrila Infracon India Pvt. Ltd.",
     developer_details: {
       promoter: "Shangrila Infracon India Pvt. Ltd.",

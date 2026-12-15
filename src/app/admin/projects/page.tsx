@@ -8,6 +8,7 @@ import { InteractiveProjectCanvas } from "@/components/admin/InteractiveProjectC
 import { LivePreviewStudio } from "@/components/admin/LivePreviewStudio";
 import { MediaDropzone } from "@/components/admin/MediaDropzone";
 import { PROJECT_TEMPLATES } from "@/lib/templates/cms-templates";
+import { getEmbedVideoUrl } from "@/lib/media/video-utils";
 import type { Project, ProjectRelationshipType } from "@/types/cms";
 
 type EditorTab = "overview" | "details" | "media" | "builder" | "microsite";
@@ -959,8 +960,27 @@ export default function AdminProjectsPage() {
                         }
                         className="text-xs font-medium text-[var(--onr-deep-blue)] hover:underline"
                       >
-                        + Add Image
+                        + Add Image URL
                       </button>
+                    </div>
+                    <div className="mb-3">
+                      <MediaDropzone
+                        label="Upload Photo Directly to Gallery"
+                        value=""
+                        fileType="image"
+                        accept="image/*"
+                        hint="Drop or click to upload a photo — it adds straight into this project's gallery"
+                        onChange={(url) => {
+                          if (!url) return;
+                          setSelected({
+                            ...selected,
+                            gallery: [
+                              ...(selected.gallery || []),
+                              { url, alt: `${selected.name || "Project"} gallery photo` },
+                            ],
+                          });
+                        }}
+                      />
                     </div>
                     <div className="space-y-2.5">
                       {(selected.gallery || []).map((g, idx) => (
@@ -1038,8 +1058,27 @@ export default function AdminProjectsPage() {
                         }
                         className="text-xs font-medium text-[var(--onr-deep-blue)] hover:underline"
                       >
-                        + Add Brochure
+                        + Add Brochure URL
                       </button>
+                    </div>
+                    <div className="mb-3">
+                      <MediaDropzone
+                        label="Upload Brochure PDF"
+                        value=""
+                        fileType="brochure"
+                        accept=".pdf,application/pdf"
+                        hint="Drop or click to upload a PDF brochure"
+                        onChange={(url) => {
+                          if (!url) return;
+                          setSelected({
+                            ...selected,
+                            brochures: [
+                              ...(selected.brochures || []),
+                              { title: `${selected.name || "Project"} Brochure`, url },
+                            ],
+                          });
+                        }}
+                      />
                     </div>
                     <div className="space-y-2">
                       {(selected.brochures || []).map((b, idx) => (
@@ -1099,48 +1138,79 @@ export default function AdminProjectsPage() {
                         }
                         className="text-xs font-medium text-[var(--onr-deep-blue)] hover:underline"
                       >
-                        + Add Video / Footage
+                        + Add YouTube / Video Link
                       </button>
                     </div>
+                    <div className="mb-3">
+                      <MediaDropzone
+                        label="Upload Video Directly (.mp4 / .webm)"
+                        value=""
+                        fileType="video"
+                        accept="video/mp4,video/webm,video/quicktime"
+                        hint="Upload a video file or paste any YouTube / Vimeo link below — reflects live in the project gallery"
+                        onChange={(url) => {
+                          if (!url) return;
+                          setSelected({
+                            ...selected,
+                            videos: [
+                              ...(selected.videos || []),
+                              { title: `${selected.name || "Project"} Walkthrough`, url },
+                            ],
+                          });
+                        }}
+                      />
+                    </div>
                     <div className="space-y-2">
-                      {(selected.videos || []).map((v, idx) => (
-                        <div key={idx} className="grid grid-cols-12 gap-2">
-                          <input
-                            type="text"
-                            placeholder="Title (e.g., Site Walkthrough)"
-                            value={v.title}
-                            onChange={(e) => {
-                              const next = [...(selected.videos || [])];
-                              next[idx] = { ...next[idx], title: e.target.value };
-                              setSelected({ ...selected, videos: next });
-                            }}
-                            className="col-span-5 rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
-                          />
-                          <input
-                            type="text"
-                            placeholder="YouTube URL or .mp4 link"
-                            value={v.url}
-                            onChange={(e) => {
-                              const next = [...(selected.videos || [])];
-                              next[idx] = { ...next[idx], url: e.target.value };
-                              setSelected({ ...selected, videos: next });
-                            }}
-                            className="col-span-6 rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
-                          />
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setSelected({
-                                ...selected,
-                                videos: (selected.videos || []).filter((_, i) => i !== idx),
-                              })
-                            }
-                            className="col-span-1 text-red-500"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      ))}
+                      {(selected.videos || []).map((v, idx) => {
+                        const isYoutubeOrVimeo = Boolean(getEmbedVideoUrl(v.url));
+                        return (
+                          <div key={idx} className="space-y-1 rounded-lg border border-slate-200 bg-slate-50/60 p-2">
+                            <div className="grid grid-cols-12 gap-2">
+                              <input
+                                type="text"
+                                placeholder="Title (e.g., Site Walkthrough)"
+                                value={v.title}
+                                onChange={(e) => {
+                                  const next = [...(selected.videos || [])];
+                                  next[idx] = { ...next[idx], title: e.target.value };
+                                  setSelected({ ...selected, videos: next });
+                                }}
+                                className="col-span-5 rounded-sm border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                              />
+                              <input
+                                type="text"
+                                placeholder="YouTube URL (youtube.com/watch?v=... or youtu.be/...) or .mp4 link"
+                                value={v.url}
+                                onChange={(e) => {
+                                  const next = [...(selected.videos || [])];
+                                  next[idx] = { ...next[idx], url: e.target.value };
+                                  setSelected({ ...selected, videos: next });
+                                }}
+                                className="col-span-6 rounded-sm border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setSelected({
+                                    ...selected,
+                                    videos: (selected.videos || []).filter((_, i) => i !== idx),
+                                  })
+                                }
+                                className="col-span-1 text-red-500"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                            {v.url && (
+                              <p className="text-[10px] font-medium text-emerald-700">
+                                {isYoutubeOrVimeo
+                                  ? "✓ YouTube / Vimeo embed detected — renders in interactive project gallery"
+                                  : "✓ Direct video URL — renders in interactive project gallery"}
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 

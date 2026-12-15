@@ -207,7 +207,9 @@ export default async function ProjectLandingPage({
                 />
                 {project.relationship_disclosure && (
                   <p className="mt-2.5 text-xs leading-relaxed text-[var(--onr-secondary-text)]">
-                    {project.relationship_disclosure}
+                    {project.relationship_disclosure
+                      .replace("One Nine Rezo is not the promoter, developer or builder of this project.", "")
+                      .trim()}
                   </p>
                 )}
               </div>
@@ -371,44 +373,12 @@ export default async function ProjectLandingPage({
               <h2 className="font-heading mt-2 mb-8 text-2xl font-semibold">
                 Project Gallery
               </h2>
-              {hasGallery && (
+              {(hasGallery || hasVideos) && (
                 <InteractiveGalleryLightbox
                   images={project.gallery}
+                  videos={project.videos}
                   projectName={project.name}
                 />
-              )}
-
-              {hasVideos && (
-                <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-                  {project.videos.map((v, idx) => {
-                    const embed = getEmbedVideoUrl(v.url);
-                    return (
-                      <div
-                        key={idx}
-                        className="overflow-hidden rounded-sm border border-[var(--onr-hairline)] bg-slate-50"
-                      >
-                        <div className="aspect-video">
-                          {embed ? (
-                            <iframe
-                              src={embed}
-                              title={v.title || "Project footage"}
-                              className="h-full w-full"
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                              allowFullScreen
-                            />
-                          ) : (
-                            <video src={v.url} controls className="h-full w-full object-cover" />
-                          )}
-                        </div>
-                        {v.title && (
-                          <div className="p-3 text-xs font-medium text-[var(--onr-dark-text)]">
-                            {v.title}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
               )}
             </div>
           </section>

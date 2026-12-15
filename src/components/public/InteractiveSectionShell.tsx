@@ -9,20 +9,16 @@ interface InteractiveSectionShellProps {
 
 /**
  * Wraps any homepage section with:
- * - Scroll-driven reveal + subtle depth scale on mobile & desktop scroll
- * - Subtle mouse-following ambient spotlight on desktop hover
+ * - Smooth GPU-accelerated scroll reveal on mobile & desktop
+ * - 60fps pointer-following ambient spotlight without React re-render overhead
  */
 export function InteractiveSectionShell({
   children,
   className = "",
 }: InteractiveSectionShellProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const spotRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
-  const [spot, setSpot] = useState<{ x: number; y: number; active: boolean }>({
-    x: 0,
-    y: 0,
-    active: false,
-  });
 
   useEffect(() => {
     const el = ref.current;
@@ -40,44 +36,44 @@ export function InteractiveSectionShell({
           io.disconnect();
         }
       },
-      { threshold: 0.06, rootMargin: "0px 0px -4% 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -3% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") return;
     const el = ref.current;
-    if (!el) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
+    const spot = spotRef.current;
+    if (!el || !spot) return;
     const rect = el.getBoundingClientRect();
-    setSpot({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    spot.style.opacity = "1";
+    spot.style.background = `radial-gradient(520px circle at ${x}px ${y}px, rgba(36, 84, 122, 0.065), transparent 68%)`;
+  }
+
+  function handlePointerLeave() {
+    if (spotRef.current) {
+      spotRef.current.style.opacity = "0";
+    }
   }
 
   return (
     <div
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className={`relative transition-all duration-300 ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-90"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={`relative transition-[transform,opacity] duration-500 ease-out will-change-transform ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-90"
       } ${className}`}
     >
-      {spot.active && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(520px circle at ${spot.x}px ${spot.y}px, rgba(36, 84, 122, 0.055), transparent 65%)`,
-          }}
-        />
-      )}
+      <div
+        ref={spotRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300"
+      />
       {children}
     </div>
   );

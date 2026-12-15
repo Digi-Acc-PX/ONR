@@ -15,6 +15,8 @@ import { BlendedPartnershipsSection } from "@/components/public/BlendedPartnersh
 import { ArchitecturalMarquee } from "@/components/public/ArchitecturalMarquee";
 import { CinematicHeroShowcase } from "@/components/public/CinematicHeroShowcase";
 import { InteractiveFaqSection } from "@/components/public/InteractiveFaqSection";
+import { InteractiveSectionShell } from "@/components/public/InteractiveSectionShell";
+import { Magnet } from "@/components/public/Magnet";
 import { ScrollEditorialText } from "@/components/public/ScrollEditorialText";
 import { ContactDock } from "@/components/public/ContactDock";
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
@@ -1325,13 +1327,15 @@ export default async function HomePage() {
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 {section.cta_primary_label && (
-                  <Link
-                    href={section.cta_primary_href || "/landowners"}
-                    className="bg-white px-6 py-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-white/90"
-                    style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
-                  >
-                    {section.cta_primary_label}
-                  </Link>
+                  <Magnet strength={6}>
+                    <Link
+                      href={section.cta_primary_href || "/landowners"}
+                      className="inline-block bg-white px-6 py-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-white/90"
+                      style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
+                    >
+                      {section.cta_primary_label}
+                    </Link>
+                  </Magnet>
                 )}
                 {section.cta_secondary_label && (
                   <Link
@@ -1367,8 +1371,19 @@ export default async function HomePage() {
         <MotionScrollProgress />
         <Navbar settings={settings} />
         <main className="flex-1">
-          {sections.map(renderSection)}
-          <InteractiveFaqSection />
+          {sections.map((sec) => {
+            const rendered = renderSection(sec);
+            if (!rendered) return null;
+            if (sec.section_key === "hero") return rendered;
+            return (
+              <InteractiveSectionShell key={sec.id}>
+                {rendered}
+              </InteractiveSectionShell>
+            );
+          })}
+          <InteractiveSectionShell>
+            <InteractiveFaqSection />
+          </InteractiveSectionShell>
         </main>
         <Footer settings={settings} />
         <ContactDock />

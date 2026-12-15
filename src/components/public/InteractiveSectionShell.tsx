@@ -65,8 +65,8 @@ export function InteractiveSectionShell({
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className={`relative transition-all duration-700 ease-out ${
-        visible ? "translate-y-0 scale-100 opacity-100" : "translate-y-6 scale-[0.99] opacity-0"
+      className={`relative transition-all duration-300 ease-out ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-90"
       } ${className}`}
     >
       {spot.active && (

@@ -519,7 +519,7 @@ export default function AdminProjectsPage() {
                           <option value="onr_developed">ONR Developed</option>
                           <option value="onr_promoted">ONR Promoted / Development Partner</option>
                           <option value="third_party_marketed">
-                            Third-Party Project Marketed by ONR
+                            Signature Presentation · Presented by ONR
                           </option>
                         </select>
                       </div>

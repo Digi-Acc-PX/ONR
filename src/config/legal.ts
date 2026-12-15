@@ -4,7 +4,7 @@ export const LEGAL_CONFIG = {
   projectName: "NANDANA",
   projectLocation:
     "Eadulapally, Nandigama Mandal, Ranga Reddy District, Telangana - 509216",
-  contactPhone: process.env.NEXT_PUBLIC_NANDANA_CONTACT_PHONE || "+91 40 2300 1900",
+  contactPhone: process.env.NEXT_PUBLIC_NANDANA_CONTACT_PHONE || "+91 95819 19198",
   legalEmail: process.env.NEXT_PUBLIC_LEGAL_EMAIL || "info@oneninerezo.com",
   nandanaEmail: process.env.NEXT_PUBLIC_NANDANA_CONTACT_EMAIL || "nandana@oneninerezo.com",
   grievanceOfficerName: process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER || "",

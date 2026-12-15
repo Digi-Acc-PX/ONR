@@ -91,6 +91,23 @@ export default async function NandanaLandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
+      {/* Corporate Return Bar */}
+      <div className="border-b border-[#D6D0C4]/70 bg-[#1B3B2B] text-white/90">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-2 text-[11px] sm:px-6">
+          <Link href="/" className="inline-flex items-center gap-1.5 font-medium hover:text-white">
+            &larr; Back to One Nine Rezo
+          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/projects" className="hidden hover:text-white sm:inline">
+              All Developments
+            </Link>
+            <a href="tel:+919581919198" className="font-semibold text-[#E8D599] hover:text-white">
+              +91 95819 19198
+            </a>
+          </div>
+        </div>
+      </div>
+
       {/* Section 0: Minimal Sticky Navigation */}
       <header className="sticky top-0 z-50 border-b border-[#D6D0C4] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
@@ -548,7 +565,11 @@ export default async function NandanaLandingPage() {
                 </span>
               )}
             </div>
-            <div className="flex gap-5">
+            <div className="flex flex-wrap items-center gap-5">
+              <span>
+                Promoter: One Nine Rezo Private Limited &middot; Eadulapally, 7 km from Shadnagar &middot;
+                All pricing and configurations subject to final agreement and statutory approvals.
+              </span>
               <Link href="/privacy-policy" className="hover:text-white">
                 Privacy Policy
               </Link>

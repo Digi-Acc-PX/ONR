@@ -1159,7 +1159,20 @@ export default async function HomePage() {
         );
       }
 
-      case "founder":
+      case "founder": {
+        const rawMsg = String(content.message || "");
+        const founderMsg =
+          !rawMsg || rawMsg.includes("Editable in CMS")
+            ? "At One Nine Rezo, we build developments that stay relevant for decades — rooted in clean title, honest architecture, and thoughtful human spaces."
+            : rawMsg;
+        const founderName = "Kranthi Kurapati";
+        const founderRole = "Founder & Director, One Nine Rezo Private Limited";
+        const rawBio = String(content.bio || "");
+        const founderBio =
+          !rawBio || rawBio.includes("Editable in CMS")
+            ? "Leading land acquisition, architectural direction, and community delivery across Hyderabad."
+            : rawBio;
+
         if (isAsymmetricMag) {
           return (
             <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
@@ -1167,7 +1180,7 @@ export default async function HomePage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={resolveFootage(section.media_url, "/projects/nandana/footage/veranda-morning.jpg")}
-                  alt={String(content.founder_name || settings.founder_name)}
+                  alt={founderName}
                   loading="lazy"
                   className="mx-auto h-32 w-32 rounded-full border-2 border-[var(--onr-primary-blue)] object-cover"
                 />
@@ -1178,13 +1191,10 @@ export default async function HomePage() {
                   &ldquo;{section.subtitle}&rdquo;
                 </blockquote>
                 <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                  {String(content.message || "")}
+                  {founderMsg}
                 </p>
                 <div className="mt-6 flex justify-center">
-                  <Signature
-                    name={String(content.founder_name || settings.founder_name)}
-                    role={String(content.founder_role || "Founder & Managing Director")}
-                  />
+                  <Signature name={founderName} role={founderRole} />
                 </div>
               </div>
             </section>
@@ -1202,7 +1212,7 @@ export default async function HomePage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={resolveFootage(section.media_url, "/projects/nandana/footage/veranda-morning.jpg")}
-                  alt={String(content.founder_name || settings.founder_name)}
+                  alt={founderName}
                   loading="lazy"
                   className="onr-card aspect-[4/5] w-full object-cover"
                 />
@@ -1218,15 +1228,10 @@ export default async function HomePage() {
                   &ldquo;{section.subtitle}&rdquo;
                 </blockquote>
                 <p className="mt-5 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                  {String(content.message || "")}
+                  {founderMsg}
                 </p>
-                <p className="mt-3 text-xs text-[var(--onr-secondary-text)]">
-                  {String(content.bio || "")}
-                </p>
-                <Signature
-                  name={String(content.founder_name || settings.founder_name)}
-                  role={String(content.founder_role || "Founder & Managing Director")}
-                />
+                <p className="mt-3 text-xs text-[var(--onr-secondary-text)]">{founderBio}</p>
+                <Signature name={founderName} role={founderRole} />
                 {section.cta_primary_label && (
                   <Link
                     href={section.cta_primary_href || "/about"}
@@ -1240,6 +1245,7 @@ export default async function HomePage() {
             </div>
           </section>
         );
+      }
 
       case "final_cta":
         if (isMinimalLined) {

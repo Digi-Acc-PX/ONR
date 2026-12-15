@@ -188,7 +188,7 @@ export function EnquiryForm({
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91"
+            placeholder="+91 95819 19198"
             className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
           />
         </div>
@@ -203,12 +203,11 @@ export function EnquiryForm({
           }
         >
           <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
-            Email Address *
+            Email Address (Optional)
           </label>
           <input
             type="email"
             name="email"
-            required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
@@ -223,6 +222,7 @@ export function EnquiryForm({
             </label>
             <input
               type="text"
+              name="organisation"
               value={organisation}
               onChange={(e) => setOrganisation(e.target.value)}
               placeholder="Firm / Family Office / Individual"
@@ -252,13 +252,23 @@ export function EnquiryForm({
           <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
             Investment Interest
           </label>
-          <input
-            type="text"
+          <select
+            name="investmentInterest"
             value={investmentInterest}
             onChange={(e) => setInvestmentInterest(e.target.value)}
-            placeholder="e.g., Residential Developments, Land Partnerships, Weekend Homes"
             className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
-          />
+          >
+            <option value="">Select area of interest</option>
+            <option value="Nandhana Weekend Plots">Nandhana Weekend Plots</option>
+            <option value="Joint Development / Land Partnership">
+              Joint Development / Land Partnership
+            </option>
+            <option value="Bollineni's MyCasa">Bollineni&apos;s MyCasa</option>
+            <option value="Kollur / West Hyderabad Estates">
+              Kollur / West Hyderabad Estates
+            </option>
+            <option value="General Capital Partnership">General Capital Partnership</option>
+          </select>
         </div>
       )}
 

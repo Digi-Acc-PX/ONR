@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, ChevronDown, ChevronUp, Images, MapPin } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, MapPin } from "lucide-react";
 import type { Project } from "@/types/cms";
 import { DELIVERED_PROJECTS } from "@/lib/content/archive";
 import { RelationshipBadge } from "./RelationshipBadge";
@@ -45,14 +45,18 @@ export function PortfolioGrid({
     }
   }, [urlCategory, categories]);
 
+  const activeProjects = projects.filter(
+    (p) =>
+      p.slug !== "onr-urban-residences-concept" &&
+      p.slug !== "green-meadows-partnership"
+  );
+
   const filtered =
     selectedCategory === "All"
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+      ? activeProjects
+      : activeProjects.filter((p) => p.category === selectedCategory);
 
-  const hasMore = Boolean(
-    (initialLimit && filtered.length > initialLimit) || DELIVERED_PROJECTS.length > 0
-  );
+  const hasMore = Boolean(initialLimit && filtered.length > initialLimit);
   const visibleProjects =
     initialLimit && !expanded ? filtered.slice(0, initialLimit) : filtered;
 
@@ -182,16 +186,6 @@ export function PortfolioGrid({
 
       {hasMore && (
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          {DELIVERED_PROJECTS.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setSoldGalleryOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--onr-deep-blue)] bg-[var(--onr-deep-blue)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:opacity-90"
-            >
-              <Images className="h-4 w-4" />
-              View Sold &amp; Delivered Gallery ({DELIVERED_PROJECTS.length})
-            </button>
-          )}
           {initialLimit && filtered.length > initialLimit && (
             <button
               type="button"

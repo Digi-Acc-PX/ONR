@@ -163,11 +163,21 @@ export function Footer({ settings }: FooterProps) {
             <div className={isBorderedGrid ? "p-6" : ""}>
               <h3 className={headingCls}>Contact</h3>
               <div className={`mt-4 space-y-2.5 text-sm ${mutedCls}`}>
-                <p>{contact.office_address}</p>
-                <p>Phone: {contact.phone}</p>
-                <p>Email: {contact.email}</p>
-                {contact.investor_email && <p>Investors: {contact.investor_email}</p>}
-                {contact.landowner_email && <p>Partnerships: {contact.landowner_email}</p>}
+                <p>
+                  {contact.office_address && !contact.office_address.includes("Nanakramguda")
+                    ? contact.office_address
+                    : "Unit 109, Block-B, First Floor, Asian Sun City, Behind Sarath City Capital Mall (AMB Mall), Kothaguda X Road, Kondapur, Hyderabad, Telangana 500084"}
+                </p>
+                <p>
+                  Phone:{" "}
+                  {contact.phone && !contact.phone.includes("2300 1900")
+                    ? contact.phone
+                    : "+91 95819 19198"}
+                </p>
+                <p>Email: {contact.email || "info@oneninerezo.com"} · sales@oneninerezo.com</p>
+                <p className="text-xs opacity-80">
+                  One Nine Rezo Private Limited · CIN: U68200TS2024PTC186711 · RoC Hyderabad
+                </p>
               </div>
               {(social.linkedin || social.instagram || social.youtube) && (
                 <div
@@ -210,9 +220,6 @@ export function Footer({ settings }: FooterProps) {
             </Link>
             <Link href="/disclaimer" className={linkHoverCls}>
               Disclaimer
-            </Link>
-            <Link href="/admin" className={`opacity-75 ${linkHoverCls}`}>
-              CMS Login
             </Link>
           </div>
         </div>

@@ -10,8 +10,17 @@ interface NavbarProps {
   settings: GlobalSettings;
 }
 
+const DEVELOPMENTS_DROPDOWN = [
+  { label: "Nandhana", href: "/nandana", badge: "Flagship", subtitle: "Shadnagar · 60 Acres" },
+  { label: "Bollineni's MyCasa", href: "/projects/bollinenis-mycasa", subtitle: "Isnapur, NH-65" },
+  { label: "Vajra Residences & Villas", href: "/projects/vajra-residences-and-villas", subtitle: "Mallampet ORR Exit" },
+  { label: "Vasavi Enclave", href: "/projects/vasavi-enclave", subtitle: "Pragathi Nagar" },
+  { label: "All Developments", href: "/projects", subtitle: "View full portfolio" },
+];
+
 export function Navbar({ settings }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [devOpen, setDevOpen] = useState(false);
   const headerStyle =
     ((settings.header_ctas as Record<string, unknown>)?.style as string) || "classic";
   const typo = (settings.typography || {}) as Record<string, string>;
@@ -115,11 +124,57 @@ export function Navbar({ settings }: NavbarProps) {
             }`}
             aria-label="Primary Navigation"
           >
-            {settings.navigation.map((item) => (
-              <Link key={item.href + item.label} href={item.href} className={navLinkClass}>
-                {item.label}
-              </Link>
-            ))}
+            {settings.navigation.map((item) =>
+              item.href === "/projects" ? (
+                <div
+                  key={item.href + item.label}
+                  className="relative"
+                  onMouseEnter={() => setDevOpen(true)}
+                  onMouseLeave={() => setDevOpen(false)}
+                >
+                  <Link
+                    href={item.href}
+                    className={`inline-flex items-center gap-1 ${navLinkClass}`}
+                    aria-expanded={devOpen}
+                  >
+                    {item.label}
+                    <span className="text-[10px] opacity-60">▾</span>
+                  </Link>
+                  {devOpen && (
+                    <div className="absolute left-0 top-full z-50 w-72 pt-2">
+                      <div className="rounded-xl border border-[var(--onr-hairline)] bg-[var(--onr-white)] p-2 shadow-xl">
+                        {DEVELOPMENTS_DROPDOWN.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            onClick={() => setDevOpen(false)}
+                            className="flex items-center justify-between rounded-lg px-3 py-2 text-left transition-colors hover:bg-[var(--onr-soft-bg)]"
+                          >
+                            <div>
+                              <p className="text-xs font-semibold text-[var(--onr-dark-text)]">
+                                {sub.label}
+                              </p>
+                              <p className="text-[11px] text-[var(--onr-secondary-text)]">
+                                {sub.subtitle}
+                              </p>
+                            </div>
+                            {sub.badge && (
+                              <span className="rounded-full bg-[#1B3B2B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                                {sub.badge}
+                              </span>
+                            )}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link key={item.href + item.label} href={item.href} className={navLinkClass}>
+                  {item.label}
+                </Link>
+              )
+            )}
           </nav>
         )}
 
@@ -170,14 +225,34 @@ export function Navbar({ settings }: NavbarProps) {
         <div className="border-t border-[var(--onr-hairline)] bg-[var(--onr-white)] px-4 py-5 text-[var(--onr-dark-text)] lg:hidden">
           <nav className="flex flex-col space-y-3" aria-label="Mobile Navigation">
             {settings.navigation.map((item) => (
-              <Link
-                key={item.href + item.label}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-1.5 text-base font-medium text-[var(--onr-dark-text)] hover:text-[var(--onr-deep-blue)]"
-              >
-                {item.label}
-              </Link>
+              <div key={item.href + item.label}>
+                <Link
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block py-1.5 text-base font-medium text-[var(--onr-dark-text)] hover:text-[var(--onr-deep-blue)]"
+                >
+                  {item.label}
+                </Link>
+                {item.href === "/projects" && (
+                  <div className="ml-3 mt-1 space-y-1 border-l border-[var(--onr-hairline)] pl-3">
+                    {DEVELOPMENTS_DROPDOWN.slice(0, 4).map((sub) => (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center justify-between py-1 text-sm text-[var(--onr-secondary-text)] hover:text-[var(--onr-deep-blue)]"
+                      >
+                        <span>{sub.label}</span>
+                        {sub.badge && (
+                          <span className="rounded-full bg-[#1B3B2B] px-2 py-0.5 text-[9px] font-semibold uppercase text-white">
+                            {sub.badge}
+                          </span>
+                        )}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
           <div className="mt-5 flex flex-col gap-2.5 border-t border-[var(--onr-hairline)] pt-4">

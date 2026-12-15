@@ -4,9 +4,18 @@ import React from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 
+const SUPPRESSED_PREFIXES = [
+  "/admin",
+  "/nandana",
+  "/contact",
+  "/landowners",
+  "/investors",
+  "/projects/bollinenis-mycasa",
+];
+
 export function ReEnquiryEmbed() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/nandana")) {
+  if (SUPPRESSED_PREFIXES.some((prefix) => pathname?.startsWith(prefix))) {
     return null;
   }
 

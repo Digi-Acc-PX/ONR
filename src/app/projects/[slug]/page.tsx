@@ -61,7 +61,7 @@ export default async function ProjectLandingPage({
   }
 
   const devDetails = (project.developer_details || {}) as Record<string, unknown>;
-  const showAqi = devDetails.show_aqi !== false;
+  const showAqi = devDetails.show_aqi !== false && project.slug !== "bollinenis-mycasa";
   const lat = typeof devDetails.latitude === "number" ? devDetails.latitude : null;
   const lon = typeof devDetails.longitude === "number" ? devDetails.longitude : null;
   const useCustomTheme = Boolean(devDetails.apply_custom_theme || project.is_microsite_enabled);
@@ -318,9 +318,9 @@ export default async function ProjectLandingPage({
         <section id="overview" className="py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <p className="eyebrow" style={{ color: accentColor }}>
-              Project Overview
+              {project.name}
             </p>
-            <h2 className="display-md mt-2">{project.name}</h2>
+            <h2 className="display-md mt-2">Project Overview</h2>
             <p className="mt-4 whitespace-pre-line text-base leading-relaxed opacity-80">
               {project.full_description || project.short_description}
             </p>

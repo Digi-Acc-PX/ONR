@@ -133,7 +133,7 @@ export default async function ProjectMicrositePage({
             <div className="lg:col-span-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={project.hero_config?.image || "/images/weekend-homes.svg"}
+                src={project.hero_config?.image || "/projects/mycasa/street.jpg"}
                 alt={project.name}
                 className="w-full rounded-sm border border-slate-200 object-cover"
               />

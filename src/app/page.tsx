@@ -5,18 +5,33 @@ import { getGlobalSettings, getHomepageSections, getProjects } from "@/lib/data/
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { PortfolioGrid } from "@/components/public/PortfolioGrid";
-import { EnquiryForm } from "@/components/public/EnquiryForm";
 import { Reveal } from "@/components/public/Reveal";
 import { Signature } from "@/components/public/Signature";
 import { PageThemeScope } from "@/components/public/PageThemeScope";
 import { MotionScrollProgress } from "@/components/public/MotionScrollProgress";
 import { ArchitecturalReelFrame } from "@/components/public/ArchitecturalReelFrame";
 import { InteractiveApproachTimeline } from "@/components/public/InteractiveApproachTimeline";
+import { BlendedPartnershipsSection } from "@/components/public/BlendedPartnershipsSection";
 import { ContactDock } from "@/components/public/ContactDock";
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
 import type { HomepageSection } from "@/types/cms";
 
 export const dynamic = "force-dynamic";
+
+function resolveFootage(url: string | undefined, fallback: string): string {
+  if (!url) return fallback;
+  if (
+    url.includes("placeholder") ||
+    url.endsWith("hero-architecture.svg") ||
+    url.endsWith("intro-courtyard.svg") ||
+    url.endsWith("vision-landscape.svg") ||
+    url.endsWith("weekend-homes.svg") ||
+    url.endsWith("cta-greenery.svg")
+  ) {
+    return fallback;
+  }
+  return url;
+}
 
 export default async function HomePage() {
   const [settings, sections, projects] = await Promise.all([
@@ -499,8 +514,14 @@ export default async function HomePage() {
                     </div>
                   ) : (
                     <ArchitecturalReelFrame
-                      primaryImage={section.media_url || "/projects/nandana/hero.jpg"}
-                      mobileImage={section.mobile_media_url}
+                      primaryImage={resolveFootage(
+                        section.media_url,
+                        "/projects/nandana/footage/hero-morning-sky.jpg"
+                      )}
+                      mobileImage={resolveFootage(
+                        section.mobile_media_url,
+                        "/projects/nandana/footage/hero-morning-sky.jpg"
+                      )}
                       title={section.title}
                     />
                   )}
@@ -784,7 +805,7 @@ export default async function HomePage() {
             <section key={section.id} className="relative overflow-hidden py-28 text-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={section.media_url || "/images/vision-landscape.svg"}
+                src={resolveFootage(section.media_url, "/projects/nandana/footage/morning-mist-spine.jpg")}
                 alt={section.title}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
@@ -831,7 +852,7 @@ export default async function HomePage() {
                     <div className="md:col-span-7">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={section.media_url || "/images/vision-landscape.svg"}
+                        src={resolveFootage(section.media_url, "/projects/nandana/footage/morning-mist-spine.jpg")}
                         alt={section.title}
                         loading="lazy"
                         className="w-full border border-[var(--onr-hairline)] object-cover"
@@ -867,7 +888,7 @@ export default async function HomePage() {
               <div className="lg:col-span-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={section.media_url || "/images/vision-landscape.svg"}
+                  src={resolveFootage(section.media_url, "/projects/nandana/footage/morning-mist-spine.jpg")}
                   alt={section.title}
                   loading="lazy"
                   className="onr-card w-full object-cover"
@@ -970,7 +991,7 @@ export default async function HomePage() {
               <div className="lg:col-span-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={section.media_url || "/images/weekend-homes.svg"}
+                  src={resolveFootage(section.media_url, "/projects/nandana/footage/private-plunge-pool.jpg")}
                   alt={section.title}
                   loading="lazy"
                   className="onr-card w-full object-cover"
@@ -1004,92 +1025,25 @@ export default async function HomePage() {
 
       case "investors": {
         const points = (content.points as Array<{ title: string; description: string }>) || [];
+        const landownerSec = sections.find((s) => s.section_type === "landowners");
+        const landownerContent = (landownerSec?.content || {}) as Record<string, unknown>;
         return (
-          <section key={section.id} className={`${baseSurface} py-24`}>
-            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
-                  Investors &amp; Capital Partners
-                </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                  {section.subtitle}
-                </p>
-                <div className="mt-8 space-y-4">
-                  {points.map((pt, idx) => (
-                    <div key={idx} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--onr-deep-blue)]" />
-                      <div>
-                        <h3 className="text-sm font-semibold text-[var(--onr-dark-text)]">
-                          {pt.title}
-                        </h3>
-                        <p className="text-sm text-[var(--onr-secondary-text)]">{pt.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="onr-card bg-[var(--onr-soft-bg)] p-7 sm:p-9">
-                  <h3 className="font-heading mb-5 text-xl font-semibold text-[var(--onr-dark-text)]">
-                    {section.cta_primary_label || "Discuss Investment Opportunities"}
-                  </h3>
-                  <EnquiryForm
-                    category="investor"
-                    sourcePage="/"
-                    submitLabel={section.cta_primary_label || "Discuss Investment Opportunities"}
-                    disclaimerText={String(content.disclaimer || "")}
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
+          <BlendedPartnershipsSection
+            key={section.id}
+            investorTitle={section.title}
+            investorSubtitle={section.subtitle}
+            investorPoints={points}
+            investorDisclaimer={String(content.disclaimer || "")}
+            landownerTitle={landownerSec?.title}
+            landownerSubtitle={landownerSec?.subtitle}
+            landownerDisclaimer={String(landownerContent.disclaimer || "")}
+            isBrutalist={isBrutalist}
+          />
         );
       }
 
       case "landowners":
-        return (
-          <section
-            key={section.id}
-            className={`${isBrutalist ? "border-b-2 border-[var(--onr-dark-text)]" : "border-y border-[var(--onr-hairline)]"} bg-[var(--onr-light-blue)]/50 py-24`}
-          >
-            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
-                  Landowners &amp; Development Partners
-                </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                  {section.subtitle}
-                </p>
-                <div className="onr-card mt-8 bg-[var(--onr-white)] p-5 text-sm text-[var(--onr-secondary-text)]">
-                  We evaluate urban residential plots, joint-development parcels, and weekend-home or
-                  farmland opportunities across Hyderabad and surrounding growth corridors.
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="onr-card bg-[var(--onr-white)] p-7 sm:p-9">
-                  <h3 className="font-heading mb-5 text-xl font-semibold text-[var(--onr-dark-text)]">
-                    {section.cta_primary_label || "Discuss a Development Partnership"}
-                  </h3>
-                  <EnquiryForm
-                    category="landowner"
-                    sourcePage="/"
-                    showDocumentUpload
-                    submitLabel={section.cta_primary_label || "Discuss a Development Partnership"}
-                    disclaimerText={String(content.disclaimer || "")}
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-        );
+        return null;
 
       case "why_onr": {
         const pillars = (content.pillars as Array<{ title: string; description: string }>) || [];
@@ -1183,7 +1137,7 @@ export default async function HomePage() {
               <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={section.media_url || "/images/founder-placeholder.svg"}
+                  src={resolveFootage(section.media_url, "/projects/nandana/footage/veranda-morning.jpg")}
                   alt={String(content.founder_name || settings.founder_name)}
                   loading="lazy"
                   className="mx-auto h-32 w-32 rounded-full border-2 border-[var(--onr-primary-blue)] object-cover"
@@ -1218,7 +1172,7 @@ export default async function HomePage() {
               <div className="lg:col-span-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={section.media_url || "/images/founder-placeholder.svg"}
+                  src={resolveFootage(section.media_url, "/projects/nandana/footage/veranda-morning.jpg")}
                   alt={String(content.founder_name || settings.founder_name)}
                   loading="lazy"
                   className="onr-card aspect-[4/5] w-full object-cover"
@@ -1293,7 +1247,7 @@ export default async function HomePage() {
                 <div className="onr-card relative overflow-hidden bg-[#0F172A] p-10 text-center text-white sm:p-16">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={section.media_url || "/images/cta-greenery.svg"}
+                    src={resolveFootage(section.media_url, "/projects/nandana/footage/open-dining-twilight.jpg")}
                     alt=""
                     className="absolute inset-0 h-full w-full object-cover opacity-25"
                   />
@@ -1333,7 +1287,7 @@ export default async function HomePage() {
           <section key={section.id} className="relative overflow-hidden bg-[var(--onr-deep-blue)] py-24 text-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={section.media_url || "/images/cta-greenery.svg"}
+              src={resolveFootage(section.media_url, "/projects/nandana/footage/open-dining-twilight.jpg")}
               alt=""
               className="absolute inset-0 h-full w-full object-cover opacity-35"
             />

@@ -522,7 +522,7 @@ export const LANDING_PAGE_TEMPLATES: PageTemplate[] = [
         title: "Leadership",
         subtitle: "Kurapati Kranti Kumar Raju — Founder & Managing Director",
         body: "[Editable in CMS: Leadership note]",
-        image: "/images/founder-placeholder.svg",
+        image: "/projects/nandana/footage/veranda-morning.jpg",
       },
     ],
   },

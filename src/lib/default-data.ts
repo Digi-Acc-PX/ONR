@@ -87,7 +87,7 @@ export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
     title_suffix: " | One Nine Rezo Private Limited",
     default_description:
       "Building Confidence. Delivering Homes. Thoughtfully envisioned residential developments, greener weekend-home communities, and transparent real estate partnerships in Hyderabad.",
-    og_image: "/images/hero-architecture.svg",
+    og_image: "/projects/nandana/footage/hero-morning-sky.jpg",
   },
 };
 
@@ -387,7 +387,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
       message:
         "At One Nine Rezo, we believe real estate must earn trust before a single brick is laid—through honest role disclosures, thoughtful architecture, and spaces connected to light and nature.",
     },
-    media_url: "/images/founder-placeholder.svg",
+    media_url: "/projects/nandana/footage/veranda-morning.jpg",
     mobile_media_url: "",
     video_url: "",
     overlay_opacity: 0,
@@ -439,7 +439,7 @@ export const DEFAULT_PAGES: PageData[] = [
         type: "text_image",
         title: "Who We Are",
         body: "One Nine Rezo Private Limited was founded with a clear purpose: to approach real estate development with architectural thoughtfulness, transparent communication, and respect for the land. Rather than operating as a volume-driven brokerage, we focus on curated residential environments, regenerative farmland concepts, and structured joint-development partnerships.",
-        image: "/images/intro-courtyard.svg",
+        image: "/projects/mycasa/gardens.jpg",
       },
       {
         id: "about-2",
@@ -447,7 +447,7 @@ export const DEFAULT_PAGES: PageData[] = [
         title: "Leadership",
         subtitle: "Kurapati Kranti Kumar Raju — Founder & Managing Director",
         body: "Kurapati Kranti Kumar Raju leads One Nine Rezo Private Limited with a focus on architectural clarity, transparent governance, and sustainable land stewardship across Hyderabad.",
-        image: "/images/founder-placeholder.svg",
+        image: "/projects/nandana/footage/veranda-morning.jpg",
       },
     ],
     is_published: true,
@@ -470,7 +470,7 @@ export const DEFAULT_PAGES: PageData[] = [
         type: "text_image",
         title: "Nature-Connected Living",
         body: "We believe contemporary residential spaces should not isolate people from nature. Our vision centres on tree-lined streets, breathable layouts, natural light, and serene outdoor living spaces across Hyderabad and its emerging green corridors.",
-        image: "/images/vision-landscape.svg",
+        image: "/projects/nandana/footage/morning-mist-spine.jpg",
       },
     ],
     is_published: true,
@@ -513,7 +513,7 @@ export const DEFAULT_PAGES: PageData[] = [
       headline: "A Different Way to Experience Home.",
       description:
         "An evolving vision of weekend living, where open landscapes, thoughtful spaces and a closer connection with nature create room to slow down and reconnect.",
-      image: "/images/weekend-homes.svg",
+      image: "/projects/nandana/footage/private-plunge-pool.jpg",
     },
     sections: [
       {
@@ -521,7 +521,7 @@ export const DEFAULT_PAGES: PageData[] = [
         type: "text_image",
         title: "Greener Living, Unhurried Weekends",
         body: "This upcoming concept reflects our interest in regenerative landscapes, contemporary countryside architecture, and quiet outdoor spaces. Specific project names, locations, land extents, pricing, and launch schedules are not yet announced and remain subject to formal planning.",
-        image: "/images/weekend-homes.svg",
+        image: "/projects/nandana/footage/private-plunge-pool.jpg",
       },
     ],
     is_published: true,

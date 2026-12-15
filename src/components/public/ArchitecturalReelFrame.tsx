@@ -16,9 +16,10 @@ interface ArchitecturalReelFrameProps {
 }
 
 const DEFAULT_REEL_SLIDES: ReelSlide[] = [
-  { src: "/projects/nandana/hero.jpg", caption: "Landscape & Horizon Framing" },
-  { src: "/projects/nandana/canopy-house.jpg", caption: "Nature-Connected Architecture" },
-  { src: "/projects/mycasa/gardens.jpg", caption: "Courtyards & Green Pathways" },
+  { src: "/projects/nandana/footage/hero-morning-sky.jpg", caption: "NANDANA · 60-Acre Estate" },
+  { src: "/projects/mycasa/street.jpg", caption: "Bollineni's MyCasa · Villas" },
+  { src: "/projects/nandana/footage/garden-kitchen-pavilion.jpg", caption: "Garden Kitchen & Living Soil" },
+  { src: "/projects/mycasa/clubhouse.jpg", caption: "50,000 sft Clubhouse & Wellness" },
 ];
 
 /**

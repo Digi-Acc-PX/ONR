@@ -3,8 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, ChevronDown, ChevronUp, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, ChevronUp, MapPin } from "lucide-react";
 import type { Project } from "@/types/cms";
+import { DELIVERED_PROJECTS } from "@/lib/content/archive";
 import { RelationshipBadge } from "./RelationshipBadge";
 
 interface PortfolioGridProps {
@@ -26,7 +27,7 @@ export function PortfolioGrid({
   projects,
   categories = DEFAULT_CATEGORIES,
   showFilters = true,
-  initialLimit,
+  initialLimit = 2,
   layoutVariant = "grid",
 }: PortfolioGridProps) {
   const searchParams = useSearchParams();
@@ -47,7 +48,9 @@ export function PortfolioGrid({
       ? projects
       : projects.filter((p) => p.category === selectedCategory);
 
-  const hasMore = Boolean(initialLimit && filtered.length > initialLimit);
+  const hasMore = Boolean(
+    (initialLimit && filtered.length > initialLimit) || DELIVERED_PROJECTS.length > 0
+  );
   const visibleProjects =
     initialLimit && !expanded ? filtered.slice(0, initialLimit) : filtered;
 
@@ -175,6 +178,52 @@ export function PortfolioGrid({
         </div>
       )}
 
+      {expanded && DELIVERED_PROJECTS.length > 0 && (
+        <div className="mt-10 border-t border-[var(--onr-hairline)] pt-8">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-nature-green)]">
+                Delivered Track Record
+              </p>
+              <h3 className="font-heading mt-1 text-xl font-semibold text-[var(--onr-dark-text)]">
+                Completed &amp; Sold Out Developments ({DELIVERED_PROJECTS.length})
+              </h3>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {DELIVERED_PROJECTS.map((item) => (
+              <div
+                key={item.slug}
+                className="onr-card overflow-hidden bg-[var(--onr-white)]"
+              >
+                {item.image && (
+                  <div className="relative aspect-[16/10] bg-[var(--onr-soft-bg)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+                      <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Sold Out
+                    </span>
+                  </div>
+                )}
+                <div className="p-4">
+                  <h4 className="font-heading text-base font-semibold text-[var(--onr-dark-text)]">
+                    {item.name}
+                  </h4>
+                  <p className="mt-1 text-xs text-[var(--onr-secondary-text)]">
+                    {item.area} · {item.type} · {item.size}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {hasMore && (
         <div className="mt-8 flex justify-center">
           <button
@@ -185,11 +234,11 @@ export function PortfolioGrid({
           >
             {expanded ? (
               <>
-                Show Fewer <ChevronUp className="h-4 w-4" />
+                Hide Sold &amp; Archive Projects <ChevronUp className="h-4 w-4" />
               </>
             ) : (
               <>
-                See More Developments ({filtered.length - (initialLimit || 0)}) <ChevronDown className="h-4 w-4" />
+                View Sold &amp; Delivered Projects ({DELIVERED_PROJECTS.length + Math.max(0, filtered.length - (initialLimit || 2))}) <ChevronDown className="h-4 w-4" />
               </>
             )}
           </button>

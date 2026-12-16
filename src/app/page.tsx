@@ -858,7 +858,14 @@ export default async function HomePage() {
                   {section.subtitle}
                 </p>
                 {section.cta_primary_label && (
-                  <Link href={section.cta_primary_href || "/vision"} className="btn btn-green mt-9">
+                  <Link
+                    href={
+                      !section.cta_primary_href || section.cta_primary_href === "/vision"
+                        ? "/about#vision"
+                        : section.cta_primary_href
+                    }
+                    className="btn btn-green mt-9"
+                  >
                     {section.cta_primary_label}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -902,7 +909,14 @@ export default async function HomePage() {
                         </p>
                       )}
                       {section.cta_primary_label && (
-                        <Link href={section.cta_primary_href || "/vision"} className="btn btn-green mt-6">
+                        <Link
+                          href={
+                            !section.cta_primary_href || section.cta_primary_href === "/vision"
+                              ? "/about#vision"
+                              : section.cta_primary_href
+                          }
+                          className="btn btn-green mt-6"
+                        >
                           {section.cta_primary_label}
                           <ArrowRight className="h-4 w-4" />
                         </Link>
@@ -963,7 +977,11 @@ export default async function HomePage() {
                 )}
                 {section.cta_primary_label && (
                   <Link
-                    href={section.cta_primary_href || "/vision"}
+                    href={
+                      !section.cta_primary_href || section.cta_primary_href === "/vision"
+                        ? "/about#vision"
+                        : section.cta_primary_href
+                    }
                     className="btn btn-green mt-8"
                   >
                     {section.cta_primary_label}

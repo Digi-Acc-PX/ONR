@@ -207,7 +207,9 @@ export default async function AboutPage() {
     "about-hq",
     "about-cta",
   ]);
-  const customSections = sections.filter((s) => !knownIds.has(s.id));
+  const customSections = sections.filter(
+    (s) => !knownIds.has(s.id) && s.id !== "vision" && s.subtitle !== "Our Vision"
+  );
 
   const corporationSchema = {
     "@context": "https://schema.org",
@@ -353,7 +355,7 @@ export default async function AboutPage() {
         <section
           id="vision"
           data-cms-section={visionBlock?.id || "about-vision"}
-          className={`relative overflow-hidden border-b border-[var(--onr-hairline)] bg-white ${
+          className={`scroll-mt-20 relative overflow-hidden border-b border-[var(--onr-hairline)] bg-white ${
             visionBlock?.sectionHeight === "compact"
               ? "py-10"
               : visionBlock?.sectionHeight === "tall"

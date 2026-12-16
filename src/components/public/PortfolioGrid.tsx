@@ -116,12 +116,12 @@ export function PortfolioGrid({
             return (
               <article
                 key={project.id}
-                className={`onr-card group overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--onr-primary-blue)] hover:shadow-xl ${
+                className={`onr-card group overflow-hidden rounded-xl transition-colors duration-200 hover:border-[var(--onr-deep-blue)] ${
                   isRow ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
                 }`}
               >
                 <div
-                  className={`relative overflow-hidden bg-[var(--onr-light-blue)] ${
+                  className={`relative overflow-hidden bg-[var(--onr-soft-bg)] ${
                     isRow ? "aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[260px]" : "aspect-[16/10] w-full"
                   }`}
                 >
@@ -130,10 +130,10 @@ export function PortfolioGrid({
                     src={heroImage}
                     alt={project.name}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover"
                   />
                   <span
-                    className="absolute top-3 left-3 bg-[var(--onr-white)]/95 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-[var(--onr-deep-blue)]"
+                    className="absolute top-3 left-3 bg-[var(--onr-white)]/95 px-2.5 py-1 text-xs font-medium text-[var(--onr-deep-blue)]"
                     style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
                   >
                     {project.status_label}
@@ -142,7 +142,7 @@ export function PortfolioGrid({
 
                 <div className={`flex flex-1 flex-col p-6 ${isRow ? "lg:col-span-7 lg:p-8" : ""}`}>
                   <div className="mb-2 flex items-center justify-between gap-2 text-xs text-[var(--onr-secondary-text)]">
-                    <span className="font-medium uppercase tracking-wider text-[var(--onr-nature-green)]">
+                    <span className="font-medium text-[var(--onr-nature-green)]">
                       {project.category}
                     </span>
                   </div>
@@ -191,7 +191,7 @@ export function PortfolioGrid({
             <button
               type="button"
               onClick={() => setSoldGalleryOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--onr-deep-blue)] bg-[var(--onr-deep-blue)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--onr-deep-blue)] bg-[var(--onr-deep-blue)] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:opacity-90"
             >
               <Images className="h-4 w-4" />
               View Completed &amp; Delivered Projects ({DELIVERED_PROJECTS.length})
@@ -201,7 +201,7 @@ export function PortfolioGrid({
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--onr-hairline)] bg-[var(--onr-white)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)] transition-colors hover:bg-[var(--onr-light-blue)]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--onr-hairline)] bg-[var(--onr-white)] px-5 py-2.5 text-xs font-medium text-[var(--onr-deep-blue)] transition-colors hover:bg-[var(--onr-light-blue)]"
             >
               {expanded ? (
                 <>

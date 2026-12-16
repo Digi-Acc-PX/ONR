@@ -143,7 +143,7 @@ export default async function HomePage() {
                 <div className="absolute inset-0 flex items-end p-8 sm:p-12 lg:p-16">
                   <div className="max-w-2xl rounded-xl border border-white/15 bg-slate-950/60 p-7 backdrop-blur-md">
                     {Boolean(content.eyebrow) && (
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--onr-primary-blue)]">
+                      <p className="text-xs font-medium text-[var(--onr-primary-blue)]">
                         {String(content.eyebrow)}
                       </p>
                     )}
@@ -256,7 +256,7 @@ export default async function HomePage() {
                     />
                   </div>
                   <div className="onr-card bg-[var(--onr-light-blue)]/60 p-5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+                    <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
                       Transparent Roles
                     </p>
                     <p className="mt-1.5 text-xs text-[var(--onr-secondary-text)]">
@@ -264,7 +264,7 @@ export default async function HomePage() {
                     </p>
                   </div>
                   <div className="onr-card bg-[var(--onr-light-green)]/70 p-5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-nature-green)]">
+                    <p className="text-xs font-semibold text-[var(--onr-nature-green)]">
                       Biophilic Planning
                     </p>
                     <p className="mt-1.5 text-xs text-[var(--onr-secondary-text)]">
@@ -283,7 +283,7 @@ export default async function HomePage() {
               <div className="mx-auto grid max-w-[1480px] grid-cols-1 lg:grid-cols-12 lg:divide-x-2 lg:divide-[var(--onr-dark-text)]">
                 <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-6">
                   <div>
-                    <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]">
+                    <p className="font-mono text-xs font-bold text-[var(--onr-deep-blue)]">
                       [ ONR / ARCHITECTURAL MONOGRAPH ]
                     </p>
                     <h1 className="display-xl mt-6 text-[var(--onr-dark-text)]">{section.title}</h1>
@@ -372,7 +372,7 @@ export default async function HomePage() {
               <div className="relative z-10 mx-auto w-full max-w-[1480px] px-4 py-16 sm:py-20 sm:px-6 lg:px-8">
                 <div className="max-w-3xl">
                   {Boolean(content.eyebrow) && (
-                    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--onr-primary-blue)]">
+                    <p className="mb-4 text-xs font-semibold text-[var(--onr-primary-blue)]">
                       {String(content.eyebrow)}
                     </p>
                   )}
@@ -476,10 +476,9 @@ export default async function HomePage() {
                 >
                   {Boolean(content.eyebrow) && (
                     <p
-                      className="inline-flex items-center gap-2 border border-[var(--onr-hairline)] bg-[var(--onr-white)]/85 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)] shadow-sm backdrop-blur"
-                      style={{ borderRadius: "var(--onr-radius, 9999px)" }}
+                      className="inline-flex items-center border border-[var(--onr-hairline)] bg-[var(--onr-white)] px-3.5 py-1.5 text-xs font-medium text-[var(--onr-deep-blue)]"
+                      style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--onr-nature-green)]" aria-hidden />
                       {String(content.eyebrow)}
                     </p>
                   )}
@@ -528,7 +527,7 @@ export default async function HomePage() {
                   }
                 >
                   {heroEmbed ? (
-                    <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white bg-[var(--onr-light-blue)] shadow-[0_28px_70px_-28px_rgba(36,84,122,0.4)]">
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)]">
                       <iframe
                         src={heroEmbed}
                         title={section.title}
@@ -538,7 +537,7 @@ export default async function HomePage() {
                       />
                     </div>
                   ) : section.video_url ? (
-                    <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white bg-[var(--onr-light-blue)] shadow-[0_28px_70px_-28px_rgba(36,84,122,0.4)]">
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)]">
                       <video
                         autoPlay
                         muted
@@ -577,7 +576,7 @@ export default async function HomePage() {
               <Reveal className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 gap-8 border-b border-[var(--onr-hairline)] pb-12 lg:grid-cols-12">
                   <div className="lg:col-span-7">
-                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onr-primary-blue)]">
+                    <p className="text-xs font-semibold text-[var(--onr-primary-blue)]">
                       01 &middot; One Nine Rezo
                     </p>
                     <h2 className="font-heading mt-3 text-4xl font-semibold leading-tight text-[var(--onr-dark-text)] sm:text-5xl">
@@ -633,10 +632,10 @@ export default async function HomePage() {
                 <div className="grid grid-cols-1 border-2 border-[var(--onr-dark-text)] lg:grid-cols-12 lg:divide-x-2 lg:divide-[var(--onr-dark-text)]">
                   <div className="flex flex-col justify-between p-8 lg:col-span-5">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]">
+                      <p className="text-xs font-bold text-[var(--onr-deep-blue)]">
                         [ 01 / STUDIO ETHOS ]
                       </p>
-                      <h2 className="font-heading mt-4 text-3xl font-bold uppercase tracking-tight text-[var(--onr-dark-text)] sm:text-4xl">
+                      <h2 className="font-heading mt-4 text-3xl font-bold text-[var(--onr-dark-text)] sm:text-4xl">
                         {section.title}
                       </h2>
                       <p className="mt-5 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
@@ -688,7 +687,7 @@ export default async function HomePage() {
             <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
               <Reveal className="mx-auto grid max-w-[1480px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="lg:col-span-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--onr-secondary-text)]">
+                  <p className="text-xs font-medium text-[var(--onr-secondary-text)]">
                     01 &mdash; One Nine Rezo
                   </p>
                 </div>
@@ -736,7 +735,7 @@ export default async function HomePage() {
               }`}
             >
               <div className={isCardFramed ? "lg:col-span-6 lg:order-2" : "lg:col-span-6"}>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-primary-blue)]">
+                <p className="text-xs font-semibold text-[var(--onr-primary-blue)]">
                   One Nine Rezo
                 </p>
                 <h2 className="font-heading mt-3 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
@@ -802,7 +801,7 @@ export default async function HomePage() {
                 }`}
               >
                 <div className={isAsymmetricMag ? "max-w-2xl" : "max-w-2xl"}>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+                  <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
                     Development Portfolio
                   </p>
                   <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
@@ -849,7 +848,7 @@ export default async function HomePage() {
               />
               <div className="absolute inset-0 bg-[#0B111E]/75" />
               <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[var(--onr-primary-blue)]">
+                <p className="text-xs font-semibold text-[var(--onr-primary-blue)]">
                   Our Vision
                 </p>
                 <h2 className="font-heading mt-4 text-4xl font-semibold text-white sm:text-5xl">
@@ -874,7 +873,7 @@ export default async function HomePage() {
             <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
               <div className="mx-auto grid max-w-[1480px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="lg:col-span-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--onr-nature-green)]">
+                  <p className="text-xs font-medium text-[var(--onr-nature-green)]">
                     03 &mdash; Our Vision
                   </p>
                 </div>
@@ -933,7 +932,7 @@ export default async function HomePage() {
               </div>
               <div className="lg:col-span-6">
                 <p
-                  className={`text-xs font-semibold uppercase tracking-[0.16em] ${
+                  className={`text-xs font-semibold ${
                     isBrutalist ? "text-[var(--onr-primary-blue)]" : "text-[var(--onr-nature-green)]"
                   }`}
                 >
@@ -987,7 +986,7 @@ export default async function HomePage() {
               <div className="lg:col-span-6">
                 {Boolean(content.badge) && (
                   <span
-                    className="inline-block bg-[var(--onr-light-green)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--onr-nature-green)]"
+                    className="inline-block bg-[var(--onr-light-green)] px-3 py-1 text-xs font-semibold text-[var(--onr-nature-green)]"
                     style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
                   >
                     {String(content.badge)}
@@ -1046,7 +1045,7 @@ export default async function HomePage() {
           <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
             <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+                <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
                   Our Approach
                 </p>
                 <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
@@ -1090,7 +1089,7 @@ export default async function HomePage() {
           <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
             <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
               <div className={isAsymmetricMag ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+                <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
                   Credibility &amp; Governance
                 </p>
                 <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
@@ -1193,7 +1192,7 @@ export default async function HomePage() {
                   loading="lazy"
                   className="mx-auto h-32 w-32 rounded-full border-2 border-[var(--onr-primary-blue)] object-cover"
                 />
-                <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--onr-primary-blue)]">
+                <p className="mt-6 text-xs font-semibold text-[var(--onr-primary-blue)]">
                   Founder&apos;s Message
                 </p>
                 <blockquote className="font-heading mt-4 text-2xl italic leading-relaxed text-[var(--onr-dark-text)] sm:text-3xl">
@@ -1227,7 +1226,7 @@ export default async function HomePage() {
                 />
               </div>
               <div className="lg:col-span-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+                <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
                   Founder&apos;s Message
                 </p>
                 <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">

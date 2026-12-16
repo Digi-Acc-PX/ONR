@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --onr-primary-blue: #78B5E8;
-  --onr-deep-blue: #24547A;
-  --onr-light-blue: #EAF5FC;
+  --onr-primary-blue: #4E8BBF;
+  --onr-deep-blue: #1D496B;
+  --onr-light-blue: #EEF4F9;
   --onr-white: #FFFFFF;
-  --onr-soft-bg: #F7FAFC;
-  --onr-nature-green: #78966B;
+  --onr-soft-bg: #F6F7F9;
+  --onr-nature-green: #3F5E36;
   --onr-light-green: #EEF4EA;
-  --onr-dark-text: #263746;
-  --onr-secondary-text: #6B7782;
-  --onr-hairline: #DCE6EE;
+  --onr-dark-text: #141C24;
+  --onr-secondary-text: #4B5866;
+  --onr-hairline: #E2E7ED;
 }
 
 html {
@@ -20,14 +20,20 @@ html {
 body {
   background-color: var(--onr-white);
   color: var(--onr-dark-text);
-  font-family: var(--onr-font-body, var(--font-inter), system-ui, -apple-system, sans-serif);
+  font-family: var(--onr-font-body, var(--font-dm-sans), system-ui, -apple-system, sans-serif);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+:focus-visible {
+  outline: 2px solid var(--onr-deep-blue);
+  outline-offset: 2px;
+}
+
 h1, h2, h3, h4, .font-heading {
   font-family: var(--onr-font-heading, var(--font-jakarta), system-ui, -apple-system, sans-serif);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
@@ -37,11 +43,10 @@ h1, h2, h3, h4, .font-heading {
 
 /* ---------- editorial primitives ---------- */
 .eyebrow {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--onr-primary-blue);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--onr-deep-blue);
 }
 
 .hairline-t {
@@ -215,10 +220,10 @@ h1, h2, h3, h4, .font-heading {
   filter: sepia(15%) saturate(80%) brightness(1.02) contrast(0.95);
 }
 
-/* Remove browser focus ring on interactive Leaflet map pins */
-.leaflet-container .leaflet-marker-icon:focus,
-.leaflet-container .leaflet-interactive:focus,
-.nandana-map-pin:focus {
-  outline: none !important;
-  box-shadow: none !important;
+/* Subtle focus-visible ring on interactive Leaflet map pins */
+.leaflet-container .leaflet-marker-icon:focus-visible,
+.leaflet-container .leaflet-interactive:focus-visible,
+.nandana-map-pin:focus-visible {
+  outline: 2px solid var(--onr-deep-blue);
+  outline-offset: 2px;
 }

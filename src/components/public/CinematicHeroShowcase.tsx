@@ -107,7 +107,7 @@ export function CinematicHeroShowcase({
 
   return (
     <section className="bg-[var(--onr-white)] px-2 pb-8 pt-2 sm:px-4 lg:px-6">
-      <div className="relative mx-auto flex min-h-[80vh] w-full max-w-[1680px] flex-col justify-between overflow-hidden rounded-3xl bg-slate-950 text-white shadow-[0_32px_90px_-24px_rgba(15,23,42,0.55)] ring-1 ring-black/10 sm:min-h-[85vh]">
+      <div className="relative mx-auto flex min-h-[80vh] w-full max-w-[1680px] flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-slate-950 text-white sm:min-h-[85vh]">
         {/* Crossfading Architectural Photography & Video */}
         {scenes.map((scene, idx) => {
           const isCurrent = idx === activeIdx;
@@ -139,7 +139,7 @@ export function CinematicHeroShowcase({
               key={scene.id}
               src={scene.image}
               alt={scene.label}
-              className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ${
+              className={`absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-1000 ${
                 isCurrent ? "scale-100 opacity-100" : "scale-105 opacity-0"
               }`}
             />
@@ -156,13 +156,12 @@ export function CinematicHeroShowcase({
         />
 
         {/* Top Bar Inside Hero: Scene Switcher + Play/Pause */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 p-5 sm:p-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 p-6 sm:p-8">
+          <div className="rounded-lg border border-white/15 bg-black/65 px-3 py-1.5 text-xs font-medium text-white/95">
             {eyebrow}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 rounded-full bg-black/30 p-1 ring-1 ring-white/20 backdrop-blur-2xl">
+          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-black/35 p-1 ring-1 ring-white/15 backdrop-blur-md">
             {scenes.map((s, idx) => (
               <button
                 key={s.id}
@@ -171,9 +170,9 @@ export function CinematicHeroShowcase({
                   setActiveIdx(idx);
                   setPlaying(false);
                 }}
-                className={`rounded-full px-3.5 py-1.5 text-[11px] font-medium transition-all duration-300 ${
+                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
                   idx === activeIdx
-                    ? "bg-white text-slate-950 shadow-sm"
+                    ? "bg-white text-slate-950"
                     : "text-white/80 hover:bg-white/10 hover:text-white"
                 }`}
               >
@@ -184,9 +183,9 @@ export function CinematicHeroShowcase({
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? "Pause showcase" : "Play showcase"}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
+              className="flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-white/20"
             >
-              {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+              {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             </button>
           </div>
         </div>
@@ -195,7 +194,7 @@ export function CinematicHeroShowcase({
         <div className="min-h-[22vh] flex-1 sm:min-h-[30vh]" />
 
         {/* Bottom Content Grid: Anchored cleanly at bottom above Quick Finder */}
-        <div className="relative z-10 grid grid-cols-1 items-end gap-6 px-6 pb-5 pt-4 sm:px-10 lg:grid-cols-12 lg:px-12">
+        <div className="relative z-10 grid grid-cols-1 items-end gap-6 px-6 pb-6 pt-4 sm:px-8 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-7">
             <h1
               data-cms-field="section:hero.title"
@@ -204,80 +203,70 @@ export function CinematicHeroShowcase({
               {title}
             </h1>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Magnet strength={6}>
                 <Link
                   href={primaryCtaHref}
-                  className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-slate-100"
                 >
                   <span>{primaryCtaLabel}</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-white transition-transform group-hover:rotate-45">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </Magnet>
 
               <Link
                 href={secondaryCtaHref}
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-black/45 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-black/60"
               >
                 {secondaryCtaLabel}
               </Link>
             </div>
           </div>
 
-          <div className="space-y-4 lg:col-span-5">
+          <div className="space-y-5 lg:col-span-5">
             <p
               data-cms-field="section:hero.subtitle"
-              className="text-sm leading-relaxed text-white/85 sm:text-base"
+              className="text-sm leading-relaxed text-white/90 sm:text-base"
             >
               {subtitle}
             </p>
 
-            {/* Frosted Glass Architectural Proof Card (macOS Vibrancy) */}
+            {/* Clean Tabular Figures (No nested card-in-card) */}
             <Link
               href={active.href}
-              className="group flex items-center justify-between gap-4 rounded-2xl bg-white/12 p-4 ring-1 ring-white/25 backdrop-blur-2xl transition-all duration-300 hover:bg-white/20"
+              className="group flex items-center justify-between gap-4 border-t border-white/20 pt-4 transition-colors hover:border-white/40"
             >
-              <div className="grid grid-cols-3 gap-4 divide-x divide-white/15">
+              <div className="grid grid-cols-3 gap-4 divide-x divide-white/20">
                 <div>
-                  <div className="font-heading text-xl font-semibold text-white">10+</div>
-                  <div className="text-[10px] uppercase tracking-wider text-white/75">
-                    Delivered
-                  </div>
+                  <div className="font-heading text-xl font-medium tabular-nums text-white">10</div>
+                  <div className="text-xs text-white/75">Delivered</div>
                 </div>
                 <div className="pl-4">
-                  <div className="font-heading text-xl font-semibold text-white">60 Ac</div>
-                  <div className="text-[10px] uppercase tracking-wider text-white/75">
-                    Nandana
-                  </div>
+                  <div className="font-heading text-xl font-medium tabular-nums text-white">60 Ac</div>
+                  <div className="text-xs text-white/75">Nandana</div>
                 </div>
                 <div className="pl-4">
-                  <div className="font-heading text-xl font-semibold text-white">391</div>
-                  <div className="text-[10px] uppercase tracking-wider text-white/75">
-                    MyCasa Villas
-                  </div>
+                  <div className="font-heading text-xl font-medium tabular-nums text-white">391</div>
+                  <div className="text-xs text-white/75">MyCasa Villas</div>
                 </div>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white transition-transform group-hover:rotate-45">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-white/80 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
 
-        {/* Curated Quick-Navigation Dock */}
-        <div className="relative z-10 mx-4 mb-5 grid grid-cols-1 items-stretch gap-3 rounded-2xl bg-white/90 p-3.5 text-slate-900 shadow-[0_24px_60px_rgba(0,0,0,0.3)] ring-1 ring-white/60 backdrop-blur-2xl sm:mx-8 sm:mb-7 sm:p-4 lg:grid-cols-12 lg:items-center lg:gap-0">
+        {/* Curated Quick-Navigation Bar */}
+        <div className="relative z-10 mx-4 mb-6 grid grid-cols-1 items-stretch gap-4 rounded-xl border border-white/60 bg-white p-4 text-[var(--onr-dark-text)] sm:mx-8 sm:mb-8 sm:p-4 lg:grid-cols-12 lg:items-center lg:gap-0">
           <div className="grid grid-cols-1 divide-y divide-[var(--onr-hairline)] lg:col-span-9 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             <Link
               href="/nandana"
-              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-white/60 lg:py-1 lg:pl-2"
+              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-[var(--onr-soft-bg)] lg:py-1 lg:pl-2"
             >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+              <span className="text-xs font-medium text-[var(--onr-deep-blue)]">
                 Flagship Community
               </span>
-              <span className="mt-0.5 text-sm font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
-                Nandana — Weekend Villas
+              <span className="mt-0.5 text-sm font-medium text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
+                Nandana: Weekend Villas
               </span>
               <span className="text-xs text-[var(--onr-secondary-text)]">
                 60 Acres · Near Shadnagar
@@ -286,12 +275,12 @@ export function CinematicHeroShowcase({
 
             <Link
               href="/projects/bollinenis-mycasa"
-              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-white/60 lg:px-5 lg:py-1"
+              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-[var(--onr-soft-bg)] lg:px-5 lg:py-1"
             >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+              <span className="text-xs font-medium text-[var(--onr-deep-blue)]">
                 Signature Presentation
               </span>
-              <span className="mt-0.5 text-sm font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
+              <span className="mt-0.5 text-sm font-medium text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
                 Bollineni&apos;s MyCasa
               </span>
               <span className="text-xs text-[var(--onr-secondary-text)]">
@@ -301,12 +290,12 @@ export function CinematicHeroShowcase({
 
             <Link
               href="/landowners"
-              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-white/60 lg:px-5 lg:py-1"
+              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-[var(--onr-soft-bg)] lg:px-5 lg:py-1"
             >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+              <span className="text-xs font-medium text-[var(--onr-deep-blue)]">
                 Partnerships
               </span>
-              <span className="mt-0.5 text-sm font-semibold text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
+              <span className="mt-0.5 text-sm font-medium text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
                 JD/JV &amp; Co-Investment
               </span>
               <span className="text-xs text-[var(--onr-secondary-text)]">
@@ -318,7 +307,7 @@ export function CinematicHeroShowcase({
           <div className="pt-2 lg:col-span-3 lg:pl-4 lg:pt-0">
             <Link
               href="/contact"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--onr-deep-blue)] px-5 py-3.5 text-xs font-semibold text-white transition-all hover:opacity-90 sm:text-sm"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-5 py-3 text-xs font-medium text-white transition-colors hover:opacity-90 sm:text-sm"
             >
               Book a Site Visit
               <ArrowUpRight className="h-4 w-4" />

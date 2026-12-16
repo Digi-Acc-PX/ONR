@@ -48,10 +48,10 @@ export function Navbar({ settings }: NavbarProps) {
   const navLinkClass = isDarkContrast
     ? "whitespace-nowrap text-sm font-medium text-white/85 transition-colors hover:text-white"
     : isEditorialUnderline
-    ? "whitespace-nowrap border-b border-transparent pb-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--onr-dark-text)] transition-all hover:border-[var(--onr-deep-blue)] hover:text-[var(--onr-deep-blue)]"
+    ? "whitespace-nowrap border-b border-transparent pb-0.5 text-sm font-medium text-[var(--onr-dark-text)] transition-colors hover:border-[var(--onr-deep-blue)] hover:text-[var(--onr-deep-blue)]"
     : isBrutalistBar
-    ? "whitespace-nowrap text-xs font-bold uppercase tracking-[0.12em] text-[var(--onr-dark-text)] transition-colors hover:text-[var(--onr-deep-blue)]"
-    : "whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-[var(--onr-dark-text)] transition-colors hover:bg-black/[0.05] hover:text-[var(--onr-deep-blue)]";
+    ? "whitespace-nowrap text-sm font-medium text-[var(--onr-dark-text)] transition-colors hover:text-[var(--onr-deep-blue)]"
+    : "whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--onr-dark-text)] transition-colors hover:bg-black/[0.05] hover:text-[var(--onr-deep-blue)]";
 
   const secondaryCtaClass = isDarkContrast
     ? "whitespace-nowrap border border-white/30 px-3.5 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white/10 xl:px-4 xl:text-sm"
@@ -74,7 +74,7 @@ export function Navbar({ settings }: NavbarProps) {
       {isTopbarSplit && (
         <div className="border-b border-[var(--onr-hairline)]/70 bg-[var(--onr-soft-bg)] text-[11px] text-[var(--onr-secondary-text)]">
           <div className="mx-auto flex max-w-[1560px] items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
-            <span className="font-medium uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
+            <span className="font-medium text-[var(--onr-deep-blue)]">
               {settings.brand_motto}
             </span>
             <span className="hidden sm:inline">
@@ -95,7 +95,7 @@ export function Navbar({ settings }: NavbarProps) {
         style={isFloating ? { borderRadius: "var(--onr-radius, 0.75rem)" } : undefined}
       >
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex shrink-0 items-center gap-3 focus:outline-none">
+          <Link href="/" className="flex shrink-0 items-center gap-3">
             <BrandLogo
               src={settings.logo_light_url || "/brand/ONR_Logo.png"}
               alt={settings.company_name}
@@ -159,7 +159,7 @@ export function Navbar({ settings }: NavbarProps) {
                               </p>
                             </div>
                             {sub.badge && (
-                              <span className="rounded-full bg-[#1B3B2B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                              <span className="rounded-md bg-[#1B3B2B] px-2 py-0.5 text-[11px] font-medium text-white">
                                 {sub.badge}
                               </span>
                             )}

@@ -76,7 +76,7 @@ function getFontPairVars(pairing?: string): { heading: string; body: string } {
     default:
       return {
         heading: "var(--font-jakarta), system-ui, sans-serif",
-        body: "var(--font-inter), system-ui, sans-serif",
+        body: "var(--font-dm-sans), system-ui, sans-serif",
       };
   }
 }

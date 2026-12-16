@@ -23,13 +23,13 @@ export function ContactDock() {
 
   return (
     <div
-      className={`fixed bottom-5 right-5 z-40 transition-all duration-500 ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+      className={`fixed bottom-5 right-5 z-40 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >
       <Link
         href="/contact"
-        className="inline-flex items-center gap-2.5 rounded-full border border-[var(--onr-hairline)] bg-white/95 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)] shadow-lg backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-[var(--onr-deep-blue)] hover:text-white"
+        className="inline-flex items-center gap-2 rounded-lg border border-[var(--onr-hairline)] bg-white px-4 py-2.5 text-xs font-medium text-[var(--onr-deep-blue)] shadow-sm transition-colors duration-150 hover:border-[var(--onr-deep-blue)] hover:bg-[var(--onr-deep-blue)] hover:text-white"
       >
         <MessageSquare className="h-3.5 w-3.5" />
         <span>Enquire</span>

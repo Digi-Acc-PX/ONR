@@ -33,7 +33,7 @@ export default function InvestorsPage() {
       <section className="py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-5 lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
+            <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
               Capital Participation
             </p>
             <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">

@@ -37,7 +37,7 @@ export function InteractiveFaqSection() {
     <section className="bg-[var(--onr-white)] py-16 sm:py-20">
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
+          <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
             Clarity &amp; Answers
           </p>
           <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
@@ -54,7 +54,7 @@ export function InteractiveFaqSection() {
             return (
               <div
                 key={idx}
-                className={`rounded-2xl border transition-all ${
+                className={`rounded-2xl border transition-colors ${
                   isOpen
                     ? "border-[var(--onr-deep-blue)]/40 bg-[var(--onr-soft-bg)] shadow-xs"
                     : "border-[var(--onr-hairline)] bg-[var(--onr-white)] hover:border-slate-300"

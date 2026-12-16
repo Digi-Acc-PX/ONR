@@ -23,7 +23,7 @@ export function MoreDevelopments() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-2 rounded-sm border border-[var(--onr-hairline)] bg-white px-4 py-2 text-xs font-medium uppercase tracking-wider text-[var(--onr-deep-blue)] hover:bg-[var(--onr-light-blue)]"
+          className="inline-flex items-center gap-2 rounded-sm border border-[var(--onr-hairline)] bg-white px-4 py-2 text-xs font-medium text-[var(--onr-deep-blue)] hover:bg-[var(--onr-light-blue)]"
         >
           {open ? (
             <>

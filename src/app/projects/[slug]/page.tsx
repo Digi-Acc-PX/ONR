@@ -143,7 +143,7 @@ export default async function ProjectLandingPage({
 
               <div className="mb-4 flex flex-wrap items-center gap-2.5">
                 <span
-                  className="border border-[var(--onr-hairline)] bg-[var(--onr-white)] px-3 py-1 text-xs font-semibold uppercase tracking-wider"
+                  className="border border-[var(--onr-hairline)] bg-[var(--onr-white)] px-3 py-1 text-xs font-semibold "
                   style={{ color: primaryColor, borderRadius: "var(--onr-radius, 0.375rem)" }}
                 >
                   {project.category}
@@ -159,7 +159,7 @@ export default async function ProjectLandingPage({
               <h1 className="display-lg">{project.hero_config?.headline || project.name}</h1>
               {project.hero_config?.headline && project.hero_config.headline !== project.name && (
                 <p
-                  className="mt-2 text-sm font-semibold uppercase tracking-wider"
+                  className="mt-2 text-sm font-semibold "
                   style={{ color: primaryColor }}
                 >
                   {project.name}
@@ -234,7 +234,7 @@ export default async function ProjectLandingPage({
 
             {heroPosition !== "background" && (
               <div className={heroPosition === "left" ? "lg:col-span-6 lg:order-1" : "lg:col-span-6"}>
-                <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-white bg-[var(--onr-light-blue)] shadow-[0_24px_60px_-24px_rgba(36,84,122,0.35)]">
+                <div className="mount-enter aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)]">
                   {heroEmbed ? (
                     <iframe
                       src={heroEmbed}
@@ -281,7 +281,7 @@ export default async function ProjectLandingPage({
             aria-label="Project sections"
             className="sticky top-[65px] z-30 border-b border-[var(--onr-hairline)] bg-white/95 backdrop-blur"
           >
-            <div className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 py-3 text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)] sm:px-6 lg:px-8">
+            <div className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 py-3 text-xs font-medium text-[var(--onr-secondary-text)] sm:px-6 lg:px-8">
               {sectionNav.items.overview && (
                 <a href="#overview" className="whitespace-nowrap hover:text-[var(--onr-deep-blue)]">
                   {navLabels.overview || "Overview"}

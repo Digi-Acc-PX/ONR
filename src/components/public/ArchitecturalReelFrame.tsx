@@ -75,7 +75,7 @@ export function ArchitecturalReelFrame({
         transform: `perspective(1200px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
         transition: "transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1)",
       }}
-      className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white bg-[var(--onr-light-blue)] shadow-[0_28px_70px_-28px_rgba(36,84,122,0.4)]"
+      className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)]"
     >
       {reel.map((slide, idx) => {
         const isCurrent = idx === activeIdx;
@@ -86,7 +86,7 @@ export function ArchitecturalReelFrame({
             key={slide.src + idx}
             src={src}
             alt={slide.caption || title}
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1400ms] ease-out ${
+            className={`absolute inset-0 h-full w-full object-cover transition-colors duration-[1400ms] ease-out ${
               isCurrent ? "scale-[1.03] opacity-100" : "scale-100 opacity-0"
             }`}
           />
@@ -106,7 +106,7 @@ export function ArchitecturalReelFrame({
                 type="button"
                 aria-label={`View scene ${idx + 1}`}
                 onClick={() => setActiveIdx(idx)}
-                className={`h-1 rounded-full transition-all ${
+                className={`h-1 rounded-full transition-colors ${
                   idx === activeIdx ? "w-7 bg-white" : "w-3 bg-white/45 hover:bg-white/75"
                 }`}
               />

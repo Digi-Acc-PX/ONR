@@ -283,7 +283,7 @@ export default async function AboutPage() {
             >
               <p
                 data-cms-field="hero.eyebrow"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]"
+                className="text-xs font-semibold text-[var(--onr-deep-blue)]"
               >
                 {heroEyebrow}
               </p>
@@ -393,7 +393,7 @@ export default async function AboutPage() {
             >
               <p
                 data-cms-field={`section:${visionBlock?.id || "about-vision"}.subtitle`}
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-nature-green)]"
+                className="text-xs font-semibold text-[var(--onr-nature-green)]"
               >
                 {visionEyebrow}
               </p>
@@ -459,7 +459,7 @@ export default async function AboutPage() {
             <div className="lg:col-span-7">
               <p
                 data-cms-field="section:about-story.subtitle"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]"
+                className="text-xs font-semibold text-[var(--onr-deep-blue)]"
               >
                 {storyEyebrow}
               </p>
@@ -479,7 +479,7 @@ export default async function AboutPage() {
 
             <div className="lg:col-span-5">
               <div className="rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-6 sm:p-8">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--onr-deep-blue)]">
                   <Building2 className="h-4 w-4" />
                   Verified Corporate Identity
                 </div>
@@ -530,7 +530,7 @@ export default async function AboutPage() {
             <div className="max-w-2xl">
               <p
                 data-cms-field="section:about-philosophy.subtitle"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]"
+                className="text-xs font-semibold text-[var(--onr-deep-blue)]"
               >
                 {philEyebrow}
               </p>
@@ -582,7 +582,7 @@ export default async function AboutPage() {
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
+              <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
                 Leadership
               </p>
               <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)]">
@@ -627,7 +627,7 @@ export default async function AboutPage() {
                 >
                   <p
                     data-cms-field={`section:${founderBlock?.id || "about-leadership"}.subtitle`}
-                    className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]"
+                    className="text-xs font-semibold text-[var(--onr-deep-blue)]"
                   >
                     {founderRole}
                   </p>
@@ -667,7 +667,7 @@ export default async function AboutPage() {
               <div>
                 <p
                   data-cms-field="section:about-portfolio.subtitle"
-                  className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]"
+                  className="text-xs font-semibold text-[var(--onr-deep-blue)]"
                 >
                   {portfolioEyebrow}
                 </p>
@@ -688,7 +688,7 @@ export default async function AboutPage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-white transition-all hover:-translate-y-0.5 hover:border-[var(--onr-deep-blue)] hover:shadow-lg"
+                  className="group overflow-hidden rounded-xl border border-[var(--onr-hairline)] bg-white transition-colors duration-200 hover:border-[var(--onr-deep-blue)]"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -697,10 +697,10 @@ export default async function AboutPage() {
                       src={item.image}
                       alt={item.name}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="h-full w-full object-cover"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    <span className="pointer-events-none absolute bottom-3 left-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)] backdrop-blur-sm">
+                    <span className="pointer-events-none absolute bottom-3 left-4 rounded-md bg-white/95 px-3 py-1 text-xs font-medium text-[var(--onr-deep-blue)]">
                       {item.role}
                     </span>
                   </div>
@@ -731,7 +731,7 @@ export default async function AboutPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-8">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--onr-nature-green)]">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--onr-nature-green)]">
                   <Trees className="h-4 w-4" />
                   For Landowners
                 </div>
@@ -756,7 +756,7 @@ export default async function AboutPage() {
               </div>
 
               <div className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-8">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--onr-deep-blue)]">
                   <ShieldCheck className="h-4 w-4" />
                   For Capital Partners
                 </div>
@@ -792,7 +792,7 @@ export default async function AboutPage() {
             <div className="lg:col-span-6">
               <p
                 data-cms-field="section:about-hq.subtitle"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]"
+                className="text-xs font-semibold text-[var(--onr-deep-blue)]"
               >
                 {hqEyebrow}
               </p>

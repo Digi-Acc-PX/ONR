@@ -107,7 +107,7 @@ export function CinematicHeroShowcase({
 
   return (
     <section className="bg-[var(--onr-white)] px-2 pb-8 pt-2 sm:px-4 lg:px-6">
-      <div className="relative mx-auto flex min-h-[80vh] w-full max-w-[1680px] flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-slate-950 text-white sm:min-h-[85vh]">
+      <div className="mount-enter relative mx-auto flex min-h-[80vh] w-full max-w-[1680px] flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-slate-950 text-white sm:min-h-[85vh]">
         {/* Crossfading Architectural Photography & Video */}
         {scenes.map((scene, idx) => {
           const isCurrent = idx === activeIdx;

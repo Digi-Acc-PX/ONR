@@ -100,7 +100,7 @@ export default async function ProjectMicrositePage({
             <div className="lg:col-span-6">
               {project.developer_name && (
                 <p
-                  className="text-xs font-semibold uppercase tracking-[0.16em]"
+                  className="text-xs font-semibold "
                   style={{ color: brand.accent_color }}
                 >
                   Developed by {project.developer_name}

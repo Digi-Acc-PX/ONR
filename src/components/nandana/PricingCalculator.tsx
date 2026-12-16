@@ -40,7 +40,7 @@ export function PricingCalculator() {
     <div className="rounded-xl border border-[#D6D0C4] bg-white p-6 shadow-sm sm:p-8">
       <div className="flex flex-col justify-between gap-4 border-b border-[#D6D0C4] pb-6 md:flex-row md:items-end">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A67C00]">
+          <p className="text-[11px] font-semibold text-[#A67C00]">
             Instant Quote Calculator
           </p>
           <h3 className="mt-2 font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#1E2622]">
@@ -55,7 +55,7 @@ export function PricingCalculator() {
                 key={t.id}
                 type="button"
                 onClick={() => selectTier(t.id)}
-                className={`rounded-md border px-4 py-2 text-xs font-semibold transition-all ${
+                className={`rounded-md border px-4 py-2 text-xs font-semibold transition-colors ${
                   active
                     ? "border-[#1B3B2B] bg-[#1B3B2B] text-white"
                     : "border-[#D6D0C4] bg-[#F7F5EF] text-[#1E2622] hover:border-[#1B3B2B]"
@@ -109,7 +109,7 @@ export function PricingCalculator() {
         {/* Right summary card */}
         <div className="flex flex-col justify-between rounded-lg border border-[#D6D0C4] bg-[#F7F5EF] p-6 lg:col-span-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4E5A54]">
+            <p className="text-xs font-semibold text-[#4E5A54]">
               Plot Price (Excluding Cottage)
             </p>
             <p className="mt-2 font-[family-name:var(--font-playfair)] text-3xl font-semibold tabular-nums text-[#1B3B2B] sm:text-4xl">

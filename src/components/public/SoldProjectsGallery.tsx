@@ -70,10 +70,10 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
       className="fixed inset-0 z-[120] flex h-[100dvh] w-screen flex-col bg-[#080B10] text-[#E6DECD]"
     >
       {/* Top Bar */}
-      <div className="shrink-0 border-b border-white/10 bg-[#080B10]/95 px-4 py-3.5 backdrop-blur-md sm:px-8 sm:py-4">
+      <div className="shrink-0 border-b border-white/10 bg-[#080B10] px-4 py-3.5 sm:px-8 sm:py-4">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C6A15B]">
+            <p className="text-xs font-medium text-[#C6A15B]">
               Delivered Track Record
             </p>
             <p className="mt-0.5 text-xs text-white/65">
@@ -91,7 +91,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
                     setAreaFilter(a);
                     scrollContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className={`rounded-full px-3 py-1 text-[11px] font-medium uppercase tracking-wider transition ${
+                  className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
                     areaFilter === a
                       ? "bg-[#C6A15B] text-[#11151A]"
                       : "text-white/70 hover:text-white"
@@ -126,7 +126,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
               key={item.slug}
               type="button"
               onClick={() => setActiveSlug(item.slug)}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#10141B] text-left shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C6A15B]/60 hover:shadow-[0_20px_50px_-20px_rgba(198,161,91,0.28)]"
+              className="group flex flex-col overflow-hidden rounded-xl border border-white/12 bg-[#10141B] text-left transition-colors duration-200 hover:border-[#C6A15B]/60"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
                 {item.image && (
@@ -134,15 +134,15 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="h-full w-full object-cover"
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#10141B] via-transparent to-black/25" />
                 <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-black/55 px-2.5 py-0.5 font-heading text-xs font-semibold tracking-wider text-[#E8D599] backdrop-blur-sm">
+                  <span className="rounded-md bg-black/65 px-2.5 py-0.5 font-heading text-xs font-medium tabular-nums text-[#E8D599]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-emerald-300 backdrop-blur-sm">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/30 bg-black/65 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
                     <CheckCircle2 className="h-3 w-3" /> Sold Out
                   </span>
                 </div>
@@ -154,13 +154,13 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
                     {item.name}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-white/70">
-                    {item.area} · {item.type} · {item.size}
+                    {item.area}, {item.type}, {item.size}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C6A15B]">
-                  <span>&#9654; Delivered &middot; View Gallery</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-medium text-[#C6A15B]">
+                  <span>Delivered — View Gallery</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </div>
               </div>
             </button>
@@ -226,14 +226,14 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
 
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-black/80 px-4 py-4 sm:px-8">
             <div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
                 Delivered &amp; Sold Out
               </span>
               <h3 className="font-heading mt-1 text-xl font-semibold text-white sm:text-2xl">
                 {activeItem.name}
               </h3>
               <p className="mt-0.5 text-xs text-white/70 sm:text-sm">
-                {activeItem.area} · {activeItem.type} · {activeItem.size}
+                {activeItem.area}, {activeItem.type}, {activeItem.size}
               </p>
             </div>
             <Link

@@ -165,7 +165,7 @@ export function EnquiryForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
             Full Name *
           </label>
           <input
@@ -174,12 +174,12 @@ export function EnquiryForm({
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Your full name"
-            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+            placeholder="Kranthi Kurapati"
+            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
             Phone Number *
           </label>
           <input
@@ -189,7 +189,7 @@ export function EnquiryForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 95819 19198"
-            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
           />
         </div>
       </div>
@@ -202,7 +202,7 @@ export function EnquiryForm({
               : ""
           }
         >
-          <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
             Email Address (Optional)
           </label>
           <input
@@ -210,14 +210,14 @@ export function EnquiryForm({
             name="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+            placeholder="name@company.com"
+            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
           />
         </div>
 
         {category === "investor" && (
           <div>
-            <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
+            <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
               Organisation
             </label>
             <input
@@ -225,23 +225,23 @@ export function EnquiryForm({
               name="organisation"
               value={organisation}
               onChange={(e) => setOrganisation(e.target.value)}
-              placeholder="Firm / Family Office / Individual"
-              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              placeholder="Firm, family office, or individual"
+              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
             />
           </div>
         )}
 
         {(category === "landowner" || category === "partnership") && (
           <div>
-            <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
+            <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
               Land Location
             </label>
             <input
               type="text"
               value={landLocation}
               onChange={(e) => setLandLocation(e.target.value)}
-              placeholder="Area / Mandal / Corridor"
-              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              placeholder="Shadnagar, Kokapet, or corridor"
+              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
             />
           </div>
         )}
@@ -249,14 +249,14 @@ export function EnquiryForm({
 
       {category === "investor" && (
         <div>
-          <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
             Investment Interest
           </label>
           <select
             name="investmentInterest"
             value={investmentInterest}
             onChange={(e) => setInvestmentInterest(e.target.value)}
-            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
           >
             <option value="">Select area of interest</option>
             <option value="Nandana Weekend Plots">Nandana Weekend Plots</option>
@@ -275,25 +275,25 @@ export function EnquiryForm({
       {(category === "landowner" || category === "partnership") && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
+            <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
               Approximate Land Extent
             </label>
             <input
               type="text"
               value={landExtent}
               onChange={(e) => setLandExtent(e.target.value)}
-              placeholder="e.g., 2 Acres / 1,500 Sq. Yards"
-              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              placeholder="2 Acres / 1,500 Sq. Yards"
+              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
+            <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
               Type of Opportunity
             </label>
             <select
               value={opportunityType}
               onChange={(e) => setOpportunityType(e.target.value)}
-              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
             >
               <option value="Joint Development">Joint Development (JD)</option>
               <option value="Joint Venture">Joint Venture (JV)</option>
@@ -306,7 +306,7 @@ export function EnquiryForm({
       )}
 
       <div>
-        <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
+        <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
           Message
         </label>
         <textarea
@@ -314,15 +314,15 @@ export function EnquiryForm({
           name="message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Share any context or questions..."
-          className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+          placeholder="Context, preferred visit date, or questions"
+          className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
         />
       </div>
 
       {showDocumentUpload && (
         <div>
-          <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
-            Supporting Document (Optional — PDF or Image, max 10 MB)
+          <label className="mb-1.5 block text-xs font-medium text-[var(--onr-secondary-text)]">
+            Supporting Document (Optional: PDF or Image, max 10 MB)
           </label>
           <input
             type="file"

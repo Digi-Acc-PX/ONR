@@ -28,7 +28,7 @@ export function InteractiveApproachTimeline({ stages }: { stages: Stage[] }) {
       {/* Progress Line */}
       <div className="relative h-1 w-full overflow-hidden rounded-full bg-slate-200">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[var(--onr-primary-blue)] to-[var(--onr-deep-blue)] transition-all duration-500 ease-out"
+          className="h-full rounded-full bg-gradient-to-r from-[var(--onr-primary-blue)] to-[var(--onr-deep-blue)] transition-colors duration-500 ease-out"
           style={{ width: `${progressPct}%` }}
         />
       </div>
@@ -42,7 +42,7 @@ export function InteractiveApproachTimeline({ stages }: { stages: Stage[] }) {
               key={idx}
               type="button"
               onClick={() => setActive(idx)}
-              className={`group rounded-sm border p-6 text-left transition-all duration-300 ${
+              className={`group rounded-sm border p-6 text-left transition-colors duration-300 ${
                 isCurrent
                   ? "border-[var(--onr-deep-blue)] bg-white shadow-md -translate-y-0.5"
                   : "border-slate-200 bg-white/80 hover:border-[var(--onr-primary-blue)] hover:bg-white"
@@ -78,7 +78,7 @@ export function InteractiveApproachTimeline({ stages }: { stages: Stage[] }) {
       {/* Active Stage Detail Strip */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-sm border border-[var(--onr-hairline)] bg-white px-6 py-4">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+          <span className="text-[11px] font-semibold text-[var(--onr-deep-blue)]">
             Stage {stages[active]?.step} Focus — {stages[active]?.title}
           </span>
           <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
@@ -92,7 +92,7 @@ export function InteractiveApproachTimeline({ stages }: { stages: Stage[] }) {
               type="button"
               onClick={() => setActive(idx)}
               aria-label={`Select stage ${idx + 1}`}
-              className={`h-2 rounded-full transition-all ${
+              className={`h-2 rounded-full transition-colors ${
                 idx === active ? "w-6 bg-[var(--onr-deep-blue)]" : "w-2 bg-slate-300"
               }`}
             />

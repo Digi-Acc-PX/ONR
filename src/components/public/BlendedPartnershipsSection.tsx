@@ -52,7 +52,7 @@ export function BlendedPartnershipsSection({
       <div className="mx-auto grid max-w-[1480px] grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
         {/* Left: Blended Header + Interactive Switcher */}
         <div className="lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
+          <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
             Capital &amp; Land Partnerships
           </p>
 

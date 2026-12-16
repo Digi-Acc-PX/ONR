@@ -27,8 +27,8 @@ export function Footer({ settings }: FooterProps) {
     : "border-t border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] text-[var(--onr-dark-text)]";
 
   const headingCls = isDarkMonolith
-    ? "font-heading text-xs font-semibold uppercase tracking-[0.18em] text-white/90"
-    : "font-heading text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]";
+    ? "font-heading text-xs font-semibold text-white/90"
+    : "font-heading text-xs font-semibold text-[var(--onr-deep-blue)]";
 
   const mutedCls = isDarkMonolith ? "text-white/65" : "text-[var(--onr-secondary-text)]";
   const linkHoverCls = isDarkMonolith ? "hover:text-white" : "hover:text-[var(--onr-deep-blue)]";
@@ -47,7 +47,7 @@ export function Footer({ settings }: FooterProps) {
             <p className={`mt-4 max-w-xl text-sm leading-relaxed ${mutedCls}`}>
               {settings.footer_config?.description}
             </p>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--onr-deep-blue)]">
+            <p className="mt-2 text-xs font-medium text-[var(--onr-deep-blue)]">
               {settings.brand_motto}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
@@ -74,7 +74,7 @@ export function Footer({ settings }: FooterProps) {
               <p className={`text-sm leading-relaxed ${mutedCls}`}>
                 {settings.footer_config?.description}
               </p>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
+              <p className="text-xs font-medium text-[var(--onr-deep-blue)]">
                 {settings.brand_motto}
               </p>
             </div>
@@ -105,7 +105,7 @@ export function Footer({ settings }: FooterProps) {
                 {settings.footer_config?.description}
               </p>
               <p
-                className={`text-xs font-medium uppercase tracking-wider ${
+                className={`text-xs font-medium ${
                   isDarkMonolith ? "text-white/80" : "text-[var(--onr-deep-blue)]"
                 }`}
               >

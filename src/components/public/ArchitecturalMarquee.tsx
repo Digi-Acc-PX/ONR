@@ -80,10 +80,10 @@ export function ArchitecturalMarquee({ tiles }: { tiles?: MarqueeTile[] }) {
                   src={tile.src}
                   alt={tile.label}
                   loading="lazy"
-                  className="h-full w-full object-cover brightness-[0.98] contrast-[1.03] saturate-[0.96] transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover brightness-[0.98] contrast-[1.03] saturate-[0.96]"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5">
-                  <span className="text-[11px] font-semibold tracking-wide text-white">{tile.label}</span>
+                  <span className="text-xs font-medium text-white">{tile.label}</span>
                 </div>
               </Link>
             ))}
@@ -106,10 +106,10 @@ export function ArchitecturalMarquee({ tiles }: { tiles?: MarqueeTile[] }) {
                   src={tile.src}
                   alt={tile.label}
                   loading="lazy"
-                  className="h-full w-full object-cover brightness-[0.98] contrast-[1.03] saturate-[0.96] transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover brightness-[0.98] contrast-[1.03] saturate-[0.96]"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5">
-                  <span className="text-[11px] font-semibold tracking-wide text-white">{tile.label}</span>
+                  <span className="text-xs font-medium text-white">{tile.label}</span>
                 </div>
               </Link>
             ))}

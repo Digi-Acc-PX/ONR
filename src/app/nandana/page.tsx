@@ -168,7 +168,7 @@ export default async function NandanaLandingPage() {
           />
           <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 lg:py-28">
             <div className="max-w-3xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F7F5EF]/90">
+              <p className="text-[11px] font-semibold text-[#F7F5EF]/90">
                 EADULAPALLY · 7 KM FROM SHADNAGAR · 30–40 MIN SIGNAL-FREE FROM WIPRO CIRCLE
               </p>
               <h1 className="mt-5 font-[family-name:var(--font-playfair)] text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -231,7 +231,7 @@ export default async function NandanaLandingPage() {
         <section id="philosophy" className="bg-white py-14 lg:py-24">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A67C00]">
+              <p className="text-[11px] font-semibold text-[#A67C00]">
                 An Extended Home for a Weekend
               </p>
               <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
@@ -294,7 +294,7 @@ export default async function NandanaLandingPage() {
         <section id="living" className="border-y border-[#D6D0C4] bg-[#F7F5EF] py-14 lg:py-24">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A67C00]">
+              <p className="text-[11px] font-semibold text-[#A67C00]">
                 80% Earth · 20% Cottage
               </p>
               <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
@@ -308,7 +308,7 @@ export default async function NandanaLandingPage() {
 
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-lg border-2 border-[#1B3B2B] bg-white p-5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1B3B2B]">
+                  <span className="text-[11px] font-semibold text-[#1B3B2B]">
                     Nandana Estate
                   </span>
                   <div className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold tabular-nums text-[#1B3B2B]">
@@ -321,7 +321,7 @@ export default async function NandanaLandingPage() {
                 </div>
 
                 <div className="rounded-lg border border-[#D6D0C4] bg-white/70 p-5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8B5E3C]">
+                  <span className="text-[11px] font-semibold text-[#8B5E3C]">
                     West Hyderabad Concrete
                   </span>
                   <div className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold tabular-nums text-[#1E2622]">
@@ -358,7 +358,7 @@ export default async function NandanaLandingPage() {
         <section className="border-y border-[#D6D0C4] bg-[#F7F5EF] py-14 lg:py-24">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A67C00]">
+              <p className="text-[11px] font-semibold text-[#A67C00]">
                 Community &amp; Celebrations
               </p>
               <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
@@ -459,7 +459,7 @@ export default async function NandanaLandingPage() {
         <section id="pricing" className="bg-white py-14 lg:py-24">
           <div className="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-6">
             <div className="max-w-3xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A67C00]">
+              <p className="text-[11px] font-semibold text-[#A67C00]">
                 Transparent Fixed Pricing Policy
               </p>
               <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
@@ -512,7 +512,7 @@ export default async function NandanaLandingPage() {
         <section className="bg-white py-14 lg:py-24">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
             <div className="mb-8 max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A67C00]">
+              <p className="text-[11px] font-semibold text-[#A67C00]">
                 Common Questions
               </p>
               <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622]">

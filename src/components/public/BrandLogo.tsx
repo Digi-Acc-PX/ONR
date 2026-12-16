@@ -40,7 +40,7 @@ export function BrandLogo({
         <span className="font-heading text-[18px] font-semibold tracking-[0.08em]">
           ONE NINE REZO
         </span>
-        <span className="mt-1 text-[8.5px] font-medium uppercase tracking-[0.3em] opacity-70">
+        <span className="mt-1 text-[8.5px] font-medium opacity-70">
           Private Limited
         </span>
       </span>

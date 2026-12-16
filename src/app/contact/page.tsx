@@ -29,7 +29,7 @@ export default async function ContactPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
+              <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
                 Corporate Headquarters
               </p>
               <h2 className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)]">

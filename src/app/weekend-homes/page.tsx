@@ -72,7 +72,7 @@ export default async function WeekendHomesPage() {
                     : "lg:col-span-7"
                 }
               >
-                <span className="inline-block rounded-full bg-[#1B3B2B] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                <span className="inline-block rounded-full bg-[#1B3B2B] px-3 py-1 text-[11px] font-semibold text-white">
                   Open for Previews · Eadulapally, Shadnagar
                 </span>
                 <h2
@@ -144,7 +144,7 @@ export default async function WeekendHomesPage() {
         >
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-sm border border-slate-200 bg-white p-8 sm:p-10">
-              <span className="inline-block rounded-sm bg-[var(--onr-light-green)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--onr-nature-green)]">
+              <span className="inline-block rounded-sm bg-[var(--onr-light-green)] px-3 py-1 text-xs font-semibold text-[var(--onr-nature-green)]">
                 Private Garden Kitchen Preview
               </span>
               <h2 className="font-heading mt-3 text-2xl font-semibold text-[var(--onr-dark-text)] sm:text-3xl">

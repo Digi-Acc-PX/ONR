@@ -429,7 +429,7 @@ export function BlockRenderer({
                     <div className="divide-y divide-slate-200 rounded-sm border border-slate-200 bg-white text-[var(--onr-dark-text)]">
                       {(block.specs || []).map((spec, idx) => (
                         <div key={idx} className="grid grid-cols-1 gap-2 px-5 py-4 sm:grid-cols-3">
-                          <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-secondary-text)]">
+                          <dt className="text-xs font-semibold text-[var(--onr-secondary-text)]">
                             {spec.label}
                           </dt>
                           <dd className="text-sm sm:col-span-2">{spec.value}</dd>
@@ -476,7 +476,7 @@ export function BlockRenderer({
                           <div className="font-heading text-3xl font-semibold text-[var(--onr-deep-blue)]">
                             {st.value}
                           </div>
-                          <div className="mt-1 text-xs uppercase tracking-wider text-[var(--onr-secondary-text)]">
+                          <div className="mt-1 text-xs text-[var(--onr-secondary-text)]">
                             {st.label}
                           </div>
                         </div>

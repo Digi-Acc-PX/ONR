@@ -276,10 +276,6 @@ export function ProjectCorridorMap({
               Interactive Map · {projectName} ({location || "Hyderabad"})
             </span>
             <span className="hidden items-center gap-1.5 sm:inline-flex">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: accentColor }}
-              />
               Click any pin to view drive distance &amp; time
             </span>
           </div>
@@ -290,13 +286,13 @@ export function ProjectCorridorMap({
               .onr-map-pin {
                 background: transparent !important;
                 border: none !important;
-                outline: none !important;
               }
               .leaflet-tile-pane {
                 filter: sepia(10%) saturate(85%) brightness(1.02) contrast(0.96);
               }
-              .leaflet-container *:focus {
-                outline: none !important;
+              .leaflet-container *:focus-visible {
+                outline: 2px solid var(--onr-deep-blue) !important;
+                outline-offset: 2px;
               }
             `}</style>
           </div>
@@ -309,7 +305,7 @@ export function ProjectCorridorMap({
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white"
+                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white"
                     style={{ backgroundColor: accentColor }}
                   >
                     <Clock className="h-3 w-3" />
@@ -328,7 +324,7 @@ export function ProjectCorridorMap({
               </div>
 
               <div className="border-t border-[var(--onr-hairline)] pt-3">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--onr-secondary-text)]">
+                <p className="mb-2 text-[11px] font-semibold text-[var(--onr-secondary-text)]">
                   Nearby Commutes &amp; Landmarks ({visibleNodes.length})
                 </p>
                 <div className="max-h-[240px] space-y-1.5 overflow-y-auto pr-1">

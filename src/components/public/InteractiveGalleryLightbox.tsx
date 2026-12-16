@@ -109,7 +109,7 @@ export function InteractiveGalleryLightbox({
                 setFilter(tab.id);
                 setOpenIdx(null);
               }}
-              className={`rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
+              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
                 filter === tab.id
                   ? "border-[var(--onr-deep-blue)] bg-[var(--onr-deep-blue)] text-white"
                   : "border-[var(--onr-hairline)] bg-white text-[var(--onr-secondary-text)] hover:border-[var(--onr-deep-blue)]"
@@ -128,7 +128,7 @@ export function InteractiveGalleryLightbox({
             key={`${item.kind}-${item.url}-${idx}`}
             type="button"
             onClick={() => setOpenIdx(idx)}
-            className="group relative w-[82vw] shrink-0 snap-center overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-slate-950 text-left shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl sm:w-auto"
+            className="group relative w-[82vw] shrink-0 snap-center overflow-hidden rounded-xl border border-[var(--onr-hairline)] bg-slate-950 text-left transition-colors duration-200 hover:border-[var(--onr-deep-blue)] sm:w-auto"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               {item.kind === "image" ? (
@@ -137,7 +137,7 @@ export function InteractiveGalleryLightbox({
                   src={item.url}
                   alt={item.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover"
                 />
               ) : item.thumbUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -145,7 +145,7 @@ export function InteractiveGalleryLightbox({
                   src={item.thumbUrl}
                   alt={item.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover"
                 />
               ) : (
                 <video
@@ -153,26 +153,26 @@ export function InteractiveGalleryLightbox({
                   muted
                   playsInline
                   preload="metadata"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover"
                 />
               )}
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-85 transition-opacity duration-200 group-hover:opacity-95" />
 
               {item.kind === "video" ? (
                 <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-[var(--onr-deep-blue)] shadow-xl transition-transform duration-300 group-hover:scale-110">
-                    <Play className="ml-0.5 h-6 w-6 fill-current" />
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-[var(--onr-deep-blue)]">
+                    <Play className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
                 </span>
               ) : (
-                <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[var(--onr-deep-blue)] opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+                <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-lg bg-white/95 text-[var(--onr-deep-blue)] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5" />
                 </span>
               )}
 
               <div className="absolute inset-x-0 bottom-0 p-4">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E8D599]">
+                <span className="text-xs font-medium text-[#E8D599]">
                   {item.kind === "video" ? "Video / Walkthrough" : "Gallery"}
                 </span>
                 <p className="mt-0.5 line-clamp-1 text-sm font-medium text-white">{item.title}</p>
@@ -184,9 +184,16 @@ export function InteractiveGalleryLightbox({
 
       {activeItem && openIdx !== null && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#080B10]/95 p-4 backdrop-blur-md"
-          onClick={() => setOpenIdx(null)}
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#080B10]/95 p-4"
         >
+          <button
+            type="button"
+            aria-label="Close backdrop"
+            onClick={() => setOpenIdx(null)}
+            className="absolute inset-0 cursor-default"
+          />
           <button
             type="button"
             onClick={() => setOpenIdx(null)}
@@ -210,7 +217,7 @@ export function InteractiveGalleryLightbox({
             </button>
           )}
 
-          <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+          <div className="relative z-10 w-full max-w-5xl">
             {activeItem.kind === "image" ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img

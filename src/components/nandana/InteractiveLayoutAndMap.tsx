@@ -406,7 +406,7 @@ export function InteractiveLayoutAndMap() {
       {/* Header & 4-Tab Category Filter */}
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A67C00]">
+          <p className="text-[11px] font-semibold text-[#A67C00]">
             Corridor &amp; Drive · Eadulapally, 7 km from Shadnagar
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
@@ -478,7 +478,7 @@ export function InteractiveLayoutAndMap() {
         <div className="flex flex-col justify-between rounded-xl border border-[#D6D0C4] bg-white p-6 shadow-sm lg:col-span-4">
           <div className="space-y-5">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F5EF] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#A67C00]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F5EF] px-3 py-1 text-[11px] font-semibold text-[#A67C00]">
                 <MapPin className="h-3 w-3" />
                 {activeNode.category}
               </span>
@@ -496,7 +496,7 @@ export function InteractiveLayoutAndMap() {
 
             {/* Quick Route Switch List with Commute Times */}
             <div className="border-t border-[#D6D0C4] pt-4">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#4E5A54]">
+              <p className="mb-2 text-[11px] font-semibold text-[#4E5A54]">
                 Quick Route Switch
               </p>
               <div className="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1">
@@ -529,7 +529,7 @@ export function InteractiveLayoutAndMap() {
 
             {/* Live Ecosystem Proof */}
             <div className="space-y-2 rounded-lg border border-[#D6D0C4] bg-[#F7F5EF] p-4 text-xs text-[#1E2622]">
-              <div className="font-semibold uppercase tracking-wider text-[#1B3B2B]">
+              <div className="font-semibold text-[#1B3B2B]">
                 Live Daily Ecosystem
               </div>
               <div className="flex items-center gap-2">

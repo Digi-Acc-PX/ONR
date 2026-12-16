@@ -116,7 +116,7 @@ export function ThreeTapQualificationWidget() {
       {/* Progress Header */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#D6D0C4] pb-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A67C00]">
+          <p className="text-[11px] font-semibold text-[#A67C00]">
             Private Preview Qualification
           </p>
           <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#1E2622]">
@@ -139,7 +139,7 @@ export function ThreeTapQualificationWidget() {
             <button
               type="button"
               onClick={() => handlePurpose(true)}
-              className="group flex flex-col items-start rounded-lg border-2 border-[#1B3B2B] bg-[#F7F5EF] p-5 text-left text-[#1E2622] transition-all hover:bg-[#1B3B2B] hover:text-white"
+              className="group flex flex-col items-start rounded-lg border-2 border-[#1B3B2B] bg-[#F7F5EF] p-5 text-left text-[#1E2622] transition-colors hover:bg-[#1B3B2B] hover:text-white"
             >
               <span className="text-base font-semibold text-[#1E2622] transition-colors group-hover:text-white">
                 Personal Family Weekend Home
@@ -151,7 +151,7 @@ export function ThreeTapQualificationWidget() {
             <button
               type="button"
               onClick={() => handlePurpose(false)}
-              className="flex flex-col items-start rounded-lg border border-[#D6D0C4] bg-white p-5 text-left text-[#1E2622] transition-all hover:border-[#8B5E3C]"
+              className="flex flex-col items-start rounded-lg border border-[#D6D0C4] bg-white p-5 text-left text-[#1E2622] transition-colors hover:border-[#8B5E3C]"
             >
               <span className="text-base font-semibold">Short-Term Commercial Stay / Sublet</span>
               <span className="mt-1.5 text-xs text-[#4E5A54]">
@@ -203,10 +203,10 @@ export function ThreeTapQualificationWidget() {
                 key={tier.id}
                 type="button"
                 onClick={() => handleTierSelect(tier.id)}
-                className="flex flex-col justify-between rounded-lg border border-[#D6D0C4] bg-[#F7F5EF] p-5 text-left transition-all hover:border-[#1B3B2B] hover:bg-white hover:shadow-sm"
+                className="flex flex-col justify-between rounded-lg border border-[#D6D0C4] bg-[#F7F5EF] p-5 text-left transition-colors hover:border-[#1B3B2B] hover:bg-white hover:shadow-sm"
               >
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#A67C00]">
+                  <span className="text-xs font-semibold text-[#A67C00]">
                     {tier.shortLabel}
                   </span>
                   <div className="mt-1 font-[family-name:var(--font-playfair)] text-xl font-semibold tabular-nums text-[#1B3B2B]">
@@ -263,7 +263,7 @@ export function ThreeTapQualificationWidget() {
                   key={slot.id}
                   type="button"
                   onClick={() => setPreferredSlot(slot.id)}
-                  className={`rounded-lg border p-4 text-left transition-all ${
+                  className={`rounded-lg border p-4 text-left transition-colors ${
                     active
                       ? "border-[#1B3B2B] bg-[#1B3B2B] text-white"
                       : "border-[#D6D0C4] bg-[#F7F5EF] text-[#1E2622] hover:border-[#1B3B2B]"
@@ -280,7 +280,7 @@ export function ThreeTapQualificationWidget() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4E5A54]">
+              <label className="mb-1.5 block text-xs font-semibold text-[#4E5A54]">
                 Full Name *
               </label>
               <input
@@ -293,7 +293,7 @@ export function ThreeTapQualificationWidget() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4E5A54]">
+              <label className="mb-1.5 block text-xs font-semibold text-[#4E5A54]">
                 WhatsApp Number (10-digit Indian Mobile) *
               </label>
               <div className="flex overflow-hidden rounded-md border border-[#D6D0C4] bg-white focus-within:border-[#1B3B2B]">
@@ -313,7 +313,7 @@ export function ThreeTapQualificationWidget() {
                   }}
                   placeholder="9848000000"
                   title="Enter a valid 10-digit Indian mobile number starting with 6-9"
-                  className="w-full bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#1E2622] focus:outline-none"
+                  className="w-full bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#1E2622] focus:border-[#1B3B2B]"
                 />
               </div>
             </div>

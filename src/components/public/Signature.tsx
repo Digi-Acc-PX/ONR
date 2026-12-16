@@ -52,7 +52,7 @@ export function Signature({ name, role }: SignatureProps) {
           strokeLinecap="round"
         />
       </svg>
-      <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--onr-secondary-text)]">
+      <p className="mt-3 text-[11px] font-medium text-[var(--onr-secondary-text)]">
         {name} — {role}
       </p>
     </div>

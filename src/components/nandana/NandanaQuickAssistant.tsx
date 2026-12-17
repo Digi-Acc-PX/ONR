@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Calendar, FileText, LayoutGrid, MessageCircle, X } from "lucide-react";
 
 type AssistantPath = "Download Brochure & Pricing" | "View Floor Plans" | "Book a Weekend Site Visit";
@@ -11,6 +11,26 @@ export function NandanaQuickAssistant() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [hiddenNearBooking, setHiddenNearBooking] = useState(false);
+
+  useEffect(() => {
+    const targets = [
+      document.getElementById("preview-booking"),
+      document.querySelector("footer"),
+    ].filter((el): el is HTMLElement => Boolean(el));
+    if (targets.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        setHiddenNearBooking(entries.some((e) => e.isIntersecting));
+      },
+      { threshold: 0.05 }
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
+
+  if (hiddenNearBooking && !open) return null;
 
   async function submitQuick(e: React.FormEvent) {
     e.preventDefault();

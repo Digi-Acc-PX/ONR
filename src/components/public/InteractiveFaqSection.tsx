@@ -14,7 +14,7 @@ const HOME_FAQS = [
   },
   {
     q: "How can I schedule a site visit or weekend preview at Nandana?",
-    a: "Visit the Nandana page and submit the 3-tap Garden Kitchen Preview form, or reach our desk directly at nandana@oneninerezo.com or +91 95819 19198.",
+    a: "Visit the Nandana page and submit the Garden Kitchen Preview form, or reach our desk directly at sales@oneninerezo.com or +91 95819 19198.",
   },
   {
     q: "Can landowners or capital partners collaborate with One Nine Rezo?",
@@ -25,8 +25,8 @@ const HOME_FAQS = [
     a: "Click 'View Sold & Delivered Gallery (10)' inside the Developments section to browse all 10 completed residential communities across Shankarpally, Bachupally, and Mallampet.",
   },
   {
-    q: "How do I schedule a weekend site visit to Nandana?",
-    a: "Use the quick booking form or WhatsApp button on /nandana (or message +91 95819 19198). A dedicated Nandana specialist will confirm your Saturday or Sunday morning slot within 30 minutes and share live Google Maps directions.",
+    q: "Is cottage construction mandatory when I buy a plot at Nandana?",
+    a: "No—you can secure your plot at the First-30 launch rate of ₹12,499/sq. yd. and build your West-Facing 3BHK, East-Facing 3BHK, or Canopy House cottage on your own timeline, or choose our turnkey construction package.",
   },
 ];
 

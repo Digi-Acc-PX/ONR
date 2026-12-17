@@ -1,10 +1,9 @@
-import React, { Suspense } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Compass, Eye, Layers, ShieldCheck } from "lucide-react";
-import { getGlobalSettings, getHomepageSections, getProjects } from "@/lib/data/cms-queries";
+import { getGlobalSettings, getHomepageSections } from "@/lib/data/cms-queries";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
-import { PortfolioGrid } from "@/components/public/PortfolioGrid";
 import { Reveal } from "@/components/public/Reveal";
 import { Signature } from "@/components/public/Signature";
 import { PageThemeScope } from "@/components/public/PageThemeScope";
@@ -41,10 +40,9 @@ function resolveFootage(url: string | undefined, fallback: string): string {
 }
 
 export default async function HomePage() {
-  const [settings, sections, projects] = await Promise.all([
+  const [settings, sections] = await Promise.all([
     getGlobalSettings(),
     getHomepageSections(false),
-    getProjects(true),
   ]);
 
   const typo = (settings.typography || {}) as Record<string, string>;
@@ -794,269 +792,9 @@ export default async function HomePage() {
       }
 
       case "portfolio":
-        return (
-          <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
-            <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
-              <div
-                className={`mb-12 flex flex-col justify-between gap-6 ${
-                  isAsymmetricMag ? "items-center text-center" : "md:flex-row md:items-end"
-                }`}
-              >
-                <div className={isAsymmetricMag ? "max-w-2xl" : "max-w-2xl"}>
-                  <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
-                    Development Portfolio
-                  </p>
-                  <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                    {section.title}
-                  </h2>
-                  <p className="mt-3 text-base text-[var(--onr-secondary-text)]">
-                    {section.subtitle}
-                  </p>
-                </div>
-                {section.cta_primary_label && (
-                  <Link
-                    href={section.cta_primary_href || "/projects"}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--onr-deep-blue)] hover:text-[var(--onr-primary-blue)]"
-                  >
-                    {section.cta_primary_label}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
-
-              <Suspense fallback={null}>
-                <PortfolioGrid
-                  projects={projects}
-                  categories={(content.categories as string[]) || undefined}
-                  initialLimit={2}
-                  showFilters={false}
-                  layoutVariant={isAsymmetricMag ? "rows" : isCardFramed ? "bento" : "grid"}
-                />
-              </Suspense>
-            </div>
-          </section>
-        );
-
       case "vision":
-        if (isAsymmetricMag) {
-          return (
-            <section key={section.id} className="relative overflow-hidden py-28 text-white">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={resolveFootage(section.media_url, "/projects/nandana/footage/morning-mist-spine.jpg")}
-                alt={section.title}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-[#0B111E]/75" />
-              <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-                <p className="text-xs font-semibold text-[var(--onr-primary-blue)]">
-                  Our Vision
-                </p>
-                <h2 className="font-heading mt-4 text-4xl font-semibold text-white sm:text-5xl">
-                  {section.title}
-                </h2>
-                <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
-                  {section.subtitle}
-                </p>
-                {section.cta_primary_label && (
-                  <Link
-                    href={
-                      !section.cta_primary_href || section.cta_primary_href === "/vision"
-                        ? "/about#vision"
-                        : section.cta_primary_href
-                    }
-                    className="btn btn-green mt-9"
-                  >
-                    {section.cta_primary_label}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
-            </section>
-          );
-        }
-
-        if (isMinimalLined) {
-          return (
-            <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
-              <div className="mx-auto grid max-w-[1480px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-                <div className="lg:col-span-3">
-                  <p className="text-xs font-medium text-[var(--onr-nature-green)]">
-                    03 &mdash; Our Vision
-                  </p>
-                </div>
-                <div className="lg:col-span-9">
-                  <h2 className="font-heading max-w-2xl text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                    {section.title}
-                  </h2>
-                  <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                    {section.subtitle}
-                  </p>
-                  <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
-                    <div className="md:col-span-7">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={resolveFootage(section.media_url, "/projects/nandana/footage/morning-mist-spine.jpg")}
-                        alt={section.title}
-                        loading="lazy"
-                        className="w-full border border-[var(--onr-hairline)] object-cover"
-                        style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
-                      />
-                    </div>
-                    <div className="md:col-span-5">
-                      {Boolean(content.body_secondary) && (
-                        <p className="text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                          {String(content.body_secondary)}
-                        </p>
-                      )}
-                      {section.cta_primary_label && (
-                        <Link
-                          href={
-                            !section.cta_primary_href || section.cta_primary_href === "/vision"
-                              ? "/about#vision"
-                              : section.cta_primary_href
-                          }
-                          className="btn btn-green mt-6"
-                        >
-                          {section.cta_primary_label}
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          );
-        }
-
-        return (
-          <section
-            key={section.id}
-            className={`${isBrutalist ? "border-b-2 border-[var(--onr-dark-text)] bg-[var(--onr-dark-text)] text-[var(--onr-white)]" : "bg-[var(--onr-light-green)]"} py-16 sm:py-20`}
-          >
-            <div className="mx-auto grid max-w-[1480px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-6">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={resolveFootage(section.media_url, "/projects/nandana/footage/morning-mist-spine.jpg")}
-                  alt={section.title}
-                  loading="lazy"
-                  className="onr-card w-full object-cover"
-                />
-              </div>
-              <div className="lg:col-span-6">
-                <p
-                  className={`text-xs font-semibold ${
-                    isBrutalist ? "text-[var(--onr-primary-blue)]" : "text-[var(--onr-nature-green)]"
-                  }`}
-                >
-                  Our Vision
-                </p>
-                <h2
-                  className={`font-heading mt-3 text-3xl font-semibold sm:text-4xl ${
-                    isBrutalist ? "text-[var(--onr-white)]" : "text-[var(--onr-dark-text)]"
-                  }`}
-                >
-                  {section.title}
-                </h2>
-                <p
-                  className={`mt-5 text-base leading-relaxed ${
-                    isBrutalist ? "text-white/80" : "text-[var(--onr-dark-text)]/80"
-                  }`}
-                >
-                  {section.subtitle}
-                </p>
-                {Boolean(content.body_secondary) && (
-                  <p
-                    className={`mt-4 text-base leading-relaxed ${
-                      isBrutalist ? "text-white/65" : "text-[var(--onr-secondary-text)]"
-                    }`}
-                  >
-                    {String(content.body_secondary)}
-                  </p>
-                )}
-                {section.cta_primary_label && (
-                  <Link
-                    href={
-                      !section.cta_primary_href || section.cta_primary_href === "/vision"
-                        ? "/about#vision"
-                        : section.cta_primary_href
-                    }
-                    className="btn btn-green mt-8"
-                  >
-                    {section.cta_primary_label}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
-            </div>
-          </section>
-        );
-
       case "weekend_homes":
-        return (
-          <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
-            <div
-              className={`mx-auto grid max-w-[1480px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
-                isCardFramed ? "onr-card p-8 sm:p-12" : ""
-              }`}
-            >
-              <div className="lg:col-span-6">
-                {Boolean(content.badge) && (
-                  <span
-                    className="inline-block bg-[var(--onr-light-green)] px-3 py-1 text-xs font-semibold text-[var(--onr-nature-green)]"
-                    style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
-                  >
-                    {String(content.badge)}
-                  </span>
-                )}
-                <h2 className="font-heading mt-4 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <ScrollEditorialText
-                  text={section.subtitle}
-                  className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]"
-                />
-                {Boolean(content.note) && (
-                  <p className="onr-card mt-4 bg-[var(--onr-soft-bg)] p-3.5 text-xs text-[var(--onr-secondary-text)]">
-                    {String(content.note)}
-                  </p>
-                )}
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {section.cta_primary_label && (
-                    <Link
-                      href={section.cta_primary_href || "/weekend-homes"}
-                      className="btn btn-solid"
-                    >
-                      {section.cta_primary_label}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                  {section.cta_secondary_label && (
-                    <Link
-                      href={section.cta_secondary_href || "/weekend-homes#register-interest"}
-                      className="btn btn-line border-[var(--onr-nature-green)] text-[var(--onr-nature-green)] hover:bg-[var(--onr-light-green)]"
-                    >
-                      {section.cta_secondary_label}
-                    </Link>
-                  )}
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={resolveFootage(section.media_url, "/projects/nandana/footage/private-plunge-pool.jpg")}
-                  alt={section.title}
-                  loading="lazy"
-                  className="onr-card w-full object-cover"
-                />
-              </div>
-            </div>
-          </section>
-        );
+        return null;
 
       case "approach": {
         const stages =

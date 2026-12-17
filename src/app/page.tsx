@@ -1259,16 +1259,18 @@ export default async function HomePage() {
                   {founderMsg}
                 </p>
                 <p className="mt-3 text-xs text-[var(--onr-secondary-text)]">{founderBio}</p>
-                <Signature name={founderName} role={founderRole} />
-                {section.cta_primary_label && (
-                  <Link
-                    href={section.cta_primary_href || "/about"}
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--onr-deep-blue)] hover:text-[var(--onr-primary-blue)]"
-                  >
-                    {section.cta_primary_label}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
+                <div className="mt-6 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--onr-hairline)] pt-5">
+                  <Signature name={founderName} role={founderRole} />
+                  {section.cta_primary_label && (
+                    <Link
+                      href={section.cta_primary_href || "/about"}
+                      className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[var(--onr-deep-blue)] hover:text-[var(--onr-primary-blue)]"
+                    >
+                      {section.cta_primary_label}
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </section>

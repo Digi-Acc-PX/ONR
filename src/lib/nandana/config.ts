@@ -95,8 +95,8 @@ export const NANDANA_TIERS: PlotTier[] = [
 export const LANDMARK_POPUPS: LandmarkPopup[] = [
   { name: "ORR Exit 15 (Pedda Golconda / NH-44)", driveTime: "~20–25 min (~22 km)", category: "Commute" },
   { name: "Outer Ring Road (ORR South)", driveTime: "~20–25 min (~22 km)", category: "Commute" },
-  { name: "Shamshabad Airport (RGIA)", driveTime: "~30 min (~28 km)", category: "Commute" },
-  { name: "Wipro Circle / Financial District", driveTime: "~40–45 min (Signal-Free)", category: "Commute" },
+  { name: "Shamshabad Airport (RGIA)", driveTime: "~40–51 min", category: "Commute" },
+  { name: "Wipro Circle / Financial District", driveTime: "~55–63 min", category: "Commute" },
   { name: "AdaniConneX 406 MW Data Centre & Warehouses", driveTime: "Corridor Anchor (Shadnagar / Mekaguda)", category: "Growth" },
   { name: "Procter & Gamble (P&G)", driveTime: "Corridor Anchor", category: "Growth" },
   { name: "Kanha Shanti Vanam", driveTime: "10.7 km · ~19 min", category: "Lifestyle" },
@@ -117,7 +117,7 @@ export const NANDANA_FAQS: NandanaFaq[] = [
   {
     question: "Is it practical for regular weekend or hybrid-work living?",
     answer:
-      "Yes — it is ~40–45 minutes signal-free from Wipro Circle, ~20–25 minutes from ORR Exit 15 (Pedda Golconda / NH-44), and ~30 minutes from Shamshabad Airport, with 20+ school buses before 8:30 AM and live Zomato/MedPlus/Rapido service today.",
+      "Yes — it is ~55–63 minutes from Gachibowli / Financial District, ~20–25 minutes from ORR Exit 15 (Pedda Golconda / NH-44), and ~40–51 minutes from Shamshabad Airport, with 20+ school buses before 8:30 AM and live Zomato/MedPlus/Rapido service today.",
   },
   {
     question: "Is the ₹12,499/sq. yd. price negotiable?",

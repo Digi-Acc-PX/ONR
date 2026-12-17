@@ -503,7 +503,7 @@ export const DEFAULT_PAGES: PageData[] = [
         id: "wh-1",
         type: "text_image",
         title: "Greener Living, Unhurried Weekends",
-        body: "30–40 minutes signal-free from Wipro Circle, Nandana pairs 400, 666.66, and 1,000 sq. yd. orchard plots with private biophilic cottage living and a live Garden Kitchen.",
+        body: "~55–63 minutes from Financial District & Gachibowli, Nandana pairs 400, 666.66, and 1,000 sq. yd. orchard plots with private biophilic cottage living and a live Garden Kitchen.",
         image: "/projects/nandana/footage/private-plunge-pool.jpg",
       },
     ],
@@ -636,7 +636,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     developer_name: "One Nine Rezo Private Limited",
     location: "Eadulapally, 7 km from Shadnagar (ORR South)",
     short_description:
-      "60-acre compound-walled weekend cottage estate with 80% living soil & orchard and 20% private biophilic cottage living — 30–40 min signal-free from Wipro Circle.",
+      "60-acre compound-walled weekend cottage estate with 80% living soil & orchard and 20% private biophilic cottage living — ~55–63 min from Financial District / Gachibowli.",
     full_description:
       "Nandana is a 60-acre gated weekend cottage community of 221 plots at Eadulapally (7 km from Shadnagar). Designed around an 80/20 Earth-to-Cottage ratio, every 400, 666.66, or 1,000 sq. yd. plot combines private orchard land, a biophilic plunge pool, and a live Garden Kitchen.",
     hero_config: {
@@ -661,7 +661,7 @@ export const DEFAULT_PROJECTS: Project[] = [
           "80% Earth · 20% Private Cottage Footprint",
           "Live Garden Kitchen & Organic Produce Beds",
           "Private Biophilic Plunge Pool Option",
-          "~40–45 min Signal-Free Drive from Wipro Circle via ORR Exit 15",
+          "~55–63 min Drive from Financial District & Gachibowli via ORR Exit 15",
         ],
       },
     ],
@@ -684,7 +684,7 @@ export const DEFAULT_PROJECTS: Project[] = [
       { label: "Role", value: "ONR Developed" },
     ],
     location_advantages: [
-      "~40–45 min signal-free from Wipro Circle / Financial District",
+      "~55–63 min from Financial District / Gachibowli",
       "~30 min (~28 km) from Rajiv Gandhi International Airport (RGIA)",
       "~20–25 min (~22 km) from ORR Exit 15 · 7 km from Shadnagar Town",
       "Near Kanha Shanti Vanam, AdaniConneX & Symbiosis University",

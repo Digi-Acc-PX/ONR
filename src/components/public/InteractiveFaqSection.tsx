@@ -25,8 +25,8 @@ const HOME_FAQS = [
     a: "Click 'View Sold & Delivered Gallery (10)' inside the Developments section to browse all 10 completed residential communities across Shankarpally, Bachupally, and Mallampet.",
   },
   {
-    q: "Is every homepage section and project editable without coding?",
-    a: "Yes. Every headline, image, theme, font pairing, and project page is managed directly from the One Nine Rezo Visual Studio CMS.",
+    q: "How do I schedule a weekend site visit to Nandana?",
+    a: "Use the quick booking form or WhatsApp button on /nandana (or message +91 95819 19198). A dedicated Nandana specialist will confirm your Saturday or Sunday morning slot within 30 minutes and share live Google Maps directions.",
   },
 ];
 
@@ -48,7 +48,7 @@ export function InteractiveFaqSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 items-start gap-4 md:grid-cols-2">
           {HOME_FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (

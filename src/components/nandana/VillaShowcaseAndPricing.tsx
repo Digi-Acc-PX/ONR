@@ -176,7 +176,7 @@ export function VillaShowcaseAndPricing() {
                 <span className="text-xs font-semibold text-[#0B71A2]">
                   Indicative Turnkey Budget (Plot + 3BHK Villa)
                 </span>
-                <span className="font-[family-name:var(--font-exo2)] text-lg font-semibold tabular-nums text-[#0B71A2]">
+                <span className="whitespace-nowrap font-[family-name:var(--font-exo2)] text-lg font-semibold tabular-nums text-[#0B71A2]">
                   From ~₹1.85 Cr
                 </span>
               </div>

@@ -174,7 +174,7 @@ export function EnquiryForm({
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Kranthi Kurapati"
+            placeholder="Your full name"
             className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
           />
         </div>
@@ -188,7 +188,7 @@ export function EnquiryForm({
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 95819 19198"
+            placeholder="10-digit WhatsApp number"
             className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)]"
           />
         </div>

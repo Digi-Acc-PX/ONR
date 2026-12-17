@@ -129,7 +129,7 @@ export function NandanaLeadForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Full name"
+            placeholder="Your full name"
             className="w-full rounded-lg border border-[#E6E8EB] bg-[#F6F7F9] px-3.5 py-2.5 text-sm text-[#20272B] focus:border-[#0B71A2] focus:bg-white"
           />
         </div>
@@ -145,7 +145,7 @@ export function NandanaLeadForm() {
             pattern="[6-9][0-9]{9}"
             value={phone}
             onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-            placeholder="9581919198"
+            placeholder="10-digit WhatsApp number"
             className="w-full rounded-lg border border-[#E6E8EB] bg-[#F6F7F9] px-3.5 py-2.5 text-sm tabular-nums text-[#20272B] focus:border-[#0B71A2] focus:bg-white"
           />
         </div>

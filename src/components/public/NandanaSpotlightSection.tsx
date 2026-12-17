@@ -28,7 +28,7 @@ export function NandanaSpotlightSection() {
           </h2>
           <p className="text-base leading-relaxed text-[#4B5866]">
             Standard 1,000 sq. yd. plots where 80% stays living soil, avenue trees, and orchards
-            while 20% holds your private 3BHK weekend villa — just ~40–45 minutes signal-free from
+            while 20% holds your private 3BHK weekend villa — just ~55–63 minutes signal-free from
             Financial District &amp; Wipro Circle.
           </p>
 

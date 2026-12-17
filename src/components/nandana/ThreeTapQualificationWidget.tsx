@@ -311,7 +311,7 @@ export function ThreeTapQualificationWidget() {
                     setWhatsappPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
                     if (error) setError("");
                   }}
-                  placeholder="9848000000"
+                  placeholder="10-digit WhatsApp number"
                   title="Enter a valid 10-digit Indian mobile number starting with 6-9"
                   className="w-full bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#1E2622] focus:border-[#1B3B2B]"
                 />

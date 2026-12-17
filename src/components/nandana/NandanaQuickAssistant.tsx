@@ -125,7 +125,7 @@ export function NandanaQuickAssistant() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Full name"
+                  placeholder="Your full name"
                   className="w-full rounded-lg border border-[#E6E8EB] px-3 py-2 text-xs text-[#20272B]"
                 />
                 <input

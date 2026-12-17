@@ -314,9 +314,10 @@ export default async function NandanaLandingPage() {
                 200 for the House. 800 for Everything Else.
               </h2>
               <p className="text-base leading-relaxed text-[#4B5866]">
-                On a standard <strong>1,000 sq. yd. (90&apos; × 100&apos;)</strong> plot, roughly 85%
-                remains open green plantation, kitchen gardens, and living soil — paired with
-                select <strong>666.66 sq. yd.</strong> mid-size and corner configurations.
+                On a standard <strong>1,000 sq. yd. (90&apos; × 100&apos;)</strong> plot,{" "}
+                <strong>80% open green (80/20 split)</strong> remains living soil, plantation, and
+                kitchen gardens — paired with select <strong>666.66 sq. yd.</strong> mid-size and
+                corner configurations.
               </p>
 
               {/* NRI & Weekend Living Callout */}
@@ -344,8 +345,8 @@ export default async function NandanaLandingPage() {
                   className="aspect-[16/10] w-full object-cover"
                 />
                 <div className="border-t border-[#E6E8EB] px-4 py-3 text-xs text-[#4B5866]">
-                  1,000 sq. yd. (90&apos; × 100&apos;) single-plot concept — ~85% open green
-                  plantation &amp; private veranda
+                  1,000 sq. yd. (90&apos; × 100&apos;) single-plot concept — 80% open green
+                  (80/20 split) &amp; private veranda
                 </div>
               </div>
             </div>
@@ -533,8 +534,26 @@ export default async function NandanaLandingPage() {
             </div>
             <div className="flex flex-wrap gap-6 text-white/85">
               <span>Developer: {NANDANA_CONFIG.developerName}</span>
-              <span>Phone: +91 95819 19198 | +91 95819 51919</span>
-              <span>Email: info@oneninerezo.com | sales@oneninerezo.com</span>
+              <span>
+                Phone:{" "}
+                <a href="tel:+919581919198" className="hover:text-white underline-offset-2 hover:underline">
+                  +91 95819 19198
+                </a>{" "}
+                |{" "}
+                <a href="tel:+919581951919" className="hover:text-white underline-offset-2 hover:underline">
+                  +91 95819 51919
+                </a>
+              </span>
+              <span>
+                Email:{" "}
+                <a href="mailto:info@oneninerezo.com" className="hover:text-white underline-offset-2 hover:underline">
+                  info@oneninerezo.com
+                </a>{" "}
+                |{" "}
+                <a href="mailto:sales@oneninerezo.com" className="hover:text-white underline-offset-2 hover:underline">
+                  sales@oneninerezo.com
+                </a>
+              </span>
             </div>
           </div>
 

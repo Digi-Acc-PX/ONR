@@ -59,8 +59,10 @@ export function Footer({ settings }: FooterProps) {
             </div>
             <div className={`mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs ${mutedCls}`}>
               <span>{contact.office_address}</span>
-              <span>{contact.phone}</span>
-              <span>{contact.email}</span>
+              <a href="tel:+919581919198" className={linkHoverCls}>+91 95819 19198</a>
+              <a href="tel:+919581951919" className={linkHoverCls}>+91 95819 51919</a>
+              <a href="mailto:info@oneninerezo.com" className={linkHoverCls}>info@oneninerezo.com</a>
+              <a href="mailto:sales@oneninerezo.com" className={linkHoverCls}>sales@oneninerezo.com</a>
             </div>
           </div>
         ) : isMinimalEditorial ? (
@@ -165,12 +167,24 @@ export function Footer({ settings }: FooterProps) {
                 </p>
                 <p>
                   Phone:{" "}
-                  {contact.phone && !contact.phone.includes("2300 1900")
-                    ? contact.phone
-                    : "+91 95819 19198"}
-                  {!contact.phone?.includes("51919") ? " · +91 95819 51919" : ""}
+                  <a href="tel:+919581919198" className={linkHoverCls}>
+                    +91 95819 19198
+                  </a>{" "}
+                  ·{" "}
+                  <a href="tel:+919581951919" className={linkHoverCls}>
+                    +91 95819 51919
+                  </a>
                 </p>
-                <p>Email: {contact.email || "info@oneninerezo.com"} · sales@oneninerezo.com</p>
+                <p>
+                  Email:{" "}
+                  <a href="mailto:info@oneninerezo.com" className={linkHoverCls}>
+                    info@oneninerezo.com
+                  </a>{" "}
+                  ·{" "}
+                  <a href="mailto:sales@oneninerezo.com" className={linkHoverCls}>
+                    sales@oneninerezo.com
+                  </a>
+                </p>
                 <p className="text-xs opacity-80">
                   One Nine Rezo Private Limited · Hyderabad, Telangana
                 </p>

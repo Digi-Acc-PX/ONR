@@ -41,19 +41,19 @@ export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
   secondary_logo_url: "",
   favicon_url: "/favicon.svg",
   brand_colors: {
-    primary_blue: "#78B5E8",
-    deep_blue: "#24547A",
-    light_blue: "#EAF5FC",
+    primary_blue: "#12709D",
+    deep_blue: "#0B71A2",
+    light_blue: "#EEF4F9",
     pure_white: "#FFFFFF",
-    soft_bg: "#F7FAFC",
-    nature_green: "#78966B",
+    soft_bg: "#F6F7F9",
+    nature_green: "#1B7A58",
     light_green: "#EEF4EA",
-    dark_text: "#263746",
-    secondary_text: "#6B7782",
+    dark_text: "#20272B",
+    secondary_text: "#4B5866",
   },
   typography: {
     heading_font: "Plus Jakarta Sans",
-    body_font: "Inter",
+    body_font: "DM Sans",
   },
   navigation: [
     { label: "Home", href: "/" },
@@ -75,10 +75,10 @@ export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
   contact_details: {
     office_address:
       "Unit 109, Block-B, First Floor, Asian Sun City, Behind Sarath City Capital Mall (AMB Mall), Kothaguda X Road, Kondapur, Hyderabad, Telangana 500084",
-    phone: "+91 95819 19198",
+    phone: "+91 95819 19198 | +91 95819 51919",
     email: "info@oneninerezo.com",
     investor_email: "info@oneninerezo.com",
-    landowner_email: "info@oneninerezo.com",
+    landowner_email: "sales@oneninerezo.com",
   },
   social_links: {
     linkedin: "",

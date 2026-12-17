@@ -14,6 +14,7 @@ import { InteractiveApproachTimeline } from "@/components/public/InteractiveAppr
 import { BlendedPartnershipsSection } from "@/components/public/BlendedPartnershipsSection";
 import { ArchitecturalMarquee, type MarqueeTile } from "@/components/public/ArchitecturalMarquee";
 import { CinematicHeroShowcase, type HeroScene } from "@/components/public/CinematicHeroShowcase";
+import { NandanaSpotlightSection } from "@/components/public/NandanaSpotlightSection";
 import { InteractiveFaqSection } from "@/components/public/InteractiveFaqSection";
 import { InteractiveSectionShell } from "@/components/public/InteractiveSectionShell";
 import { Magnet } from "@/components/public/Magnet";
@@ -125,6 +126,7 @@ export default async function HomePage() {
                 }
               />
               <ArchitecturalMarquee tiles={marqueeTiles} />
+              <NandanaSpotlightSection />
             </React.Fragment>
           );
         }

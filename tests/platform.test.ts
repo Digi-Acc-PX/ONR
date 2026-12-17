@@ -49,8 +49,8 @@ describe("Security & Rate Limiting", () => {
 describe("Brand & CMS Seed Data", () => {
   it("contains official brand motto and primary palette", () => {
     expect(DEFAULT_GLOBAL_SETTINGS.brand_motto).toBe("Building Confidence. Delivering Homes.");
-    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.primary_blue).toBe("#78B5E8");
-    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.deep_blue).toBe("#24547A");
+    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.primary_blue).toBe("#12709D");
+    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.deep_blue).toBe("#0B71A2");
   });
 
   it("includes all core homepage sections and system pages", () => {

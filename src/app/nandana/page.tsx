@@ -1,11 +1,25 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Compass, Leaf, ShieldCheck, Sun, Utensils } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  Droplets,
+  Leaf,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Trees,
+  Utensils,
+} from "lucide-react";
 import { NANDANA_CONFIG, NANDANA_FAQS } from "@/lib/nandana/config";
 import { getProjectBySlug } from "@/lib/data/cms-queries";
+import { ExplainerFilmModal } from "@/components/public/ExplainerFilmModal";
+import { VillaShowcaseAndPricing } from "@/components/nandana/VillaShowcaseAndPricing";
 import { PricingCalculator } from "@/components/nandana/PricingCalculator";
 import { ThreeTapQualificationWidget } from "@/components/nandana/ThreeTapQualificationWidget";
+import { NandanaLeadForm } from "@/components/nandana/NandanaLeadForm";
+import { NandanaQuickAssistant } from "@/components/nandana/NandanaQuickAssistant";
 import {
   InteractiveLayoutAndMap,
   NandanaFaqAccordion,
@@ -13,41 +27,111 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Nandana — Weekend Cottages Near Shadnagar & ORR South | 80% Earth · 20% Cottage",
+    absolute: "NANDANA — 60-Acre Extended Weekend Villas by One Nine Rezo",
   },
   description:
-    "Explore Nandana, a 60-acre compound-walled weekend cottage estate 30–40 minutes signal-free from Wipro Circle. 80% open earth, private plunge pools, live Garden Kitchen & sub-₹1 Cr entry.",
+    "Stay connected to nature at Nandana, a 60-acre extended weekend villa community by One Nine Rezo at Eadulapally, Shadnagar Corridor. 1,000 sq. yd. standard plots, 1,585+ avenue trees, 36,000 sq. ft. amenities block, and villas from ₹12,499/sq. yd.",
   openGraph: {
-    title: "Nandana — An Extended Home for a Weekend",
+    title: "NANDANA — 60-Acre Extended Weekend Villas by One Nine Rezo",
     description:
-      "60-acre compound-walled estate of private weekend cottages at Eadulapally, 7 km from Shadnagar. 80% living soil & orchard, 20% your home.",
-    images: ["/projects/nandana/footage/hero-morning-sky.jpg"],
+      "200 sq. yd. for the house. 800 sq. yd. for everything else. 60-acre compound-walled weekend sanctuary at Eadulapally, Shadnagar Corridor.",
+    images: ["/media/nandana/hero-entrance.jpg"],
   },
 };
 
 export const dynamic = "force-dynamic";
 
+const AMENITY_GALLERY = [
+  {
+    title: "10,000–11,860 sq. ft. Clubhouse & Pool",
+    subtitle: "Inside the 180' × 200' (36,000 sq. ft.) amenities block",
+    image: "/media/nandana/clubhouse-aerial.jpg",
+    items: [
+      "Swimming Pool & Kids Bio-Pool",
+      "VIP Lounge & Guest Cottages",
+      "Open Dining & Banquet Hall",
+      "Indoor Game Room",
+    ],
+  },
+  {
+    title: "Biophilic Plunge Pools & Private Decks",
+    subtitle: "Year-round water luxury inside private cottage plots",
+    image: "/media/nandana/plunge-pool.jpg",
+    items: [
+      "Private Biophilic Plunge Pools",
+      "Shaded Verandas & Tea Decks",
+      "Lily Pond with Fountains",
+      "Barefoot Walk & Orchard Trails",
+    ],
+  },
+  {
+    title: "Outdoor Sports & Active Recreation",
+    subtitle: "Dedicated courts for multi-generational weekends",
+    image: "/media/nandana/sports-courts.jpg",
+    items: [
+      "Box Cricket (90' × 100')",
+      "Pickleball (34' × 56') & Tennis Court",
+      "Skating Rink & Outdoor Gym",
+      "Kids Play Park",
+    ],
+  },
+  {
+    title: "Open Dining, Orchards & Garden Kitchen",
+    subtitle: "Fresh harvest & twilight community gatherings",
+    image: "/media/nandana/open-dining.jpg",
+    items: [
+      "Live Garden Kitchen Pavilion",
+      "Raised Organic Vegetable Beds",
+      "7 Themed Flowering & Canopy Lanes",
+      "Dedicated On-Site Estate Care Team",
+    ],
+  },
+];
+
 export default async function NandanaLandingPage() {
   const cmsProject = await getProjectBySlug("nandana", true);
-  const heroImage =
-    cmsProject?.hero_config?.image || "/projects/nandana/footage/hero-morning-sky.jpg";
-  const heroHeadline =
-    cmsProject?.hero_config?.headline ||
-    "When was the last time your family walked barefoot on real earth?";
-  const heroSubheadline =
-    cmsProject?.hero_config?.subheadline ||
-    "Meet Nandana — a 60-acre compound-walled estate of private weekend cottages where 80% stays living soil, air, and orchard, and 20% is your home.";
-  const residenceSchema = {
+  const heroImage = cmsProject?.hero_config?.image || "/media/nandana/hero-entrance.jpg";
+  const heroVideoUrl = cmsProject?.hero_config?.video_url || process.env.NEXT_PUBLIC_NANDANA_FILM_URL || "";
+
+  const waBrochureUrl =
+    "https://wa.me/919581919198?text=Hi%20One%20Nine%20Rezo%20team%2C%20please%20share%20the%20Nandana%20brochure%20and%20pricing%20sheet.";
+
+  const listingSchema = {
     "@context": "https://schema.org",
-    "@type": "Residence",
-    name: "Nandana",
+    "@type": "RealEstateListing",
+    name: "NANDANA — 60-Acre Extended Weekend Villas by One Nine Rezo",
+    url: "https://oneninerezo.com/nandana",
     description:
-      "60-acre compound-walled weekend cottage estate with 80% open earth and 20% private cottage living.",
+      "60-acre compound-walled weekend villa estate with 1,000 sq. yd. standard plots, 1,585+ avenue trees, and a 36,000 sq. ft. amenities block at Eadulapally, Shadnagar Corridor.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Eadulapally, Nandigama Mandal",
       addressLocality: "Ranga Reddy District",
       addressRegion: "Telangana",
+      addressCountry: "IN",
+    },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: "12499",
+      unitText: "per square yard",
+    },
+  };
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "One Nine Rezo Private Limited",
+    url: "https://oneninerezo.com",
+    telephone: "+91-95819-19198",
+    email: "info@oneninerezo.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress:
+        "Unit 109, Block-B, First Floor, Asian Sun City, Behind AMB Mall, Kothaguda X Road, Kondapur",
+      addressLocality: "Hyderabad",
+      addressRegion: "Telangana",
+      postalCode: "500084",
       addressCountry: "IN",
     },
   };
@@ -66,25 +150,14 @@ export default async function NandanaLandingPage() {
   };
 
   return (
-    <div
-      className="min-h-screen bg-[#FFFFFF] pb-20 text-[#1E2622] md:pb-0"
-      style={
-        {
-          "--nandana-canopy": "#1B3B2B",
-          "--nandana-canopy-hover": "#254F3A",
-          "--nandana-gold": "#A67C00",
-          "--nandana-linen": "#F7F5EF",
-          "--nandana-white": "#FFFFFF",
-          "--nandana-terracotta": "#8B5E3C",
-          "--nandana-ink": "#1E2622",
-          "--nandana-muted": "#4E5A54",
-          "--nandana-border": "#D6D0C4",
-        } as React.CSSProperties
-      }
-    >
+    <div className="min-h-screen bg-[#FFFFFF] pb-20 text-[#20272B] md:pb-0">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(residenceSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
       <script
         type="application/ld+json"
@@ -92,430 +165,352 @@ export default async function NandanaLandingPage() {
       />
 
       {/* Corporate Return Bar */}
-      <div className="border-b border-[#D6D0C4]/70 bg-[#1B3B2B] text-white/90">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-2 text-[11px] sm:px-6">
+      <div className="border-b border-[#E6E8EB] bg-[#20272B] text-white/90">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-2 text-xs sm:px-6">
           <Link href="/" className="inline-flex items-center gap-1.5 font-medium hover:text-white">
-            &larr; Back to One Nine Rezo
+            &larr; One Nine Rezo
           </Link>
           <div className="flex items-center gap-4">
             <Link href="/projects" className="hidden hover:text-white sm:inline">
               All Developments
             </Link>
-            <a href="tel:+919581919198" className="font-semibold text-[#E8D599] hover:text-white">
+            <a href="tel:+919581919198" className="font-medium text-[#E6D9D0] hover:text-white">
               +91 95819 19198
             </a>
           </div>
         </div>
       </div>
 
-      {/* Section 0: Minimal Sticky Navigation */}
-      <header className="sticky top-0 z-50 border-b border-[#D6D0C4] bg-white/95 backdrop-blur-md">
+      {/* Minimal Sticky Navigation */}
+      <header className="sticky top-0 z-40 border-b border-[#E6D9D0] bg-white">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <a
               href="#top"
-              className="font-[family-name:var(--font-playfair)] text-xl font-semibold tracking-[0.14em] text-[#1B3B2B]"
+              className="font-[family-name:var(--font-exo2)] text-xl font-semibold tracking-[0.14em] text-[#20272B]"
             >
-              Nandana
+              NANDANA
             </a>
             <Link
               href="/"
-              className="hidden border-l border-[#D6D0C4] pl-3 text-[11px] font-medium text-[#4E5A54] hover:text-[#1B3B2B] sm:inline"
+              className="hidden border-l border-[#E6E8EB] pl-3 text-xs text-[#4B5866] hover:text-[#0B71A2] sm:inline"
             >
-              oneninerezo.com
+              by One Nine Rezo
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-[#1E2622] md:flex">
-            <a href="#philosophy" className="hover:text-[#1B3B2B]">
-              Philosophy
+          <nav className="hidden items-center gap-7 text-sm font-medium text-[#20272B] md:flex">
+            <a href="#concept" className="hover:text-[#0B71A2]">
+              1,000 Sq. Yd. Concept
             </a>
-            <a href="#living" className="hover:text-[#1B3B2B]">
-              80/20 Living
+            <a href="#ecology" className="hover:text-[#0B71A2]">
+              Ecology
             </a>
-            <a href="#corridor-map" className="hover:text-[#1B3B2B]">
-              Corridor &amp; Drive
+            <a href="#amenities" className="hover:text-[#0B71A2]">
+              Clubhouse &amp; Amenities
             </a>
-            <a href="#pricing" className="hover:text-[#1B3B2B]">
-              Pricing
+            <a href="#pricing" className="hover:text-[#0B71A2]">
+              Villas &amp; Pricing
+            </a>
+            <a href="#corridor-map" className="hover:text-[#0B71A2]">
+              Map
             </a>
           </nav>
 
           <a
             href="#preview-booking"
-            className="rounded-md bg-[#1B3B2B] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#254F3A] sm:text-sm"
+            className="rounded-lg bg-[#0B71A2] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#12709D] sm:text-sm"
           >
-            {NANDANA_CONFIG.privatePreviewCta}
+            Book a Weekend Site Visit
           </a>
         </div>
       </header>
 
       <main id="top">
-        {/* Section 1: Above-the-Fold Hero */}
-        <section className="relative flex min-h-[76vh] items-center overflow-hidden bg-[#1B3B2B] text-white">
+        {/* 1. Hero Section (Above the Fold) */}
+        <section className="relative flex min-h-[78vh] items-center overflow-hidden bg-[#223037] text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={heroImage}
-            alt="Nandana 60-acre estate morning sky masterplan"
+            alt="Nandana 60-acre extended weekend villa entrance by One Nine Rezo"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(27,59,43,0.45), rgba(27,59,43,0.72))",
+                "linear-gradient(120deg, rgba(32,39,43,0.88) 0%, rgba(34,48,55,0.68) 55%, rgba(32,39,43,0.45) 100%)",
             }}
           />
-          <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 lg:py-28">
+
+          <div className="mount-enter relative z-10 mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 lg:py-24">
             <div className="max-w-3xl">
-              <p className="text-[11px] font-semibold text-[#F7F5EF]/90">
-                EADULAPALLY · 7 KM FROM SHADNAGAR · 30–40 MIN SIGNAL-FREE FROM WIPRO CIRCLE
+              <p className="text-sm font-medium text-[#E6D9D0]">
+                Eadulapally, Shadnagar Corridor · One Nine Rezo Private Limited
               </p>
-              <h1 className="mt-5 font-[family-name:var(--font-playfair)] text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {heroHeadline}
+              <h1 className="mt-3 font-[family-name:var(--font-exo2)] text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                NANDANA
+                <span className="mt-2 block text-2xl font-medium text-[#E6D9D0] sm:text-3xl">
+                  60-Acre Extended Weekend Villas by One Nine Rezo
+                </span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#F7F5EF]/90 sm:text-lg">
-                {heroSubheadline}
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+                Stay Connected to Nature &amp; Experience the G(olden) Days — Eadulapally, Shadnagar
+                Corridor.
               </p>
-              <div className="mt-9 flex flex-wrap gap-3.5">
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={waBrochureUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0B71A2] px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#12709D]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Get Brochure &amp; Pricing on WhatsApp
+                </a>
                 <a
                   href="#preview-booking"
-                  className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-semibold text-[#1B3B2B] transition-colors hover:bg-[#F7F5EF]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/35 bg-[#20272B]/70 px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#20272B]"
                 >
-                  Book Garden Kitchen Preview
+                  Book a Weekend Site Visit
                   <ArrowRight className="h-4 w-4" />
                 </a>
-                <a
-                  href="#corridor-map"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/50 bg-[#1B3B2B]/40 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/15"
-                >
-                  Explore Corridor &amp; Drive
-                </a>
+                <ExplainerFilmModal
+                  buttonLabel="Play Explainer Film"
+                  videoUrl={heroVideoUrl}
+                  buttonClassName="inline-flex items-center gap-2 rounded-lg border border-[#E6D9D0]/50 bg-white px-5 py-3.5 text-sm font-medium text-[#20272B] transition-colors hover:bg-[#F6F1EC]"
+                />
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* Section 2: Verified Scale & Trust Strip */}
-        <section className="border-b border-[#D6D0C4] bg-[#F7F5EF] py-10">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-            {[
-              {
-                metric: "60 Acres",
-                label: "100% Compound Walled (“Our property is boundary”)",
-              },
-              {
-                metric: "221 Plots",
-                label: "~4 Cottages/Acre (vs. 14–15/acre in Kollur/Kokapet)",
-              },
-              {
-                metric: "30–40 Min",
-                label: "Signal-Free to Wipro Circle · 30 Min to Airport",
-              },
-              {
-                metric: "₹12,499 / sq. yd.",
-                label: "Inaugural Fixed Pricing (Entry Cottage < ₹1 Cr)",
-              },
-            ].map((item) => (
-              <div key={item.metric} className="border-l-2 border-[#A67C00] pl-4">
-                <div className="font-[family-name:var(--font-playfair)] text-2xl font-semibold tabular-nums text-[#1B3B2B]">
-                  {item.metric}
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#4E5A54]">{item.label}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Section 3: The 3 Primary Emotional USPs */}
-        <section id="philosophy" className="bg-white py-14 lg:py-24">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-semibold text-[#A67C00]">
-                An Extended Home for a Weekend
-              </p>
-              <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
-                Three Things Urban Apartments Cannot Offer
-              </h2>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-              {[
-                {
-                  icon: Leaf,
-                  title: "Earth & Barefoot Soil",
-                  img: "/projects/nandana/footage/entry-gateway.jpg",
-                  alt: "Nandana compound-walled estate avenue and living soil",
-                  copy: "800 sq. yd. of open earth on a standard 1,000 sq. yd. plot, natural stone walls, and sand pits (iska tinnelu) so children play barefoot away from screens.",
-                },
-                {
-                  icon: Sun,
-                  title: "Pure Air & Vitamin D Sunlight",
-                  img: "/projects/nandana/usp-sunlight.jpg",
-                  alt: "Nandana morning sunlight streaming through orchard trees onto an empty cottage veranda",
-                  copy: "Zero urban pollution addressing apartment oxygen fatigue and India's 95% Vitamin D deficit, with open sunrises, sunsets, moon, and stargazing.",
-                },
-                {
-                  icon: Utensils,
-                  title: "Farming & Pure Food",
-                  img: "/projects/nandana/footage/garden-kitchen-pavilion.jpg",
-                  alt: "Nandana stone-and-teakwood Garden Kitchen pavilion with raised organic tomato and greens beds",
-                  copy: "Kitchen and medicinal gardens (gongura, kothimeera, palakura, tomatoes, brinjal, cluster beans, chillies) plus optional native cow or country chickens (natu kollu) — cared for Monday–Friday by our on-site estate team.",
-                },
-              ].map((usp) => {
-                const Icon = usp.icon;
-                return (
-                  <article
-                    key={usp.title}
-                    className="overflow-hidden rounded-xl border border-[#D6D0C4] bg-[#F7F5EF]"
+              {/* Compact Trust Strip (4 Stat Pills) */}
+              <div className="mt-10 grid grid-cols-2 gap-3 border-t border-white/20 pt-6 sm:grid-cols-4">
+                {[
+                  "60 Acres",
+                  "1,000 Sq. Yd. Standard Plots",
+                  "1,585+ Avenue Trees",
+                  "36,000 Sq. Ft. Amenities Block",
+                ].map((stat) => (
+                  <div
+                    key={stat}
+                    className="rounded-lg border border-white/15 bg-[#20272B]/65 px-3.5 py-2.5 text-xs font-medium text-white"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={usp.img}
-                      alt={usp.alt}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                    <div className="p-6">
-                      <Icon className="h-5 w-5 text-[#A67C00]" />
-                      <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
-                        {usp.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#4E5A54]">{usp.copy}</p>
-                    </div>
-                  </article>
-                );
-              })}
+                    {stat}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Section 4: The 80/20 Architecture & Water Pivot */}
-        <section id="living" className="border-y border-[#D6D0C4] bg-[#F7F5EF] py-14 lg:py-24">
+        {/* 2. The 1,000 Sq. Yd. Concept ("200 for the House. 800 for Everything Else.") */}
+        <section id="concept" className="scroll-mt-20 border-b border-[#E6D9D0] bg-[#F6F1EC] py-16 lg:py-24">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <p className="text-[11px] font-semibold text-[#A67C00]">
-                80% Earth · 20% Cottage
+            <div className="space-y-5 lg:col-span-6">
+              <p className="text-sm font-medium text-[#1B7A58]">
+                The 1,000 Sq. Yd. Concept · ~218–222 Plots Across 60 Acres
               </p>
-              <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
-                Space to Breathe, Not Concrete Walls
+              <h2 className="font-[family-name:var(--font-exo2)] text-3xl font-semibold text-[#20272B] sm:text-4xl">
+                200 for the House. 800 for Everything Else.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#4E5A54]">
-                Private biophilic plunge pools and outdoor bathtubs inside individual cottage plots
-                pair with the Clubhouse swimming pool—delivering clean, private water luxury
-                year-round.
+              <p className="text-base leading-relaxed text-[#4B5866]">
+                On a standard <strong>1,000 sq. yd. (90&apos; × 100&apos;)</strong> plot, roughly 85%
+                remains open green plantation, kitchen gardens, and living soil — paired with
+                select <strong>666.66 sq. yd.</strong> mid-size and corner configurations.
               </p>
 
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-lg border-2 border-[#1B3B2B] bg-white p-5">
-                  <span className="text-[11px] font-semibold text-[#1B3B2B]">
-                    Nandana Estate
-                  </span>
-                  <div className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold tabular-nums text-[#1B3B2B]">
-                    ~4 Cottages / Acre
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#4E5A54]">
-                    800 sq. yd. open earth + 200 sq. yd. cottage (customizable; 400 sq. yd. entry
-                    tier available) in a quiet orchard microclimate.
-                  </p>
+              {/* NRI & Weekend Living Callout */}
+              <div className="rounded-xl border border-[#E6D9D0] bg-white p-6">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#0B71A2]">
+                  <Utensils className="h-4 w-4" />
+                  NRI &amp; Weekend Living — 2-Day Turnkey Sanctuary
                 </div>
-
-                <div className="rounded-lg border border-[#D6D0C4] bg-white/70 p-5">
-                  <span className="text-[11px] font-semibold text-[#8B5E3C]">
-                    West Hyderabad Concrete
-                  </span>
-                  <div className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold tabular-nums text-[#1E2622]">
-                    14–15 Units / Acre
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#4E5A54]">
-                    Kollur/Kokapet density: ₹2 Cr for 165 sq. yd. where outstretched arms touch
-                    neighbor walls; ₹5–8 Cr for &lt; 200 sq. yd.
-                  </p>
-                </div>
+                <p className="mt-2 text-sm leading-relaxed text-[#4B5866]">
+                  Designed for families who want a real weekend sanctuary without farm-maintenance
+                  chores. Our on-site estate team tends your orchards and kitchen beds Monday to
+                  Friday so your family arrives Friday evening to fresh produce, clean plunge-pool
+                  water, and shaded verandas.
+                </p>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/projects/nandana/footage/private-plunge-pool.jpg"
-                alt="Nandana 800 sq. yd. private garden and biophilic plunge pool"
-                loading="lazy"
-                className="aspect-[16/9] w-full rounded-xl border border-[#D6D0C4] object-cover shadow-sm"
-              />
+              <div className="overflow-hidden rounded-xl border border-[#E6D9D0] bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/nandana/single-plot-1000-concept.jpg"
+                  alt="Nandana 1,000 sq. yd. single-plot green concept render with cottage and open plantation"
+                  loading="lazy"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <div className="border-t border-[#E6E8EB] px-4 py-3 text-xs text-[#4B5866]">
+                  1,000 sq. yd. (90&apos; × 100&apos;) single-plot concept — ~85% open green
+                  plantation &amp; private veranda
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Section 5: Interactive Visual Map Projection & Directions (#corridor-map) */}
-        <section id="corridor-map" className="bg-white py-14 lg:py-24">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-            <InteractiveLayoutAndMap />
-          </div>
-        </section>
-
-        {/* Section 6: Celebratory Clubhouse, Sports, Garden Kitchen & Hard Timelines */}
-        <section className="border-y border-[#D6D0C4] bg-[#F7F5EF] py-14 lg:py-24">
+        {/* 3. Verified Landscape & Ecology Showcase (Sumanjali Masterplan) */}
+        <section id="ecology" className="scroll-mt-20 border-b border-[#E6E8EB] bg-white py-16 lg:py-24">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-semibold text-[#A67C00]">
-                Community &amp; Celebrations
+              <p className="text-sm font-medium text-[#1B7A58]">
+                Sumanjali Masterplan · Verified Landscape &amp; Ecology
               </p>
-              <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
-                Clubhouse, Sports &amp; Live Garden Kitchen
+              <h2 className="mt-2 font-[family-name:var(--font-exo2)] text-3xl font-semibold text-[#20272B] sm:text-4xl">
+                Planted at Estate Scale from Day One
               </h2>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="overflow-hidden rounded-xl border border-[#D6D0C4] bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/projects/nandana/footage/clubhouse-aerial.jpg"
-                  alt="Nandana 2-Cottage Clubhouse and swimming pool aerial"
-                  loading="lazy"
-                  className="aspect-[16/9] w-full object-cover"
-                />
-                <div className="p-6">
-                  <Compass className="h-5 w-5 text-[#A67C00]" />
-                  <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
-                    2-Cottage Clubhouse (200&apos; × 180&apos;)
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A54]">
-                    Stay rooms and swimming pool built for family Mehndis, Sangeets, birthdays, and
-                    pool gatherings, plus Open Dining, VIP Lounge, and Indoor Games.
-                  </p>
+              <article className="rounded-xl border border-[#E6E8EB] bg-[#F6F1EC] p-6">
+                <Trees className="h-5 w-5 text-[#1B7A58]" />
+                <div className="mt-4 font-[family-name:var(--font-exo2)] text-2xl font-semibold tabular-nums text-[#20272B]">
+                  1,585 Avenue &amp; Median Trees
                 </div>
-              </div>
-              <div className="overflow-hidden rounded-xl border border-[#D6D0C4] bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/projects/nandana/footage/empty-sports-courts.jpg"
-                  alt="Nandana empty outdoor Pickleball Courts and Box Cricket Zone surrounded by orchard trees"
-                  loading="lazy"
-                  className="aspect-[16/9] w-full object-cover"
-                />
-                <div className="p-6">
-                  <ShieldCheck className="h-5 w-5 text-[#A67C00]" />
-                  <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
-                    Active Sports &amp; Landmarks
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A54]">
-                    2 Pickleball Courts, Box Cricket (78&apos; × 138&apos;), Basketball Court,
-                    Elevated +1 360° Watchtower, and a landscaped Entrance Arch.
-                  </p>
-                </div>
-              </div>
-              <div className="overflow-hidden rounded-xl border border-[#D6D0C4] bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/projects/nandana/footage/garden-kitchen-pavilion.jpg"
-                  alt="Nandana stone-and-teakwood Garden Kitchen pavilion and organic beds"
-                  loading="lazy"
-                  className="aspect-[16/9] w-full object-cover"
-                />
-                <div className="p-6">
-                  <Utensils className="h-5 w-5 text-[#A67C00]" />
-                  <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-xl font-semibold text-[#1E2622]">
-                    Garden Kitchen
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A54]">
-                    Organic vegetable beds serving fresh pluck-and-cook food{" "}
-                    <strong>complimentary to every visiting family</strong>, whether they buy or not.
-                  </p>
-                </div>
-              </div>
-            </div>
+                <p className="mt-2 text-sm leading-relaxed text-[#4B5866]">
+                  6–10 ft mature saplings: 110 <em>Kadamba</em> entry boulevard trees, 100 tropical
+                  median trees, and 1,375 trees across 7 themed flowering and canopy lanes.
+                </p>
+              </article>
 
-            {/* Hard Delivery Timeline Strip */}
-            <div className="mt-10 grid grid-cols-1 gap-4 rounded-xl border border-[#D6D0C4] bg-white p-6 md:grid-cols-2">
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1B3B2B]" />
-                <div>
-                  <div className="text-sm font-semibold text-[#1E2622]">
-                    2 Months (Jan End) — Model Cottages &amp; Garden Kitchen
-                  </div>
-                  <p className="mt-1 text-xs text-[#4E5A54]">
-                    2 Model Cottages (90&apos; × 100&apos;) ready + Garden Kitchen live for weekend
-                    family visits.
-                  </p>
+              <article className="rounded-xl border border-[#E6E8EB] bg-[#F6F1EC] p-6">
+                <Leaf className="h-5 w-5 text-[#1B7A58]" />
+                <div className="mt-4 font-[family-name:var(--font-exo2)] text-2xl font-semibold tabular-nums text-[#20272B]">
+                  2,487 Entry-Stretch Shrubs
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#A67C00]" />
-                <div>
-                  <div className="text-sm font-semibold text-[#1E2622]">
-                    6–8 Months (Worst-Case) — Full Estate Delivery
-                  </div>
-                  <p className="mt-1 text-xs text-[#4E5A54]">
-                    Full Clubhouse, Sports Amenities, and Buyer Cottages delivered on schedule.
-                  </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#4B5866]">
+                  Dense layered plantings of <em>Spider Lily</em>, <em>Bougainvillea</em>,{" "}
+                  <em>Torch Ginger</em>, and <em>Eugenia</em> framing the arrival corridor.
+                </p>
+              </article>
+
+              <article className="rounded-xl border border-[#E6E8EB] bg-[#F6F1EC] p-6">
+                <Droplets className="h-5 w-5 text-[#0B71A2]" />
+                <div className="mt-4 font-[family-name:var(--font-exo2)] text-2xl font-semibold text-[#20272B]">
+                  Heritage Banyan &amp; RWHP Network
                 </div>
-              </div>
+                <p className="mt-2 text-sm leading-relaxed text-[#4B5866]">
+                  Centered around a preserved Heritage Banyan Tree focal node with Rainwater
+                  Harvesting Pits (RWHP) integrated across internal lanes.
+                </p>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* Section 7: Transparent 3-Tier Pricing & Instant Quote Calculator */}
-        <section id="pricing" className="bg-white py-14 lg:py-24">
-          <div className="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-6">
+        {/* 4. Clubhouse & 36,000 Sq. Ft. Amenities Gallery */}
+        <section id="amenities" className="scroll-mt-20 border-b border-[#E6D9D0] bg-[#F6F1EC] py-16 lg:py-24">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
             <div className="max-w-3xl">
-              <p className="text-[11px] font-semibold text-[#A67C00]">
-                Transparent Fixed Pricing Policy
+              <p className="text-sm font-medium text-[#0B71A2]">
+                180&apos; × 200&apos; (36,000 Sq. Ft.) Amenities Block
               </p>
-              <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622] sm:text-4xl">
-                Inaugural ₹12,499 / sq. yd. Fixed Pricing
+              <h2 className="mt-2 font-[family-name:var(--font-exo2)] text-3xl font-semibold text-[#20272B] sm:text-4xl">
+                Clubhouse, Water Luxury &amp; Outdoor Sports
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#4E5A54]">
-                Zero quality-compromising discounts (maximum ₹200–300/sq. yd. strictly for
-                accelerated payment schedules).
+              <p className="mt-3 text-base text-[#4B5866]">
+                Anchored by a 10,000–11,860 sq. ft. Clubhouse inside a 36,000 sq. ft. lifestyle
+                block.
               </p>
             </div>
 
-            {/* Rate Ladder Bar */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[
-                { rate: "₹12,499", stage: "First 30 Plots (Now)", active: true },
-                { rate: "₹12,999", stage: "Next Tranche", active: false },
-                { rate: "₹14,000", stage: "Clubhouse Starts", active: false },
-                { rate: "₹15,000", stage: "Clubhouse Ready", active: false },
-              ].map((step) => (
-                <div
-                  key={step.rate}
-                  className={`rounded-lg border p-4 ${
-                    step.active
-                      ? "border-[#1B3B2B] bg-[#1B3B2B] text-white"
-                      : "border-[#D6D0C4] bg-[#F7F5EF] text-[#1E2622]"
-                  }`}
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {AMENITY_GALLERY.map((card) => (
+                <article
+                  key={card.title}
+                  className="overflow-hidden rounded-xl border border-[#E6D9D0] bg-white"
                 >
-                  <div className="font-[family-name:var(--font-playfair)] text-xl font-semibold tabular-nums">
-                    {step.rate}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                  <div className="p-6">
+                    <p className="text-xs font-medium text-[#0B71A2]">{card.subtitle}</p>
+                    <h3 className="mt-1 font-[family-name:var(--font-exo2)] text-xl font-semibold text-[#20272B]">
+                      {card.title}
+                    </h3>
+                    <ul className="mt-3 grid grid-cols-1 gap-1.5 text-xs text-[#4B5866] sm:grid-cols-2">
+                      {card.items.map((item) => (
+                        <li key={item} className="flex items-center gap-1.5">
+                          <span className="h-1 w-1 rounded-full bg-[#1B7A58]" aria-hidden />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className={`mt-1 text-xs ${step.active ? "text-white/80" : "text-[#4E5A54]"}`}>
-                    {step.stage}
-                  </div>
-                </div>
+                </article>
               ))}
             </div>
-
-            <PricingCalculator />
           </div>
         </section>
 
-        {/* Section 8: Reverse-Selection & 3-Tap Conversion Flow */}
-        <section id="preview-booking" className="border-y border-[#D6D0C4] bg-[#F7F5EF] py-14 lg:py-24">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        {/* 5. Villa Configurations & Transparent Pricing */}
+        <section id="pricing" className="scroll-mt-20 border-b border-[#E6E8EB] bg-white py-16 lg:py-24">
+          <div className="mx-auto max-w-[1200px] space-y-12 px-4 sm:px-6">
+            <div className="max-w-3xl">
+              <p className="text-sm font-medium text-[#0B71A2]">
+                Villa Models &amp; Transparent Fixed Pricing
+              </p>
+              <h2 className="mt-2 font-[family-name:var(--font-exo2)] text-3xl font-semibold text-[#20272B] sm:text-4xl">
+                Three Villa Configurations · ₹12,499 / sq. yd. Land Rate
+              </h2>
+              <p className="mt-3 text-base text-[#4B5866]">
+                Compare the West-Facing 3BHK (2,194.5 sft), East-Facing 3BHK (2,186.9 sft), and
+                Canopy House (~3,000 sft).
+              </p>
+            </div>
+
+            <VillaShowcaseAndPricing />
+
+            <div className="border-t border-[#E6E8EB] pt-10">
+              <h3 className="mb-4 font-[family-name:var(--font-exo2)] text-xl font-semibold text-[#20272B]">
+                Plot &amp; Villa Budget Estimator
+              </h3>
+              <PricingCalculator />
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Zero-API-Cost Interactive Connectivity Map */}
+        <section id="corridor-map" className="scroll-mt-20 border-b border-[#E6D9D0] bg-[#F6F1EC] py-16 lg:py-24">
+          <div className="mx-auto max-w-[1200px] space-y-6 px-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#0B71A2]">
+                <MapPin className="h-4 w-4" />
+                Eadulapally, Nandigama Mandal, Ranga Reddy District
+              </div>
+              <Link
+                href="/nandana/map"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B71A2] bg-white px-3.5 py-2 text-xs font-medium text-[#0B71A2] hover:bg-[#EEF4F9]"
+              >
+                <Compass className="h-3.5 w-3.5" />
+                Open Shareable Brochure Map (/nandana/map)
+              </Link>
+            </div>
+            <InteractiveLayoutAndMap />
+          </div>
+        </section>
+
+        {/* 7. Conversion, CRM-Ready Lead Capture & 3-Tap Assistant */}
+        <section id="preview-booking" className="scroll-mt-20 border-b border-[#E6E8EB] bg-white py-16 lg:py-24">
+          <div className="mx-auto max-w-[1200px] space-y-12 px-4 sm:px-6">
+            <NandanaLeadForm />
             <ThreeTapQualificationWidget />
           </div>
         </section>
 
-        {/* Section 9: Concise FAQ Accordion */}
-        <section className="bg-white py-14 lg:py-24">
+        {/* FAQ Accordion */}
+        <section className="bg-[#F6F1EC] py-16 lg:py-20">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
             <div className="mb-8 max-w-2xl">
-              <p className="text-[11px] font-semibold text-[#A67C00]">
-                Common Questions
-              </p>
-              <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#1E2622]">
+              <p className="text-sm font-medium text-[#0B71A2]">Common Questions</p>
+              <h2 className="mt-2 font-[family-name:var(--font-exo2)] text-3xl font-semibold text-[#20272B]">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -524,52 +519,41 @@ export default async function NandanaLandingPage() {
         </section>
       </main>
 
-      {/* Section 10: Footer & Statutory Compliance Block */}
-      <footer className="border-t border-[#D6D0C4] bg-[#1B3B2B] py-12 text-xs text-[#F7F5EF]/85">
+      {/* Footer & Statutory Compliance Block */}
+      <footer className="border-t border-[#E6E8EB] bg-[#20272B] py-12 text-xs text-white/85">
         <div className="mx-auto max-w-[1200px] space-y-6 px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div>
-              <div className="font-[family-name:var(--font-playfair)] text-xl font-semibold tracking-[0.14em] text-white">
-                Nandana
+              <div className="font-[family-name:var(--font-exo2)] text-xl font-semibold tracking-[0.14em] text-white">
+                NANDANA
               </div>
-              <p className="mt-1 text-[#F7F5EF]/75">
+              <p className="mt-1 text-white/70">
                 Eadulapally, Nandigama Mandal, Ranga Reddy District, Telangana
               </p>
             </div>
-            <div className="flex flex-wrap gap-6">
+            <div className="flex flex-wrap gap-6 text-white/85">
               <span>Developer: {NANDANA_CONFIG.developerName}</span>
-              <span>Contact: {NANDANA_CONFIG.contactPhone}</span>
-              <span>Email: {NANDANA_CONFIG.contactEmail}</span>
-              <span>Website: {NANDANA_CONFIG.websiteUrl}</span>
+              <span>Phone: +91 95819 19198 | +91 95819 51919</span>
+              <span>Email: info@oneninerezo.com | sales@oneninerezo.com</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[11px] text-[#F7F5EF]/70">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[11px] text-white/70">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               {NANDANA_CONFIG.lpNumber || NANDANA_CONFIG.reraNumber ? (
                 <>
                   {NANDANA_CONFIG.lpNumber && <span>LP No.: {NANDANA_CONFIG.lpNumber}</span>}
-                  {NANDANA_CONFIG.lpNumber && NANDANA_CONFIG.reraNumber && (
-                    <span aria-hidden className="text-white/40">
-                      ·
-                    </span>
-                  )}
-                  {NANDANA_CONFIG.reraNumber && (
-                    <span>RERA No.: {NANDANA_CONFIG.reraNumber}</span>
-                  )}
+                  {NANDANA_CONFIG.reraNumber && <span>RERA No.: {NANDANA_CONFIG.reraNumber}</span>}
                 </>
               ) : (
-                <span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#1B7A58]" />
                   Plot-specific title, NALA &amp; statutory approvals available for review at site
                   advisory
                 </span>
               )}
             </div>
             <div className="flex flex-wrap items-center gap-5">
-              <span>
-                Promoter: One Nine Rezo Private Limited &middot; Eadulapally, 7 km from Shadnagar &middot;
-                All pricing and configurations subject to final agreement and statutory approvals.
-              </span>
               <Link href="/privacy-policy" className="hover:text-white">
                 Privacy Policy
               </Link>
@@ -584,19 +568,24 @@ export default async function NandanaLandingPage() {
         </div>
       </footer>
 
+      {/* Floating Quick-Action Assistant Drawer */}
+      <NandanaQuickAssistant />
+
       {/* Sticky Bottom Mobile Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#D6D0C4] bg-white/95 p-3 backdrop-blur-md md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#E6D9D0] bg-white p-3 md:hidden">
         <a
-          href="#corridor-map"
-          className="rounded-md border border-[#1B3B2B] py-2.5 text-center text-xs font-semibold text-[#1B3B2B]"
+          href={waBrochureUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-lg border border-[#0B71A2] py-2.5 text-center text-xs font-semibold text-[#0B71A2]"
         >
-          Corridor &amp; Drive
+          WhatsApp Brochure
         </a>
         <a
           href="#preview-booking"
-          className="rounded-md bg-[#1B3B2B] py-2.5 text-center text-xs font-semibold text-white"
+          className="rounded-lg bg-[#0B71A2] py-2.5 text-center text-xs font-semibold text-white"
         >
-          Book Preview
+          Book Site Visit
         </a>
       </div>
     </div>

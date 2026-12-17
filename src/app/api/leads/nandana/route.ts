@@ -6,28 +6,44 @@ import { createAdminSupabase, isSupabaseConfigured } from "@/lib/supabase/server
 import { getDemoStore } from "@/lib/data/demo-store";
 import { NANDANA_CONFIG } from "@/lib/nandana/config";
 
-const nandanaLeadSchema = z.object({
-  project: z.literal("NANDANA").default("NANDANA"),
-  source_host: z.string().trim().max(200).optional().default("oneninerezo.com"),
-  lead_name: z.string().trim().min(2, "Please enter your full name.").max(120),
-  whatsapp_phone: z.string().trim().min(10, "Please enter a valid 10-digit WhatsApp number.").max(20),
-  qualification_status: z.enum(["QUALIFIED_FAMILY", "DISQUALIFIED_ROI"]),
-  selected_tier: z.enum(["entry_400", "mid_666", "signature_1000"]),
-  preferred_slot: z.enum(["saturday_morning", "sunday_morning", "advisor_call"]),
-  sla_escalation_minutes: z.number().int().min(1).max(120).default(15),
-  utm: z
-    .object({
-      utm_source: z.string().optional().default(""),
-      utm_medium: z.string().optional().default(""),
-      utm_campaign: z.string().optional().default(""),
-      utm_content: z.string().optional().default(""),
-      gclid: z.string().optional().default(""),
-      fbclid: z.string().optional().default(""),
-    })
-    .optional()
-    .default({}),
-  submitted_at_iso: z.string().optional(),
-});
+const nandanaLeadSchema = z
+  .object({
+    project: z.literal("NANDANA").default("NANDANA"),
+    project_code: z.string().trim().max(40).optional().default("ONR-NWV"),
+    source_host: z.string().trim().max(200).optional().default("oneninerezo.com"),
+    lead_name: z.string().trim().max(120).optional(),
+    name: z.string().trim().max(120).optional(),
+    whatsapp_phone: z.string().trim().max(20).optional(),
+    phone: z.string().trim().max(20).optional(),
+    email: z.string().trim().max(160).optional().default(""),
+    buyer_type: z.string().trim().max(80).optional().default(""),
+    interest: z.string().trim().max(120).optional().default(""),
+    qualification_status: z.enum(["QUALIFIED_FAMILY", "DISQUALIFIED_ROI"]).optional().default("QUALIFIED_FAMILY"),
+    selected_tier: z.enum(["entry_400", "mid_666", "signature_1000"]).optional().default("signature_1000"),
+    preferred_slot: z.enum(["saturday_morning", "sunday_morning", "advisor_call"]).optional().default("saturday_morning"),
+    sla_escalation_minutes: z.number().int().min(1).max(120).default(30),
+    utm_source: z.string().optional().default(""),
+    utm_medium: z.string().optional().default(""),
+    utm_campaign: z.string().optional().default(""),
+    utm: z
+      .object({
+        utm_source: z.string().optional().default(""),
+        utm_medium: z.string().optional().default(""),
+        utm_campaign: z.string().optional().default(""),
+        utm_content: z.string().optional().default(""),
+        gclid: z.string().optional().default(""),
+        fbclid: z.string().optional().default(""),
+      })
+      .optional()
+      .default({}),
+    submitted_at_iso: z.string().optional(),
+  })
+  .refine((d) => (d.lead_name || d.name || "").trim().length >= 2, {
+    message: "Please enter your full name.",
+  })
+  .refine((d) => (d.whatsapp_phone || d.phone || "").trim().length >= 10, {
+    message: "Please enter a valid 10-digit WhatsApp / mobile number.",
+  });
 
 async function forwardNandanaToCrm(payload: {
   id: string;
@@ -113,8 +129,31 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const lead = parsed.data;
+  const raw = parsed.data;
+  const lead = {
+    ...raw,
+    lead_name: (raw.lead_name || raw.name || "").trim(),
+    whatsapp_phone: (raw.whatsapp_phone || raw.phone || "").trim(),
+    email: raw.email?.trim() || "nandana@oneninerezo.com",
+    utm: {
+      utm_source: raw.utm?.utm_source || raw.utm_source || "",
+      utm_medium: raw.utm?.utm_medium || raw.utm_medium || "",
+      utm_campaign: raw.utm?.utm_campaign || raw.utm_campaign || "",
+      utm_content: raw.utm?.utm_content || "",
+      gclid: raw.utm?.gclid || "",
+      fbclid: raw.utm?.fbclid || "",
+    },
+  };
   const leadId = crypto.randomUUID();
+  const messageSummary = [
+    `Project Code: ${lead.project_code}`,
+    lead.buyer_type ? `Buyer: ${lead.buyer_type}` : "",
+    lead.interest ? `Interest: ${lead.interest}` : "",
+    `Tier: ${lead.selected_tier}`,
+    `Slot: ${lead.preferred_slot}`,
+  ]
+    .filter(Boolean)
+    .join(" | ");
 
   if (!isSupabaseConfigured()) {
     const store = getDemoStore();
@@ -122,14 +161,14 @@ export async function POST(request: NextRequest) {
       id: leadId,
       name: lead.lead_name,
       phone: lead.whatsapp_phone,
-      email: "whatsapp-lead@nandana.oneninerezo.com",
-      organisation: "",
+      email: lead.email,
+      organisation: lead.buyer_type || "",
       enquiry_category: "weekend_homes",
       project_id: null,
       project_name: "NANDANA",
       source_page: "/nandana",
       domain: lead.source_host,
-      message: `Tier: ${lead.selected_tier} | Slot: ${lead.preferred_slot} | Status: ${lead.qualification_status}`,
+      message: messageSummary,
       metadata: lead,
       status: "New",
       notes: [],
@@ -141,14 +180,14 @@ export async function POST(request: NextRequest) {
       id: leadId,
       name: lead.lead_name,
       phone: lead.whatsapp_phone,
-      email: "whatsapp-lead@nandana.oneninerezo.com",
-      organisation: "",
+      email: lead.email,
+      organisation: lead.buyer_type || "",
       enquiry_category: "weekend_homes",
       project_id: null,
       project_name: "NANDANA",
       source_page: "/nandana",
       domain: lead.source_host,
-      message: `Tier: ${lead.selected_tier} | Slot: ${lead.preferred_slot} | Status: ${lead.qualification_status}`,
+      message: messageSummary,
       metadata: lead,
       status: "New",
       ip_hash: hashIp(ip),

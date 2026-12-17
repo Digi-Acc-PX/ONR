@@ -167,8 +167,8 @@ export function Footer({ settings }: FooterProps) {
                   Phone:{" "}
                   {contact.phone && !contact.phone.includes("2300 1900")
                     ? contact.phone
-                    : "+91 95819 19198"}{" "}
-                  · +91 95819 51919
+                    : "+91 95819 19198"}
+                  {!contact.phone?.includes("51919") ? " · +91 95819 51919" : ""}
                 </p>
                 <p>Email: {contact.email || "info@oneninerezo.com"} · sales@oneninerezo.com</p>
                 <p className="text-xs opacity-80">

@@ -6,6 +6,7 @@ import { CmsLiveEditBridge } from "@/components/public/CmsLiveEditBridge";
 import {
   Cormorant_Garamond,
   DM_Sans,
+  Exo_2,
   Herr_Von_Muellerhoff,
   Inter,
   Outfit,
@@ -18,6 +19,7 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const exo2 = Exo_2({ subsets: ["latin"], variable: "--font-exo2", display: "swap" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -38,6 +40,7 @@ const signatureFont = Herr_Von_Muellerhoff({
 const PRELOADED_FONT_VARS: Record<string, string> = {
   Inter: "var(--font-inter), system-ui, sans-serif",
   "Plus Jakarta Sans": "var(--font-jakarta), system-ui, sans-serif",
+  "Exo 2": "var(--font-exo2), system-ui, sans-serif",
   "Playfair Display": "var(--font-playfair), Georgia, serif",
   "Cormorant Garamond": "var(--font-cormorant), Georgia, serif",
   "Space Grotesk": "var(--font-space-grotesk), system-ui, sans-serif",
@@ -147,6 +150,7 @@ export default async function RootLayout({
   const fontClasses = [
     inter.variable,
     jakarta.variable,
+    exo2.variable,
     playfair.variable,
     cormorant.variable,
     spaceGrotesk.variable,

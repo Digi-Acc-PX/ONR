@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
+import { syncCodeToCms } from "@/lib/cms/sync-engine";
 import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
@@ -12,6 +13,7 @@ export async function GET() {
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ sections: getDemoStore().homepageSections });
   }
+  await syncCodeToCms(false);
   const supabase = await createCmsSupabase();
   const { data, error } = await supabase
     .from("homepage_sections")
@@ -49,6 +51,7 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ sections: store.homepageSections });
   }
 
+  await syncCodeToCms(false);
   const supabase = await createCmsSupabase();
   for (let i = 0; i < sections.length; i++) {
     const s = sections[i];
@@ -116,6 +119,7 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ success: true });
   }
 
+  await syncCodeToCms(false);
   const supabase = await createCmsSupabase();
   const { error } = await supabase.from("homepage_sections").delete().eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

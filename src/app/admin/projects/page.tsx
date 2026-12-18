@@ -89,6 +89,13 @@ export default function AdminProjectsPage() {
 
   async function loadProjects(syncDefaults = false) {
     try {
+      if (syncDefaults) {
+        await fetch("/api/cms/sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ forceAll: false }),
+        });
+      }
       const url = syncDefaults ? "/api/cms/projects?sync=defaults" : "/api/cms/projects";
       const r = await fetch(url);
       const d = await r.json();
@@ -100,7 +107,8 @@ export default function AdminProjectsPage() {
         setProjects(d.projects);
         if (d.projects[0] && !selected) setSelected(d.projects[0]);
         if (syncDefaults) {
-          setMessage({ type: "ok", text: "Synced default projects (including NANDANA) into CMS." });
+          setPreviewKey((k) => k + 1);
+          setMessage({ type: "ok", text: "Synced latest code updates into CMS and refreshed live preview." });
         }
       }
     } catch {
@@ -111,6 +119,33 @@ export default function AdminProjectsPage() {
   useEffect(() => {
     loadProjects(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (!e.data || typeof e.data !== "object") return;
+      if (e.data.type === "CMS_FIELD_UPDATE" && typeof e.data.field === "string") {
+        const val = String(e.data.value || "");
+        setSelected((prev) => {
+          if (!prev) return prev;
+          if (e.data.field === "hero.headline") {
+            return { ...prev, hero_config: { ...prev.hero_config, headline: val } };
+          }
+          if (e.data.field === "hero.subheadline") {
+            return { ...prev, hero_config: { ...prev.hero_config, subheadline: val } };
+          }
+          if (e.data.field === "short_description") {
+            return { ...prev, short_description: val };
+          }
+          if (e.data.field === "full_description") {
+            return { ...prev, full_description: val };
+          }
+          return prev;
+        });
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
   }, []);
 
   function startNew() {

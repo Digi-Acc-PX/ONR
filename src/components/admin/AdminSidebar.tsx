@@ -42,15 +42,15 @@ const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
   {
     title: "Overview",
     items: [
-      { label: "Dashboard", href: "/admin", icon: LayoutDashboard, keywords: "home overview stats" },
+      { label: "Dashboard & Sync", href: "/admin", icon: LayoutDashboard, keywords: "home overview stats sync" },
     ],
   },
   {
-    title: "Content Management",
+    title: "Live Site Editors",
     items: [
-      { label: "Homepage & Brand Strip", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit", keywords: "edit homepage sections hero marquee" },
-      { label: "Pages & Copy", href: "/admin/pages", icon: FileText, permission: "content.edit", keywords: "pages landing legal about contact" },
-      { label: "Developments & Gallery", href: "/admin/projects", icon: Building2, permission: "projects.edit", keywords: "projects nandana mycasa developments microsite" },
+      { label: "Homepage (/)", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit", keywords: "edit homepage sections hero marquee" },
+      { label: "Nandana & Projects", href: "/admin/projects", icon: Building2, permission: "projects.edit", keywords: "projects nandana mycasa developments microsite" },
+      { label: "Site Pages", href: "/admin/pages", icon: FileText, permission: "content.edit", keywords: "pages landing legal about contact" },
       { label: "Media Library", href: "/admin/media", icon: ImageIcon, permission: "media.upload", keywords: "upload image photo video" },
     ],
   },
@@ -63,18 +63,13 @@ const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
   {
     title: "Site Configuration",
     items: [
-      { label: "Brand & Navigation", href: "/admin/settings", icon: Settings, permission: "settings.manage", keywords: "brand navigation footer settings" },
+      { label: "Brand & Contacts", href: "/admin/settings", icon: Settings, permission: "settings.manage", keywords: "brand navigation footer settings" },
       { label: "SEO & Metadata", href: "/admin/seo", icon: Search, permission: "seo.manage", keywords: "seo meta google" },
       { label: "Domains & Microsites", href: "/admin/domains", icon: Globe, permission: "domains.manage", keywords: "domain subdomain custom" },
       { label: "Team & Access", href: "/admin/users", icon: Users, permission: "users.manage", keywords: "users permissions team" },
-    ],
-  },
-  {
-    title: "Design System",
-    items: [
       { label: "Themes", href: "/admin/themes", icon: Palette, permission: "settings.manage", keywords: "theme colors style" },
       { label: "Typography", href: "/admin/typography", icon: Type, permission: "settings.manage", keywords: "font typography pairing" },
-      { label: "Asset Library", href: "/admin/assets", icon: Shapes, permission: "content.edit", keywords: "assets canvas" },
+      { label: "Assets", href: "/admin/assets", icon: Shapes, permission: "content.edit", keywords: "assets canvas" },
     ],
   },
 ];

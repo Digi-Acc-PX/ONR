@@ -46,9 +46,7 @@ export function LivePreviewStudio({
 }: LivePreviewStudioProps) {
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [manualReload, setManualReload] = useState(0);
-  const [viewMode, setViewMode] = useState<"interactive" | "live">(
-    interactiveCanvas ? "interactive" : "live"
-  );
+  const [viewMode, setViewMode] = useState<"interactive" | "live">("live");
 
   const iframeSrc = `${url}${url.includes("?") ? "&" : "?"}cms_edit=1&cms_preview=${refreshKey}_${manualReload}`;
 

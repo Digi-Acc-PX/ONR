@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
+import { syncCodeToCms } from "@/lib/cms/sync-engine";
 import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 import { DEFAULT_PAGES } from "@/lib/default-data";
@@ -14,6 +15,7 @@ export async function GET(request: NextRequest) {
   }
   const supabase = await createCmsSupabase();
   const syncDefaults = request.nextUrl.searchParams.get("sync") === "defaults";
+  await syncCodeToCms(syncDefaults);
 
   const { data, error } = await supabase
     .from("pages")

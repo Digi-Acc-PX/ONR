@@ -147,11 +147,17 @@ export function NandanaHeroStage({
   }
 
   const currentCinema = cinemaFrames[cinemaIdx] || cinemaFrames[0];
-  const resolvedHeadline = headline?.trim() || DEFAULT_HEADLINE;
-  const isDefaultHeadline =
-    resolvedHeadline === DEFAULT_HEADLINE ||
-    resolvedHeadline === "When was the last time your family walked barefoot on real earth?";
-  const resolvedSubheadline = subheadline?.trim() || DEFAULT_SUBHEADLINE;
+  const rawHeadline = headline?.trim() || "";
+  const isLegacyHeadline =
+    !rawHeadline ||
+    rawHeadline === "When was the last time your family walked barefoot on real earth?";
+  const resolvedHeadline = isLegacyHeadline ? DEFAULT_HEADLINE : rawHeadline;
+
+  const rawSubheadline = subheadline?.trim() || "";
+  const isLegacySubheadline =
+    !rawSubheadline ||
+    rawSubheadline.startsWith("Meet Nandana — a 60-acre compound-walled estate");
+  const resolvedSubheadline = isLegacySubheadline ? DEFAULT_SUBHEADLINE : rawSubheadline;
 
   return (
     <>
@@ -217,7 +223,7 @@ export function NandanaHeroStage({
               data-cms-field="hero.headline"
               className="mt-3 font-[family-name:var(--font-cormorant)] text-[clamp(2.55rem,6vw,5.15rem)] font-medium leading-[1.01] tracking-[-0.015em] text-[#101C16]"
             >
-              {isDefaultHeadline && resolvedHeadline === DEFAULT_HEADLINE ? (
+              {resolvedHeadline === DEFAULT_HEADLINE ? (
                 <>
                   Stay Rooted in Nature.
                   <br />

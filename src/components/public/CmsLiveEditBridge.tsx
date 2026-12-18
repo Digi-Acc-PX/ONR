@@ -506,7 +506,9 @@ export function CmsLiveEditBridge() {
           ? "Click to resize, move, or change photo"
           : "Click to edit text";
       hoverBadge.style.display = "block";
-      hoverBadge.style.left = `${Math.max(8, rect.left)}px`;
+      const badgeLeft =
+        rect.width > 200 ? Math.max(8, rect.right - 132) : Math.max(8, rect.left);
+      hoverBadge.style.left = `${badgeLeft}px`;
       hoverBadge.style.top = `${Math.max(8, rect.top - 26)}px`;
     }
 

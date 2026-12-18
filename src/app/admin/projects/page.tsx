@@ -1810,7 +1810,7 @@ export default function AdminProjectsPage() {
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-3">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
-                      Project Landing Templates (5)
+                      Project Landing Templates ({PROJECT_TEMPLATES.length})
                     </span>
                     <div className="flex items-center gap-2">
                       <select

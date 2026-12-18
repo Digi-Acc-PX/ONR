@@ -548,6 +548,7 @@ export const DEFAULT_PROJECTS: Project[] = [
       subheadline:
         "Clean morning air, barefoot soil, family picnics, and 80% open earth—minutes from Shadnagar, Swiggy, and Hyderabad.",
       image: "/media/nandana/hero-entrance.jpg",
+      image_position: "background",
       video_url: "",
     },
     sections: [
@@ -571,10 +572,10 @@ export const DEFAULT_PROJECTS: Project[] = [
       },
     ],
     highlights: [
-      "60-acre compound-walled estate with 221 cottage plots",
-      "400, 666.66 & 1,000 sq. yd. plot configurations",
-      "80% living soil & fruit orchard, 20% private cottage",
-      "~30 min to Shamshabad Airport (RGIA) · ~20–25 min to ORR Exit 15",
+      "60-acre compound-walled estate with 221 cottage plots (~4 cottages/acre)",
+      "1,000 & 666.66 sq. yd. plot configurations",
+      "80% open living earth, 20% optional cottage",
+      "51 min to Shamshabad Airport (RGIA) · 10 min to Symbiosis University",
     ],
     amenities: [
       "Garden Kitchen & Farm-to-Table Pavilion",
@@ -589,10 +590,10 @@ export const DEFAULT_PROJECTS: Project[] = [
       { label: "Role", value: "ONR Developed" },
     ],
     location_advantages: [
-      "~55–63 min from Financial District / Gachibowli",
-      "~30 min (~28 km) from Rajiv Gandhi International Airport (RGIA)",
-      "~20–25 min (~22 km) from ORR Exit 15 · 7 km from Shadnagar Town",
-      "Near Kanha Shanti Vanam, AdaniConneX & Symbiosis University",
+      "51 min from Rajiv Gandhi International Airport (RGIA)",
+      "10 min from Symbiosis International University · 19 min from Kanha Shanti Vanam",
+      "13 min from Shadnagar Govt Hospital · 4 km off NH-44 & Swiggy Hub",
+      "~55–63 min from Financial District / Gachibowli via ORR Exit 15",
     ],
     floor_plans: [],
     brochures: [],

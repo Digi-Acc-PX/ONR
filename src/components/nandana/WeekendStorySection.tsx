@@ -1,269 +1,275 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { ArrowRight, Clock } from "lucide-react";
+import Image from "next/image";
+import { Volume2 } from "lucide-react";
+import { type SoundScene, useNandanaAudio } from "./NandanaAmbientAudio";
 import { useNandanaExperience } from "./NandanaExperienceContext";
+import { nandanaTrack } from "@/lib/nandana/telemetry";
 
-interface StoryChapter {
-  id: string;
-  t: number;
+interface SunStop {
   time: string;
+  sub: string;
   title: string;
-  shortTab: string;
-  phase: string;
-  description: string;
-  image: string;
-  moodBg: string;
+  mediaUrl: string;
+  sound: SoundScene;
+  soundLabel: string;
+  copy: string;
 }
 
-const CHAPTERS: StoryChapter[] = [
+const SUN_STOPS: SunStop[] = [
   {
-    id: "fri-evening",
-    t: 0,
     time: "Fri 6:30 PM",
-    title: "Leave the ORR Behind",
-    shortTab: "Fri 6:30 PM · Arrival",
-    phase: "Friday · Arrival",
-    description:
-      "Turn off NH-44 into the 110-tree Kadamba entry boulevard; unwind with welcome refreshments at the VIP Lounge as city noise fades.",
-    image: "/media/nandana/hero-entrance.jpg",
-    moodBg: "bg-[#EEF4F9]",
+    sub: "Friday · Turning Off NH-44",
+    title: "Golden Dusk Arrival",
+    mediaUrl: "/media/nandana/hero-entrance.jpg",
+    sound: "evening_dusk",
+    soundLabel: "Hear Evening Dusk Calm",
+    copy: "Leave weekday traffic behind 4 km off NH-44. Roll the windows down as 110 Kadamba avenue trees and twilight breeze welcome your family home.",
   },
   {
-    id: "sat-morning",
-    t: 0.25,
     time: "Sat 7:00 AM",
+    sub: "Saturday · Barefoot Dawn",
     title: "Barefoot Morning",
-    shortTab: "Sat 7:00 AM · Barefoot",
-    phase: "Saturday · Barefoot Dawn",
-    description:
-      "Walk the dewy Barefoot Trail, sip filter coffee on your 800 sq. yd. private veranda, and let kids cycle safely along shaded canopy lanes.",
-    image: "/media/nandana/single-plot-1000-concept.jpg",
-    moodBg: "bg-[#F6F1EC]",
+    mediaUrl: "/media/nandana/canopy-house.jpg",
+    sound: "morning_birds",
+    soundLabel: "Hear Morning Birds & Breeze",
+    copy: "Walk the dewy barefoot trail under 1,585+ planned avenue trees, sip filter coffee on your 800 sq. yd. open garden, and let kids cycle safely along zero-traffic shaded lanes.",
   },
   {
-    id: "sat-midday",
-    t: 0.5,
     time: "Sat 11:30 AM",
-    title: "Bio-Pool & Garden Kitchen",
-    shortTab: "Sat 11:30 AM · Kitchen",
-    phase: "Saturday · Bio-Pool & Kitchen",
-    description:
-      "Cool off in the clubhouse bio-pool and gather for fresh farm-to-table food at the Live Garden Kitchen Pavilion.",
-    image: "/media/nandana/garden-kitchen.jpg",
-    moodBg: "bg-[#EEF4EA]",
+    sub: "Saturday · Garden & Picnics",
+    title: "Harvest & Family Picnic",
+    mediaUrl: "/media/nandana/garden-kitchen.jpg",
+    sound: "garden_breeze",
+    soundLabel: "Hear Breeze Through Trees",
+    copy: "Pluck fresh coriander, tangy gongura, and tomatoes straight from your earth—while friends gather for an unhurried lawn lunch and children play in Isuka Tinnelu sand pits.",
   },
   {
-    id: "sat-sunset",
-    t: 0.75,
     time: "Sat 5:00 PM",
-    title: "Sunset Games & Banyan Dusk",
-    shortTab: "Sat 5:00 PM · Games",
-    phase: "Saturday · Golden Hour Sports",
-    description:
-      "Friendly match on the 90'×100' Box Cricket turf or 34'×56' Pickleball court, followed by evening conversations under the preserved Heritage Banyan Tree.",
-    image: "/media/nandana/sports-courts.jpg",
-    moodBg: "bg-[#F6F1EC]",
+    sub: "Saturday · Sunset Clubhouse",
+    title: "Bio-Pool & Pickleball Dusk",
+    mediaUrl: "/media/nandana/clubhouse-aerial.jpg",
+    sound: "water_calm",
+    soundLabel: "Hear Bio-Pool Water Calm",
+    copy: "Cool off beside the planned bio-swimming pool, play a set on the 2 pickleball courts or box cricket turf, and stay for open-air dining under the stars.",
   },
   {
-    id: "sun-morning",
-    t: 1,
     time: "Sun 10:00 AM",
-    title: "Slow Living",
-    shortTab: "Sun 10:00 AM · Harvest",
-    phase: "Sunday · Slow Garden Morning",
-    description:
-      "Harvest from your backyard orchard and drive back to Hyderabad genuinely recharged.",
-    image: "/media/nandana/open-dining.jpg",
-    moodBg: "bg-[#EEF4F9]",
+    sub: "Sunday · Unhurried Stillness",
+    title: "Restored — Not Drained",
+    mediaUrl: "/media/nandana/open-dining.jpg",
+    sound: "morning_birds",
+    soundLabel: "Hear Sunday Morning Stillness",
+    copy: "Enjoy a slow Sunday breakfast outdoors—or stay into Monday for a zero-traffic work-from-nature morning, with Swiggy and Shadnagar essentials minutes away.",
   },
 ];
 
-function sunBezier(t: number): [number, number] {
-  const u = 1 - t;
-  return [
-    u * u * 60 + 2 * u * t * 400 + t * t * 740,
-    u * u * 132 + 2 * u * t * -22 + t * t * 132,
-  ];
-}
+const SUN_COORDS = [
+  { x: 40, y: 108, color: "#0B71A2" },
+  { x: 220, y: 58, color: "#D3922A" },
+  { x: 400, y: 41, color: "#D3922A" },
+  { x: 580, y: 58, color: "#236847" },
+  { x: 760, y: 108, color: "#12432E" },
+];
 
 export function WeekendStorySection() {
-  const [activeIdx, setActiveIdx] = useState(1);
-  const [dragT, setDragT] = useState<number | null>(null);
-  const draggingRef = useRef(false);
-  const svgRef = useRef<SVGSVGElement | null>(null);
-
+  const { syncIfPlaying, playScene, isPlaying, scene } = useNandanaAudio();
   const { scrollToBooking } = useNandanaExperience();
-  const active = CHAPTERS[activeIdx] || CHAPTERS[0];
-  const currentT = dragT !== null ? dragT : active.t;
-  const [orbX, orbY] = sunBezier(currentT);
+  const [activeIdx, setActiveIdx] = useState(1);
+  const arcRef = useRef<HTMLDivElement>(null);
+  const draggingRef = useRef(false);
 
-  const updateFromClientX = (clientX: number, snap = false) => {
-    const svg = svgRef.current;
-    if (!svg) return;
-    const rect = svg.getBoundingClientRect();
-    const t = Math.min(1, Math.max(0, ((clientX - rect.left) / rect.width - 0.075) / 0.85));
-    const nearestIdx = Math.round(t * (CHAPTERS.length - 1));
-    setActiveIdx(nearestIdx);
-    setDragT(snap ? null : t);
+  const selectStop = (idx: number) => {
+    const safeIdx = Math.max(0, Math.min(SUN_STOPS.length - 1, idx));
+    if (safeIdx !== activeIdx) {
+      setActiveIdx(safeIdx);
+      syncIfPlaying(SUN_STOPS[safeIdx].sound);
+      nandanaTrack("InteractiveIntent", {
+        action: "drag_sun_stop",
+        time: SUN_STOPS[safeIdx].time,
+      });
+    }
   };
+
+  const updateFromPointer = (clientX: number) => {
+    if (!arcRef.current) return;
+    const rect = arcRef.current.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    selectStop(Math.round(ratio * 4));
+  };
+
+  const current = SUN_STOPS[activeIdx];
+  const pt = SUN_COORDS[activeIdx];
+  const soundActive = isPlaying && scene === current.sound;
 
   return (
     <section
-      id="weekend-story"
-      className={`scroll-mt-20 border-b border-[#E6D9D0] py-16 transition-colors duration-300 lg:py-24 ${active.moodBg}`}
+      id="sun-weekend"
+      className="border-t border-[#12432E]/15 bg-[#F3EFE7] py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#1B7A58]">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#12432E]">
               Drag the Sun · 48 Hours at Nandana
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-exo2)] text-3xl font-semibold text-[#20272B] sm:text-4xl">
+            <h2 className="mt-1.5 font-[family-name:var(--font-cormorant)] text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.07] tracking-[-0.015em] text-[#101C16]">
               Feel the Light Move Across Your Weekend
             </h2>
           </div>
 
-          <div className="flex items-center gap-4 self-start md:self-auto">
-            <div className="text-left md:text-right">
-              <div className="font-[family-name:var(--font-exo2)] text-xl font-semibold tabular-nums text-[#0B71A2]">
-                {active.time}
-              </div>
-              <div className="text-xs font-medium text-[#1B7A58]">{active.phase}</div>
+          <div className="flex items-center gap-3.5">
+            <div className="text-right">
+              <div className="text-base font-bold text-[#07547A]">{current.time}</div>
+              <div className="text-xs font-semibold text-[#12432E]">{current.sub}</div>
             </div>
             <button
               type="button"
-              onClick={scrollToBooking}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0B71A2] px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#12709D]"
+              onClick={() => scrollToBooking("sun_pick_slot")}
+              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#0B71A2] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#07547A]"
             >
-              <span>Pick a Visit Slot</span>
+              Pick a Visit Slot
             </button>
           </div>
         </div>
 
-        {/* Direct-Drag SVG Sun-Arc */}
-        <div className="mx-auto max-w-4xl select-none touch-none">
+        {/* Interactive Curved Bezier Sun Arc */}
+        <div
+          ref={arcRef}
+          onPointerDown={(e) => {
+            draggingRef.current = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            updateFromPointer(e.clientX);
+          }}
+          onPointerMove={(e) => {
+            if (draggingRef.current) updateFromPointer(e.clientX);
+          }}
+          onPointerUp={() => {
+            draggingRef.current = false;
+          }}
+          aria-label="Drag the sun across 48 hours"
+          className="mx-auto mb-3.5 mt-6 max-w-[820px] select-none touch-none"
+        >
           <svg
-            ref={svgRef}
-            viewBox="0 0 800 155"
-            className="h-auto w-full cursor-grab overflow-visible active:cursor-grabbing"
-            onPointerDown={(e) => {
-              draggingRef.current = true;
-              e.currentTarget.setPointerCapture(e.pointerId);
-              updateFromClientX(e.clientX);
-            }}
-            onPointerMove={(e) => {
-              if (draggingRef.current) updateFromClientX(e.clientX);
-            }}
-            onPointerUp={(e) => {
-              if (!draggingRef.current) return;
-              draggingRef.current = false;
-              updateFromClientX(e.clientX, true);
-            }}
+            className="block h-auto w-full cursor-pointer overflow-visible"
+            viewBox="0 0 800 130"
+            fill="none"
           >
-            <defs>
-              <linearGradient id="nandanaSunArc" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#0B71A2" />
-                <stop offset="50%" stopColor="#C99E67" />
-                <stop offset="100%" stopColor="#1B7A58" />
-              </linearGradient>
-            </defs>
             <line
-              x1="50"
-              y1="132"
-              x2="750"
-              y2="132"
-              stroke="#20272B"
-              strokeOpacity="0.14"
-              strokeWidth="1"
+              x1="40"
+              y1="108"
+              x2="760"
+              y2="108"
+              stroke="rgba(18,67,46,0.16)"
+              strokeWidth="1.5"
             />
             <path
-              d="M 60 132 Q 400 -22 740 132"
-              fill="none"
-              stroke="url(#nandanaSunArc)"
+              d="M 40 108 Q 400 -26 760 108"
+              stroke="url(#nandanaSunArcGrad)"
               strokeWidth="2.5"
               strokeDasharray="6 6"
+              fill="none"
             />
-            {CHAPTERS.map((chap, idx) => {
-              const [sx, sy] = sunBezier(chap.t);
-              return (
-                <circle
-                  key={chap.id}
-                  cx={sx}
-                  cy={sy}
-                  r={idx === activeIdx ? 6 : 5}
-                  fill={idx === activeIdx ? "#0B71A2" : "#C99E67"}
-                  className="cursor-pointer"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setDragT(null);
-                    setActiveIdx(idx);
-                  }}
-                />
-              );
-            })}
-            <g transform={`translate(${orbX.toFixed(1)}, ${orbY.toFixed(1)})`}>
-              <circle r="22" fill="#F2C97D" opacity="0.35" />
-              <circle r="12" fill="#D99B38" stroke="#FFFFFF" strokeWidth="3" />
+            <defs>
+              <linearGradient
+                id="nandanaSunArcGrad"
+                x1="40"
+                y1="108"
+                x2="760"
+                y2="108"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stopColor="#0B71A2" />
+                <stop offset="50%" stopColor="#D3922A" />
+                <stop offset="100%" stopColor="#12432E" />
+              </linearGradient>
+            </defs>
+            {SUN_COORDS.map((coord, idx) => (
+              <circle
+                key={coord.x}
+                cx={coord.x}
+                cy={coord.y}
+                r="6"
+                fill={coord.color}
+                className="cursor-pointer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  selectStop(idx);
+                }}
+              />
+            ))}
+            <g transform={`translate(${pt.x}, ${pt.y})`} style={{ cursor: "grab" }}>
+              <circle r="22" fill="rgba(211, 146, 42, 0.22)" />
+              <circle r="11" fill="#D3922A" stroke="#FFFFFF" strokeWidth="3" />
             </g>
           </svg>
-
-          {/* 5-Chapter Horizontal Scrubber */}
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {CHAPTERS.map((chap, idx) => {
-              const isActive = idx === activeIdx;
-              return (
-                <button
-                  key={chap.id}
-                  type="button"
-                  onClick={() => {
-                    setDragT(null);
-                    setActiveIdx(idx);
-                  }}
-                  className={`rounded-lg border px-3 py-2 text-center text-xs font-medium transition-colors ${
-                    isActive
-                      ? "border-[#0B71A2] bg-[#0B71A2] text-white"
-                      : "border-[#E6D9D0] bg-white text-[#20272B] hover:border-[#0B71A2]"
-                  }`}
-                >
-                  {chap.time}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
-        {/* Active Chapter Card */}
-        <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-xl border border-[#E6D9D0] bg-white p-4 sm:p-6 lg:grid-cols-12">
-          <div className="overflow-hidden rounded-lg lg:col-span-7">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={active.image}
-              alt={`${active.time} — ${active.title}`}
-              loading="lazy"
-              className="aspect-[16/10] w-full object-cover"
+        {/* 5 Clickable Time Pills */}
+        <div
+          className="mx-auto mb-6 grid max-w-[820px] grid-cols-3 gap-2 sm:grid-cols-5"
+          role="tablist"
+        >
+          {SUN_STOPS.map((stop, idx) => (
+            <button
+              key={stop.time}
+              type="button"
+              role="tab"
+              aria-selected={activeIdx === idx}
+              onClick={() => selectStop(idx)}
+              className={`min-h-[42px] rounded-lg border px-2 py-2.5 text-center text-xs font-semibold transition-colors ${
+                activeIdx === idx
+                  ? "border-[#0B71A2] bg-[#0B71A2] text-white"
+                  : "border-[#12432E]/25 bg-white text-[#283B32] hover:border-[#0B71A2]"
+              }`}
+            >
+              {stop.time}
+            </button>
+          ))}
+        </div>
+
+        {/* Active Stage Card */}
+        <div className="grid overflow-hidden rounded-2xl border border-[#12432E]/25 bg-white shadow-[0_12px_32px_rgba(16,28,22,0.05)] lg:grid-cols-[1.25fr_0.85fr]">
+          <div className="relative aspect-[16/10] overflow-hidden bg-[#F3EFE7]">
+            <Image
+              src={current.mediaUrl}
+              alt={current.title}
+              fill
+              unoptimized
+              className="object-cover"
             />
           </div>
 
-          <div className="space-y-4 lg:col-span-5 lg:px-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#EEF4F9] px-3 py-1 text-xs font-medium text-[#0B71A2]">
-              <Clock className="h-3.5 w-3.5" />
-              {active.time}
+          <div className="flex flex-col justify-center p-6 sm:p-9">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#EBF5FA] px-3 py-1 text-xs font-bold text-[#07547A]">
+              {current.time}
             </span>
-            <h3 className="font-[family-name:var(--font-exo2)] text-2xl font-semibold text-[#20272B] sm:text-3xl">
-              {active.title}
+            <h3 className="mt-3 font-[family-name:var(--font-cormorant)] text-[clamp(1.42rem,2.4vw,2rem)] font-medium leading-[1.16] text-[#101C16]">
+              {current.title}
             </h3>
-            <p className="text-base leading-relaxed text-[#4B5866]">{active.description}</p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={scrollToBooking}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B71A2] hover:underline"
-              >
-                <span>Feel This Saturday in Person</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-[#283B32]">{current.copy}</p>
+
+            <button
+              type="button"
+              onClick={() => playScene(current.sound)}
+              className={`mt-4 inline-flex min-h-[38px] w-fit items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold transition-colors ${
+                soundActive
+                  ? "border-[#12432E] bg-[#12432E] text-white"
+                  : "border-[#12432E] bg-[#EFF5F0] text-[#0B2C1D] hover:bg-[#DFECE3]"
+              }`}
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+              {current.soundLabel}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToBooking("sun_feel_saturday")}
+              className="mt-4 w-fit text-left text-sm font-bold text-[#07547A] hover:underline"
+            >
+              Feel This Saturday in Person &rarr;
+            </button>
           </div>
         </div>
       </div>

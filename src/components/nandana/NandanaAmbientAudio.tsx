@@ -2,38 +2,58 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
-export type SoundProfile = "dawn" | "breeze" | "water";
+export type SoundScene =
+  | "morning_birds"
+  | "garden_breeze"
+  | "water_calm"
+  | "evening_dusk"
+  | "dawn"
+  | "breeze"
+  | "water";
+
+type CanonicalScene = "morning_birds" | "garden_breeze" | "water_calm" | "evening_dusk";
+
+const SCENE_ALIASES: Record<SoundScene, CanonicalScene> = {
+  morning_birds: "morning_birds",
+  garden_breeze: "garden_breeze",
+  water_calm: "water_calm",
+  evening_dusk: "evening_dusk",
+  dawn: "morning_birds",
+  breeze: "garden_breeze",
+  water: "water_calm",
+};
+
+const SCENE_PRESETS: Record<
+  CanonicalScene,
+  { freq: number; q: number; vol: number; label: string }
+> = {
+  morning_birds: { freq: 340, q: 0.7, vol: 0.18, label: "Morning Birds" },
+  garden_breeze: { freq: 480, q: 0.55, vol: 0.28, label: "Tree Breeze" },
+  water_calm: { freq: 920, q: 1.1, vol: 0.2, label: "Bio-Pool Calm" },
+  evening_dusk: { freq: 240, q: 0.9, vol: 0.15, label: "Evening Dusk" },
+};
 
 interface AudioContextValue {
   isPlaying: boolean;
-  profile: SoundProfile;
+  scene: CanonicalScene;
+  sceneLabel: string;
   toggle: () => void;
-  selectProfile: (next: SoundProfile) => void;
+  playScene: (next: SoundScene) => void;
+  syncIfPlaying: (next: SoundScene) => void;
 }
 
 const AmbientAudioContext = createContext<AudioContextValue | null>(null);
 
-const PROFILE_LABELS: Record<SoundProfile, string> = {
-  dawn: "Dawn Birds",
-  breeze: "Kadamba Breeze",
-  water: "Lily Pond",
-};
-
-const PROFILE_FREQ: Record<SoundProfile, number> = {
-  dawn: 430,
-  breeze: 290,
-  water: 660,
-};
-
 export function NandanaAmbientAudioProvider({ children }: { children: React.ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [profile, setProfile] = useState<SoundProfile>("dawn");
+  const [scene, setScene] = useState<CanonicalScene>("morning_birds");
 
   const ctxRef = useRef<AudioContext | null>(null);
-  const gainRef = useRef<GainNode | null>(null);
-  const filterRef = useRef<BiquadFilterNode | null>(null);
-  const birdTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const windGainRef = useRef<GainNode | null>(null);
+  const windFilterRef = useRef<BiquadFilterNode | null>(null);
+  const accentTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const playingRef = useRef(false);
+  const sceneRef = useRef<CanonicalScene>("morning_birds");
 
   const ensureAudio = useCallback(() => {
     if (typeof window === "undefined") return false;
@@ -44,22 +64,17 @@ export function NandanaAmbientAudioProvider({ children }: { children: React.Reac
       if (!AC) return false;
 
       const ctx = new AC();
-      const gain = ctx.createGain();
-      gain.gain.value = 0.0001;
-      gain.connect(ctx.destination);
-
-      // Soft pink-filtered breeze bed
-      const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-      const out = buf.getChannelData(0);
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+      const data = buf.getChannelData(0);
       let b0 = 0;
       let b1 = 0;
       let b2 = 0;
-      for (let i = 0; i < out.length; i++) {
+      for (let i = 0; i < data.length; i++) {
         const w = Math.random() * 2 - 1;
         b0 = 0.997 * b0 + w * 0.029;
         b1 = 0.985 * b1 + w * 0.032;
         b2 = 0.95 * b2 + w * 0.048;
-        out[i] = (b0 + b1 + b2) * 0.14;
+        data[i] = (b0 + b1 + b2) * 0.16;
       }
 
       const src = ctx.createBufferSource();
@@ -67,16 +82,21 @@ export function NandanaAmbientAudioProvider({ children }: { children: React.Reac
       src.loop = true;
 
       const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = PROFILE_FREQ.dawn;
+      filter.type = "bandpass";
+      filter.frequency.value = 340;
+      filter.Q.value = 0.7;
+
+      const gain = ctx.createGain();
+      gain.gain.value = 0.0001;
 
       src.connect(filter);
       filter.connect(gain);
+      gain.connect(ctx.destination);
       src.start();
 
       ctxRef.current = ctx;
-      gainRef.current = gain;
-      filterRef.current = filter;
+      windFilterRef.current = filter;
+      windGainRef.current = gain;
     }
 
     if (ctxRef.current.state === "suspended") {
@@ -85,148 +105,184 @@ export function NandanaAmbientAudioProvider({ children }: { children: React.Reac
     return true;
   }, []);
 
-  const applyAudioState = useCallback(
-    (nextPlay: boolean, nextProfile: SoundProfile) => {
-      playingRef.current = nextPlay;
-      setIsPlaying(nextPlay);
-      setProfile(nextProfile);
+  const chirp = useCallback((f1: number, f2: number, dur: number, vol: number) => {
+    const ctx = ctxRef.current;
+    if (!ctx || !playingRef.current) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(f1, now);
+    osc.frequency.exponentialRampToValueAtTime(f2, now + dur * 0.6);
+    osc.frequency.exponentialRampToValueAtTime(f1 * 0.92, now + dur);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(vol, now + dur * 0.25);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }, []);
 
-      if (birdTimerRef.current) {
-        clearInterval(birdTimerRef.current);
-        birdTimerRef.current = null;
-      }
+  const scheduleAccent = useCallback(() => {
+    if (accentTimerRef.current) {
+      clearTimeout(accentTimerRef.current);
+      accentTimerRef.current = null;
+    }
+    if (!playingRef.current) return;
 
-      if (nextPlay) {
-        if (!ensureAudio() || !ctxRef.current || !gainRef.current || !filterRef.current) return;
-        const ctx = ctxRef.current;
-        const now = ctx.currentTime;
-        filterRef.current.frequency.setTargetAtTime(PROFILE_FREQ[nextProfile], now, 0.3);
-        gainRef.current.gain.cancelScheduledValues(now);
-        gainRef.current.gain.linearRampToValueAtTime(0.22, now + 0.45);
+    const activeScene = sceneRef.current;
+    if (activeScene === "morning_birds") {
+      const base = 2100 + Math.random() * 1400;
+      chirp(base, base * 1.28, 0.14, 0.032);
+      setTimeout(() => chirp(base * 1.12, base * 0.88, 0.18, 0.026), 190);
+    } else if (activeScene === "water_calm") {
+      const d = 520 + Math.random() * 480;
+      chirp(d, d * 1.45, 0.09, 0.018);
+    } else if (activeScene === "evening_dusk") {
+      chirp(3900, 4050, 0.06, 0.012);
+      setTimeout(() => chirp(3900, 4050, 0.06, 0.012), 110);
+    }
 
-        if (nextProfile === "dawn") {
-          birdTimerRef.current = setInterval(() => {
-            if (!playingRef.current || !ctxRef.current || !gainRef.current) return;
-            const t = ctxRef.current.currentTime;
-            const osc = ctxRef.current.createOscillator();
-            const g = ctxRef.current.createGain();
-            const freq = 2400 + Math.random() * 900;
-            osc.frequency.setValueAtTime(freq, t);
-            osc.frequency.exponentialRampToValueAtTime(freq * 1.25, t + 0.08);
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.linearRampToValueAtTime(0.025, t + 0.03);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
-            osc.connect(g);
-            g.connect(gainRef.current);
-            osc.start(t);
-            osc.stop(t + 0.22);
-          }, 1800);
-        }
-      } else if (ctxRef.current && gainRef.current) {
-        const now = ctxRef.current.currentTime;
-        gainRef.current.gain.cancelScheduledValues(now);
-        gainRef.current.gain.linearRampToValueAtTime(0.0001, now + 0.3);
+    accentTimerRef.current = setTimeout(scheduleAccent, 1400 + Math.random() * 2400);
+  }, [chirp]);
+
+  const applyScene = useCallback(
+    (next: CanonicalScene) => {
+      sceneRef.current = next;
+      setScene(next);
+      const ctx = ctxRef.current;
+      const filter = windFilterRef.current;
+      const gain = windGainRef.current;
+      if (!ctx || !filter || !gain || !playingRef.current) return;
+      const preset = SCENE_PRESETS[next];
+      const now = ctx.currentTime;
+      filter.frequency.setTargetAtTime(preset.freq, now, 0.4);
+      filter.Q.setTargetAtTime(preset.q, now, 0.4);
+      gain.gain.setTargetAtTime(preset.vol, now, 0.4);
+      scheduleAccent();
+    },
+    [scheduleAccent]
+  );
+
+  const start = useCallback(
+    (next?: SoundScene) => {
+      if (!ensureAudio()) return;
+      playingRef.current = true;
+      setIsPlaying(true);
+      const canonical = next ? SCENE_ALIASES[next] : sceneRef.current;
+      applyScene(canonical);
+    },
+    [applyScene, ensureAudio]
+  );
+
+  const stop = useCallback(() => {
+    playingRef.current = false;
+    setIsPlaying(false);
+    if (accentTimerRef.current) {
+      clearTimeout(accentTimerRef.current);
+      accentTimerRef.current = null;
+    }
+    if (windGainRef.current && ctxRef.current) {
+      windGainRef.current.gain.setTargetAtTime(0.0001, ctxRef.current.currentTime, 0.2);
+    }
+  }, []);
+
+  const toggle = useCallback(() => {
+    if (playingRef.current) {
+      stop();
+    } else {
+      start("morning_birds");
+    }
+  }, [start, stop]);
+
+  const playScene = useCallback(
+    (next: SoundScene) => {
+      const canonical = SCENE_ALIASES[next];
+      if (playingRef.current && sceneRef.current === canonical) {
+        stop();
+      } else {
+        start(canonical);
       }
     },
-    [ensureAudio]
+    [start, stop]
+  );
+
+  const syncIfPlaying = useCallback(
+    (next: SoundScene) => {
+      const canonical = SCENE_ALIASES[next];
+      if (playingRef.current && canonical !== sceneRef.current) {
+        applyScene(canonical);
+      }
+    },
+    [applyScene]
   );
 
   useEffect(() => {
     return () => {
-      if (birdTimerRef.current) clearInterval(birdTimerRef.current);
-      if (ctxRef.current && ctxRef.current.state !== "closed") {
+      if (accentTimerRef.current) clearTimeout(accentTimerRef.current);
+      if (ctxRef.current) {
         void ctxRef.current.close();
       }
     };
   }, []);
 
-  const toggle = useCallback(() => {
-    applyAudioState(!playingRef.current, profile);
-  }, [applyAudioState, profile]);
-
-  const selectProfile = useCallback(
-    (next: SoundProfile) => {
-      applyAudioState(true, next);
-    },
-    [applyAudioState]
-  );
-
   return (
-    <AmbientAudioContext.Provider value={{ isPlaying, profile, toggle, selectProfile }}>
+    <AmbientAudioContext.Provider
+      value={{
+        isPlaying,
+        scene,
+        sceneLabel: isPlaying ? SCENE_PRESETS[scene].label : "Nature Sound",
+        toggle,
+        playScene,
+        syncIfPlaying,
+      }}
+    >
       {children}
     </AmbientAudioContext.Provider>
   );
 }
 
 export function useNandanaAudio() {
-  return useContext(AmbientAudioContext);
+  const ctx = useContext(AmbientAudioContext);
+  if (!ctx) {
+    throw new Error("useNandanaAudio must be used inside NandanaAmbientAudioProvider");
+  }
+  return ctx;
 }
 
 export function MorningAudioButton() {
-  const audio = useNandanaAudio();
-  if (!audio) return null;
+  const { isPlaying, sceneLabel, toggle } = useNandanaAudio();
 
   return (
     <button
       type="button"
-      onClick={audio.toggle}
-      aria-pressed={audio.isPlaying}
-      className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-        audio.isPlaying
-          ? "border-[#1B7A58] bg-[#EEF4EA] text-[#1B7A58]"
-          : "border-[#E6E8EB] bg-[#F6F7F9] text-[#20272B] hover:border-[#0B71A2]"
+      onClick={toggle}
+      aria-pressed={isPlaying}
+      className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+        isPlaying
+          ? "border-[#12432E] bg-[#12432E] text-white"
+          : "border-[#12432E]/25 bg-white text-[#101C16] hover:border-[#12432E]"
       }`}
     >
       <span className="inline-flex h-3 items-end gap-0.5" aria-hidden="true">
         <span
-          className={`w-0.5 rounded-full bg-[#1B7A58] transition-all ${
-            audio.isPlaying ? "h-3 animate-pulse" : "h-1.5"
+          className={`w-[2.5px] rounded-sm bg-current ${
+            isPlaying ? "h-3 animate-pulse" : "h-1"
           }`}
         />
         <span
-          className={`w-0.5 rounded-full bg-[#1B7A58] transition-all ${
-            audio.isPlaying ? "h-2 animate-pulse" : "h-2.5"
+          className={`w-[2.5px] rounded-sm bg-current ${
+            isPlaying ? "h-2 animate-pulse" : "h-1"
           }`}
         />
         <span
-          className={`w-0.5 rounded-full bg-[#1B7A58] transition-all ${
-            audio.isPlaying ? "h-3 animate-pulse" : "h-1"
+          className={`w-[2.5px] rounded-sm bg-current ${
+            isPlaying ? "h-3 animate-pulse" : "h-1"
           }`}
         />
       </span>
-      <span className="hidden sm:inline">
-        {audio.isPlaying ? PROFILE_LABELS[audio.profile] : "Morning Audio"}
-      </span>
+      <span>{sceneLabel}</span>
     </button>
-  );
-}
-
-export function SoundscapeSelector() {
-  const audio = useNandanaAudio();
-  if (!audio) return null;
-
-  const profiles: SoundProfile[] = ["dawn", "breeze", "water"];
-
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="text-xs font-medium text-[#4B5866]">Listen to the land:</span>
-      {profiles.map((key) => {
-        const active = audio.isPlaying && audio.profile === key;
-        return (
-          <button
-            key={key}
-            type="button"
-            onClick={() => (active ? audio.toggle() : audio.selectProfile(key))}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-              active
-                ? "border-[#1B7A58] bg-[#1B7A58] text-white"
-                : "border-[#E6D9D0] bg-white text-[#20272B] hover:border-[#1B7A58]"
-            }`}
-          >
-            {PROFILE_LABELS[key]}
-          </button>
-        );
-      })}
-    </div>
   );
 }

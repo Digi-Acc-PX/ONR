@@ -1,175 +1,212 @@
 "use client";
 
-import React, { useState } from "react";
-import { MoveHorizontal } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 const PRESETS = [
-  { label: "Friday 6 PM · City Rush", split: 78 },
-  { label: "Saturday 7 AM · Stepping In", split: 34 },
-  { label: "Sunday 9 AM · Golden Calm", split: 10 },
+  { label: "Friday 6 PM · City Rush", split: 76 },
+  { label: "Saturday 7 AM · Stepping In", split: 46 },
+  { label: "Sunday 9 AM · Golden Calm", split: 14 },
 ];
 
 export function CityVsNandanaVeil() {
-  const [splitPct, setSplitPct] = useState(34);
+  const [splitPct, setSplitPct] = useState(46);
+  const [activePreset, setActivePreset] = useState<number | null>(1);
+  const [cardWidth, setCardWidth] = useState<number>(640);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const draggingRef = useRef(false);
 
-  const senseAir =
-    splitPct > 60
-      ? "Recirculated AC air, evening traffic hum, and fluorescent glare after a long week."
-      : splitPct > 22
-      ? "Turning off NH-44 into Eadulapally—windows roll down as fresh breeze replaces city noise."
-      : "Pure countryside morning air framed by 1,585+ avenue trees, birdsong, and open sky.";
+  useEffect(() => {
+    const syncWidth = () => {
+      if (cardRef.current) {
+        setCardWidth(cardRef.current.offsetWidth);
+      }
+    };
+    syncWidth();
+    window.addEventListener("resize", syncWidth);
+    return () => window.removeEventListener("resize", syncWidth);
+  }, []);
 
-  const senseGround =
-    splitPct > 60
-      ? "Elevators, basement parking, and tiled floors from Monday through Friday."
-      : splitPct > 22
-      ? "Stepping barefoot onto cool morning soil and grass—a grounding habit for families."
-      : "Barefoot garden walks, warm filter coffee outdoors, and children playing on real grass.";
+  const updateFromClientX = (clientX: number) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const raw = ((clientX - rect.left) / rect.width) * 100;
+    const clamped = Math.max(8, Math.min(92, raw));
+    setSplitPct(clamped);
+    setActivePreset(null);
+  };
 
-  const senseSpace =
-    splitPct > 60
-      ? "Shared walls, crowded balconies, and weekend plans stuck in mall or resort queues."
-      : splitPct > 22
-      ? "Approx. 4 cottages per acre across a 60-acre walled estate—room to breathe."
-      : "80% open living earth on your own parcel—completely private, completely unhurried.";
+  const sense =
+    splitPct > 62
+      ? {
+          air: "Recirculated AC air, evening traffic hum, and ₹20,000+ resort weekends you never own.",
+          ground: "Elevators, basement parking, and tiled floors from Monday through Friday.",
+          space: "Crowded city lanes, shared walls, and zero personal open earth.",
+        }
+      : splitPct > 25
+        ? {
+            air: "Turning off NH-44 into Eadulapally—windows roll down as fresh breeze replaces city noise.",
+            ground:
+              "Stepping barefoot onto cool morning soil and grass—a grounding habit for families.",
+            space: "Approx. 4 cottages per acre across a 60-acre walled estate—room to breathe.",
+          }
+        : {
+            air: "Unfiltered countryside morning air under 1,585+ planned avenue trees and open sky.",
+            ground:
+              "800 sq. yd. of freehold living earth for barefoot play, kitchen gardens & native dairy.",
+            space:
+              "Your own private weekend sanctuary with Mon–Fri estate care and Swiggy minutes away.",
+          };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-        <div>
-          <p className="text-sm font-medium text-[#1B7A58]">Slide or Tap to Feel the Shift</p>
-          <h3 className="font-[family-name:var(--font-exo2)] text-xl font-semibold text-[#20272B] sm:text-2xl">
+    <section
+      id="city-loop"
+      className="border-t border-[#12432E]/15 bg-[#FAF8F4] py-14 sm:py-20"
+    >
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="font-[family-name:var(--font-cormorant)] text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium leading-[1.08] tracking-[-0.015em] text-[#101C16]">
             The City Weekend Loop vs. Nandana Living Canopy
-          </h3>
-        </div>
+          </h2>
 
-        <div className="flex flex-wrap gap-2">
-          {PRESETS.map((preset) => {
-            const active = Math.abs(splitPct - preset.split) <= 4;
-            return (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Atmosphere time presets">
+            {PRESETS.map((preset, idx) => (
               <button
                 key={preset.label}
                 type="button"
-                onClick={() => setSplitPct(preset.split)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-                  active
-                    ? "border-[#0B71A2] bg-[#0B71A2] text-white"
-                    : "border-[#E6E8EB] bg-[#F6F7F9] text-[#20272B] hover:border-[#0B71A2]"
+                onClick={() => {
+                  setSplitPct(preset.split);
+                  setActivePreset(idx);
+                  nandanaTrack("InteractiveIntent", {
+                    action: "city_loop_preset",
+                    preset: preset.label,
+                  });
+                }}
+                className={`min-h-[38px] rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  activePreset === idx
+                    ? "border-[#12432E] bg-[#12432E] text-white"
+                    : "border-[#12432E]/25 bg-white text-[#283B32] hover:border-[#12432E]"
                 }`}
               >
                 {preset.label}
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-        <div className="relative h-[320px] select-none overflow-hidden rounded-2xl border border-[#E6D9D0] bg-[#223037] sm:h-[380px] lg:col-span-7">
-          {/* Right / Underlying Layer: Nandana Canopy */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/media/nandana/single-plot-1000-concept.jpg"
-            alt="Nandana 1,000 sq. yd. open green living canopy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+        <div className="mt-5 grid items-center gap-6 lg:grid-cols-[1.28fr_0.72fr]">
+          {/* Interactive Split Card */}
           <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(270deg, rgba(27,122,88,0.84) 0%, rgba(32,39,43,0.45) 55%, rgba(32,39,43,0.15) 100%)",
+            ref={cardRef}
+            onPointerDown={(e) => {
+              draggingRef.current = true;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              updateFromClientX(e.clientX);
             }}
-          />
-          <div className="absolute inset-y-0 right-0 flex max-w-sm flex-col justify-between p-6 text-right text-white">
-            <div>
-              <span className="inline-block rounded-md bg-white/95 px-3 py-1 text-xs font-semibold text-[#1B7A58]">
+            onPointerMove={(e) => {
+              if (draggingRef.current) updateFromClientX(e.clientX);
+            }}
+            onPointerUp={() => {
+              draggingRef.current = false;
+            }}
+            aria-label="Interactive before and after weekend comparison slider"
+            className="relative aspect-[16/10] w-full cursor-ew-resize select-none overflow-hidden rounded-2xl border border-[#12432E]/25 touch-pan-y"
+          >
+            {/* Right Layer: Nandana 60 Acres */}
+            <div className="absolute inset-0">
+              <Image
+                src="/media/nandana/single-plot-1000-concept.jpg"
+                alt="Nandana 800 sq. yd. living earth around 200 sq. yd. cottage"
+                fill
+                unoptimized
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(12,46,31,0.42) 0%, rgba(18,67,46,0.68) 100%)",
+                }}
+              />
+              <span className="absolute right-4 top-4 rounded-md bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#0B2C1D]">
                 Nandana · 60 Acres
               </span>
-              <p className="mt-3 font-[family-name:var(--font-exo2)] text-xl font-semibold leading-snug sm:text-2xl">
+              <div className="absolute right-4 top-14 max-w-[44%] text-right text-sm font-bold leading-snug text-white sm:top-16 sm:text-xl">
                 800 sq. yd. of living earth around a 200 sq. yd. cottage.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/20 bg-[#20272B]/80 p-3 text-xs text-white/90">
-              <p>
+              </div>
+              <div className="absolute bottom-3.5 left-3.5 right-3.5 rounded-lg bg-[#0B2C1D]/90 px-3.5 py-2.5 text-right text-[11px] leading-relaxed text-white sm:text-xs">
                 <strong>1,585+ avenue trees</strong> &amp; Mon–Fri estate care
-              </p>
-              <p className="mt-1">
+                <br />
                 <strong>₹12,499 / sq. yd.</strong> First-30 launch land rate
-              </p>
+              </div>
             </div>
-          </div>
 
-          {/* Left / Clipped Layer: City Concrete Loop */}
-          <div
-            className="absolute inset-0 overflow-hidden bg-[#E6E8EB]"
-            style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/media/nandana/hero-entrance.jpg"
-              alt="City weekend contrast"
-              className="h-full w-full object-cover opacity-35 grayscale"
-            />
-            <div className="absolute inset-0 bg-[#E6E8EB]/75" />
-            <div className="absolute inset-y-0 left-0 flex max-w-sm flex-col justify-between p-6 text-[#20272B]">
-              <div>
-                <span className="inline-block rounded-md border border-[#E6E8EB] bg-white px-3 py-1 text-xs font-semibold text-[#4B5866]">
+            {/* Left Layer: City Weekend Loop */}
+            <div
+              className="absolute inset-y-0 left-0 z-[2] overflow-hidden border-r-2 border-white"
+              style={{ width: `${splitPct}%` }}
+            >
+              <div className="relative h-full" style={{ width: `${cardWidth}px` }}>
+                <Image
+                  src="/media/nandana/hero-entrance.jpg"
+                  alt="Muted city weekend contrast"
+                  fill
+                  unoptimized
+                  className="object-cover opacity-35 grayscale brightness-[1.18] contrast-[0.82]"
+                />
+                <div className="absolute inset-0 bg-[#EBEEF0]/80" aria-hidden="true" />
+                <span className="absolute left-4 top-4 rounded-md bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#101C16]">
                   The City Weekend Loop
                 </span>
-                <p className="mt-3 font-[family-name:var(--font-exo2)] text-xl font-semibold leading-snug sm:text-2xl">
+                <div className="absolute left-4 top-14 max-w-[44%] text-sm font-bold leading-snug text-[#101C16] sm:top-16 sm:text-xl">
                   ₹30 Lakhs in 10 years on crowded resorts you never own.
-                </p>
+                </div>
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 rounded-lg bg-white/95 px-3.5 py-2.5 text-[11px] leading-relaxed text-[#101C16] sm:text-xs">
+                  <strong>15 resorts/yr × ₹20,000:</strong> ₹3L/year gone every year.
+                  <br />
+                  <strong>₹2 Cr Gachibowli flat:</strong> 0 sq. ft. of freehold earth.
+                </div>
               </div>
-              <div className="rounded-xl border border-[#E6E8EB] bg-white/95 p-3 text-xs text-[#4B5866]">
-                <p>
-                  <strong className="text-[#20272B]">15 resorts/yr × ₹20,000:</strong> ₹3L/year gone
-                  every year.
-                </p>
-                <p className="mt-1">
-                  <strong className="text-[#20272B]">₹2 Cr Gachibowli flat:</strong> 0 sq. ft. of
-                  freehold earth.
-                </p>
-              </div>
+            </div>
+
+            {/* Drag Handle */}
+            <div
+              role="slider"
+              tabIndex={0}
+              aria-valuemin={8}
+              aria-valuemax={92}
+              aria-valuenow={Math.round(splitPct)}
+              aria-label="Drag to compare City Weekend Loop vs Nandana"
+              onKeyDown={(e) => {
+                if (e.key === "ArrowLeft") setSplitPct((p) => Math.max(8, p - 5));
+                if (e.key === "ArrowRight") setSplitPct((p) => Math.min(92, p + 5));
+              }}
+              style={{ left: `${splitPct}%` }}
+              className="absolute top-1/2 z-[5] flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0B71A2] bg-white text-sm font-bold text-[#0B71A2] shadow-[0_6px_20px_rgba(16,28,22,0.22)]"
+            >
+              ↔
             </div>
           </div>
 
-          {/* Vertical Divider Handle */}
-          <div
-            className="pointer-events-none absolute inset-y-0 w-0.5 bg-white"
-            style={{ left: `${splitPct}%` }}
-          >
-            <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0B71A2] bg-white text-[#0B71A2] shadow-md">
-              <MoveHorizontal className="h-4 w-4" />
+          {/* 3-Row Sensory Ledger */}
+          <div className="rounded-2xl border border-[#12432E]/25 bg-white p-5 sm:p-6">
+            <div className="border-b border-[#12432E]/12 pb-3.5">
+              <div className="mb-1 text-xs font-bold text-[#07547A]">Air &amp; Quiet</div>
+              <p className="m-0 text-sm leading-relaxed text-[#283B32]">{sense.air}</p>
             </div>
-          </div>
-
-          <input
-            type="range"
-            min={8}
-            max={92}
-            value={splitPct}
-            onChange={(e) => setSplitPct(Number(e.target.value))}
-            aria-label="Slide to compare City Weekend Loop with Nandana 60-acre living canopy"
-            className="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0"
-          />
-        </div>
-
-        {/* Sensory Ledger */}
-        <div className="space-y-4 rounded-2xl border border-[#E6E8EB] bg-[#F6F7F9] p-5 sm:p-6 lg:col-span-5">
-          <div className="border-b border-[#E6E8EB] pb-4">
-            <div className="text-xs font-semibold text-[#0B71A2]">Air &amp; Quiet</div>
-            <p className="mt-1 text-sm leading-relaxed text-[#20272B]">{senseAir}</p>
-          </div>
-          <div className="border-b border-[#E6E8EB] pb-4">
-            <div className="text-xs font-semibold text-[#1B7A58]">Ground &amp; Wellbeing</div>
-            <p className="mt-1 text-sm leading-relaxed text-[#20272B]">{senseGround}</p>
-          </div>
-          <div>
-            <div className="text-xs font-semibold text-[#0B71A2]">Space &amp; Privacy</div>
-            <p className="mt-1 text-sm leading-relaxed text-[#20272B]">{senseSpace}</p>
+            <div className="border-b border-[#12432E]/12 py-3.5">
+              <div className="mb-1 text-xs font-bold text-[#12432E]">Ground &amp; Wellbeing</div>
+              <p className="m-0 text-sm leading-relaxed text-[#283B32]">{sense.ground}</p>
+            </div>
+            <div className="pt-3.5">
+              <div className="mb-1 text-xs font-bold text-[#07547A]">Space &amp; Privacy</div>
+              <p className="m-0 text-sm leading-relaxed text-[#283B32]">{sense.space}</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

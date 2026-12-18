@@ -1,154 +1,197 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { Volume2 } from "lucide-react";
+import { type SoundScene, useNandanaAudio } from "./NandanaAmbientAudio";
 import { useNandanaExperience } from "./NandanaExperienceContext";
+import { nandanaTrack } from "@/lib/nandana/telemetry";
 
-interface LivingExperience {
-  id: string;
-  tab: string;
-  eyebrow: string;
+interface ExperienceTab {
+  label: string;
+  tabTitle: string;
+  kicker: string;
   title: string;
-  description: string;
-  detail: string;
-  image: string;
+  desc: string;
+  strip: string;
+  mediaUrl: string;
+  sound: SoundScene;
 }
 
-const EXPERIENCES: LivingExperience[] = [
+const SIX_WAYS: ExperienceTab[] = [
   {
-    id: "children",
-    tab: "1. Screen-Free Childhood",
-    eyebrow: "Barefoot & Outdoors",
-    title: "Children running on wet grass instead of scrolling on couches.",
-    description:
-      "Inside 60 compound-walled acres, kids cycle along 7 themed canopy lanes, play Box Cricket on a 90'×100' turf, and explore real mango and guava orchards.",
-    detail: "Box Cricket (90'×100') · Pickleball (34'×56') · Kids Play Park & Skating Rink",
-    image: "/media/nandana/sports-courts.jpg",
+    label: "Screen-Free Childhood",
+    tabTitle: "1. Screen-Free Childhood",
+    kicker: "10:30 AM Barefoot Play",
+    title: "Mud on their feet, Isuka Tinnelu sand pits, and zero tablet glare.",
+    desc: "Give your children the outdoor childhood you still talk about—cycling down traffic-free 30 ft lanes, climbing trees, and playing barefoot on natural grass.",
+    strip:
+      "Traditional Isuka Tinnelu Sand Pits · Traffic-Free Internal Lanes · 800 Sq. Yd. Play Lawn",
+    mediaUrl: "/media/nandana/sports-courts.jpg",
+    sound: "garden_breeze",
   },
   {
-    id: "planting",
-    tab: "2. Planting Your Own Earth",
-    eyebrow: "800 Sq. Yd. Open Living Soil",
-    title: "Plant saplings with your family—tended Monday to Friday by our team.",
-    description:
-      "With 80% of every 1,000 sq. yd. plot preserved as open living soil, you grow heirloom tomatoes, mango trees, and kitchen herbs without weekday maintenance stress.",
-    detail: "1,585+ Avenue Trees · 2,487 Entry Shrubs · Dedicated Estate Care Team",
-    image: "/media/nandana/single-plot-1000-concept.jpg",
+    label: "Planting Earth & Native Dairy",
+    tabTitle: "2. Planting Earth & Native Dairy",
+    kicker: "8:00 AM Harvest Walk",
+    title: "Your grocery list starts with a barefoot walk in your garden.",
+    desc: "Grow fresh coriander, tangy gongura, tomatoes, and seasonal fruit trees—with the freedom to nurture native cows or country hens for an honest, earth-rooted lifestyle.",
+    strip:
+      "80% Open Living Earth · Organic Kitchen Beds · Option to Nurture Native Cows & Hens",
+    mediaUrl: "/media/nandana/single-plot-1000-concept.jpg",
+    sound: "garden_breeze",
   },
   {
-    id: "parents",
-    tab: "3. Parents' Slow Mornings",
-    eyebrow: "6:30 AM Porch Light",
-    title: "Filter coffee on a shaded veranda under 1,585+ mature trees.",
-    description:
-      "Wake up to birdsong instead of ORR traffic. Walk the Barefoot Trail, pause under the preserved Heritage Banyan node, and breathe unfiltered countryside air.",
-    detail: "Barefoot Walk · Heritage Banyan Focal Node · Rainwater Harvesting Lanes",
-    image: "/media/nandana/canopy-house.jpg",
+    label: "Parents’ Slow Mornings",
+    tabTitle: "3. Parents’ Slow Mornings",
+    kicker: "6:30 AM Porch Light",
+    title: "Filter coffee on a shaded veranda under 1,585+ planned trees.",
+    desc: "Wake up to birdsong instead of traffic. Walk barefoot on real soil, pause under the preserved Heritage Banyan node, and breathe unfiltered countryside air.",
+    strip: "Barefoot Walk · Heritage Banyan Focal Node · Rainwater Harvesting Lanes",
+    mediaUrl: "/media/nandana/canopy-house.jpg",
+    sound: "morning_birds",
   },
   {
-    id: "water",
-    tab: "4. Bio-Pool & Sunset Plunge",
-    eyebrow: "Private & Clubhouse Water",
-    title: "Afternoon swims in the clubhouse bio-pool or your private plunge pool.",
-    description:
-      "Pair the 10,000–11,860 sq. ft. Clubhouse swimming pool and kids bio-pool with an optional private biophilic plunge pool steps from your veranda.",
-    detail: "36,000 Sq. Ft. Amenities Block · Lily Pond with Fountains · Private Plunge Pools",
-    image: "/media/nandana/plunge-pool.jpg",
+    label: "Bio-Pool & Sunset Plunge",
+    tabTitle: "4. Bio-Pool & Sunset Plunge",
+    kicker: "5:00 PM Clubhouse Glow",
+    title: "Bio-swimming pool evenings, pickleball matches, and open skies.",
+    desc: "Gather at the planned 36,000 sq. ft. (200' × 180') clubhouse featuring a bio-swimming pool, box cricket, 2 pickleball courts, skating rink, and open-air theatre.",
+    strip: "Planned 200’ × 180’ Clubhouse · Bio-Swimming Pool · 2 Pickleball Courts & Box Cricket",
+    mediaUrl: "/media/nandana/plunge-pool.jpg",
+    sound: "water_calm",
   },
   {
-    id: "kitchen",
-    tab: "5. Live Garden Kitchen",
-    eyebrow: "Farm-to-Table Gatherings",
-    title: "Harvest fresh greens and dine together at the Garden Kitchen Pavilion.",
-    description:
-      "Host Sunday lunches at the stone-and-teakwood Garden Kitchen or book the Open Dining & Banquet Hall for family milestones.",
-    detail: "Live Garden Kitchen · Raised Organic Beds · Open Dining & Banquet Hall",
-    image: "/media/nandana/garden-kitchen.jpg",
+    label: "Live Garden Kitchen",
+    tabTitle: "5. Live Garden Kitchen",
+    kicker: "12:30 PM Pluck-and-Cook",
+    title: "Complimentary organic produce for every visiting family.",
+    desc: "At Nandana’s signature planned Garden Kitchen, visiting families—whether they own a plot or are visiting for the first time—can pluck fresh vegetables straight from the beds.",
+    strip: "Signature Garden Kitchen · Open Family Dining · Stay Rooms & VIP Lounge",
+    mediaUrl: "/media/nandana/garden-kitchen.jpg",
+    sound: "morning_birds",
   },
   {
-    id: "nri",
-    tab: "6. NRI 2-Day Sanctuary",
-    eyebrow: "Turnkey Hyderabad Anchor",
-    title: "A ready family sanctuary every time you fly into RGIA Shamshabad.",
-    description:
-      "Just ~40–51 minutes from RGIA Airport—arrive to a maintained cottage, manicured orchard, and warm guest cottages when extended family visits.",
-    detail: "~40–51 min from RGIA Airport · VIP Lounge & Guest Cottages · Zero-Headache Care",
-    image: "/media/nandana/open-dining.jpg",
+    label: "WFH & NRI 2-Day Sanctuary",
+    tabTitle: "6. WFH & NRI 2-Day Sanctuary",
+    kicker: "Friday to Monday Rhythm",
+    title: "Zero-traffic remote workdays—and flexible hosting whenever you choose.",
+    desc: "Take weekday calls overlooking trees just 4 km off NH-44 (51 min to RGIA Airport), or explore occasional curated weekend stays subject to community guidelines.",
+    strip: "51 Min to RGIA Airport · Swiggy & Hospital Minutes Away · Optional Weekend Hosting",
+    mediaUrl: "/media/nandana/open-dining.jpg",
+    sound: "evening_dusk",
   },
 ];
 
 export function LivingExperiencesSection() {
-  const [activeId, setActiveId] = useState(EXPERIENCES[0].id);
-  const { scrollToBooking } = useNandanaExperience();
-  const active = EXPERIENCES.find((e) => e.id === activeId) || EXPERIENCES[0];
+  const { playScene, syncIfPlaying, isPlaying, scene } = useNandanaAudio();
+  const { addSanctuaryPref, scrollToBooking } = useNandanaExperience();
+  const [activeIdx, setActiveIdx] = useState(2);
+
+  const current = SIX_WAYS[activeIdx];
+  const soundActive = isPlaying && scene === current.sound;
+
+  const handleSelect = (idx: number) => {
+    setActiveIdx(idx);
+    const chosen = SIX_WAYS[idx];
+    syncIfPlaying(chosen.sound);
+    addSanctuaryPref(chosen.label);
+    nandanaTrack("InteractiveIntent", {
+      action: "six_experiences_tab",
+      experience: chosen.label,
+    });
+  };
 
   return (
-    <section className="border-b border-[#E6D9D0] bg-[#F6F1EC] py-16 lg:py-24">
-      <div className="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#1B7A58]">
+    <section
+      id="six-ways"
+      className="border-t border-[#12432E]/15 bg-[#FAF8F4] py-14 sm:py-20"
+    >
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#12432E]">
               Six Ways Life Feels Different Here
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-exo2)] text-3xl font-semibold text-[#20272B] sm:text-4xl">
-              We don&apos;t sell square yards. We give your family back its weekends.
+            <h2 className="mt-1.5 max-w-[19ch] font-[family-name:var(--font-cormorant)] text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.07] tracking-[-0.015em] text-[#101C16]">
+              We don’t sell square yards.{" "}
+              <span className="italic text-[#12432E]">
+                We give your family back its weekends.
+              </span>
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#4B5866]">
-            Select any experience below to see what children, parents, gardeners, and visiting NRI
-            families actually live at Nandana.
+
+          <p className="m-0 max-w-[38ch] text-sm leading-relaxed text-[#283B32]">
+            Select any experience below to preview how your family spends Saturday and Sunday—and
+            add it to your personalized site visit brief.
           </p>
         </div>
 
         {/* 6 Experience Tabs */}
-        <div className="flex flex-wrap gap-2">
-          {EXPERIENCES.map((exp) => {
-            const isActive = exp.id === active.id;
-            return (
-              <button
-                key={exp.id}
-                type="button"
-                onClick={() => setActiveId(exp.id)}
-                className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
-                  isActive
-                    ? "border-[#1B7A58] bg-[#1B7A58] text-white"
-                    : "border-[#E6D9D0] bg-white text-[#20272B] hover:border-[#1B7A58]"
-                }`}
-              >
-                {exp.tab}
-              </button>
-            );
-          })}
+        <div className="mt-5 flex flex-wrap gap-2" role="tablist">
+          {SIX_WAYS.map((item, idx) => (
+            <button
+              key={item.label}
+              type="button"
+              role="tab"
+              aria-selected={activeIdx === idx}
+              onClick={() => handleSelect(idx)}
+              className={`min-h-[42px] rounded-lg border px-4 py-2.5 text-[13px] font-semibold transition-colors ${
+                activeIdx === idx
+                  ? "border-[#12432E] bg-[#12432E] text-white"
+                  : "border-[#12432E]/25 bg-white text-[#101C16] hover:border-[#12432E]"
+              }`}
+            >
+              {item.tabTitle}
+            </button>
+          ))}
         </div>
 
         {/* Showcase Card */}
-        <div className="grid grid-cols-1 items-center overflow-hidden rounded-2xl border border-[#E6D9D0] bg-white lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={active.image}
-              alt={active.title}
-              loading="lazy"
-              className="aspect-[16/10] w-full object-cover"
+        <div className="mt-5 grid overflow-hidden rounded-2xl border border-[#12432E]/25 bg-white lg:grid-cols-[1.25fr_0.85fr]">
+          <div className="relative aspect-[16/10] overflow-hidden bg-[#F3EFE7]">
+            <Image
+              src={current.mediaUrl}
+              alt={current.title}
+              fill
+              unoptimized
+              className="object-cover"
             />
           </div>
-          <div className="space-y-4 p-6 sm:p-8 lg:col-span-5">
-            <p className="text-xs font-semibold text-[#0B71A2]">{active.eyebrow}</p>
-            <h3 className="font-[family-name:var(--font-exo2)] text-2xl font-semibold leading-snug text-[#20272B]">
-              {active.title}
+
+          <div className="flex flex-col justify-center p-6 sm:p-9">
+            <div className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#07547A]">
+              {current.kicker}
+            </div>
+            <h3 className="mt-2 font-[family-name:var(--font-cormorant)] text-[clamp(1.42rem,2.4vw,2rem)] font-medium leading-[1.16] text-[#101C16]">
+              {current.title}
             </h3>
-            <p className="text-sm leading-relaxed text-[#4B5866]">{active.description}</p>
-            <p className="rounded-lg border border-[#E6E8EB] bg-[#F6F7F9] px-3.5 py-2.5 text-xs font-medium text-[#20272B]">
-              {active.detail}
-            </p>
-            <div className="pt-1">
+            <p className="mt-2.5 text-[15px] leading-relaxed text-[#283B32]">{current.desc}</p>
+
+            <div className="mt-3.5 rounded-lg border border-[#12432E]/15 bg-[#F3EFE7] px-3.5 py-3 text-[13px] font-semibold text-[#283B32]">
+              {current.strip}
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
-                onClick={scrollToBooking}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B71A2] hover:underline"
+                onClick={() => playScene(current.sound)}
+                className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold transition-colors ${
+                  soundActive
+                    ? "border-[#12432E] bg-[#12432E] text-white"
+                    : "border-[#12432E] bg-[#EFF5F0] text-[#0B2C1D] hover:bg-[#DFECE3]"
+                }`}
               >
-                <span>Walk This Experience This Weekend</span>
-                <ArrowRight className="h-4 w-4" />
+                <Volume2 className="h-3.5 w-3.5" />
+                Hear This Moment
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToBooking("six_walk_this")}
+                className="text-sm font-bold text-[#07547A] hover:underline"
+              >
+                Walk This Experience This Weekend &rarr;
               </button>
             </div>
           </div>

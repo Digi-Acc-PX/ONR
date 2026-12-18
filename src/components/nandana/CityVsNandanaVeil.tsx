@@ -10,7 +10,12 @@ const PRESETS = [
   { label: "Sunday 9 AM · Golden Calm", split: 14 },
 ];
 
-export function CityVsNandanaVeil() {
+interface CityVsNandanaVeilProps {
+  rightImage?: string;
+  leftImage?: string;
+}
+
+export function CityVsNandanaVeil({ rightImage, leftImage }: CityVsNandanaVeilProps) {
   const [splitPct, setSplitPct] = useState(46);
   const [activePreset, setActivePreset] = useState<number | null>(1);
   const [cardWidth, setCardWidth] = useState<number>(640);
@@ -62,6 +67,7 @@ export function CityVsNandanaVeil() {
   return (
     <section
       id="city-loop"
+      data-cms-section="city_loop"
       className="border-t border-[#12432E]/15 bg-[#FAF8F4] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
@@ -116,7 +122,7 @@ export function CityVsNandanaVeil() {
             {/* Right Layer: Nandana 60 Acres */}
             <div className="absolute inset-0">
               <Image
-                src="/media/nandana/single-plot-1000-concept.jpg"
+                src={rightImage || "/media/nandana/single-plot-1000-concept.jpg"}
                 alt="Nandana 800 sq. yd. living earth around 200 sq. yd. cottage"
                 fill
                 unoptimized
@@ -150,7 +156,7 @@ export function CityVsNandanaVeil() {
             >
               <div className="relative h-full" style={{ width: `${cardWidth}px` }}>
                 <Image
-                  src="/media/nandana/hero-entrance.jpg"
+                  src={leftImage || "/media/nandana/hero-entrance.jpg"}
                   alt="Muted city weekend contrast"
                   fill
                   unoptimized

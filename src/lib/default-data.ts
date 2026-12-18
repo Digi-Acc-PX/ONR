@@ -544,10 +544,11 @@ export const DEFAULT_PROJECTS: Project[] = [
     full_description:
       "Nandana is a 60-acre gated weekend cottage community of 221 plots at Eadulapally (7 km from Shadnagar). Designed around an 80/20 Earth-to-Cottage ratio, every 400, 666.66, or 1,000 sq. yd. plot combines private orchard land, a biophilic plunge pool, and a live Garden Kitchen.",
     hero_config: {
-      headline: "When was the last time your family walked barefoot on real earth?",
+      headline: "Stay Rooted in Nature. Relive the G(olden) Days.",
       subheadline:
-        "Meet Nandana — a 60-acre compound-walled estate of private weekend cottages where 80% stays living soil, air, and orchard, and 20% is your home.",
-      image: "/projects/nandana/footage/hero-morning-sky.jpg",
+        "Clean morning air, barefoot soil, family picnics, and 80% open earth—minutes from Shadnagar, Swiggy, and Hyderabad.",
+      image: "/media/nandana/hero-entrance.jpg",
+      video_url: "",
     },
     sections: [
       {
@@ -596,12 +597,14 @@ export const DEFAULT_PROJECTS: Project[] = [
     floor_plans: [],
     brochures: [],
     gallery: [
-      { url: "/projects/nandana/footage/hero-morning-sky.jpg", alt: "Nandana 60-acre estate morning view" },
-      { url: "/projects/nandana/footage/garden-kitchen-pavilion.jpg", alt: "Nandana Garden Kitchen Pavilion" },
-      { url: "/projects/nandana/footage/private-plunge-pool.jpg", alt: "Nandana 80/20 Private Plunge Pool" },
-      { url: "/projects/nandana/footage/clubhouse-aerial.jpg", alt: "Nandana Clubhouse Aerial View" },
-      { url: "/projects/nandana/footage/entry-gateway.jpg", alt: "Nandana Estate Entry Gateway" },
-      { url: "/projects/nandana/footage/veranda-morning.jpg", alt: "Nandana Morning Veranda" },
+      { url: "/media/nandana/hero-entrance.jpg", alt: "Nandana 60-acre arrival avenue" },
+      { url: "/media/nandana/single-plot-1000-concept.jpg", alt: "Nandana 1,000 sq. yd. 80/20 living plot" },
+      { url: "/media/nandana/plunge-pool.jpg", alt: "Nandana biophilic plunge pool" },
+      { url: "/media/nandana/open-dining.jpg", alt: "Nandana open dining and orchard trail" },
+      { url: "/media/nandana/garden-kitchen.jpg", alt: "Nandana Garden Kitchen Pavilion" },
+      { url: "/media/nandana/clubhouse-aerial.jpg", alt: "Nandana Clubhouse Aerial View" },
+      { url: "/media/nandana/canopy-house.jpg", alt: "Nandana Canopy Cottage" },
+      { url: "/media/nandana/sports-courts.jpg", alt: "Nandana Sports Courts" },
     ],
     videos: [],
     is_featured: true,

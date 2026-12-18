@@ -9,9 +9,13 @@ import { nandanaTrack } from "@/lib/nandana/telemetry";
 interface NandanaHeroStageProps {
   heroImage?: string;
   heroVideoUrl?: string;
+  headline?: string;
+  subheadline?: string;
+  galleryImages?: Array<{ url: string; alt?: string }>;
+  filmVideoUrl?: string;
 }
 
-const HERO_FRAMES = [
+const DEFAULT_HERO_FRAMES = [
   {
     src: "/media/nandana/hero-entrance.jpg",
     alt: "Sunlit arrival avenue and greenery at NANDANA",
@@ -30,7 +34,7 @@ const HERO_FRAMES = [
   },
 ];
 
-const CINEMA_FRAMES = [
+const DEFAULT_CINEMA_FRAMES = [
   {
     img: "/media/nandana/hero-entrance.jpg",
     ch: "01 / 06 · 7:15 AM Arrival",
@@ -71,21 +75,51 @@ function extractYouTubeId(url: string): string | null {
   return match ? match[1] : null;
 }
 
-export function NandanaHeroStage({ heroImage, heroVideoUrl }: NandanaHeroStageProps) {
+const DEFAULT_HEADLINE = "Stay Rooted in Nature. Relive the G(olden) Days.";
+const DEFAULT_SUBHEADLINE =
+  "Clean morning air, barefoot soil, family picnics, and 80% open earth—minutes from Shadnagar, Swiggy, and Hyderabad.";
+
+export function NandanaHeroStage({
+  heroImage,
+  heroVideoUrl,
+  headline,
+  subheadline,
+  galleryImages,
+  filmVideoUrl,
+}: NandanaHeroStageProps) {
   const { playScene } = useNandanaAudio();
   const [heroIdx, setHeroIdx] = useState(0);
   const [cinemaOpen, setCinemaOpen] = useState(false);
   const [cinemaIdx, setCinemaIdx] = useState(0);
 
+  const cmsGalleryFrames =
+    galleryImages && galleryImages.length > 0
+      ? galleryImages.slice(0, 4).map((g) => ({
+          src: g.url,
+          alt: g.alt || "NANDANA 60-acre weekend estate",
+        }))
+      : DEFAULT_HERO_FRAMES;
+
   const frames = heroImage
-    ? [{ src: heroImage, alt: "NANDANA 60-acre weekend estate" }, ...HERO_FRAMES.slice(1)]
-    : HERO_FRAMES;
+    ? [
+        { src: heroImage, alt: "NANDANA 60-acre weekend estate" },
+        ...cmsGalleryFrames.filter((f) => f.src !== heroImage),
+      ].slice(0, 4)
+    : cmsGalleryFrames;
 
   const ytId = heroVideoUrl ? extractYouTubeId(heroVideoUrl) : null;
   const isMp4 = Boolean(heroVideoUrl && /\.(mp4|webm|mov)(\?.*)?$/i.test(heroVideoUrl));
 
+  const activeFilmUrl = filmVideoUrl || heroVideoUrl || "";
+  const filmYtId = activeFilmUrl ? extractYouTubeId(activeFilmUrl) : null;
+
+  const cinemaFrames = DEFAULT_CINEMA_FRAMES.map((frame, i) => ({
+    ...frame,
+    img: galleryImages?.[i]?.url || frame.img,
+  }));
+
   useEffect(() => {
-    if (ytId || isMp4) return;
+    if (ytId || isMp4 || frames.length < 2) return;
     const timer = setInterval(() => {
       setHeroIdx((prev) => (prev + 1) % frames.length);
     }, 6000);
@@ -93,12 +127,12 @@ export function NandanaHeroStage({ heroImage, heroVideoUrl }: NandanaHeroStagePr
   }, [frames.length, isMp4, ytId]);
 
   useEffect(() => {
-    if (!cinemaOpen || ytId) return;
+    if (!cinemaOpen || filmYtId) return;
     const timer = setInterval(() => {
-      setCinemaIdx((prev) => (prev + 1) % CINEMA_FRAMES.length);
+      setCinemaIdx((prev) => (prev + 1) % cinemaFrames.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [cinemaOpen, ytId]);
+  }, [cinemaOpen, cinemaFrames.length, filmYtId]);
 
   function handleStepInSound() {
     playScene("morning_birds");
@@ -112,12 +146,18 @@ export function NandanaHeroStage({ heroImage, heroVideoUrl }: NandanaHeroStagePr
     nandanaTrack("InteractiveIntent", { action: "open_60s_daylight_film" });
   }
 
-  const currentCinema = CINEMA_FRAMES[cinemaIdx];
+  const currentCinema = cinemaFrames[cinemaIdx] || cinemaFrames[0];
+  const resolvedHeadline = headline?.trim() || DEFAULT_HEADLINE;
+  const isDefaultHeadline =
+    resolvedHeadline === DEFAULT_HEADLINE ||
+    resolvedHeadline === "When was the last time your family walked barefoot on real earth?";
+  const resolvedSubheadline = subheadline?.trim() || DEFAULT_SUBHEADLINE;
 
   return (
     <>
       <section
         id="top"
+        data-cms-section="hero"
         className="relative flex min-h-[92svh] items-center overflow-hidden bg-[#FAF8F4] py-20"
       >
         {/* Background Media Stage */}
@@ -142,12 +182,13 @@ export function NandanaHeroStage({ heroImage, heroVideoUrl }: NandanaHeroStagePr
           ) : (
             frames.map((frame, i) => (
               <Image
-                key={frame.src}
+                key={`${frame.src}-${i}`}
                 src={frame.src}
                 alt={frame.alt}
                 fill
                 unoptimized
                 priority={i === 0}
+                data-cms-field={i === 0 ? "hero.image" : undefined}
                 className={`object-cover object-[center_42%] transition-all duration-[1300ms] ease-out ${
                   i === heroIdx ? "scale-100 opacity-100" : "scale-105 opacity-0"
                 }`}
@@ -159,7 +200,7 @@ export function NandanaHeroStage({ heroImage, heroVideoUrl }: NandanaHeroStagePr
         {/* Soft Sunlit Ivory Veil for WCAG AAA Readability */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[1]"
+          className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
               "linear-gradient(180deg, rgba(250,248,244,0.22) 0%, rgba(250,248,244,0.04) 38%, rgba(250,248,244,0.74) 76%, rgba(250,248,244,0.97) 100%), linear-gradient(90deg, rgba(250,248,244,0.9) 0%, rgba(250,248,244,0.52) 45%, rgba(250,248,244,0.03) 82%)",
@@ -172,15 +213,26 @@ export function NandanaHeroStage({ heroImage, heroVideoUrl }: NandanaHeroStagePr
               Eadulapally · 4 km off NH-44 · 60 Acres · ~4 Cottages per Acre
             </p>
 
-            <h1 className="mt-3 font-[family-name:var(--font-cormorant)] text-[clamp(2.55rem,6vw,5.15rem)] font-medium leading-[1.01] tracking-[-0.015em] text-[#101C16]">
-              Stay Rooted in Nature.
-              <br />
-              Relive the <span className="italic text-[#12432E]">G(olden)</span> Days.
+            <h1
+              data-cms-field="hero.headline"
+              className="mt-3 font-[family-name:var(--font-cormorant)] text-[clamp(2.55rem,6vw,5.15rem)] font-medium leading-[1.01] tracking-[-0.015em] text-[#101C16]"
+            >
+              {isDefaultHeadline && resolvedHeadline === DEFAULT_HEADLINE ? (
+                <>
+                  Stay Rooted in Nature.
+                  <br />
+                  Relive the <span className="italic text-[#12432E]">G(olden)</span> Days.
+                </>
+              ) : (
+                resolvedHeadline
+              )}
             </h1>
 
-            <p className="mt-4 max-w-[50ch] text-[clamp(1rem,1.3vw,1.15rem)] font-medium leading-relaxed text-[#101C16]">
-              Clean morning air, barefoot soil, family picnics, and 80% open earth—minutes from
-              Shadnagar, Swiggy, and Hyderabad.
+            <p
+              data-cms-field="hero.subheadline"
+              className="mt-4 max-w-[50ch] text-[clamp(1rem,1.3vw,1.15rem)] font-medium leading-relaxed text-[#101C16]"
+            >
+              {resolvedSubheadline}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -216,10 +268,10 @@ export function NandanaHeroStage({ heroImage, heroVideoUrl }: NandanaHeroStagePr
         >
           <div className="w-full max-w-[960px] overflow-hidden rounded-xl border border-[#12432E]/25 bg-white shadow-2xl">
             <div className="relative aspect-video overflow-hidden bg-[#F3EFE7]">
-              {ytId ? (
+              {filmYtId ? (
                 <iframe
                   className="h-full w-full border-0"
-                  src={`https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`}
+                  src={`https://www.youtube.com/embed/${filmYtId}?autoplay=1&rel=0`}
                   title="NANDANA Daylight Film"
                   allow="autoplay; encrypted-media; fullscreen"
                   allowFullScreen
@@ -238,18 +290,18 @@ export function NandanaHeroStage({ heroImage, heroVideoUrl }: NandanaHeroStagePr
             <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#12432E]">
-                  {ytId ? "NANDANA Official Film" : currentCinema.ch}
+                  {filmYtId ? "NANDANA Official Film" : currentCinema.ch}
                 </div>
                 <div className="mt-0.5 font-[family-name:var(--font-cormorant)] text-[1.38rem] font-medium text-[#101C16]">
-                  {ytId ? "60 acres of daylight living at Eadulapally." : currentCinema.txt}
+                  {filmYtId ? "60 acres of daylight living at Eadulapally." : currentCinema.txt}
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                {!ytId && (
+                {!filmYtId && (
                   <button
                     type="button"
-                    onClick={() => setCinemaIdx((prev) => (prev + 1) % CINEMA_FRAMES.length)}
+                    onClick={() => setCinemaIdx((prev) => (prev + 1) % cinemaFrames.length)}
                     className="inline-flex min-h-[38px] items-center rounded-full border border-[#12432E]/25 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#101C16] hover:border-[#12432E]"
                   >
                     Next &rarr;

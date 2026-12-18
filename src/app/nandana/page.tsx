@@ -79,6 +79,16 @@ export default async function NandanaLandingPage() {
   const heroImage = cmsProject?.hero_config?.image || "/media/nandana/hero-entrance.jpg";
   const heroVideoUrl =
     cmsProject?.hero_config?.video_url || process.env.NEXT_PUBLIC_NANDANA_FILM_URL || "";
+  const heroHeadline = cmsProject?.hero_config?.headline || "";
+  const heroSubheadline = cmsProject?.hero_config?.subheadline || "";
+  const cmsGallery = cmsProject?.gallery || [];
+  const filmVideoUrl = cmsProject?.videos?.[0]?.url || heroVideoUrl;
+
+  const plantedCards = [
+    { ...PLANTED_CARDS[0], image: heroImage || PLANTED_CARDS[0].image },
+    { ...PLANTED_CARDS[1], image: cmsGallery[4]?.url || PLANTED_CARDS[1].image },
+    { ...PLANTED_CARDS[2], image: cmsGallery[6]?.url || PLANTED_CARDS[2].image },
+  ];
 
   const jsonLdGraph = {
     "@context": "https://schema.org",
@@ -166,16 +176,26 @@ export default async function NandanaLandingPage() {
 
           <main>
             {/* Chapter 1: Full-Bleed 100svh Cinema Hero */}
-            <NandanaHeroStage heroImage={heroImage} heroVideoUrl={heroVideoUrl} />
+            <NandanaHeroStage
+              heroImage={heroImage}
+              heroVideoUrl={heroVideoUrl}
+              headline={heroHeadline}
+              subheadline={heroSubheadline}
+              galleryImages={cmsGallery}
+              filmVideoUrl={filmVideoUrl}
+            />
 
             {/* Chapter 2: City Weekend Loop vs. Nandana Living Canopy */}
-            <CityVsNandanaVeil />
+            <CityVsNandanaVeil
+              rightImage={cmsGallery[1]?.url}
+              leftImage={heroImage}
+            />
 
             {/* Chapter 3: Drag the Sun · 48 Hours at Nandana */}
-            <WeekendStorySection />
+            <WeekendStorySection galleryImages={cmsGallery} />
 
             {/* Chapter 4: Six Ways Life Feels Different Here */}
-            <LivingExperiencesSection />
+            <LivingExperiencesSection galleryImages={cmsGallery} />
 
             {/* Chapter 5: Photo-Backed Weekend Mirror + 3-Second Breath */}
             <WeekendMirrorSection />
@@ -183,6 +203,7 @@ export default async function NandanaLandingPage() {
             {/* Chapter 6: Planted at Estate Scale from Day One */}
             <section
               id="planted"
+              data-cms-section="planted"
               className="border-t border-[#12432E]/15 bg-[#FAF8F4] py-14 sm:py-20"
             >
               <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
@@ -194,7 +215,7 @@ export default async function NandanaLandingPage() {
                 </h2>
 
                 <div className="mt-6 grid gap-4 md:grid-cols-3">
-                  {PLANTED_CARDS.map((card) => (
+                  {plantedCards.map((card) => (
                     <article
                       key={card.title}
                       className="flex flex-col overflow-hidden rounded-xl border border-[#12432E]/25 bg-white"
@@ -221,7 +242,7 @@ export default async function NandanaLandingPage() {
             </section>
 
             {/* Chapter 7: Real-Photo 80:20 Living Earth Explorer */}
-            <LivingEarthExplorer />
+            <LivingEarthExplorer plotImage={cmsGallery[1]?.url} galleryImages={cmsGallery} />
 
             {/* Chapter 8: Visual ₹5 Cr City Villa vs. Nandana Budget Realizer */}
             <BudgetDealRealizer />

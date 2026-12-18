@@ -73,7 +73,11 @@ const SUN_COORDS = [
   { x: 760, y: 108, color: "#12432E" },
 ];
 
-export function WeekendStorySection() {
+interface WeekendStorySectionProps {
+  galleryImages?: Array<{ url: string; alt?: string }>;
+}
+
+export function WeekendStorySection({ galleryImages }: WeekendStorySectionProps) {
   const { syncIfPlaying, playScene, isPlaying, scene } = useNandanaAudio();
   const { scrollToBooking } = useNandanaExperience();
   const [activeIdx, setActiveIdx] = useState(1);
@@ -100,12 +104,14 @@ export function WeekendStorySection() {
   };
 
   const current = SUN_STOPS[activeIdx];
+  const currentImage = galleryImages?.[activeIdx]?.url || current.mediaUrl;
   const pt = SUN_COORDS[activeIdx];
   const soundActive = isPlaying && scene === current.sound;
 
   return (
     <section
       id="sun-weekend"
+      data-cms-section="sun_weekend"
       className="border-t border-[#12432E]/15 bg-[#F3EFE7] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
@@ -233,7 +239,7 @@ export function WeekendStorySection() {
         <div className="grid overflow-hidden rounded-2xl border border-[#12432E]/25 bg-white shadow-[0_12px_32px_rgba(16,28,22,0.05)] lg:grid-cols-[1.25fr_0.85fr]">
           <div className="relative aspect-[16/10] overflow-hidden bg-[#F3EFE7]">
             <Image
-              src={current.mediaUrl}
+              src={currentImage}
               alt={current.title}
               fill
               unoptimized

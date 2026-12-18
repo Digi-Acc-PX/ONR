@@ -59,11 +59,17 @@ const EARTH_ZONES: EarthZone[] = [
   },
 ];
 
-export function LivingEarthExplorer() {
+interface LivingEarthExplorerProps {
+  plotImage?: string;
+  galleryImages?: Array<{ url: string; alt?: string }>;
+}
+
+export function LivingEarthExplorer({ plotImage, galleryImages }: LivingEarthExplorerProps) {
   const { addSanctuaryPref } = useNandanaExperience();
   const [activeIdx, setActiveIdx] = useState(0);
 
   const current = EARTH_ZONES[activeIdx];
+  const currentZoneImage = galleryImages?.[activeIdx]?.url || current.mediaUrl;
 
   const handleSelect = (idx: number) => {
     setActiveIdx(idx);
@@ -77,6 +83,7 @@ export function LivingEarthExplorer() {
   return (
     <section
       id="earth"
+      data-cms-section="living_earth"
       className="border-t border-[#12432E]/15 bg-[#F3EFE7] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
@@ -91,7 +98,7 @@ export function LivingEarthExplorer() {
           {/* Interactive Aerial Plot Canvas */}
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#12432E]/25 bg-[#F3EFE7]">
             <Image
-              src="/media/nandana/single-plot-1000-concept.jpg"
+              src={plotImage || "/media/nandana/single-plot-1000-concept.jpg"}
               alt="Aerial garden view of 1,000 sq. yd. NANDANA plot"
               fill
               unoptimized
@@ -134,7 +141,7 @@ export function LivingEarthExplorer() {
 
             <div className="relative my-3 aspect-video w-full overflow-hidden rounded-lg border border-[#12432E]/15 bg-white">
               <Image
-                src={current.mediaUrl}
+                src={currentZoneImage}
                 alt={current.title}
                 fill
                 unoptimized

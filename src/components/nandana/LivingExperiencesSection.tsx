@@ -83,12 +83,17 @@ const SIX_WAYS: ExperienceTab[] = [
   },
 ];
 
-export function LivingExperiencesSection() {
+interface LivingExperiencesSectionProps {
+  galleryImages?: Array<{ url: string; alt?: string }>;
+}
+
+export function LivingExperiencesSection({ galleryImages }: LivingExperiencesSectionProps) {
   const { playScene, syncIfPlaying, isPlaying, scene } = useNandanaAudio();
   const { addSanctuaryPref, scrollToBooking } = useNandanaExperience();
   const [activeIdx, setActiveIdx] = useState(2);
 
   const current = SIX_WAYS[activeIdx];
+  const currentImage = galleryImages?.[activeIdx]?.url || current.mediaUrl;
   const soundActive = isPlaying && scene === current.sound;
 
   const handleSelect = (idx: number) => {
@@ -105,6 +110,7 @@ export function LivingExperiencesSection() {
   return (
     <section
       id="six-ways"
+      data-cms-section="six_ways"
       className="border-t border-[#12432E]/15 bg-[#FAF8F4] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
@@ -151,7 +157,7 @@ export function LivingExperiencesSection() {
         <div className="mt-5 grid overflow-hidden rounded-2xl border border-[#12432E]/25 bg-white lg:grid-cols-[1.25fr_0.85fr]">
           <div className="relative aspect-[16/10] overflow-hidden bg-[#F3EFE7]">
             <Image
-              src={current.mediaUrl}
+              src={currentImage}
               alt={current.title}
               fill
               unoptimized

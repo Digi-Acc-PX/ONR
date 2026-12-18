@@ -23,6 +23,14 @@ import { UnifiedPreviewBooking } from "@/components/nandana/UnifiedPreviewBookin
 import { NandanaQuickAssistant } from "@/components/nandana/NandanaQuickAssistant";
 import { StickyWeekendBar } from "@/components/nandana/StickyWeekendBar";
 import {
+  MorningAudioButton,
+  NandanaAmbientAudioProvider,
+  SoundscapeSelector,
+} from "@/components/nandana/NandanaAmbientAudio";
+import { ScrollProgressBar } from "@/components/nandana/ScrollProgressBar";
+import { CityVsNandanaVeil } from "@/components/nandana/CityVsNandanaVeil";
+import { LivingExperiencesSection } from "@/components/nandana/LivingExperiencesSection";
+import {
   InteractiveLayoutAndMap,
   NandanaFaqAccordion,
 } from "@/components/nandana/InteractiveLayoutAndMap";
@@ -153,8 +161,9 @@ export default async function NandanaLandingPage() {
   };
 
   return (
-    <NandanaExperienceProvider>
-      <div className="min-h-screen bg-[#FFFFFF] pb-20 text-[#20272B] md:pb-0">
+    <NandanaAmbientAudioProvider>
+      <NandanaExperienceProvider>
+        <div className="min-h-screen bg-[#FFFFFF] pb-20 text-[#20272B] md:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema) }}
@@ -187,6 +196,7 @@ export default async function NandanaLandingPage() {
 
         {/* Minimal Sticky Navigation */}
         <header className="sticky top-0 z-40 border-b border-[#E6D9D0] bg-white">
+          <ScrollProgressBar />
           <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
             <div className="flex items-center gap-3">
               <a
@@ -221,12 +231,15 @@ export default async function NandanaLandingPage() {
               </a>
             </nav>
 
-            <a
-              href="#preview-booking"
-              className="rounded-lg bg-[#0B71A2] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#12709D] sm:text-sm"
-            >
-              Reserve 90-Min Preview
-            </a>
+            <div className="flex items-center gap-2.5">
+              <MorningAudioButton />
+              <a
+                href="#preview-booking"
+                className="rounded-lg bg-[#0B71A2] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#12709D] sm:text-sm"
+              >
+                Reserve 90-Min Preview
+              </a>
+            </div>
           </div>
         </header>
 
@@ -408,8 +421,13 @@ export default async function NandanaLandingPage() {
                   </div>
                 </div>
               </div>
+
+              <CityVsNandanaVeil />
             </div>
           </section>
+
+          {/* Six Real Living Experiences Showcase */}
+          <LivingExperiencesSection />
 
           {/* Section 3: "48 Hours at Nandana" Interactive Weekend Story */}
           <WeekendStorySection />
@@ -563,17 +581,20 @@ export default async function NandanaLandingPage() {
           {/* Section 6B: Clubhouse & 36,000 Sq. Ft. Amenities Gallery */}
           <section id="amenities" className="scroll-mt-20 border-b border-[#E6D9D0] bg-[#F6F1EC] py-16 lg:py-24">
             <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-              <div className="max-w-3xl">
-                <p className="text-sm font-medium text-[#0B71A2]">
-                  180&apos; × 200&apos; (36,000 Sq. Ft.) Amenities Block
-                </p>
-                <h2 className="mt-2 font-[family-name:var(--font-exo2)] text-3xl font-semibold text-[#20272B] sm:text-4xl">
-                  Clubhouse, Water Luxury &amp; Outdoor Sports
-                </h2>
-                <p className="mt-3 text-base text-[#4B5866]">
-                  Anchored by a 10,000–11,860 sq. ft. Clubhouse inside a 36,000 sq. ft. lifestyle
-                  block.
-                </p>
+              <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+                <div className="max-w-3xl">
+                  <p className="text-sm font-medium text-[#0B71A2]">
+                    180&apos; × 200&apos; (36,000 Sq. Ft.) Amenities Block
+                  </p>
+                  <h2 className="mt-2 font-[family-name:var(--font-exo2)] text-3xl font-semibold text-[#20272B] sm:text-4xl">
+                    Clubhouse, Water Luxury &amp; Outdoor Sports
+                  </h2>
+                  <p className="mt-3 text-base text-[#4B5866]">
+                    Anchored by a 10,000–11,860 sq. ft. Clubhouse inside a 36,000 sq. ft. lifestyle
+                    block.
+                  </p>
+                </div>
+                <SoundscapeSelector />
               </div>
 
               <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -759,6 +780,7 @@ export default async function NandanaLandingPage() {
           </a>
         </div>
       </div>
-    </NandanaExperienceProvider>
+      </NandanaExperienceProvider>
+    </NandanaAmbientAudioProvider>
   );
 }

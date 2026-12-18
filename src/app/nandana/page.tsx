@@ -2,19 +2,16 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight,
   Compass,
   Droplets,
   Leaf,
   MapPin,
-  MessageCircle,
   ShieldCheck,
   Trees,
   Utensils,
 } from "lucide-react";
 import { NANDANA_CONFIG, NANDANA_FAQS } from "@/lib/nandana/config";
 import { getProjectBySlug } from "@/lib/data/cms-queries";
-import { ExplainerFilmModal } from "@/components/public/ExplainerFilmModal";
 import { NandanaExperienceProvider } from "@/components/nandana/NandanaExperienceContext";
 import { WeekendStorySection } from "@/components/nandana/WeekendStorySection";
 import { SanctuaryMathBuilder } from "@/components/nandana/SanctuaryMathBuilder";
@@ -30,6 +27,9 @@ import {
 import { ScrollProgressBar } from "@/components/nandana/ScrollProgressBar";
 import { CityVsNandanaVeil } from "@/components/nandana/CityVsNandanaVeil";
 import { LivingExperiencesSection } from "@/components/nandana/LivingExperiencesSection";
+import { NandanaHeroStage } from "@/components/nandana/NandanaHeroStage";
+import { DensityPerspectiveSection } from "@/components/nandana/DensityPerspectiveSection";
+import { EstateFilmstripGallery } from "@/components/nandana/EstateFilmstripGallery";
 import {
   InteractiveLayoutAndMap,
   NandanaFaqAccordion,
@@ -244,80 +244,12 @@ export default async function NandanaLandingPage() {
         </header>
 
         <main id="top">
-          {/* Section 1: Hero + Trust Strip */}
-          <section className="relative flex min-h-[76vh] items-center overflow-hidden bg-[#223037] text-white">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={heroImage}
-              alt="Nandana 60-acre extended weekend villa entrance by One Nine Rezo"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(120deg, rgba(32,39,43,0.9) 0%, rgba(34,48,55,0.72) 55%, rgba(32,39,43,0.48) 100%)",
-              }}
-            />
-
-            <div className="mount-enter relative z-10 mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 lg:py-24">
-              <div className="max-w-3xl">
-                <p className="text-sm font-medium text-[#E6D9D0]">
-                  Eadulapally, Shadnagar Corridor · ~55–63 min from Financial District &amp; Wipro Circle
-                </p>
-                <h1 className="mt-3 font-[family-name:var(--font-exo2)] text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                  NANDANA
-                  <span className="mt-2 block text-2xl font-medium text-[#E6D9D0] sm:text-3xl">
-                    60-Acre Extended Weekend Villas by One Nine Rezo
-                  </span>
-                </h1>
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-                  Stay Connected to Nature &amp; Experience the G(olden) Days — 80% open living
-                  soil, 20% your private cottage.
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <a
-                    href="#preview-booking"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#0B71A2] px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#12709D]"
-                  >
-                    Reserve a 90-Min Weekend Preview
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href={waBrochureUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/35 bg-[#20272B]/70 px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#20272B]"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    Get Brochure &amp; Cost Sheet on WhatsApp
-                  </a>
-                  <ExplainerFilmModal
-                    buttonLabel="Play Explainer Film"
-                    videoUrl={heroVideoUrl}
-                    buttonClassName="inline-flex items-center gap-2 rounded-lg border border-[#E6D9D0]/50 bg-white px-5 py-3.5 text-sm font-medium text-[#20272B] transition-colors hover:bg-[#F6F1EC]"
-                  />
-                </div>
-
-                <div className="mt-10 grid grid-cols-2 gap-3 border-t border-white/20 pt-6 sm:grid-cols-4">
-                  {[
-                    "60 Acres",
-                    "1,000 Sq. Yd. Standard Plots",
-                    "1,585+ Avenue Trees",
-                    "36,000 Sq. Ft. Amenities Block",
-                  ].map((stat) => (
-                    <div
-                      key={stat}
-                      className="rounded-lg border border-white/15 bg-[#20272B]/65 px-3.5 py-2.5 text-xs font-medium text-white"
-                    >
-                      {stat}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
+          {/* Section 1: 4-Scene Daylight Hero + Trust Strip */}
+          <NandanaHeroStage
+            heroImage={heroImage}
+            heroVideoUrl={heroVideoUrl}
+            waBrochureUrl={waBrochureUrl}
+          />
 
           {/* Section 2: "What 52 Weekends in Concrete Actually Cost You" (Contrast + Real Math) */}
           <section className="border-b border-[#E6E8EB] bg-white py-16 lg:py-24">
@@ -649,6 +581,12 @@ export default async function NandanaLandingPage() {
               <VillaShowcaseAndPricing />
             </div>
           </section>
+
+          {/* Grounded Perspective: ₹5 Cr City Villa vs Nandana Density */}
+          <DensityPerspectiveSection />
+
+          {/* Visual Estate Walk: Drag/Swipe Filmstrip */}
+          <EstateFilmstripGallery />
 
           {/* Section 6D: Zero-API-Cost Interactive Connectivity Map */}
           <section id="corridor-map" className="scroll-mt-20 border-b border-[#E6D9D0] bg-[#F6F1EC] py-16 lg:py-24">

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { InteractiveLayoutAndMap } from "@/components/nandana/InteractiveLayoutAndMap";
@@ -23,9 +24,14 @@ export default function NandanaMapPage() {
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Nandana
             </Link>
-            <span className="font-[family-name:var(--font-exo2)] text-lg font-semibold tracking-[0.12em] text-[#20272B]">
-              NANDANA
-            </span>
+            <Image
+              src="/media/nandana/nandana-logo.png"
+              alt="NANDANA by One Nine Rezo"
+              width={144}
+              height={40}
+              unoptimized
+              className="h-10 w-auto object-contain"
+            />
           </div>
 
           <a

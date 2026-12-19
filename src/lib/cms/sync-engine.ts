@@ -8,7 +8,7 @@ import {
   DEFAULT_PROJECTS,
 } from "@/lib/default-data";
 
-export const CMS_CODE_VERSION = "2026-12-18-nandana-v2";
+export const CMS_CODE_VERSION = "2026-12-20-nandana-logo";
 
 let lastCheckedVersionInMemory: string | null = null;
 
@@ -152,6 +152,7 @@ export async function syncCodeToCms(forceAll = false): Promise<CmsSyncResult> {
             specifications: proj.specifications,
             location_advantages: proj.location_advantages,
             gallery: proj.gallery,
+            microsite_branding: proj.microsite_branding,
             is_featured: proj.is_featured,
             is_published: proj.is_published,
             updated_at: now,

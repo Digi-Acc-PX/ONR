@@ -83,6 +83,7 @@ export default async function NandanaLandingPage() {
   const heroSubheadline = cmsProject?.hero_config?.subheadline || "";
   const cmsGallery = cmsProject?.gallery || [];
   const filmVideoUrl = cmsProject?.videos?.[0]?.url || heroVideoUrl;
+  const logoUrl = cmsProject?.microsite_branding?.logo_url || "/media/nandana/nandana-logo.png";
 
   const plantedCards = [
     { ...PLANTED_CARDS[0], image: heroImage || PLANTED_CARDS[0].image },
@@ -172,7 +173,7 @@ export default async function NandanaLandingPage() {
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
           />
 
-          <NandanaHeader />
+          <NandanaHeader logoUrl={logoUrl} />
 
           <main>
             {/* Chapter 1: Full-Bleed 100svh Cinema Hero */}
@@ -265,9 +266,14 @@ export default async function NandanaLandingPage() {
             <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
               <div className="grid gap-6 md:grid-cols-[1.2fr_1fr_1fr]">
                 <div>
-                  <div className="text-[15px] font-bold tracking-[0.24em] text-[#0B2C1D]">
-                    NANDANA
-                  </div>
+                  <Image
+                    src={logoUrl}
+                    alt="NANDANA by One Nine Rezo"
+                    width={168}
+                    height={48}
+                    unoptimized
+                    className="h-12 w-auto object-contain"
+                  />
                   <p className="mt-2 leading-relaxed">
                     Presented by <strong>One Nine Rezo Private Limited</strong>, led by Kranthi
                     Kurapati.

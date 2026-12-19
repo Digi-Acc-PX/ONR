@@ -769,6 +769,22 @@ export default function AdminProjectsPage() {
                       </div>
                     </div>
                     <div>
+                      <MediaDropzone
+                        label="Project / Brand Logo (Header & Footer)"
+                        value={selected.microsite_branding?.logo_url || ""}
+                        onChange={(url) =>
+                          setSelected({
+                            ...selected,
+                            microsite_branding: {
+                              ...selected.microsite_branding,
+                              logo_url: url,
+                            },
+                          })
+                        }
+                        hint="Drop PNG/SVG logo or paste URL"
+                      />
+                    </div>
+                    <div>
                       <label className="mb-1 block text-xs font-medium text-slate-600">
                         Hero Headline (Landing Page H1)
                       </label>

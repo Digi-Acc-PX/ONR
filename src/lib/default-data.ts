@@ -612,7 +612,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     is_published: true,
     is_microsite_enabled: true,
     microsite_branding: {
-      logo_url: "",
+      logo_url: "/media/nandana/nandana-logo.png",
       primary_color: "#1B3B2B",
       accent_color: "#A67C00",
       background_color: "#F7F5EF",

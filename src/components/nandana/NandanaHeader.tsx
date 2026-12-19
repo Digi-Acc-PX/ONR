@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { MorningAudioButton } from "./NandanaAmbientAudio";
@@ -28,8 +29,9 @@ const DRAWER_LINKS = [
   { href: "#preview-booking", label: "09 · 90-Min Garden Kitchen Preview" },
 ];
 
-export function NandanaHeader() {
+export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const resolvedLogo = logoUrl || "/media/nandana/nandana-logo.png";
 
   return (
     <>
@@ -37,17 +39,28 @@ export function NandanaHeader() {
         <ScrollProgressBar />
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
           <div className="flex items-center gap-3">
-            <a
-              href="#top"
-              className="text-[15px] font-bold tracking-[0.24em] text-[#0B2C1D] whitespace-nowrap"
-            >
-              NANDANA
+            <a href="#top" className="inline-flex items-center" aria-label="NANDANA Home">
+              {resolvedLogo ? (
+                <Image
+                  src={resolvedLogo}
+                  alt="NANDANA by One Nine Rezo"
+                  width={156}
+                  height={44}
+                  unoptimized
+                  data-cms-field="brand.logo"
+                  className="h-10 w-auto object-contain sm:h-11"
+                />
+              ) : (
+                <span className="text-[15px] font-bold tracking-[0.24em] text-[#0B2C1D] whitespace-nowrap">
+                  NANDANA
+                </span>
+              )}
             </a>
             <Link
               href="/"
-              className="hidden border-l border-[#12432E]/15 pl-3 text-xs font-medium text-[#4A5F54] hover:text-[#0B71A2] sm:inline"
+              className="hidden border-l border-[#12432E]/15 pl-3 text-xs font-medium text-[#4A5F54] hover:text-[#0B71A2] md:inline"
             >
-              by One Nine Rezo
+              One Nine Rezo
             </Link>
           </div>
 

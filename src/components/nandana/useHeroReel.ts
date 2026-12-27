@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
-import { prefersStill, type ClipName } from "./Film";
+import { prefersStill } from "./motion";
+import type { SoundScene } from "./NandanaAmbientAudio";
 
-/** The opening film, one scene after another. Edit the words here. */
-export const REEL: Array<{ clip: ClipName; label: string; line: string; ms: number }> = [
-  { clip: "clouds", label: "From above", line: "Sixty acres, seen through the morning cloud", ms: 8000 },
-  { clip: "arrive", label: "Arrive", line: "Friday evening, through the gate", ms: 4500 },
-  { clip: "morning", label: "Morning", line: "Saturday, mist on the avenue", ms: 6000 },
-  { clip: "garden", label: "Outside", line: "Bare feet on real grass", ms: 6000 },
-  { clip: "pool", label: "Clubhouse", line: "The planned pool and lawn", ms: 5000 },
-  { clip: "swing", label: "Rest", line: "An afternoon with nothing in it", ms: 6500 },
+/** The opening presentation, one picture after another. Edit the words here. */
+export const REEL: Array<{ k: string; label: string; line: string; focus: string; sound: SoundScene; ms: number }> = [
+  { k: "arrive", label: "Arrive", line: "Friday evening, through the gate", focus: "68%", sound: "evening_dusk", ms: 6000 },
+  { k: "mist", label: "Morning", line: "Saturday, mist on the avenue", focus: "50%", sound: "morning_birds", ms: 6000 },
+  { k: "barefoot", label: "Outside", line: "Bare feet on real grass", focus: "55%", sound: "morning_birds", ms: 6000 },
+  { k: "lawn", label: "Clubhouse", line: "The planned pool and lawn", focus: "35%", sound: "water_calm", ms: 6000 },
+  { k: "swing", label: "Rest", line: "An afternoon with nothing in it", focus: "32%", sound: "garden_breeze", ms: 6000 },
+  { k: "terrace", label: "Evening", line: "Sunset from the upper terrace", focus: "62%", sound: "evening_dusk", ms: 6000 },
 ];
 
 const TICK_MS = 100;
@@ -27,7 +28,7 @@ export function useHeroReel(enabled: boolean, stage: RefObject<HTMLElement | nul
     setPaused(calm);
   }, []);
 
-  // No need to play films nobody can see.
+  // No need to move on while nobody is looking.
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
@@ -59,6 +60,7 @@ export function useHeroReel(enabled: boolean, stage: RefObject<HTMLElement | nul
     progress: Math.min(1, step.elapsed / REEL[step.index].ms),
     paused,
     still,
+    onScreen,
     running,
     goTo: (index: number) => setStep({ index, elapsed: 0 }),
     toggle: () => {

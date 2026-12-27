@@ -1,4 +1,3 @@
-import type { ClipName } from "./Film";
 import type { SoundScene } from "./NandanaAmbientAudio";
 
 /** One weekend, hour by hour. Edit the words and pictures here. */
@@ -7,8 +6,6 @@ export interface Shot {
   /** File name in /media/nandana/lib, without the shape suffix. */
   k: string;
   alt: string;
-  /** A moving version of the same scene. */
-  film?: ClipName;
 }
 
 export type Day = "Friday" | "Saturday" | "Sunday";
@@ -36,7 +33,7 @@ export const MOMENTS: Moment[] = [
     cityShot: "city-traffic",
     sound: "evening_dusk",
     shots: [
-      { k: "arrive", alt: "A car arriving through the Nandana gate", film: "arrive" },
+      { k: "arrive", alt: "A car arriving through the Nandana gate" },
       { k: "gate", alt: "The entry gateway in daylight" },
       { k: "boulevard", alt: "The jacaranda boulevard" },
     ],
@@ -80,7 +77,7 @@ export const MOMENTS: Moment[] = [
     sound: "morning_birds",
     keep: "Screen-Free Childhood",
     shots: [
-      { k: "barefoot", alt: "Children running barefoot on the lawn", film: "garden" },
+      { k: "barefoot", alt: "Children running barefoot on the lawn" },
       { k: "cycling", alt: "A family cycling the boulevard" },
       { k: "cricket", alt: "Cricket on the back lawn" },
     ],
@@ -108,7 +105,7 @@ export const MOMENTS: Moment[] = [
     cityShot: "city-traffic",
     sound: "garden_breeze",
     shots: [
-      { k: "swing", alt: "Reading on the veranda swing", film: "swing" },
+      { k: "swing", alt: "Reading on the veranda swing" },
       { k: "teak-swing", alt: "A wooden swing under a tree" },
       { k: "terrace", alt: "Sitting out on the upper terrace" },
     ],
@@ -124,7 +121,7 @@ export const MOMENTS: Moment[] = [
     keep: "Bio-Pool & Sunset Plunge",
     shots: [
       { k: "pool-day", alt: "Families in the clubhouse pool" },
-      { k: "lawn", alt: "The pool and lawn", film: "pool" },
+      { k: "lawn", alt: "The pool and lawn" },
       { k: "pickleball", alt: "An evening game of pickleball" },
       { k: "skating", alt: "Children at the skating rink" },
     ],
@@ -150,7 +147,7 @@ export const MOMENTS: Moment[] = [
     copy: "Chairs pulled close, stars overhead, and 800 sq. yd. of open earth around you.",
     city: "The neighbour’s television, through the wall.",
     cityShot: "city-balcony",
-    sound: "evening_dusk",
+    sound: "night_fire",
     keep: "Bonfire & Star-Gazing Lawn",
     shots: [
       { k: "bonfire", alt: "A family around a bonfire" },
@@ -167,7 +164,7 @@ export const MOMENTS: Moment[] = [
     cityShot: "city-balcony",
     sound: "morning_birds",
     shots: [
-      { k: "mist", alt: "Morning mist along the avenue", film: "morning" },
+      { k: "mist", alt: "Morning mist along the avenue" },
       { k: "sunrise", alt: "Sitting quietly on the lawn at sunrise" },
       { k: "walkers", alt: "An early walk under the trees" },
     ],

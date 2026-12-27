@@ -36,8 +36,6 @@ interface NandanaExperienceContextValue {
   scrollToBooking: (source?: string | unknown) => void;
   weekendOpen: boolean;
   setWeekendOpen: (open: boolean) => void;
-  weekendSound: boolean;
-  setWeekendSound: (on: boolean) => void;
 }
 
 const NandanaExperienceContext = createContext<NandanaExperienceContextValue | null>(null);
@@ -51,7 +49,6 @@ export function NandanaExperienceProvider({ children }: { children: React.ReactN
   const [selectedSlot, setSelectedSlot] = useState<string>(WEEKEND_SLOTS[0]);
   const [quickGuideOpen, setQuickGuideOpen] = useState(false);
   const [weekendOpen, setWeekendOpen] = useState(false);
-  const [weekendSound, setWeekendSound] = useState(false);
 
   const addSanctuaryPref = useCallback((pref: string) => {
     setSanctuaryPrefs((prev) => {
@@ -126,8 +123,6 @@ export function NandanaExperienceProvider({ children }: { children: React.ReactN
         scrollToBooking,
         weekendOpen,
         setWeekendOpen,
-        weekendSound,
-        setWeekendSound,
       }}
     >
       {children}

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { MusicButton } from "./MusicButton";
+import { SoundButton } from "./SoundButton";
 import { ScrollProgressBar } from "./ScrollProgressBar";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
@@ -74,7 +74,7 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <MusicButton />
+            <SoundButton />
             <a
               href="#preview-booking"
               onClick={() =>

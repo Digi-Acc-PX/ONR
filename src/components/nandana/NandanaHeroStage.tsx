@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Pause, Play, Volume2, X } from "lucide-react";
 import { useNandanaExperience } from "./NandanaExperienceContext";
-import { CLIPS } from "./Photo";
-import { Film } from "./Film";
+import { LIB } from "./Photo";
+import { useNandanaAudio } from "./NandanaAmbientAudio";
 import { REEL, useHeroReel } from "./useHeroReel";
 import { useOpenWeekend } from "./useOpenWeekend";
 import { btnPrimary, wrap } from "./ui";
+import { getYouTubeId } from "@/lib/media/video-utils";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 interface NandanaHeroStageProps {
@@ -19,16 +20,8 @@ interface NandanaHeroStageProps {
   filmVideoUrl?: string;
 }
 
-/** Pictures the page ships with. A picture uploaded in the CMS replaces the cloud film. */
+/** Pictures the page ships with. A picture uploaded in the CMS replaces the presentation. */
 const BUILT_IN_PICTURES = "/media/nandana/";
-
-function extractYouTubeId(url: string): string | null {
-  if (!url) return null;
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
-  );
-  return match ? match[1] : null;
-}
 
 const DEFAULT_HEADLINE = "Stay Rooted in Nature. Relive the G(olden) Days.";
 const DEFAULT_SUBHEADLINE =
@@ -41,23 +34,29 @@ export function NandanaHeroStage({
   subheadline,
   filmVideoUrl,
 }: NandanaHeroStageProps) {
-  const { scrollToBooking } = useNandanaExperience();
+  const { scrollToBooking, weekendOpen } = useNandanaExperience();
+  const { follow } = useNandanaAudio();
   const openWeekend = useOpenWeekend();
   const stage = useRef<HTMLElement>(null);
   const [cinemaOpen, setCinemaOpen] = useState(false);
 
   const customImage = heroImage && !heroImage.startsWith(BUILT_IN_PICTURES) ? heroImage : "";
 
-  const ytId = heroVideoUrl ? extractYouTubeId(heroVideoUrl) : null;
+  const ytId = getYouTubeId(heroVideoUrl);
   const isMp4 = Boolean(heroVideoUrl && /\.(mp4|webm|mov)(\?.*)?$/i.test(heroVideoUrl));
 
   const activeFilmUrl = filmVideoUrl || heroVideoUrl || "";
-  const filmYtId = activeFilmUrl ? extractYouTubeId(activeFilmUrl) : null;
+  const filmYtId = getYouTubeId(activeFilmUrl);
 
-  const useCloudFilm = !ytId && !isMp4 && !customImage;
+  const showReel = !ytId && !isMp4 && !customImage;
 
-  const reel = useHeroReel(useCloudFilm, stage);
+  const reel = useHeroReel(showReel && !weekendOpen, stage);
   const scene = REEL[reel.index];
+
+  // The sound belongs to whatever is on screen.
+  useEffect(() => {
+    if (reel.onScreen && !weekendOpen) follow(scene.sound);
+  }, [reel.onScreen, weekendOpen, scene.sound, follow]);
   const nextIndex = (reel.index + 1) % REEL.length;
   const prevIndex = (reel.index + REEL.length - 1) % REEL.length;
 
@@ -87,7 +86,7 @@ export function NandanaHeroStage({
         data-cms-section="hero"
         className="relative flex flex-col bg-[#0F2A1E] landscape:min-h-[calc(100svh-4rem)] landscape:justify-end"
       >
-        {/* The estate seen through the clouds. Above the words on an upright phone. */}
+        {/* The pictures. Above the words on an upright phone. */}
         <div className="relative aspect-[3/2] w-full overflow-hidden [@media(max-height:620px)_and_(orientation:portrait)]:aspect-[2/1] landscape:absolute landscape:inset-0 landscape:aspect-auto">
           {ytId ? (
             <iframe
@@ -117,44 +116,30 @@ export function NandanaHeroStage({
               className="object-cover"
             />
           ) : (
-            <>
-              <Image
-                src={`${CLIPS}/clouds-poster.jpg`}
-                alt="NANDANA seen from above, through morning clouds"
-                fill
-                unoptimized
-                priority
-                data-cms-field="hero.image"
-                className="object-cover"
-              />
+            <div data-cms-field="hero.image">
               {[prevIndex, reel.index, nextIndex].map((i) => {
                 const on = i === reel.index;
-                // A visitor who wants no motion gets each scene's still instead.
                 return (
                   <div
-                    key={REEL[i].clip}
-                    className={`absolute inset-0 transition-opacity duration-1000 ${on ? "opacity-100" : "opacity-0"}`}
+                    key={REEL[i].k}
+                    className={`absolute inset-0 overflow-hidden transition-opacity duration-1000 ${on ? "opacity-100" : "opacity-0"}`}
                   >
-                    {reel.still ? (
-                      <Image
-                        src={`${CLIPS}/${REEL[i].clip}-poster.jpg`}
+                    {/* The one leaving keeps its drift, so it does not snap back while fading. */}
+                    <div className={`absolute inset-0 ${REEL[i].k === "swing" ? "landscape:-scale-x-100" : ""}`}>
+                      {/* Always the wide picture: the frame is wide on phones too. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`${LIB}/${REEL[i].k}-w.jpg`}
                         alt={on ? REEL[i].line : ""}
-                        fill
-                        unoptimized
-                        className="object-cover"
+                        draggable={false}
+                        style={{ objectPosition: `${REEL[i].focus} 50%` }}
+                        className={`h-full w-full object-cover ${!reel.still && i !== nextIndex ? "nandana-zoom" : ""}`}
                       />
-                    ) : (
-                      <Film
-                        name={REEL[i].clip}
-                        active={on}
-                        paused={!reel.running}
-                        className={REEL[i].clip === "swing" ? "landscape:-scale-x-100" : ""}
-                      />
-                    )}
+                    </div>
                   </div>
                 );
               })}
-            </>
+            </div>
           )}
           <div
             aria-hidden="true"
@@ -168,18 +153,18 @@ export function NandanaHeroStage({
           className="pointer-events-none absolute inset-0 z-[1] hidden landscape:block"
           style={{
             background:
-              "linear-gradient(180deg, rgba(8,20,13,0) 42%, rgba(8,20,13,0.5) 70%, rgba(8,20,13,0.9) 100%), linear-gradient(60deg, rgba(8,20,13,0.55) 0%, rgba(8,20,13,0) 48%)",
+              "linear-gradient(180deg, rgba(8,20,13,0) 30%, rgba(8,20,13,0.48) 65%, rgba(8,20,13,0.9) 100%), linear-gradient(75deg, rgba(8,20,13,0.66) 0%, rgba(8,20,13,0.42) 40%, rgba(8,20,13,0) 68%)",
           }}
         />
 
         <div className={`relative z-[2] flex flex-col ${wrap} pb-24 pt-2 sm:pt-4 md:pb-8 landscape:pt-20 short:pt-6`}>
-          {useCloudFilm && (
+          {showReel && (
             <div className="order-first -mt-[68px] mb-4 landscape:order-3 landscape:mb-0 landscape:mt-8">
               <div className="flex items-center gap-3">
                 <div className="grid flex-1 grid-cols-6 gap-1.5 sm:gap-3" role="group" aria-label="Scenes">
                   {REEL.map((item, i) => (
                     <button
-                      key={item.clip}
+                      key={item.k}
                       type="button"
                       aria-label={item.label}
                       aria-pressed={i === reel.index}
@@ -210,7 +195,7 @@ export function NandanaHeroStage({
                 <button
                   type="button"
                   onClick={reel.toggle}
-                  aria-label={reel.paused ? "Play the film" : "Pause the film"}
+                  aria-label={reel.paused ? "Play the presentation" : "Pause the presentation"}
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 text-white hover:border-white"
                 >
                   {reel.paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}

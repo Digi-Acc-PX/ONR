@@ -5,46 +5,33 @@ import { createPortal } from "react-dom";
 import { Check, ChevronLeft, ChevronRight, Pause, Play, Plus, Volume2, VolumeX, X } from "lucide-react";
 import { useNandanaAudio } from "./NandanaAmbientAudio";
 import { useNandanaExperience } from "./NandanaExperienceContext";
-import { Film } from "./Film";
 import { LIB, Photo } from "./Photo";
 import { btnPrimary } from "./ui";
 import { HOMEWARD, MOMENTS, type Day } from "./weekend-moments";
-import { weekendMusic } from "./weekend-sound";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 /** Each hour opens in the city, then shows its pictures one after another. */
 const CITY_MS = 2200;
-const STILL_MS = 3200;
-const FILM_MS = 5000;
+const SHOT_MS = 3400;
 const TICK_MS = 100;
 const LAST = MOMENTS.length; // The extra step after the last hour is the drive home.
 const DAYS: Day[] = ["Friday", "Saturday", "Sunday"];
 
-/** How long into an hour each of its pictures begins, and how long they all take. */
-const startsAt = (i: number) => {
-  let total = 0;
-  const starts = MOMENTS[i].shots.map((shot) => {
-    const from = total;
-    total += shot.film ? FILM_MS : STILL_MS;
-    return from;
-  });
-  return { starts, total };
-};
+/** How long an hour's pictures take, and which one is showing this far in. */
+const lasts = (i: number) => MOMENTS[i].shots.length * SHOT_MS;
 const shotAt = (i: number, here: number) =>
-  Math.max(0, startsAt(i).starts.filter((from) => from <= here).length - 1);
+  Math.max(0, Math.min(MOMENTS[i].shots.length - 1, Math.floor(here / SHOT_MS)));
 
 const roundButton =
   "flex h-11 w-11 items-center justify-center rounded-full bg-black/45 text-white transition-colors hover:bg-black/70";
 
 export function NandanaWeekendPlayer() {
-  const { start, stop } = useNandanaAudio();
+  const { isPlaying, start, stop, follow } = useNandanaAudio();
   const {
     sanctuaryPrefs,
     toggleLifestyleChip,
     setWeekendOpen,
     scrollToBooking,
-    weekendSound,
-    setWeekendSound,
   } = useNandanaExperience();
 
   // Visitors who ask for less motion move through by hand, with no timed changes.
@@ -80,7 +67,7 @@ export function NandanaWeekendPlayer() {
       if (!calm && s.elapsed < CITY_MS) return { index: s.index, elapsed: CITY_MS };
       const next = shotAt(s.index, s.elapsed - lead) + 1;
       return next < MOMENTS[s.index].shots.length
-        ? { index: s.index, elapsed: lead + startsAt(s.index).starts[next] }
+        ? { index: s.index, elapsed: lead + next * SHOT_MS }
         : { index: s.index + 1, elapsed: 0 };
     });
   }, [calm]);
@@ -104,7 +91,6 @@ export function NandanaWeekendPlayer() {
       window.history.scrollRestoration = restoration;
       root.style.overflow = "";
       // Nothing keeps playing once the weekend is closed.
-      weekendMusic().pause();
       stopSound.current();
       if (bookingAfterClose.current) {
         setTimeout(() => scrollToBooking("weekend_return"), 60);
@@ -121,7 +107,7 @@ export function NandanaWeekendPlayer() {
       setStep((s) => {
         if (s.index === LAST) return s;
         const next = s.elapsed + TICK_MS;
-        return next >= CITY_MS + startsAt(s.index).total
+        return next >= CITY_MS + lasts(s.index)
           ? { index: s.index + 1, elapsed: 0 }
           : { index: s.index, elapsed: next };
       });
@@ -129,19 +115,10 @@ export function NandanaWeekendPlayer() {
     return () => clearInterval(timer);
   }, [calm, stopped, home]);
 
-  // Traffic while you are in the city; the estate's music once you arrive.
+  // Traffic while you are in the city; the hour's own sound once you arrive.
   useEffect(() => {
-    const music = weekendMusic();
-    if (!weekendSound) {
-      music.pause();
-      stopSound.current();
-      return;
-    }
-    music.muted = inCity;
-    if (music.paused) void music.play().catch(() => {});
-    if (inCity) start("city");
-    else stopSound.current();
-  }, [weekendSound, inCity, start]);
+    follow(inCity ? "city" : (moment?.sound ?? "evening_dusk"));
+  }, [inCity, moment, follow]);
 
   useEffect(() => {
     if (!home) {
@@ -205,9 +182,6 @@ export function NandanaWeekendPlayer() {
                 className={`absolute inset-0 transition-opacity duration-700 ${on ? "opacity-100" : "opacity-0"}`}
               >
                 <Photo k={shot.k} alt={on ? shot.alt : ""} eager className={on && !calm && !inCity ? "nandana-zoom" : ""} />
-                {on && shot.film && !inCity && !calm && (
-                  <Film name={shot.film} active paused={stopped} />
-                )}
               </div>
             );
           })
@@ -276,7 +250,7 @@ export function NandanaWeekendPlayer() {
                     i < index || (i === index && (home || calm))
                       ? 100
                       : i === index
-                        ? Math.min(100, (elapsed / (CITY_MS + startsAt(i).total)) * 100)
+                        ? Math.min(100, (elapsed / (CITY_MS + lasts(i))) * 100)
                         : 0
                   }%`,
                 }}
@@ -307,19 +281,12 @@ export function NandanaWeekendPlayer() {
           <div className="pointer-events-auto flex gap-2">
             <button
               type="button"
-              aria-label={weekendSound ? "Turn sound off" : "Turn sound on"}
-              aria-pressed={weekendSound}
-              onClick={() => {
-                if (!weekendSound) {
-                  const music = weekendMusic();
-                  void music.play().catch(() => {});
-                  if (inCity) start("city");
-                }
-                setWeekendSound(!weekendSound);
-              }}
+              aria-label={isPlaying ? "Turn sound off" : "Turn sound on"}
+              aria-pressed={isPlaying}
+              onClick={() => (isPlaying ? stop() : start())}
               className={roundButton}
             >
-              {weekendSound ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+              {isPlaying ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
             </button>
             {!calm && !home && (
               <button
@@ -372,7 +339,7 @@ export function NandanaWeekendPlayer() {
                     aria-pressed={s === shotIndex}
                     onClick={() => {
                       setPaused(true);
-                      setStep({ index, elapsed: (calm ? 0 : CITY_MS) + startsAt(index).starts[s] });
+                      setStep({ index, elapsed: (calm ? 0 : CITY_MS) + s * SHOT_MS });
                     }}
                     className={`relative h-12 w-16 overflow-hidden rounded-lg border-2 transition-opacity ${
                       inCity ? "" : "pointer-events-auto"

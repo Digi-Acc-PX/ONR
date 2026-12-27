@@ -1,7 +1,6 @@
 import React from "react";
 
 export const LIB = "/media/nandana/lib";
-export const CLIPS = "/media/nandana/clips";
 
 /** One picture in two shapes: wide for landscape screens, tall for phones held upright. */
 export function Photo({

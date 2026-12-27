@@ -62,3 +62,8 @@ export function isDirectVideoUrl(rawUrl?: string): boolean {
 export function isVideoUrl(rawUrl?: string): boolean {
   return Boolean(getEmbedVideoUrl(rawUrl) || isDirectVideoUrl(rawUrl));
 }
+
+/** The video id of any YouTube link shape, or null. */
+export function getYouTubeId(rawUrl?: string): string | null {
+  return getEmbedVideoUrl(rawUrl)?.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/)?.[1] ?? null;
+}

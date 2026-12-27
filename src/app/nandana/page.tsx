@@ -13,6 +13,7 @@ import { LivingEarthExplorer } from "@/components/nandana/LivingEarthExplorer";
 import { BudgetDealRealizer } from "@/components/nandana/BudgetDealRealizer";
 import { ConnectedCountrysideMap } from "@/components/nandana/ConnectedCountrysideMap";
 import { EstateWalk } from "@/components/nandana/EstateWalk";
+import { EstateFilms } from "@/components/nandana/EstateFilms";
 import { DriveDown } from "@/components/nandana/DriveDown";
 import { UnifiedPreviewBooking } from "@/components/nandana/UnifiedPreviewBooking";
 import { StickyWeekendBar } from "@/components/nandana/StickyWeekendBar";
@@ -193,7 +194,16 @@ export default async function NandanaLandingPage() {
             {/* Everything about the estate, one topic at a time */}
             <NandanaExplore
               panels={[
-                { id: "gallery", label: "Estate", node: <EstateWalk /> },
+                {
+                  id: "gallery",
+                  label: "Estate",
+                  node: (
+                    <>
+                      <EstateWalk />
+                      <EstateFilms videos={cmsProject?.videos} />
+                    </>
+                  ),
+                },
                 {
                   id: "earth",
                   label: "Your plot",

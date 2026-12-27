@@ -10,6 +10,18 @@ type Bag = Record<string, unknown>;
 
 const isBag = (value: unknown): value is Bag => typeof value === "object" && value !== null && !Array.isArray(value);
 
+/** Named one by one: "visitLink" and the like on other pages hold button wording, not addresses. */
+const LINK_KEYS = ["link", "primaryLink", "secondaryLink", "buttonLink", "secondButtonLink", "videoUrl", "linkedin", "instagram", "youtube"];
+
+/** Links open pages, mail or the phone. A page typed without its "/" gets one; scripts are refused. */
+function safeLink(value: string, fallback: string): string {
+  const link = value.trim();
+  if (!link || /^(\/|#|https?:\/\/|mailto:|tel:)/i.test(link)) return link;
+  // A web address typed the short way, like "linkedin.com/company/..." or "youtu.be/...".
+  if (/^(www\.|[\w-]+\.(com|in|co|net|org|be)(\/|$))/i.test(link)) return `https://${link}`;
+  return link.includes(":") ? fallback : `/${link}`;
+}
+
 /** Defaults decide the shape: anything unknown or of the wrong type is ignored. */
 export function mergeContent<T>(base: T, change: unknown, key = ""): T {
   if (change === undefined || change === null) return base;
@@ -35,6 +47,7 @@ export function mergeContent<T>(base: T, change: unknown, key = ""): T {
   if (typeof change === "number" && !Number.isFinite(change)) return base;
   if (typeof change === "string") {
     if (CHOICES[key] && !CHOICES[key].some((choice) => choice.value === change)) return base;
+    if (LINK_KEYS.includes(key)) return safeLink(change, base as string) as T;
     return change.slice(0, MAX_LENGTH[key] ?? change.length) as T;
   }
   return change as T;

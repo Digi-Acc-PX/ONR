@@ -40,6 +40,41 @@ export const AREA_INFO: AreaInfo[] = [
       footer: { title: "Bottom of the page" },
     },
   },
+  {
+    id: "home",
+    path: "/",
+    name: "Home page",
+    description:
+      "Every word and photo on the home page, in the order visitors meet them. Section order, visibility and colours stay under “Home page layout” in the menu.",
+    sections: {
+      hero: { title: "Opening screen", help: "Each slide is one large picture with its name underneath." },
+      developments: { title: "Four links under the opening picture" },
+      nandana: { title: "Nandana block" },
+      photoStrip: { title: "Moving photo strip" },
+      intro: { title: "About the company" },
+      approach: { title: "How we build" },
+      partnerships: {
+        title: "Investors and landowners: tabs and form",
+        help: "The enquiry form's own fields are not edited here, so enquiries keep reaching the CRM.",
+      },
+      investors: { title: "Investors tab" },
+      landowners: { title: "Landowners tab" },
+      reasons: { title: "Why One Nine Rezo" },
+      founder: { title: "Founder's message" },
+      closing: { title: "Closing banner" },
+      faq: { title: "Questions and answers" },
+    },
+  },
+  {
+    id: "site",
+    path: "/",
+    name: "Header & footer",
+    description: "The logo, menu, buttons and contact details that repeat across the website.",
+    sections: {
+      header: { title: "Header and menu" },
+      footer: { title: "Footer and contact details", help: "Also holds the floating Enquire button." },
+    },
+  },
 ];
 
 const LABELS: Record<string, string> = {
@@ -75,6 +110,25 @@ const LABELS: Record<string, string> = {
   longitude: "Map longitude",
   day: "Day",
   time: "Time",
+  eyebrow: "Small line above the heading",
+  link: "Opens (page like /projects, or a web address)",
+  primaryButton: "First button",
+  primaryLink: "First button opens",
+  secondaryButton: "Second button",
+  secondaryLink: "Second button opens",
+  button: "Button",
+  buttonLink: "Button opens",
+  secondButton: "Second button",
+  secondButtonLink: "Second button opens",
+  videoUrl: "Video link instead of the photo (optional)",
+  moreText: "Second paragraph",
+  smallPrint: "Small print",
+  place: "Place line",
+  detail: "Line underneath",
+  badge: "Small tag (optional)",
+  notes: "Extra line under each step, in the same order",
+  developments: "Drop-down under the menu item that opens /projects",
+  floatingButton: "Floating button",
 };
 
 export const labelFor = (key: string) =>

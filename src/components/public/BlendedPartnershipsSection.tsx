@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { EnquiryForm } from "./EnquiryForm";
 import { h2, lead, sectionPad, wrap } from "./home-ui";
+import { HOME_OWN, type HomeOwn } from "@/lib/site-content/areas/home";
 
 interface BlendedPartnershipsSectionProps {
   investorTitle?: string;
@@ -13,6 +14,7 @@ interface BlendedPartnershipsSectionProps {
   landownerSubtitle?: string;
   landownerDisclaimer?: string;
   isBrutalist?: boolean;
+  wording?: HomeOwn["partnerships"];
 }
 
 export function BlendedPartnershipsSection({
@@ -37,12 +39,13 @@ export function BlendedPartnershipsSection({
   landownerSubtitle = "We are open to engaging with landowners and strategic partners to explore residential development opportunities through structured and transparent discussions.",
   landownerDisclaimer = "Submitting an enquiry does not constitute a binding agreement, offer, or development commitment.",
   isBrutalist = false,
+  wording = HOME_OWN.partnerships,
 }: BlendedPartnershipsSectionProps) {
   const [activeTab, setActiveTab] = useState<"investor" | "landowner">("investor");
 
   const tabs = [
-    { id: "investor" as const, label: "Investors & Capital" },
-    { id: "landowner" as const, label: "Landowners & JD" },
+    { id: "investor" as const, label: wording.investorTab },
+    { id: "landowner" as const, label: wording.landownerTab },
   ];
 
   return (
@@ -54,7 +57,7 @@ export function BlendedPartnershipsSection({
     >
       <div className={`${wrap} grid items-start gap-10 lg:grid-cols-12 lg:gap-12`}>
         <div className="lg:col-span-5">
-          <p className="text-sm font-medium text-[var(--onr-deep-blue)]">Capital &amp; Land Partnerships</p>
+          <p className="text-sm font-medium text-[var(--onr-deep-blue)]">{wording.label}</p>
 
           <div className="mt-3 flex gap-6 border-b border-[var(--onr-hairline)]">
             {tabs.map((t) => (
@@ -88,18 +91,17 @@ export function BlendedPartnershipsSection({
             </dl>
           ) : (
             <p className="mt-6 border-t border-[var(--onr-hairline)] pt-4 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-              We evaluate urban residential plots, joint-development parcels, and weekend-home or farmland
-              opportunities across Hyderabad and surrounding growth corridors.
+              {wording.landownerNote}
             </p>
           )}
 
           <p className="mt-6 text-xs text-[var(--onr-secondary-text)]">
-            Direct desk:{" "}
+            {wording.deskLabel}{" "}
             <a
-              href="mailto:info@oneninerezo.com"
+              href={`mailto:${wording.deskEmail}`}
               className="font-semibold text-[var(--onr-deep-blue)] hover:underline"
             >
-              info@oneninerezo.com
+              {wording.deskEmail}
             </a>
           </p>
         </div>
@@ -108,16 +110,14 @@ export function BlendedPartnershipsSection({
         <div className="lg:col-span-7">
           <div className="onr-card bg-[var(--onr-white)] p-6 sm:p-8">
             <h3 className="font-heading mb-4 text-xl font-semibold text-[var(--onr-dark-text)]">
-              {activeTab === "investor"
-                ? "Discuss Investment Opportunities"
-                : "Discuss a Development Partnership"}
+              {activeTab === "investor" ? wording.investorFormTitle : wording.landownerFormTitle}
             </h3>
             {activeTab === "investor" ? (
               <EnquiryForm
                 key="blended-investor"
                 category="investor"
                 sourcePage="/"
-                submitLabel="Discuss Investment Opportunities"
+                submitLabel={wording.investorButton}
                 disclaimerText={investorDisclaimer}
               />
             ) : (
@@ -126,7 +126,7 @@ export function BlendedPartnershipsSection({
                 category="landowner"
                 sourcePage="/"
                 showDocumentUpload
-                submitLabel="Discuss a Development Partnership"
+                submitLabel={wording.landownerButton}
                 disclaimerText={landownerDisclaimer}
               />
             )}

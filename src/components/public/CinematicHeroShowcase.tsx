@@ -6,46 +6,11 @@ import { ArrowRight, Pause, Play } from "lucide-react";
 import { SmartMedia } from "./SmartMedia";
 import { isVideoUrl } from "@/lib/media/video-utils";
 import { btnPrimary, wrap } from "./home-ui";
+import { DEFAULT_HERO_SCENES, HOME_OWN, type HeroScene, type HomeOwn } from "@/lib/site-content/areas/home";
 
-export interface HeroScene {
-  id: string;
-  label: string;
-  image: string;
-  videoUrl?: string;
-  location: string;
-  href: string;
-}
+export type { HeroScene };
 
-export const DEFAULT_HERO_SCENES: HeroScene[] = [
-  {
-    id: "nandana",
-    label: "01 · Nandana",
-    image: "/projects/nandana/footage/hero-morning-sky.jpg",
-    location: "60-Acre Weekend Estate · Shadnagar",
-    href: "/nandana",
-  },
-  {
-    id: "mycasa",
-    label: "02 · MyCasa",
-    image: "/projects/mycasa/street.jpg",
-    location: "391 Triplex Villas · Isnapur NH-65",
-    href: "/projects/bollinenis-mycasa",
-  },
-  {
-    id: "kitchen",
-    label: "03 · Living Soil",
-    image: "/projects/nandana/footage/garden-kitchen-pavilion.jpg",
-    location: "Garden Kitchen & Organic Orchards",
-    href: "/nandana",
-  },
-  {
-    id: "plunge",
-    label: "04 · 80/20 Living",
-    image: "/projects/nandana/footage/private-plunge-pool.jpg",
-    location: "Private Biophilic Plunge Pools",
-    href: "/nandana",
-  },
-];
+export { DEFAULT_HERO_SCENES };
 
 interface CinematicHeroShowcaseProps {
   eyebrow?: string;
@@ -57,19 +22,10 @@ interface CinematicHeroShowcaseProps {
   secondaryCtaHref?: string;
   primaryImage?: string;
   scenes?: HeroScene[];
+  destinations?: HomeOwn["developments"]["cards"];
+  phoneButton?: string;
 }
 
-const DESTINATIONS = [
-  { href: "/nandana", label: "Flagship Community", title: "Nandana: Weekend Villas", detail: "60 Acres, near Shadnagar" },
-  {
-    href: "/projects/bollinenis-mycasa",
-    label: "Signature Presentation",
-    title: "Bollineni's MyCasa",
-    detail: "391 villas, Isnapur NH-65. Presented by One Nine Rezo",
-  },
-  { href: "/projects", label: "Delivered", title: "10 completed communities", detail: "Shankarpally, Bachupally and Mallampet" },
-  { href: "/landowners", label: "Partnerships", title: "JD/JV & Co-Investment", detail: "Landowners & Investors" },
-];
 
 /** Scene labels arrive as "01 · Name"; the number adds nothing on a button. */
 const sceneName = (label: string) => label.replace(/^\s*\d+\s*[·.\-–]\s*/, "");
@@ -84,6 +40,8 @@ export function CinematicHeroShowcase({
   secondaryCtaHref = "/#partnerships",
   primaryImage,
   scenes: customScenes,
+  destinations = HOME_OWN.developments.cards,
+  phoneButton = HOME_OWN.hero.phoneButton,
 }: CinematicHeroShowcaseProps) {
   const scenes =
     customScenes && customScenes.length > 0
@@ -177,16 +135,20 @@ export function CinematicHeroShowcase({
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={primaryCtaHref} className={`${btnPrimary} max-sm:px-4`}>
-              {primaryCtaLabel}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href={secondaryCtaHref}
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-white/45 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              {secondaryCtaLabel}
-            </Link>
+            {primaryCtaLabel && (
+              <Link href={primaryCtaHref || "/projects"} className={`${btnPrimary} max-sm:px-4`}>
+                {primaryCtaLabel}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            )}
+            {secondaryCtaLabel && (
+              <Link
+                href={secondaryCtaHref || "/#partnerships"}
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-white/45 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              >
+                {secondaryCtaLabel}
+              </Link>
+            )}
           </div>
 
           <div className="mt-6 flex flex-col gap-2 border-t sm:mt-8 border-white/25 pt-3 sm:flex-row sm:items-center sm:justify-between">
@@ -228,8 +190,8 @@ export function CinematicHeroShowcase({
 
       <nav aria-label="Our developments and partnerships" className="border-b border-[var(--onr-hairline)] bg-white">
         <div className={`${wrap} grid grid-cols-2 gap-x-4 gap-y-1 py-4 lg:grid-cols-4 lg:gap-x-8`}>
-          {DESTINATIONS.map((d) => (
-            <Link key={d.href} href={d.href} className="group py-2">
+          {destinations.map((d, i) => (
+            <Link key={i} href={d.link || "/"} className="group py-2">
               <span className="block text-xs text-[var(--onr-deep-blue)]">{d.label}</span>
               <span className="font-heading mt-1 block text-sm font-semibold text-[var(--onr-dark-text)] underline-offset-4 group-hover:underline sm:text-base">
                 {d.title}
@@ -238,7 +200,7 @@ export function CinematicHeroShowcase({
             </Link>
           ))}
           <Link href="/contact" className={`${btnPrimary} col-span-2 mt-2 lg:hidden`}>
-            Book a Site Visit
+            {phoneButton}
           </Link>
         </div>
       </nav>

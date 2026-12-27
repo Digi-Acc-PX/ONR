@@ -27,20 +27,23 @@ function write<T>(source: T, path: Path, value: unknown): T {
   return copy as T;
 }
 
+/** "id" keeps a slide recognisable between saves; nobody needs to see or type it. */
+const fieldsOf = (bag: Bag) => Object.entries(bag).filter(([key]) => key !== "id");
+
 /** Every single field, with the words that lead to it. Used by "find on page". */
 function leaves(value: unknown, path: Path, trail: string[]): Array<{ path: Path; trail: string[]; value: unknown }> {
   if (Array.isArray(value)) {
     return value.flatMap((item, i) => leaves(item, [...path, i], [...trail, itemName(item, i)]));
   }
   if (isBag(value)) {
-    return Object.entries(value).flatMap(([key, v]) =>
+    return fieldsOf(value).flatMap(([key, v]) =>
       leaves(v, [...path, key], isBag(v) || Array.isArray(v) ? [...trail, labelFor(key)] : trail)
     );
   }
   return [{ path, trail, value }];
 }
 
-export function ContentEditor({ area }: { area: AreaInfo }) {
+export function ContentEditor({ area, tabs }: { area: AreaInfo; tabs?: React.ReactNode }) {
   const [content, setContent] = useState<Bag | null>(null);
   const [saved, setSaved] = useState<Bag | null>(null);
   const [original, setOriginal] = useState<Bag | null>(null);
@@ -89,7 +92,8 @@ export function ContentEditor({ area }: { area: AreaInfo }) {
       const res = await fetch(`/api/cms/content/${area.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content }),
+        // What was loaded tells the server which fields were really changed.
+        body: JSON.stringify({ content, loaded: saved }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not save.");
@@ -149,6 +153,7 @@ export function ContentEditor({ area }: { area: AreaInfo }) {
           key={id}
           value={value}
           label={label}
+          contain={key === "logo"}
           original={typeof start === "string" ? start : undefined}
           onChange={(next) => change(path, next)}
         />
@@ -168,7 +173,7 @@ export function ContentEditor({ area }: { area: AreaInfo }) {
         </label>
       );
     }
-    const long = value.length > 60 || value.includes("\n") || /^(text|intro|answer|note|disclosure|headline)$|Text$/.test(key);
+    const long = value.length > 60 || value.includes("\n") || /^(text|intro|answer|note|disclosure|headline|message|bio|quote|smallPrint)$|Text$/.test(key);
     const props = {
       id,
       value,
@@ -200,7 +205,7 @@ export function ContentEditor({ area }: { area: AreaInfo }) {
       return (
         <fieldset key={path.join(".")} className="space-y-4 rounded-lg border border-slate-200 p-4">
           <legend className="px-1 text-sm font-semibold">{label}</legend>
-          {Object.keys(value).map((k) => renderValue([...path, k], k, labelFor(k)))}
+          {fieldsOf(value).map(([k]) => renderValue([...path, k], k, labelFor(k)))}
         </fieldset>
       );
     }
@@ -250,7 +255,7 @@ export function ContentEditor({ area }: { area: AreaInfo }) {
                 itemName(item, i),
                 <div className="space-y-4">
                   <div className="flex justify-end">{tools(i)}</div>
-                  {Object.keys(item).map((k) => renderValue([...path, i, k], k, labelFor(k)))}
+                  {fieldsOf(item).map(([k]) => renderValue([...path, i, k], k, labelFor(k)))}
                 </div>,
                 item
               )
@@ -312,6 +317,8 @@ export function ContentEditor({ area }: { area: AreaInfo }) {
         </a>
       </PageHeader>
 
+      {tabs}
+
       {!content ? (
         <p className="text-sm text-slate-500">Loading the page text...</p>
       ) : (
@@ -350,7 +357,7 @@ export function ContentEditor({ area }: { area: AreaInfo }) {
                 area.sections[key]?.title ?? labelFor(key),
                 <div className="space-y-4">
                   {area.sections[key]?.help && <p className="text-sm text-slate-500">{area.sections[key].help}</p>}
-                  {Object.keys(value as Bag).map((k) => renderValue([key, k], k, labelFor(k)))}
+                  {fieldsOf(value as Bag).map(([k]) => renderValue([key, k], k, labelFor(k)))}
                 </div>
               )
             )

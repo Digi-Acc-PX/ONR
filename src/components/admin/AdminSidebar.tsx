@@ -43,7 +43,7 @@ const MAIN: NavItem[] = [
 
 const WEBSITE: NavItem[] = [
   { label: "Website text & photos", href: "/admin/content", icon: PenLine, permission: "content.edit" },
-  { label: "Home page", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit" },
+  { label: "Home page layout", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit" },
   { label: "Projects", href: "/admin/projects", icon: Building2, permission: "projects.edit" },
   { label: "Pages", href: "/admin/pages", icon: FileText, permission: "content.edit" },
   { label: "Photos & files", href: "/admin/media", icon: ImageIcon, permission: "media.upload" },

@@ -1,20 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
-import { getEditableContent, isContentArea, saveSiteContent } from "@/lib/site-content/store";
+import { areaPermission, getEditableContent, isContentArea, saveSiteContent } from "@/lib/site-content/store";
 
 /** Hosting limit for one request. Photos are stored separately, so text stays far below it. */
 const MAX_BYTES = 4_000_000;
 
 type Context = { params: Promise<{ area: string }> };
 
+async function allow(context: Context) {
+  const { area } = await context.params;
+  const known = isContentArea(area) ? area : null;
+  const auth = await requirePermission(known ? areaPermission(known) : "content.edit");
+  return { area: known, auth };
+}
+
 export async function GET(_request: NextRequest, context: Context) {
-  const auth = await requirePermission("content.edit");
+  const { area, auth } = await allow(context);
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
   }
-  const { area } = await context.params;
-  if (!isContentArea(area)) return NextResponse.json({ error: "Unknown page." }, { status: 404 });
+  if (!area) return NextResponse.json({ error: "Unknown page." }, { status: 404 });
   try {
     return NextResponse.json(await getEditableContent(area));
   } catch (error) {
@@ -24,18 +30,17 @@ export async function GET(_request: NextRequest, context: Context) {
 }
 
 export async function PUT(request: NextRequest, context: Context) {
-  const auth = await requirePermission("content.edit");
+  const { area, auth } = await allow(context);
   if (!auth.authorized || !auth.profile) {
     return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
   }
-  const { area } = await context.params;
-  if (!isContentArea(area)) return NextResponse.json({ error: "Unknown page." }, { status: 404 });
+  if (!area) return NextResponse.json({ error: "Unknown page." }, { status: 404 });
 
   const raw = await request.text();
   if (raw.length > MAX_BYTES) {
     return NextResponse.json({ error: "Too much to save at once. Upload large photos first." }, { status: 413 });
   }
-  let body: { content?: unknown };
+  let body: { content?: unknown; loaded?: unknown };
   try {
     body = JSON.parse(raw);
   } catch {
@@ -46,7 +51,7 @@ export async function PUT(request: NextRequest, context: Context) {
   }
 
   try {
-    const content = await saveSiteContent(area, body.content, auth.profile.id);
+    const content = await saveSiteContent(area, body.content, body.loaded, auth.profile.id);
     await recordAuditLog({
       userId: auth.profile.id,
       userEmail: auth.profile.email,
@@ -55,7 +60,8 @@ export async function PUT(request: NextRequest, context: Context) {
       entityId: area,
       details: { area },
     });
-    revalidatePath(`/${area}`);
+    if (area === "site") revalidatePath("/", "layout");
+    else revalidatePath(area === "home" ? "/" : `/${area}`);
     return NextResponse.json({ content });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not save.";

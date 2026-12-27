@@ -65,10 +65,10 @@ export default async function AdminDashboardPage() {
 
   const editors = [
     {
-      href: "/admin/homepage",
+      href: "/admin/content?page=home",
       icon: LayoutTemplate,
       title: "Home page",
-      text: "Headline, photos and sections",
+      text: "Every word and photo",
       permission: "content.edit" as Permission,
     },
     {

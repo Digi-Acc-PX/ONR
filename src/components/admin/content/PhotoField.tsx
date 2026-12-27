@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Upload, X } from "lucide-react";
-import { ESTATE_LIBRARY, OTHER_PICTURES } from "@/lib/site-content/library";
+import { COMPANY_PICTURES, ESTATE_LIBRARY, OTHER_PICTURES } from "@/lib/site-content/library";
 import { photoSrc } from "@/lib/site-content/photo";
 import { btnPrimary, btnSecondary } from "@/components/admin/ui";
 
@@ -26,8 +26,11 @@ export function PhotoField({
   original,
   label,
   onChange,
+  contain,
 }: {
   value: string;
+  /** Show the whole picture, as for a logo. */
+  contain?: boolean;
   original?: string;
   label: string;
   onChange: (next: string) => void;
@@ -40,7 +43,7 @@ export function PhotoField({
         <div className="flex h-20 w-32 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
           {value ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={photoSrc(value, "w")} alt="" className="h-full w-full object-cover" />
+            <img src={photoSrc(value, "w")} alt="" className={`h-full w-full ${contain ? "object-contain p-1" : "object-cover"}`} />
           ) : (
             <span className="text-xs text-slate-500">No picture</span>
           )}
@@ -167,6 +170,8 @@ function PhotoPicker({
           <div className={grid}>{ESTATE_LIBRARY.map((name) => tile(name, photoSrc(name, "t"), name.replace(/-/g, " ")))}</div>
           <h3 className="mb-2 mt-6 text-sm font-semibold">Plans, plot views and logo</h3>
           <div className={grid}>{OTHER_PICTURES.map((path) => tile(path, path, path.split("/").pop()!))}</div>
+          <h3 className="mb-2 mt-6 text-sm font-semibold">Company, MyCasa and delivered projects</h3>
+          <div className={grid}>{COMPANY_PICTURES.map((path) => tile(path, path, path.split("/").pop()!))}</div>
         </div>
       </div>
     </div>

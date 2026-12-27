@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getProjectBySlug } from "@/lib/data/cms-queries";
-import { getSiteContent } from "@/lib/site-content/store";
+import { getNandanaContent } from "@/lib/site-content/store";
 import { photoSrc } from "@/lib/site-content/photo";
 import { NandanaContentProvider } from "@/components/nandana/content";
 import { bodyText, h2, h3, sectionPad, wrap } from "@/components/nandana/ui";
@@ -23,7 +23,7 @@ import { StickyWeekendBar } from "@/components/nandana/StickyWeekendBar";
 import { NandanaQuickAssistant } from "@/components/nandana/NandanaQuickAssistant";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { search } = await getSiteContent("nandana");
+  const { search } = await getNandanaContent();
   return {
     title: { absolute: search.title },
     description: search.description,
@@ -50,7 +50,7 @@ export const dynamic = "force-dynamic";
 
 export default async function NandanaLandingPage() {
   const cmsProject = await getProjectBySlug("nandana", true);
-  const content = await getSiteContent("nandana");
+  const content = await getNandanaContent();
   const { header, contact, planting, tabs, footer } = content;
   const heroVideoUrl =
     cmsProject?.hero_config?.video_url || process.env.NEXT_PUBLIC_NANDANA_FILM_URL || "";

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Compass, Eye, Layers, ShieldCheck } from "lucide-react";
 import { getGlobalSettings, getHomepageSections } from "@/lib/data/cms-queries";
+import { getHomeOwn } from "@/lib/site-content/store";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { Reveal } from "@/components/public/Reveal";
@@ -37,9 +38,10 @@ function resolveFootage(url: string | undefined, fallback: string): string {
 }
 
 export default async function HomePage() {
-  const [settings, sections] = await Promise.all([
+  const [settings, sections, own] = await Promise.all([
     getGlobalSettings(),
     getHomepageSections(false),
+    getHomeOwn(),
   ]);
 
   const typo = (settings.typography || {}) as Record<string, string>;
@@ -119,8 +121,10 @@ export default async function HomePage() {
                     ? (content.heroSlides as HeroScene[])
                     : undefined
                 }
+                destinations={own.developments.cards}
+                phoneButton={own.hero.phoneButton}
               />
-              <NandanaSpotlightSection />
+              <NandanaSpotlightSection content={own.nandana} />
               <ArchitecturalMarquee tiles={marqueeTiles} />
             </React.Fragment>
           );
@@ -784,7 +788,7 @@ export default async function HomePage() {
             <div className={wrap}>
               <h2 className={h2}>{section.title}</h2>
               <p className={`mt-3 max-w-2xl ${lead}`}>{section.subtitle}</p>
-              <ApproachSteps stages={stages} />
+              <ApproachSteps stages={stages} notes={own.approach.notes} />
             </div>
           </section>
         );
@@ -792,7 +796,7 @@ export default async function HomePage() {
 
       case "investors": {
         const points = (content.points as Array<{ title: string; description: string }>) || [];
-        const landownerSec = sections.find((s) => s.section_type === "landowners");
+        const landownerSec = sections.find((s) => s.section_key === "landowners");
         const landownerContent = (landownerSec?.content || {}) as Record<string, unknown>;
         return (
           <BlendedPartnershipsSection
@@ -805,6 +809,7 @@ export default async function HomePage() {
             landownerSubtitle={landownerSec?.subtitle}
             landownerDisclaimer={String(landownerContent.disclaimer || "")}
             isBrutalist={isBrutalist}
+            wording={own.partnerships}
           />
         );
       }
@@ -925,8 +930,7 @@ export default async function HomePage() {
           !rawMsg || rawMsg.includes("Editable in CMS")
             ? "At One Nine Rezo, we build developments that stay relevant for decades — rooted in clean title, honest architecture, and thoughtful human spaces."
             : rawMsg;
-        const founderName = "Kranthi Kurapati";
-        const founderRole = "Founder & Director, One Nine Rezo Private Limited";
+        const { name: founderName, role: founderRole, label: founderLabel } = own.founder;
         const rawBio = String(content.bio || "");
         const founderBio =
           !rawBio || rawBio.includes("Editable in CMS")
@@ -945,7 +949,7 @@ export default async function HomePage() {
                   className="mx-auto h-32 w-32 rounded-full border-2 border-[var(--onr-primary-blue)] object-cover"
                 />
                 <p className="mt-6 text-xs font-semibold text-[var(--onr-primary-blue)]">
-                  Founder&apos;s Message
+                  {founderLabel}
                 </p>
                 <blockquote className="font-heading mt-4 text-2xl italic leading-relaxed text-[var(--onr-dark-text)] sm:text-3xl">
                   &ldquo;{section.subtitle}&rdquo;
@@ -979,7 +983,7 @@ export default async function HomePage() {
               </div>
               <div className="max-w-3xl lg:col-span-8">
                 <p className="text-sm font-medium text-[var(--onr-deep-blue)]">
-                  Founder&apos;s Message
+                  {founderLabel}
                 </p>
                 <h2 className={`mt-2 ${h2}`}>
                   {section.title}
@@ -1138,7 +1142,7 @@ export default async function HomePage() {
         <Navbar settings={settings} />
         <main className="flex-1">
           {sections.map((sec) => renderSection(sec))}
-          <InteractiveFaqSection />
+          <InteractiveFaqSection content={own.faq} />
         </main>
         <Footer settings={settings} />
         <ContactDock />

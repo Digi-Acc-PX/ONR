@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { wrap } from "./home-ui";
+import { DEFAULT_MARQUEE_TILES } from "@/lib/site-content/areas/home";
 
 export interface MarqueeTile {
   src: string;
@@ -11,20 +12,7 @@ export interface MarqueeTile {
   href: string;
 }
 
-export const DEFAULT_MARQUEE_TILES: MarqueeTile[] = [
-  { src: "/projects/nandana/footage/hero-morning-sky.jpg", label: "80% Living Soil · Nandana", href: "/nandana" },
-  { src: "/projects/nandana/footage/private-plunge-pool.jpg", label: "Private Plunge Pools", href: "/nandana" },
-  { src: "/projects/nandana/footage/veranda-morning.jpg", label: "Morning Verandas", href: "/nandana" },
-  { src: "/projects/nandana/footage/garden-kitchen-pavilion.jpg", label: "Garden Kitchen", href: "/nandana" },
-  { src: "/projects/mycasa/street.jpg", label: "Triplex Architecture · MyCasa", href: "/projects/bollinenis-mycasa" },
-  { src: "/projects/nandana/footage/entry-gateway.jpg", label: "Gated Estates", href: "/nandana" },
-  { src: "/projects/nandana/footage/open-dining-twilight.jpg", label: "Starry Sky Decks", href: "/nandana" },
-  { src: "/projects/nandana/footage/clubhouse-aerial.jpg", label: "Orchard Walks", href: "/nandana" },
-  { src: "/projects/mycasa/gardens.jpg", label: "Central Landscaped Spine", href: "/projects/bollinenis-mycasa" },
-  { src: "/projects/nandana/footage/hero-morning-sky.jpg", label: "222 Signature Plots", href: "/nandana" },
-  { src: "/projects/nandana/footage/entry-gateway.jpg", label: "20–25 Min ORR Exit 15", href: "/nandana" },
-  { src: "/projects/nandana/footage/veranda-morning.jpg", label: "Built for Generations", href: "/about" },
-];
+export { DEFAULT_MARQUEE_TILES };
 
 /** One row of project photos that the visitor scrolls. */
 export function ArchitecturalMarquee({ tiles }: { tiles?: MarqueeTile[] }) {

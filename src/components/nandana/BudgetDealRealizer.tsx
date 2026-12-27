@@ -30,7 +30,7 @@ export function BudgetDealRealizer() {
   const liquidRetainedCr = Math.max(0, budgetCr - turnkeyTotalCr);
   const landOnlyRetainedCr = Math.max(0, budgetCr - landCostCr);
 
-  let cityTitle = "A villa on about 280 sq. yd.";
+  let cityTitle = "A villa on about 280\u00a0sq.\u00a0yd.";
   let cityDensity = "10–14+ Homes / Acre";
   let citySqYd = 280;
   let cityDetail =
@@ -53,10 +53,10 @@ export function BudgetDealRealizer() {
   let nandanaDetail = "";
 
   if (budgetCr < turnkeyTotalCr) {
-    nandanaTitle = `A full ${plotSqYd.toLocaleString("en-IN")} sq. yd. freehold plot`;
+    nandanaTitle = `A full ${plotSqYd.toLocaleString("en-IN")}\u00a0sq.\u00a0yd. freehold plot`;
     nandanaDetail = `About ₹${landCostCr.toFixed(2)} Cr at the first-30 rate of ₹12,499/sq. yd., with about ₹${landOnlyRetainedCr.toFixed(2)} Cr left for an optional cottage whenever you choose.`;
   } else {
-    nandanaTitle = `${plotSqYd.toLocaleString("en-IN")} sq. yd. and a cottage, with about ₹${liquidRetainedCr.toFixed(2)} Cr left`;
+    nandanaTitle = `${plotSqYd.toLocaleString("en-IN")}\u00a0sq.\u00a0yd. and a cottage, with about ₹${liquidRetainedCr.toFixed(2)} Cr left`;
     nandanaDetail = `About ₹${landCostCr.toFixed(2)} Cr buys the land. Add an optional cottage on about 20% of it, and about ₹${liquidRetainedCr.toFixed(2)} Cr is still yours.`;
   }
 

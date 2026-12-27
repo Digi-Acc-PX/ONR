@@ -22,10 +22,10 @@ export const textLink =
   "inline-flex min-h-[36px] items-center text-left text-sm font-semibold text-[#07547A] underline decoration-[#07547A]/35 underline-offset-4 hover:decoration-[#07547A]";
 
 export const tabRow =
-  "flex gap-6 overflow-x-auto border-b border-[#14231B]/15 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+  "flex gap-3 sm:gap-6 overflow-x-auto border-b border-[#14231B]/15 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 export function tab(active: boolean) {
-  return `-mb-px min-h-[44px] shrink-0 whitespace-nowrap border-b-2 text-sm font-semibold transition-colors ${
+  return `-mb-px min-h-[44px] shrink-0 whitespace-nowrap border-b-2 text-[13px] sm:text-sm font-semibold transition-colors ${
     active
       ? "border-[#12432E] text-[#14231B]"
       : "border-transparent text-[#5A6A61] hover:text-[#14231B]"

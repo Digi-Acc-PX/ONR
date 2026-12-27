@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { useNandanaExperience } from "./NandanaExperienceContext";
-import { bodyText, h2, h3, sectionPad, tab, tabRow, textLink, wrap } from "./ui";
+import { bodyText, h2, h3, sectionPad, tab, textLink, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 interface EarthZone {
@@ -99,7 +99,7 @@ export function LivingEarthExplorer({ plotImage }: LivingEarthExplorerProps) {
     >
       <div className={wrap}>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className={h2}>Your 1,000 sq. yd., from above</h2>
+          <h2 className={h2}>Your 1,000&nbsp;sq.&nbsp;yd., from above</h2>
           <p className={`max-w-[44ch] ${bodyText}`}>
             About 800 sq. yd. of open ground around an optional cottage of about 200 sq. yd.
             Tap a marker to look closer.
@@ -144,14 +144,14 @@ export function LivingEarthExplorer({ plotImage }: LivingEarthExplorerProps) {
               })}
             </div>
 
-            <div className={`mt-3 ${tabRow}`}>
+            <div className="mt-3 grid grid-cols-2 gap-x-4 border-b border-[#14231B]/15 sm:flex sm:gap-6">
               {EARTH_ZONES.map((zone) => (
                 <button
                   key={zone.id}
                   type="button"
                   aria-pressed={activeIdx === zone.id}
                   onClick={() => handleSelect(zone.id)}
-                  className={tab(activeIdx === zone.id)}
+                  className={`${tab(activeIdx === zone.id)} !whitespace-normal text-left sm:!whitespace-nowrap`}
                 >
                   {zone.tabLabel}
                 </button>

@@ -288,13 +288,13 @@ export default async function NandanaLandingPage() {
                   <p className="m-0 leading-relaxed">
                     Unit 109, Block-B, First Floor, Asian Sun City, Behind AMB Mall, Kothaguda X
                     Road, Kondapur, Hyderabad 500084 ·{" "}
-                    <a href="tel:+919581919198" className="font-semibold hover:text-[#0B71A2]">
+                    <a href="tel:+919581919198" className="inline-block py-1.5 font-semibold hover:text-[#0B71A2]">
                       +91 95819 19198
                     </a>{" "}
                     ·{" "}
                     <a
                       href="mailto:nandana@oneninerezo.com"
-                      className="font-semibold hover:text-[#0B71A2]"
+                      className="inline-block py-1.5 font-semibold hover:text-[#0B71A2]"
                     >
                       nandana@oneninerezo.com
                     </a>

@@ -66,7 +66,7 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
               <a
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap text-[13px] font-medium text-[#3C4C43] transition-colors hover:text-[#14231B]"
+                className="whitespace-nowrap py-2 text-[13px] font-medium text-[#3C4C43] transition-colors hover:text-[#14231B]"
               >
                 {item.label}
               </a>

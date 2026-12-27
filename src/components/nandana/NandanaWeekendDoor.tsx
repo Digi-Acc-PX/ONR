@@ -6,7 +6,7 @@ import { CityCompare } from "./CityCompare";
 import { useNandanaExperience } from "./NandanaExperienceContext";
 import { NandanaWeekendPlayer } from "./NandanaWeekendPlayer";
 import { useOpenWeekend } from "./useOpenWeekend";
-import { btnPrimary, wrap } from "./ui";
+import { wrap } from "./ui";
 import { MOMENTS } from "./weekend-moments";
 
 export function NandanaWeekendDoor() {
@@ -56,9 +56,9 @@ export function NandanaWeekendDoor() {
 function EnterButtons({ onEnter }: { onEnter: (withSound: boolean) => void }) {
   return (
     <>
-      <button type="button" onClick={() => onEnter(true)} className={`${btnPrimary} w-full sm:w-auto`}>
+      <button type="button" onClick={() => onEnter(true)} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#14231B] transition-colors hover:bg-[#E8EEE6] sm:w-auto">
         <Volume2 className="h-4 w-4" />
-        Step inside one weekend
+        Spend a weekend here
       </button>
       <button
         type="button"

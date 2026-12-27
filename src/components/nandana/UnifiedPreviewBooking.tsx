@@ -193,8 +193,8 @@ export function UnifiedPreviewBooking() {
                   }}
                   className={`flex min-h-[48px] items-center gap-2.5 rounded-lg border px-4 py-3 text-left text-xs font-semibold transition-colors sm:text-[13px] ${
                     active
-                      ? "border-[#0B71A2] bg-[#0B71A2] text-white"
-                      : "border-[#14231B]/20 bg-white text-[#14231B] hover:border-[#0B71A2]"
+                      ? "border-[#12432E] bg-[#12432E] text-white"
+                      : "border-[#14231B]/20 bg-white text-[#14231B] hover:border-[#12432E]"
                   }`}
                 >
                   <Calendar className="h-4 w-4 shrink-0" />
@@ -207,15 +207,15 @@ export function UnifiedPreviewBooking() {
           {/* Live Personalized Summary Bar */}
           <div className="mt-4 grid gap-3 border-y border-[#14231B]/12 py-4 md:grid-cols-3">
             <div>
-              <div className="mb-0.5 text-[11px] font-semibold text-[#4A5F54]">Your time</div>
+              <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">Your time</div>
               <div className="text-[13px] font-bold text-[#101C16]">{selectedSlot}</div>
             </div>
             <div>
-              <div className="mb-0.5 text-[11px] font-semibold text-[#4A5F54]">Plot size</div>
+              <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">Plot size</div>
               <div className="text-[13px] font-bold text-[#07547A]">{selectedPlotSummary}</div>
             </div>
             <div>
-              <div className="mb-0.5 text-[11px] font-semibold text-[#4A5F54]">
+              <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">
                 What you’d like to see
               </div>
               <div className="text-[13px] font-bold text-[#12432E]">{prefsLabel}</div>
@@ -223,7 +223,7 @@ export function UnifiedPreviewBooking() {
           </div>
 
           {/* Inputs */}
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1.5fr]">
             <div>
               <label
                 htmlFor="nandana-vname"

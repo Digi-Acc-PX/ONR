@@ -67,18 +67,16 @@ export function UnifiedPreviewBooking() {
     });
   }, []);
 
-  const prefsLabel =
-    sanctuaryPrefs.length > 0
-      ? sanctuaryPrefs.join(", ")
-      : "Parents’ Slow Mornings, Organic Kitchen Garden";
+  // Only what the visitor chose themselves. Nothing is filled in for them.
+  const prefsLabel = sanctuaryPrefs.join(", ");
 
   const waUrl = `https://wa.me/919581919198?text=${encodeURIComponent(
     `Hi One Nine Rezo Team, I'd like to confirm my 90-Minute Garden Kitchen Preview at NANDANA.\n` +
       `• Slot: ${selectedSlot}\n` +
       `• Name: ${name.trim() || "Guest"} (${phone.trim() || "Not entered"})\n` +
       `• Profile: ${buyerType}\n` +
-      `• Interest: ${interest}\n` +
-      `• Preferences: ${prefsLabel}`
+      `• Interest: ${interest}` +
+      (prefsLabel ? `\n• Preferences: ${prefsLabel}` : "")
   )}`;
 
   async function handleSubmit(e: React.FormEvent) {
@@ -205,7 +203,9 @@ export function UnifiedPreviewBooking() {
           </div>
 
           {/* Live Personalized Summary Bar */}
-          <div className="mt-4 grid gap-3 border-y border-[#14231B]/12 py-4 md:grid-cols-3">
+          <div
+            className={`mt-4 grid gap-3 border-y border-[#14231B]/12 py-4 ${prefsLabel ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+          >
             <div>
               <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">Your time</div>
               <div className="text-[13px] font-bold text-[#101C16]">{selectedSlot}</div>
@@ -214,12 +214,12 @@ export function UnifiedPreviewBooking() {
               <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">Plot size</div>
               <div className="text-[13px] font-bold text-[#07547A]">{selectedPlotSummary}</div>
             </div>
-            <div>
-              <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">
-                What you’d like to see
+            {prefsLabel && (
+              <div>
+                <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">What you’d like to see</div>
+                <div className="text-[13px] font-bold text-[#12432E]">{prefsLabel}</div>
               </div>
-              <div className="text-[13px] font-bold text-[#12432E]">{prefsLabel}</div>
-            </div>
+            )}
           </div>
 
           {/* Inputs */}

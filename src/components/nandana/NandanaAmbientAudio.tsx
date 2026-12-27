@@ -267,39 +267,3 @@ export function useNandanaAudio() {
   }
   return ctx;
 }
-
-export function MorningAudioButton() {
-  const { isPlaying, sceneLabel, toggle } = useNandanaAudio();
-
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-pressed={isPlaying}
-      className={`inline-flex min-h-[38px] items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
-        isPlaying
-          ? "border-[#12432E] bg-[#12432E] text-white"
-          : "border-[#12432E]/25 bg-white text-[#101C16] hover:border-[#12432E]"
-      }`}
-    >
-      <span className="inline-flex h-3 items-end gap-0.5" aria-hidden="true">
-        <span
-          className={`w-[2.5px] rounded-sm bg-current ${
-            isPlaying ? "h-3 animate-pulse" : "h-1"
-          }`}
-        />
-        <span
-          className={`w-[2.5px] rounded-sm bg-current ${
-            isPlaying ? "h-2 animate-pulse" : "h-1"
-          }`}
-        />
-        <span
-          className={`w-[2.5px] rounded-sm bg-current ${
-            isPlaying ? "h-3 animate-pulse" : "h-1"
-          }`}
-        />
-      </span>
-      <span>{sceneLabel}</span>
-    </button>
-  );
-}

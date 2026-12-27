@@ -6,6 +6,7 @@ import {
   useNandanaExperience,
   WEEKEND_SLOTS,
 } from "./NandanaExperienceContext";
+import { Photo } from "./Photo";
 import { bodyText, btnPrimary, btnSecondary, h2, sectionPad, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 import { normaliseBookingPhone } from "@/lib/nandana/phone";
@@ -137,10 +138,14 @@ export function UnifiedPreviewBooking() {
   return (
     <section id="preview-booking" className={`bg-[#F8F8F4] ${sectionPad}`}>
       <div className={wrap}>
-        <h2 className={`max-w-[22ch] ${h2}`}>
-          Come for 90 minutes. No pressure.
-        </h2>
-        <p className={`mt-3 max-w-[58ch] ${bodyText}`}>
+        <div className="relative mb-6 flex aspect-[4/3] items-end overflow-hidden rounded-2xl landscape:aspect-[21/8]">
+          <Photo k="family" alt="Three generations sitting together on the steps of a cottage" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+          <h2 className={`relative max-w-[22ch] p-5 sm:p-8 ${h2} !text-white`}>
+            Come for 90 minutes. No pressure.
+          </h2>
+        </div>
+        <p className={`max-w-[58ch] ${bodyText}`}>
           Drive the 60 acres, stand on a real plot, and read the cost sheet over refreshments at
           the Garden Kitchen.
         </p>

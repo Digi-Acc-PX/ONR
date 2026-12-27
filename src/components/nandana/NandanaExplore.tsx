@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { Photo } from "./Photo";
 import { wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
@@ -8,6 +10,8 @@ export interface ExplorePanel {
   /** Matches the id of the section inside, so links such as #value still work. */
   id: string;
   label: string;
+  /** Picture shown on the "next" link that leads here. */
+  cover?: string;
   node: React.ReactNode;
   /** Build only once opened. The map needs a visible box to size itself. */
   lazy?: boolean;
@@ -97,15 +101,23 @@ export function NandanaExplore({ panels }: { panels: ExplorePanel[] }) {
       ))}
 
       {next && (
-        <div className="border-b border-[#14231B]/12 bg-[#F8F8F4] py-4 text-center">
-          <button
-            type="button"
-            onClick={() => open(next.id, true)}
-            className="min-h-[44px] text-sm font-semibold text-[#07547A] underline decoration-[#07547A]/35 underline-offset-4"
-          >
+        <button
+          type="button"
+          onClick={() => open(next.id, true)}
+          className="group relative block h-32 w-full overflow-hidden bg-[#0C1C13] sm:h-44"
+        >
+          {next.cover && (
+            <Photo
+              k={next.cover}
+              alt=""
+              className="opacity-70 transition-[transform,opacity] duration-700 group-hover:scale-105 group-hover:opacity-90"
+            />
+          )}
+          <span className="relative flex h-full items-center justify-center gap-2 text-[clamp(1.25rem,2.4vw,2rem)] font-semibold text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.8)]">
             Next: {next.label}
-          </button>
-        </div>
+            <ArrowRight className="h-6 w-6" aria-hidden="true" />
+          </span>
+        </button>
       )}
     </div>
   );

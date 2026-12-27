@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import { Check, ChevronLeft, ChevronRight, Pause, Play, Plus, Volume2, VolumeX, X } from "lucide-react";
 import { useNandanaAudio } from "./NandanaAmbientAudio";
 import { useNandanaExperience } from "./NandanaExperienceContext";
-import { CLIPS, LIB, Photo } from "./Photo";
+import { Film } from "./Film";
+import { LIB, Photo } from "./Photo";
 import { btnPrimary } from "./ui";
 import { HOMEWARD, MOMENTS, type Day } from "./weekend-moments";
 import { weekendMusic } from "./weekend-sound";
@@ -13,12 +14,24 @@ import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 /** Each hour opens in the city, then shows its pictures one after another. */
 const CITY_MS = 2200;
-const SHOT_MS = 3200;
+const STILL_MS = 3200;
+const FILM_MS = 5000;
 const TICK_MS = 100;
 const LAST = MOMENTS.length; // The extra step after the last hour is the drive home.
 const DAYS: Day[] = ["Friday", "Saturday", "Sunday"];
 
-const hereMs = (i: number) => Math.max(2, MOMENTS[i].shots.length) * SHOT_MS;
+/** How long into an hour each of its pictures begins, and how long they all take. */
+const startsAt = (i: number) => {
+  let total = 0;
+  const starts = MOMENTS[i].shots.map((shot) => {
+    const from = total;
+    total += shot.film ? FILM_MS : STILL_MS;
+    return from;
+  });
+  return { starts, total };
+};
+const shotAt = (i: number, here: number) =>
+  Math.max(0, startsAt(i).starts.filter((from) => from <= here).length - 1);
 
 const roundButton =
   "flex h-11 w-11 items-center justify-center rounded-full bg-black/45 text-white transition-colors hover:bg-black/70";
@@ -36,7 +49,6 @@ export function NandanaWeekendPlayer() {
 
   // Visitors who ask for less motion move through by hand, with no timed changes.
   const [calm] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [wide] = useState(() => window.matchMedia("(orientation: landscape)").matches);
   const [step, setStep] = useState({ index: 0, elapsed: 0 });
   const [paused, setPaused] = useState(false);
   const [holding, setHolding] = useState(false);
@@ -52,12 +64,7 @@ export function NandanaWeekendPlayer() {
   const moment = home ? null : MOMENTS[index];
   const inCity = !home && !calm && elapsed < CITY_MS;
   const stopped = paused || holding;
-  const shotIndex = moment
-    ? Math.min(
-        moment.shots.length - 1,
-        Math.max(0, Math.floor((elapsed - (calm ? 0 : CITY_MS)) / SHOT_MS))
-      )
-    : 0;
+  const shotIndex = moment ? shotAt(index, elapsed - (calm ? 0 : CITY_MS)) : 0;
 
   const goTo = useCallback((next: number) => {
     setPaused(false);
@@ -71,9 +78,9 @@ export function NandanaWeekendPlayer() {
       if (s.index === LAST) return s;
       const lead = calm ? 0 : CITY_MS;
       if (!calm && s.elapsed < CITY_MS) return { index: s.index, elapsed: CITY_MS };
-      const next = Math.floor((s.elapsed - lead) / SHOT_MS) + 1;
+      const next = shotAt(s.index, s.elapsed - lead) + 1;
       return next < MOMENTS[s.index].shots.length
-        ? { index: s.index, elapsed: lead + next * SHOT_MS }
+        ? { index: s.index, elapsed: lead + startsAt(s.index).starts[next] }
         : { index: s.index + 1, elapsed: 0 };
     });
   }, [calm]);
@@ -114,7 +121,7 @@ export function NandanaWeekendPlayer() {
       setStep((s) => {
         if (s.index === LAST) return s;
         const next = s.elapsed + TICK_MS;
-        return next >= CITY_MS + hereMs(s.index)
+        return next >= CITY_MS + startsAt(s.index).total
           ? { index: s.index + 1, elapsed: 0 }
           : { index: s.index, elapsed: next };
       });
@@ -198,21 +205,8 @@ export function NandanaWeekendPlayer() {
                 className={`absolute inset-0 transition-opacity duration-700 ${on ? "opacity-100" : "opacity-0"}`}
               >
                 <Photo k={shot.k} alt={on ? shot.alt : ""} eager className={on && !calm && !inCity ? "nandana-zoom" : ""} />
-                {on && wide && shot.video && !inCity && !calm && (
-                  <video
-                    key={shot.video}
-                    ref={(v) => {
-                      if (!v) return;
-                      v.muted = true;
-                      if (stopped) v.pause();
-                      else if (!v.ended) void v.play().catch(() => {});
-                    }}
-                    src={`${CLIPS}/${shot.video}.mp4`}
-                    muted
-                    playsInline
-                    autoPlay
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
+                {on && shot.film && !inCity && !calm && (
+                  <Film name={shot.film} active paused={stopped} />
                 )}
               </div>
             );
@@ -282,7 +276,7 @@ export function NandanaWeekendPlayer() {
                     i < index || (i === index && (home || calm))
                       ? 100
                       : i === index
-                        ? Math.min(100, (elapsed / (CITY_MS + hereMs(i))) * 100)
+                        ? Math.min(100, (elapsed / (CITY_MS + startsAt(i).total)) * 100)
                         : 0
                   }%`,
                 }}
@@ -378,7 +372,7 @@ export function NandanaWeekendPlayer() {
                     aria-pressed={s === shotIndex}
                     onClick={() => {
                       setPaused(true);
-                      setStep({ index, elapsed: (calm ? 0 : CITY_MS) + s * SHOT_MS });
+                      setStep({ index, elapsed: (calm ? 0 : CITY_MS) + startsAt(index).starts[s] });
                     }}
                     className={`relative h-12 w-16 overflow-hidden rounded-lg border-2 transition-opacity ${
                       inCity ? "" : "pointer-events-auto"

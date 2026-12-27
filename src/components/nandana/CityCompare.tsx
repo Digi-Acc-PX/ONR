@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 import { Photo } from "./Photo";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
@@ -18,6 +18,35 @@ export function CityCompare() {
   const box = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
+  const sweep = useRef(0);
+
+  const stopSweep = () => cancelAnimationFrame(sweep.current);
+
+  // The first time it is seen, the line sweeps once to show that it moves.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const began = performance.now();
+        const frame = (now: number) => {
+          const t = Math.min(1, (now - began) / 2600);
+          setPos(50 + 32 * Math.sin(t * Math.PI * 2));
+          if (t < 1) sweep.current = requestAnimationFrame(frame);
+        };
+        sweep.current = requestAnimationFrame(frame);
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      stopSweep();
+    };
+  }, []);
+
   const moveTo = (clientX: number) => {
     const rect = box.current?.getBoundingClientRect();
     if (!rect) return;
@@ -33,6 +62,7 @@ export function CityCompare() {
             type="button"
             aria-pressed={pair.id === p.id}
             onClick={() => {
+              stopSweep();
               setPair(p);
               setPos(50);
               nandanaTrack("InteractiveIntent", { action: "city_compare", pair: p.id });
@@ -50,6 +80,7 @@ export function CityCompare() {
         ref={box}
         className="relative aspect-square w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-2xl sm:aspect-[16/10] short:aspect-auto short:h-[62svh]"
         onPointerDown={(e) => {
+          stopSweep();
           dragging.current = true;
           e.currentTarget.setPointerCapture(e.pointerId);
           moveTo(e.clientX);
@@ -82,7 +113,10 @@ export function CityCompare() {
           min={0}
           max={100}
           value={Math.round(pos)}
-          onChange={(e) => setPos(Number(e.target.value))}
+          onChange={(e) => {
+            stopSweep();
+            setPos(Number(e.target.value));
+          }}
           aria-label="Reveal more of the city or more of Nandana"
           className="peer sr-only"
         />

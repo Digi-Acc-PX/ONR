@@ -197,11 +197,13 @@ export default async function NandanaLandingPage() {
                 {
                   id: "earth",
                   label: "Your plot",
+                  cover: "plot",
                   node: <LivingEarthExplorer plotImage="/media/nandana/plot-top-view-1000.jpg" />,
                 },
                 {
                   id: "planted",
                   label: "Planting",
+                  cover: "boulevard",
                   node: (
                     <section
                       id="planted"
@@ -211,7 +213,7 @@ export default async function NandanaLandingPage() {
                       <div className={wrap}>
                         <h2 className={h2}>Planted from day one</h2>
         
-                        <div className="-mx-5 mt-10 flex snap-x gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+                        <div className="-mx-5 mt-10 flex snap-x scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
                           {plantedCards.map((card) => (
                             <article key={card.title} className="w-[82%] shrink-0 snap-start md:w-auto">
                               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
@@ -229,10 +231,11 @@ export default async function NandanaLandingPage() {
                     </section>
                   ),
                 },
-                { id: "value", label: "Price", node: <BudgetDealRealizer /> },
+                { id: "value", label: "Price", cover: "cottage-west", node: <BudgetDealRealizer /> },
                 {
                   id: "connected",
                   label: "Location",
+                  cover: "drive-nh44",
                   node: (
                     <>
                       <ConnectedCountrysideMap />

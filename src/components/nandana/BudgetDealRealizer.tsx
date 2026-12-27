@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { Photo } from "./Photo";
 import { useNandanaExperience } from "./NandanaExperienceContext";
 import { bodyText, btnPrimary, h2, h3, sectionPad, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
@@ -127,23 +127,29 @@ export function BudgetDealRealizer() {
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2" aria-live="polite">
-          {/* City option: its land drawn to scale against 1,000 sq. yd. */}
+          {/* City option, with its land drawn to scale against 1,000 sq. yd. */}
           <div className="flex flex-col rounded-2xl border border-[#14231B]/15 p-5 sm:p-7">
-            <div className="flex aspect-video items-center justify-center gap-5">
-              <div className="relative aspect-square h-full max-h-full rounded-lg border border-dashed border-[#14231B]/35">
-                <div
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-0 rounded-bl-lg bg-[#7D8A84] transition-all duration-300"
-                  style={{
-                    width: `${Math.sqrt(citySqYd / 1000) * 100}%`,
-                    height: `${Math.sqrt(citySqYd / 1000) * 100}%`,
-                  }}
-                />
-              </div>
-              <div className="text-[13px] leading-relaxed text-[#5A6A61]">
-                <p className="text-base font-semibold text-[#14231B]">~{citySqYd} sq. yd.</p>
-                <p>of land, drawn against 1,000</p>
-                <p className="mt-2">{cityDensity}</p>
+            <div className="relative aspect-video overflow-hidden rounded-xl">
+              <Photo
+                k={budgetCr < 2.25 ? "city-balcony" : "city-street"}
+                alt={budgetCr < 2.25 ? "A balcony facing other towers" : "A tight row of city villas"}
+                className="grayscale"
+              />
+              <div className="absolute bottom-3 left-3 flex items-end gap-3 rounded-lg bg-white/95 p-2.5">
+                <div aria-hidden="true" className="relative h-16 w-16 rounded border border-dashed border-[#14231B]/40">
+                  <div
+                    className="absolute bottom-0 left-0 rounded-bl bg-[#7D8A84] transition-all duration-300"
+                    style={{
+                      width: `${Math.sqrt(citySqYd / 1000) * 100}%`,
+                      height: `${Math.sqrt(citySqYd / 1000) * 100}%`,
+                    }}
+                  />
+                </div>
+                <p className="text-[12px] leading-snug text-[#5A6A61]">
+                  <span className="block text-base font-semibold text-[#14231B]">~{citySqYd} sq. yd.</span>
+                  drawn against 1,000
+                  <span className="block">{cityDensity}</span>
+                </p>
               </div>
             </div>
 
@@ -165,12 +171,9 @@ export function BudgetDealRealizer() {
           {/* NANDANA */}
           <div className="flex flex-col rounded-2xl bg-[#12432E] p-5 text-white sm:p-7">
             <div className="relative aspect-video overflow-hidden rounded-xl">
-              <Image
-                src="/media/nandana/plot-top-view-1000.jpg"
-                alt="NANDANA 1,000 sq. yd. 80/20 living earth layout"
-                fill
-                unoptimized
-                className="object-cover"
+              <Photo
+                k={budgetCr < turnkeyTotalCr ? "gardeners" : "cottage-west"}
+                alt={budgetCr < turnkeyTotalCr ? "A couple in their own garden" : "A cottage on its own lawn at Nandana"}
               />
             </div>
 

@@ -48,6 +48,9 @@ interface AudioContextValue {
   toggle: () => void;
   playScene: (next: SoundScene) => void;
   syncIfPlaying: (next: SoundScene) => void;
+  /** Start or switch to a scene, whether or not sound is already on. */
+  start: (next?: SoundScene) => void;
+  stop: () => void;
 }
 
 const AmbientAudioContext = createContext<AudioContextValue | null>(null);
@@ -248,6 +251,8 @@ export function NandanaAmbientAudioProvider({ children }: { children: React.Reac
         toggle,
         playScene,
         syncIfPlaying,
+        start,
+        stop,
       }}
     >
       {children}

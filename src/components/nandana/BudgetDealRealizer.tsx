@@ -30,34 +30,34 @@ export function BudgetDealRealizer() {
   const liquidRetainedCr = Math.max(0, budgetCr - turnkeyTotalCr);
   const landOnlyRetainedCr = Math.max(0, budgetCr - landCostCr);
 
-  let cityTitle = "1 Villa · ~280 sq. yd.";
+  let cityTitle = "A villa on about 280 sq. yd.";
   let cityDensity = "10–14+ Homes / Acre";
   let citySqYd = 280;
   let cityDetail =
-    "High-density layout (~10–14+ homes/acre), narrow paved setbacks, zero room for orchards.";
+    "About 10–14+ homes to an acre, narrow paved edges and no room for an orchard.";
 
   if (budgetCr < 2.25) {
-    cityTitle = "High-Rise 3BHK Flat";
+    cityTitle = "A high-rise 3BHK flat";
     cityDensity = "80–120 Families / Acre";
     citySqYd = 45;
     cityDetail =
-      "Shared elevators, concrete balcony, zero personal soil, ~80–120 families per acre.";
+      "Shared lifts, a concrete balcony and no soil of your own, with about 80–120 families to an acre.";
   } else if (budgetCr < 3.75) {
-    cityTitle = "Compact Entry Row Villa";
+    cityTitle = "A compact row villa";
     cityDensity = "14–18 Homes / Acre";
     citySqYd = 200;
-    cityDetail = "Tight setbacks (~180–220 sq. yd. land), dense neighbourhood, daily city traffic.";
+    cityDetail = "About 180–220 sq. yd. of land, close neighbours and city traffic every day.";
   }
 
   let nandanaTitle = "";
   let nandanaDetail = "";
 
   if (budgetCr < turnkeyTotalCr) {
-    nandanaTitle = `Full ${plotSqYd.toLocaleString("en-IN")} sq. yd. Freehold Parcel`;
-    nandanaDetail = `~₹${landCostCr.toFixed(2)} Cr at inaugural ₹12,499/sq. yd. (first 30 plots) — leaving ~₹${landOnlyRetainedCr.toFixed(2)} Cr toward your optional cottage whenever you choose.`;
+    nandanaTitle = `A full ${plotSqYd.toLocaleString("en-IN")} sq. yd. freehold plot`;
+    nandanaDetail = `About ₹${landCostCr.toFixed(2)} Cr at the first-30 rate of ₹12,499/sq. yd., with about ₹${landOnlyRetainedCr.toFixed(2)} Cr left for an optional cottage whenever you choose.`;
   } else {
-    nandanaTitle = `${plotSqYd.toLocaleString("en-IN")} sq. yd. + Cottage + ~₹${liquidRetainedCr.toFixed(2)} Cr Left`;
-    nandanaDetail = `~₹${landCostCr.toFixed(2)} Cr secures your ${plotSqYd.toLocaleString("en-IN")} sq. yd. earth—leaving capital for an optional ~20% cottage & ~₹${liquidRetainedCr.toFixed(2)} Cr liquid.`;
+    nandanaTitle = `${plotSqYd.toLocaleString("en-IN")} sq. yd. and a cottage, with about ₹${liquidRetainedCr.toFixed(2)} Cr left`;
+    nandanaDetail = `About ₹${landCostCr.toFixed(2)} Cr buys the land. Add an optional cottage on about 20% of it, and about ₹${liquidRetainedCr.toFixed(2)} Cr is still yours.`;
   }
 
   const nandanaFootprintPct = Math.round((plotSqYd / 1000) * 100);
@@ -92,12 +92,12 @@ export function BudgetDealRealizer() {
     <section id="value" className={`bg-[#F8F8F4] ${sectionPad}`}>
       <div className={wrap}>
         <h2 className={`max-w-[26ch] ${h2}`}>
-          Why families rethink a ₹5 Cr city villa after seeing ~4 cottages per acre.
+          What ₹5 crore buys in the city, and what it buys here.
         </h2>
 
         <div className="mt-8 flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="w-full lg:w-auto">
-            <p className="mb-2 text-sm font-semibold text-[#14231B]">Tap Your Budget</p>
+            <p className="mb-2 text-sm font-semibold text-[#14231B]">Pick a budget</p>
             <div className={segmentRow} role="group" aria-label="Budget">
               {BUDGET_PRESETS.map((preset) => {
                 const active = Math.abs(budgetCr - preset.value) < 0.01;
@@ -142,21 +142,21 @@ export function BudgetDealRealizer() {
               </div>
               <div className="text-[13px] leading-relaxed text-[#5A6A61]">
                 <p className="text-base font-semibold text-[#14231B]">~{citySqYd} sq. yd.</p>
-                <p>Land Share vs. 1,000 sq. yd.</p>
+                <p>of land, drawn against 1,000</p>
                 <p className="mt-2">{cityDensity}</p>
               </div>
             </div>
 
-            <p className="mt-6 text-sm font-semibold text-[#5A6A61]">Typical West Hyderabad Option</p>
+            <p className="mt-6 text-sm font-semibold text-[#5A6A61]">A typical West Hyderabad option</p>
             <h3 className={`mt-1 ${h3}`}>{cityTitle}</h3>
             <p className={`mt-2 ${bodyText}`}>{cityDetail}</p>
             <dl className="mt-auto grid grid-cols-2 gap-3 pt-5 text-[13px]">
               <div className="border-t border-[#14231B]/12 pt-3">
-                <dt className="text-[#5A6A61]">Personal Open Earth</dt>
+                <dt className="text-[#5A6A61]">Your own open ground</dt>
                 <dd className="font-semibold text-[#14231B]">Minimal / Paved</dd>
               </div>
               <div className="border-t border-[#14231B]/12 pt-3">
-                <dt className="text-[#5A6A61]">Capital Left Liquid</dt>
+                <dt className="text-[#5A6A61]">Money left over</dt>
                 <dd className="font-semibold text-[#14231B]">₹0 Cr</dd>
               </div>
             </dl>
@@ -175,7 +175,7 @@ export function BudgetDealRealizer() {
             </div>
 
             <p className="mt-6 text-sm font-semibold text-white/75">
-              NANDANA · Inaugural ₹12,499/sq. yd. (First 30 Plots)
+              NANDANA, ₹12,499/sq. yd. for the first 30 plots
             </p>
             <h3 className="mt-1 text-[clamp(1.55rem,2.2vw,2rem)] font-semibold leading-[1.15] text-white">
               {nandanaTitle}
@@ -192,14 +192,14 @@ export function BudgetDealRealizer() {
                 <div className="h-full bg-[#D3922A] transition-all duration-300" style={{ width: `${Math.round(nandanaFootprintPct * 0.2)}%` }} />
               </div>
               <p className="mt-4 border-t border-white/20 pt-3 text-[13px] text-white/90">
-                Save {phase4SavingsL} vs. Phase 4. Mon–Fri Estate Care.
+                {phase4SavingsL} less than the Phase 4 price. Estate care Monday to Friday.
               </p>
             </div>
           </div>
         </div>
 
         <button type="button" onClick={handleLockSheet} className={`mt-8 w-full sm:w-auto ${btnPrimary}`}>
-          Lock First-30 Cost Sheet
+          Get the first-30 cost sheet
         </button>
       </div>
     </section>

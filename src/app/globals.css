@@ -248,13 +248,20 @@ h1, h2, h3, h4, .font-heading {
   outline-offset: 2px;
 }
 
-/* Nandana weekend: on narrow screens the picture pans across the whole scene. */
-@keyframes nandana-pan {
-  from { object-position: var(--pan-from) 50%; transform: scale(1); }
-  to { object-position: var(--pan-to) 50%; transform: scale(1.06); }
+/* Nandana: a slow drift into each picture. */
+@keyframes nandana-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
 }
-.nandana-pan {
-  animation: nandana-pan 7s ease-in-out both;
+.nandana-zoom {
+  animation: nandana-zoom 7s ease-out both;
+}
+@keyframes nandana-fade {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+.nandana-fade {
+  animation: nandana-fade 0.45s ease-out both;
 }
 
 /* Phones held sideways. */

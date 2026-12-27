@@ -12,16 +12,16 @@ import { normaliseBookingPhone } from "@/lib/nandana/phone";
 
 const AGENDA_STEPS = [
   {
-    title: "01 · Estate Drive (25 min)",
-    desc: "Kadamba entry boulevard, 60-acre tree canopy & preserved Heritage Banyan focal node.",
+    title: "Drive the estate, 25 minutes",
+    desc: "The Kadamba entry boulevard, the tree canopy and the preserved Heritage Banyan.",
   },
   {
-    title: "02 · Walk a Real Plot (35 min)",
-    desc: "Stand on an actual 1,000 or 666.66 sq. yd. parcel to feel the space, breeze, and open sky.",
+    title: "Walk a real plot, 35 minutes",
+    desc: "Stand on a 1,000 or 666.66 sq. yd. plot and feel the space, the breeze and the open sky.",
   },
   {
-    title: "03 · Garden Kitchen & Cost Sheet (30 min)",
-    desc: "Refreshments + itemized 7-day validity plot & optional cottage cost sheet—zero pressure.",
+    title: "Garden Kitchen and cost sheet, 30 minutes",
+    desc: "Refreshments, then an itemised plot and optional cottage cost sheet, valid for 7 days.",
   },
 ];
 
@@ -138,11 +138,11 @@ export function UnifiedPreviewBooking() {
     <section id="preview-booking" className={`bg-[#F8F8F4] ${sectionPad}`}>
       <div className={wrap}>
         <h2 className={`max-w-[22ch] ${h2}`}>
-          Your 90-Minute Zero-Pressure Garden Kitchen Preview
+          Come for 90 minutes. No pressure.
         </h2>
         <p className={`mt-3 max-w-[58ch] ${bodyText}`}>
-          Walk the actual 60-acre terrain, stand on a real plot, and review a transparent 7-day
-          validity cost sheet over refreshments.
+          Drive the 60 acres, stand on a real plot, and read the cost sheet over refreshments at
+          the Garden Kitchen.
         </p>
 
         {/* Phones get the plan folded away, so the form comes sooner. */}
@@ -172,7 +172,7 @@ export function UnifiedPreviewBooking() {
           className="mt-10 rounded-2xl border border-[#14231B]/12 bg-white p-5 shadow-[0_24px_60px_-32px_rgba(8,20,13,0.25)] sm:p-9"
         >
           <div className="text-sm font-bold text-[#101C16]">
-            1. Choose Your Preferred Preview Slot *
+            Pick a time *
           </div>
 
           <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2" role="radiogroup">
@@ -202,16 +202,16 @@ export function UnifiedPreviewBooking() {
           {/* Live Personalized Summary Bar */}
           <div className="mt-4 grid gap-3 border-y border-[#14231B]/12 py-4 md:grid-cols-3">
             <div>
-              <div className="mb-0.5 text-[11px] font-semibold text-[#4A5F54]">Selected Slot</div>
+              <div className="mb-0.5 text-[11px] font-semibold text-[#4A5F54]">Your time</div>
               <div className="text-[13px] font-bold text-[#101C16]">{selectedSlot}</div>
             </div>
             <div>
-              <div className="mb-0.5 text-[11px] font-semibold text-[#4A5F54]">Plot Size</div>
+              <div className="mb-0.5 text-[11px] font-semibold text-[#4A5F54]">Plot size</div>
               <div className="text-[13px] font-bold text-[#07547A]">{selectedPlotSummary}</div>
             </div>
             <div>
               <div className="mb-0.5 text-[11px] font-semibold text-[#4A5F54]">
-                Sanctuary Preferences
+                What you’d like to see
               </div>
               <div className="text-[13px] font-bold text-[#12432E]">{prefsLabel}</div>
             </div>
@@ -224,7 +224,7 @@ export function UnifiedPreviewBooking() {
                 htmlFor="nandana-vname"
                 className="mb-1.5 block text-xs font-bold text-[#101C16]"
               >
-                Full Name *
+                Full name *
               </label>
               <input
                 id="nandana-vname"
@@ -261,7 +261,7 @@ export function UnifiedPreviewBooking() {
                 htmlFor="nandana-vprofile"
                 className="mb-1.5 block text-xs font-bold text-[#101C16]"
               >
-                Buyer Profile
+                You are
               </label>
               <select
                 id="nandana-vprofile"
@@ -280,7 +280,7 @@ export function UnifiedPreviewBooking() {
                 htmlFor="nandana-vinterest"
                 className="mb-1.5 block text-xs font-bold text-[#101C16]"
               >
-                Interest
+                Interested in
               </label>
               <select
                 id="nandana-vinterest"
@@ -313,7 +313,7 @@ export function UnifiedPreviewBooking() {
               className={`w-full sm:w-auto ${btnPrimary}`}
             >
               <Calendar className="h-4 w-4" />
-              {submitting ? "Confirming..." : "Confirm My Weekend Slot"}
+              {submitting ? "Confirming..." : "Book my visit"}
             </button>
 
             <a
@@ -324,7 +324,7 @@ export function UnifiedPreviewBooking() {
               className={`w-full sm:w-auto ${btnSecondary}`}
             >
               <MessageCircle className="h-4 w-4" />
-              Confirm Directly on WhatsApp
+              Book on WhatsApp
             </a>
           </div>
 
@@ -332,8 +332,8 @@ export function UnifiedPreviewBooking() {
             <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-[#12432E]/30 bg-white p-3.5 text-sm font-semibold text-[#0B2C1D]">
               <CheckCircle2 className="h-4 w-4 text-[#12432E]" />
               <span>
-                Thank you — your 90-Minute Preview slot ({selectedSlot}) is reserved. A Nandana
-                specialist will call you within 30 minutes.
+                Thank you. Your 90-minute visit ({selectedSlot}) is reserved. A Nandana specialist
+                will call you within 30 minutes.
               </span>
               <a
                 href={waUrl}

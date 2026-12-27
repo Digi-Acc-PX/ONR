@@ -9,21 +9,21 @@ import { ScrollProgressBar } from "./ScrollProgressBar";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 const NAV_LINKS = [
-  { href: "#weekend", label: "A Weekend Here" },
-  { href: "#earth", label: "80:20 Earth" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#value", label: "The Deal" },
+  { href: "#weekend", label: "A weekend here" },
+  { href: "#gallery", label: "The estate" },
+  { href: "#earth", label: "Your plot" },
+  { href: "#value", label: "Price" },
   { href: "#connected", label: "Location" },
 ];
 
 const DRAWER_LINKS = [
-  { href: "#weekend", label: "A Weekend at Nandana" },
-  { href: "#planted", label: "Planted at Estate Scale" },
-  { href: "#earth", label: "80:20 Living Earth" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#value", label: "₹5 Cr City Villa vs. Nandana" },
-  { href: "#connected", label: "Connected Countryside Map" },
-  { href: "#preview-booking", label: "90-Min Garden Kitchen Preview" },
+  { href: "#weekend", label: "A weekend at Nandana" },
+  { href: "#gallery", label: "Walk the estate" },
+  { href: "#earth", label: "Your 1,000 sq. yd." },
+  { href: "#planted", label: "What gets planted" },
+  { href: "#value", label: "Price, next to a city villa" },
+  { href: "#connected", label: "Location and map" },
+  { href: "#preview-booking", label: "Book a 90-minute visit" },
 ];
 
 export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
@@ -82,7 +82,7 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
               }
               className="hidden min-h-[40px] items-center justify-center rounded-full bg-[#0B71A2] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#07547A] sm:inline-flex whitespace-nowrap"
             >
-              Reserve Slot
+              Book a visit
             </a>
             <button
               type="button"

@@ -15,7 +15,7 @@ export function StickyWeekendBar() {
 
   return (
     <>
-      {/* Desktop keeps the header's Reserve button; only phones need a bar. */}
+      {/* Desktop keeps the header's booking button; only phones need a bar. */}
       {/* Mobile Sticky Bottom Bar (<= 720px / < md) */}
       <div
         className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-[#12432E]/25 bg-[#FAF8F4]/98 px-3 py-2 backdrop-blur-md md:hidden"
@@ -37,14 +37,14 @@ export function StickyWeekendBar() {
           className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#12432E]/25 bg-[#EFF5F0] whitespace-nowrap px-2 text-[13px] font-semibold text-[#0B2C1D]"
         >
           <Compass className="h-3.5 w-3.5" />
-          Quick Guide
+          Questions
         </button>
         <button
           type="button"
           onClick={() => scrollToBooking("mobile_reserve_slot")}
           className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0B71A2] whitespace-nowrap px-2 text-[13px] font-semibold text-white"
         >
-          Reserve Slot
+          Book a visit
         </button>
       </div>
     </>

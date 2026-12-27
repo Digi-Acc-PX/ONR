@@ -3,8 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Play, Volume2, X } from "lucide-react";
-import { useNandanaAudio } from "./NandanaAmbientAudio";
 import { useNandanaExperience } from "./NandanaExperienceContext";
+import { CLIPS } from "./Photo";
+import { useOpenWeekend } from "./useOpenWeekend";
 import { btnPrimary, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
@@ -13,28 +14,11 @@ interface NandanaHeroStageProps {
   heroVideoUrl?: string;
   headline?: string;
   subheadline?: string;
-  galleryImages?: Array<{ url: string; alt?: string }>;
   filmVideoUrl?: string;
 }
 
-const DEFAULT_HERO_FRAMES = [
-  {
-    src: "/media/nandana/hero-entrance.jpg",
-    alt: "Sunlit arrival avenue and greenery at NANDANA",
-  },
-  {
-    src: "/media/nandana/single-plot-1000-concept.jpg",
-    alt: "A 1,000 sq. yd. plot with cottage and garden at NANDANA",
-  },
-  {
-    src: "/media/nandana/plunge-pool.jpg",
-    alt: "Biophilic plunge pool and lush courtyard lawn",
-  },
-  {
-    src: "/media/nandana/open-dining.jpg",
-    alt: "Shaded open dining and orchard trail at NANDANA",
-  },
-];
+/** Pictures the page ships with. A picture uploaded in the CMS replaces the cloud film. */
+const BUILT_IN_PICTURES = "/media/nandana/";
 
 function extractYouTubeId(url: string): string | null {
   if (!url) return null;
@@ -46,35 +30,22 @@ function extractYouTubeId(url: string): string | null {
 
 const DEFAULT_HEADLINE = "Stay Rooted in Nature. Relive the G(olden) Days.";
 const DEFAULT_SUBHEADLINE =
-  "Clean morning air, barefoot soil, family picnics, and 80% open earth—minutes from Shadnagar, Swiggy, and Hyderabad.";
+  "Clean morning air, soil under bare feet, and 80% of your plot left open. 4 km off NH-44, near Shadnagar.";
 
 export function NandanaHeroStage({
   heroImage,
   heroVideoUrl,
   headline,
   subheadline,
-  galleryImages,
   filmVideoUrl,
 }: NandanaHeroStageProps) {
-  const { playScene } = useNandanaAudio();
-  const { scrollToBooking, setWeekendOpen } = useNandanaExperience();
-  const [heroIdx, setHeroIdx] = useState(0);
+  const { scrollToBooking } = useNandanaExperience();
+  const openWeekend = useOpenWeekend();
+  const [cloudFilm, setCloudFilm] = useState(false);
+  const [filmRolling, setFilmRolling] = useState(false);
   const [cinemaOpen, setCinemaOpen] = useState(false);
 
-  const cmsGalleryFrames =
-    galleryImages && galleryImages.length > 0
-      ? galleryImages.slice(0, 4).map((g) => ({
-          src: g.url,
-          alt: g.alt || "NANDANA 60-acre weekend estate",
-        }))
-      : DEFAULT_HERO_FRAMES;
-
-  const frames = heroImage
-    ? [
-        { src: heroImage, alt: "NANDANA 60-acre weekend estate" },
-        ...cmsGalleryFrames.filter((f) => f.src !== heroImage),
-      ].slice(0, 4)
-    : cmsGalleryFrames;
+  const customImage = heroImage && !heroImage.startsWith(BUILT_IN_PICTURES) ? heroImage : "";
 
   const ytId = heroVideoUrl ? extractYouTubeId(heroVideoUrl) : null;
   const isMp4 = Boolean(heroVideoUrl && /\.(mp4|webm|mov)(\?.*)?$/i.test(heroVideoUrl));
@@ -82,19 +53,13 @@ export function NandanaHeroStage({
   const activeFilmUrl = filmVideoUrl || heroVideoUrl || "";
   const filmYtId = activeFilmUrl ? extractYouTubeId(activeFilmUrl) : null;
 
-  useEffect(() => {
-    if (ytId || isMp4 || frames.length < 2) return;
-    const timer = setInterval(() => {
-      setHeroIdx((prev) => (prev + 1) % frames.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [frames.length, isMp4, ytId]);
+  const useCloudFilm = !ytId && !isMp4 && !customImage;
 
-  function handleStepInside() {
-    playScene("evening_dusk");
-    nandanaTrack("InteractiveIntent", { action: "hero_open_weekend" });
-    setWeekendOpen(true);
-  }
+  useEffect(() => {
+    if (useCloudFilm && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCloudFilm(true);
+    }
+  }, [useCloudFilm]);
 
   function handleOpenCinema() {
     setCinemaOpen(true);
@@ -110,6 +75,7 @@ export function NandanaHeroStage({
   const rawSubheadline = subheadline?.trim() || "";
   const isLegacySubheadline =
     !rawSubheadline ||
+    rawSubheadline.startsWith("Clean morning air, barefoot soil, family picnics") ||
     rawSubheadline.startsWith("Meet Nandana — a 60-acre compound-walled estate");
   const resolvedSubheadline = isLegacySubheadline ? DEFAULT_SUBHEADLINE : rawSubheadline;
 
@@ -118,9 +84,10 @@ export function NandanaHeroStage({
       <section
         id="top"
         data-cms-section="hero"
-        className="relative flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-[#0F2A1E]"
+        className="relative flex flex-col bg-[#0F2A1E] landscape:min-h-[calc(100svh-4rem)] landscape:justify-end"
       >
-        <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        {/* The estate seen through the clouds. Above the words on an upright phone. */}
+        <div className="relative aspect-[3/2] w-full overflow-hidden landscape:absolute landscape:inset-0 landscape:aspect-auto">
           {ytId ? (
             <iframe
               className="pointer-events-none absolute left-1/2 top-1/2 h-[177.78%] w-[177.78%] min-h-full min-w-full -translate-x-1/2 -translate-y-1/2 scale-110 border-0"
@@ -139,40 +106,56 @@ export function NandanaHeroStage({
               className="h-full w-full object-cover object-center"
             />
           ) : (
-            frames.map((frame, i) => (
+            <>
               <Image
-                key={`${frame.src}-${i}`}
-                src={frame.src}
-                alt={frame.alt}
+                src={customImage || `${CLIPS}/clouds-poster.jpg`}
+                alt="NANDANA seen from above, through morning clouds"
                 fill
                 unoptimized
-                priority={i === 0}
-                data-cms-field={i === 0 ? "hero.image" : undefined}
-                className={`object-cover object-[center_42%] transition-opacity duration-[1300ms] ${
-                  i === heroIdx ? "opacity-100" : "opacity-0"
-                }`}
+                priority
+                data-cms-field="hero.image"
+                className="object-cover"
               />
-            ))
+              {cloudFilm && (
+                <video
+                  ref={(v) => {
+                    if (!v) return;
+                    v.muted = true;
+                    if (!v.ended) void v.play().catch(() => {});
+                  }}
+                  src={`${CLIPS}/clouds.mp4`}
+                  muted
+                  playsInline
+                  autoPlay
+                  aria-hidden="true"
+                  onPlaying={() => setFilmRolling(true)}
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+                    filmRolling ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              )}
+            </>
           )}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#0F2A1E] to-transparent landscape:hidden"
+          />
         </div>
 
-        {/* Shade only where the words sit, so the photograph keeps its colour. */}
+        {/* Shade only where the words sit, so the picture keeps its colour. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1]"
+          className="pointer-events-none absolute inset-0 z-[1] hidden landscape:block"
           style={{
             background:
-              "linear-gradient(180deg, rgba(8,20,13,0) 30%, rgba(8,20,13,0.55) 66%, rgba(8,20,13,0.9) 100%), linear-gradient(90deg, rgba(8,20,13,0.45) 0%, rgba(8,20,13,0) 70%)",
+              "linear-gradient(180deg, rgba(8,20,13,0) 28%, rgba(8,20,13,0.6) 66%, rgba(8,20,13,0.92) 100%), linear-gradient(90deg, rgba(8,20,13,0.5) 0%, rgba(8,20,13,0) 70%)",
           }}
         />
 
-        {/* On a phone the words cover the whole picture, so shade it a little more. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[#08140D]/35 md:hidden" />
-
-        <div className={`relative z-[2] ${wrap} pb-24 pt-20 md:pb-10`}>
+        <div className={`relative z-[2] ${wrap} pb-24 pt-3 sm:pt-6 md:pb-10 landscape:pt-20 short:pt-6`}>
           <h1
             data-cms-field="hero.headline"
-            className="max-w-[1000px] text-[2rem] font-semibold leading-[1.08] sm:text-[clamp(2.25rem,4.8vw,4rem)] tracking-[-0.015em] text-white [text-wrap:balance]"
+            className="max-w-[1000px] text-[1.75rem] font-semibold leading-[1.1] sm:text-[clamp(2.25rem,4.8vw,4rem)] tracking-[-0.015em] text-white [text-wrap:balance]"
           >
             {resolvedHeadline === DEFAULT_HEADLINE ? (
               <>
@@ -187,22 +170,25 @@ export function NandanaHeroStage({
 
           <p
             data-cms-field="hero.subheadline"
-            className="mt-5 max-w-[54ch] text-[clamp(1rem,1.3vw,1.125rem)] leading-relaxed text-white/90"
+            className="mt-3 max-w-[54ch] sm:mt-5 text-[clamp(1rem,1.3vw,1.125rem)] leading-relaxed text-white/90"
           >
             {resolvedSubheadline}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <button type="button" onClick={() => scrollToBooking("hero_reserve_slot")} className={btnPrimary}>
-              Reserve Slot
-            </button>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-7">
+            {/* Phones have this button in the bottom bar already. */}
+            <span className="hidden md:inline-flex">
+              <button type="button" onClick={() => scrollToBooking("hero_reserve_slot")} className={btnPrimary}>
+                Book a visit
+              </button>
+            </span>
             <button
               type="button"
-              onClick={handleStepInside}
+              onClick={() => openWeekend(true, "hero")}
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
             >
               <Volume2 className="h-4 w-4" />
-              Spend a Weekend Here
+              Spend a weekend here
             </button>
             {filmYtId && (
               <button
@@ -211,12 +197,12 @@ export function NandanaHeroStage({
                 className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-white/85 hover:text-white"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
-                Watch the Film
+                Watch the film
               </button>
             )}
           </div>
 
-          <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-white/25 pt-5 text-sm font-medium text-white/90 sm:flex sm:flex-wrap sm:justify-between">
+          <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-white/25 pt-5 text-sm font-medium text-white/90 sm:flex sm:flex-wrap sm:justify-between">
             <li>60 Acres</li>
             <li>~4 Cottages per Acre</li>
             <li>Eadulapally</li>

@@ -18,9 +18,9 @@ interface LandmarkItem {
 const NANDANA_COORDS: [number, number] = [17.1012, 78.2155];
 
 const CATEGORIES: Array<{ key: CategoryKey; label: string }> = [
-  { key: "essentials", label: "Swiggy & Medical" },
-  { key: "wellness", label: "Universities & Wellness" },
-  { key: "future", label: "Data Centers & Growth" },
+  { key: "essentials", label: "Daily needs" },
+  { key: "wellness", label: "Study and wellbeing" },
+  { key: "future", label: "Jobs and roads" },
 ];
 
 const LANDMARKS_BY_CAT: Record<CategoryKey, LandmarkItem[]> = {
@@ -247,7 +247,7 @@ export function ConnectedCountrysideMap() {
     <section id="connected" className={`bg-[#EEF0EA] ${sectionPad}`}>
       <div className={wrap}>
         <h2 className={`max-w-[26ch] ${h2}`}>
-          Farmhouse calm&#8288;—with Swiggy, hospital &amp; universities minutes away.
+          Quiet fields, with the town close by.
         </h2>
 
         <div className={`mt-8 ${tabRow}`}>
@@ -301,7 +301,7 @@ export function ConnectedCountrysideMap() {
         </div>
 
         <div className="mt-14 max-w-[820px]">
-          <h3 className={h3}>Quick Answers Before You Drive Down</h3>
+          <h3 className={h3}>Before you drive down</h3>
           <div className="mt-4 border-t border-[#14231B]/15">
             {QUICK_FAQS.map((faq) => (
               <details key={faq.q} className="group border-b border-[#14231B]/15">

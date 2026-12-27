@@ -99,10 +99,10 @@ export function LivingEarthExplorer({ plotImage }: LivingEarthExplorerProps) {
     >
       <div className={wrap}>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className={h2}>Tap a marker to walk 1,000 sq. yd.</h2>
+          <h2 className={h2}>Your 1,000 sq. yd., from above</h2>
           <p className={`max-w-[44ch] ${bodyText}`}>
-            Explore the actual top-view layout of a 1,000 sq. yd. parcel—see how 800 sq. yd. of
-            living earth surrounds a compact 200 sq. yd. optional cottage.
+            About 800 sq. yd. of open ground around an optional cottage of about 200 sq. yd.
+            Tap a marker to look closer.
           </p>
         </div>
 
@@ -167,7 +167,7 @@ export function LivingEarthExplorer({ plotImage }: LivingEarthExplorerProps) {
             </div>
             <p className={bodyText}>{current.desc}</p>
             <button type="button" onClick={() => scrollToBooking("living_earth_walk")} className={`mt-3 ${textLink}`}>
-              Walk a Real 1,000 Sq. Yd. Plot This Weekend
+              Stand on a real 1,000 sq. yd. plot
             </button>
             <p className="mt-4 border-t border-[#14231B]/12 pt-3 text-xs leading-relaxed text-[#5A6A61]">
               Land ownership is independent of optional cottage construction (separate scope, cost

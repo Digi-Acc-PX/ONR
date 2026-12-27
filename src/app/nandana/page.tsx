@@ -12,7 +12,8 @@ import { NandanaExplore } from "@/components/nandana/NandanaExplore";
 import { LivingEarthExplorer } from "@/components/nandana/LivingEarthExplorer";
 import { BudgetDealRealizer } from "@/components/nandana/BudgetDealRealizer";
 import { ConnectedCountrysideMap } from "@/components/nandana/ConnectedCountrysideMap";
-import { NandanaGallery } from "@/components/nandana/NandanaGallery";
+import { EstateWalk } from "@/components/nandana/EstateWalk";
+import { DriveDown } from "@/components/nandana/DriveDown";
 import { UnifiedPreviewBooking } from "@/components/nandana/UnifiedPreviewBooking";
 import { StickyWeekendBar } from "@/components/nandana/StickyWeekendBar";
 import { NandanaQuickAssistant } from "@/components/nandana/NandanaQuickAssistant";
@@ -54,22 +55,22 @@ export const dynamic = "force-dynamic";
 
 const PLANTED_CARDS = [
   {
-    image: "/media/nandana/hero-entrance.jpg",
-    alt: "1,585 planned avenue trees along the entry boulevard",
-    title: "1,585 Avenue & Median Trees",
+    image: "/media/nandana/lib/boulevard-w.jpg",
+    alt: "Jacaranda and canopy trees lining the boulevard",
+    title: "1,585 avenue and median trees",
     copy: "6–10 ft mature saplings: 110 Kadamba entry boulevard trees, 100 tropical median trees, and 1,375 trees across 7 themed flowering and canopy lanes.",
   },
   {
-    image: "/media/nandana/garden-kitchen.jpg",
-    alt: "2,487 entry stretch shrubs and garden beds",
-    title: "2,487 Entry-Stretch Shrubs",
+    image: "/media/nandana/lib/gate-w.jpg",
+    alt: "Layered shrubs around the entry gateway",
+    title: "2,487 shrubs along the entry",
     copy: "Dense layered plantings of Spider Lily, Bougainvillea, Torch Ginger, and Eugenia framing the 50 ft arrival corridor.",
   },
   {
-    image: "/media/nandana/canopy-house.jpg",
-    alt: "Preserved Heritage Banyan and rainwater harvesting network",
-    title: "Heritage Banyan & RWHP Network",
-    copy: "Centered around a preserved Heritage Banyan Tree focal node with Rainwater Harvesting Pits (RWHP) integrated across internal lanes.",
+    image: "/media/nandana/lib/lane-w.jpg",
+    alt: "A planted internal lane",
+    title: "Heritage Banyan and rainwater pits",
+    copy: "A preserved Heritage Banyan is the focal point, with rainwater harvesting pits along the internal lanes.",
   },
 ];
 
@@ -84,10 +85,12 @@ export default async function NandanaLandingPage() {
   const filmVideoUrl = cmsProject?.videos?.[0]?.url || heroVideoUrl;
   const logoUrl = cmsProject?.microsite_branding?.logo_url || "/media/nandana/nandana-logo.png";
 
+  // A picture uploaded in the CMS wins; the ones the site shipped with do not.
+  const uploaded = (url?: string) => (url && !url.startsWith("/media/nandana/") ? url : "");
   const plantedCards = [
-    { ...PLANTED_CARDS[0], image: heroImage || PLANTED_CARDS[0].image },
-    { ...PLANTED_CARDS[1], image: cmsGallery[4]?.url || PLANTED_CARDS[1].image },
-    { ...PLANTED_CARDS[2], image: cmsGallery[6]?.url || PLANTED_CARDS[2].image },
+    { ...PLANTED_CARDS[0], image: uploaded(cmsGallery[3]?.url) || PLANTED_CARDS[0].image },
+    { ...PLANTED_CARDS[1], image: uploaded(cmsGallery[4]?.url) || PLANTED_CARDS[1].image },
+    { ...PLANTED_CARDS[2], image: uploaded(cmsGallery[6]?.url) || PLANTED_CARDS[2].image },
   ];
 
   const jsonLdGraph = {
@@ -181,7 +184,6 @@ export default async function NandanaLandingPage() {
               heroVideoUrl={heroVideoUrl}
               headline={heroHeadline}
               subheadline={heroSubheadline}
-              galleryImages={cmsGallery}
               filmVideoUrl={filmVideoUrl}
             />
 
@@ -191,6 +193,7 @@ export default async function NandanaLandingPage() {
             {/* Everything about the estate, one topic at a time */}
             <NandanaExplore
               panels={[
+                { id: "gallery", label: "Estate", node: <EstateWalk /> },
                 {
                   id: "earth",
                   label: "Your plot",
@@ -206,7 +209,7 @@ export default async function NandanaLandingPage() {
                       className={`bg-[#F8F8F4] ${sectionPad}`}
                     >
                       <div className={wrap}>
-                        <h2 className={h2}>Planted at Estate Scale from Day One</h2>
+                        <h2 className={h2}>Planted from day one</h2>
         
                         <div className="-mx-5 mt-10 flex snap-x gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
                           {plantedCards.map((card) => (
@@ -220,15 +223,24 @@ export default async function NandanaLandingPage() {
                           ))}
                         </div>
                         <p className="mt-6 border-t border-[#14231B]/12 pt-3 text-xs text-[#5A6A61]">
-                          Sumanjali Landscape BOQ · Real Ecological Scale
+                          Quantities from the Sumanjali Landscape bill of quantities.
                         </p>
                       </div>
                     </section>
                   ),
                 },
-                { id: "value", label: "The deal", node: <BudgetDealRealizer /> },
-                { id: "connected", label: "Location", node: <ConnectedCountrysideMap />, lazy: true },
-                { id: "gallery", label: "Gallery", node: <NandanaGallery /> },
+                { id: "value", label: "Price", node: <BudgetDealRealizer /> },
+                {
+                  id: "connected",
+                  label: "Location",
+                  node: (
+                    <>
+                      <ConnectedCountrysideMap />
+                      <DriveDown />
+                    </>
+                  ),
+                  lazy: true,
+                },
               ]}
             />
 

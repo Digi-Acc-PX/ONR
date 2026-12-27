@@ -169,7 +169,7 @@ export function NandanaWeekendPlayer() {
       aria-modal="true"
       aria-label="One weekend at NANDANA"
       tabIndex={-1}
-      className="fixed inset-0 z-[180] h-[100dvh] select-none overflow-hidden bg-[#08140D] text-white outline-none"
+      className="fixed inset-0 z-[180] h-[calc(100dvh/var(--screen-scale))] select-none overflow-hidden bg-[#08140D] text-white outline-none"
     >
       {/* The pictures. On an upright phone they sit above the words. */}
       <div className="absolute inset-x-0 top-0 h-[60%] overflow-hidden landscape:h-full">
@@ -312,7 +312,7 @@ export function NandanaWeekendPlayer() {
             inCity ? "opacity-0" : "opacity-100"
           }`}
         >
-          <div className="mx-auto max-w-[1200px]">
+          <div className="mx-auto max-w-[1560px]">
             <div className="max-w-[520px] short:max-w-[55%]">
               <p className="flex items-baseline gap-3 tabular-nums">
                 <span className="text-[clamp(2.25rem,5vw,4rem)] font-light leading-none tracking-[-0.03em] short:text-3xl">
@@ -396,7 +396,7 @@ export function NandanaWeekendPlayer() {
 
       {home && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#08140D] via-[#08140D]/80 to-transparent px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-24 sm:px-16 lg:pb-14 short:pb-3 short:pt-4">
-          <div className="mx-auto max-w-[1200px]">
+          <div className="mx-auto max-w-[1560px]">
             <h3 className="max-w-[16ch] text-[clamp(2rem,4.4vw,3.5rem)] font-semibold leading-[1.08] [text-wrap:balance] short:text-2xl">
               Sunday, 6 pm. Time to head back.
             </h3>

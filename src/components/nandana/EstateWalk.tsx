@@ -222,7 +222,7 @@ export function EstateWalk() {
 
       <div
         ref={stage}
-        className="relative mt-4 aspect-[4/5] sm:mt-6 max-h-[calc(100svh-184px)] w-full scroll-mt-28 touch-pan-y select-none overflow-hidden bg-[#0C1C13] landscape:aspect-auto landscape:h-[min(84svh,860px)] landscape:max-h-none"
+        className="relative mt-4 aspect-[4/5] sm:mt-6 max-h-[calc(100svh/var(--screen-scale)-184px)] w-full scroll-mt-28 touch-pan-y select-none overflow-hidden bg-[#0C1C13] landscape:aspect-auto landscape:h-[min(calc(84svh/var(--screen-scale)),860px)] landscape:max-h-none"
         onPointerDown={(e) => {
           // Buttons on the picture handle their own taps.
           press.current = (e.target as HTMLElement).closest("button") ? null : e.clientX;
@@ -253,7 +253,7 @@ export function EstateWalk() {
         </button>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-4 pt-16 sm:px-8 sm:pb-6">
-          <p aria-live="polite" className="mx-auto max-w-[1200px]">
+          <p aria-live="polite" className="mx-auto max-w-[1560px]">
             <span className="block text-[clamp(1.6rem,3.4vw,2.75rem)] font-semibold leading-tight">{place.label}</span>
             <span className="mt-0.5 block text-[15px] text-white/90">{shot.caption}</span>
           </p>
@@ -265,7 +265,7 @@ export function EstateWalk() {
         ref={rail}
         role="group"
         aria-label="Places on the estate"
-        className="relative mx-auto mt-3 flex max-w-[1264px] gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden"
+        className="relative mx-auto mt-3 flex max-w-[1624px] gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden"
       >
         {PLACES.map((p, i) => (
           <button

@@ -15,7 +15,7 @@ export default function NandanaMapPage() {
   return (
     <div className="min-h-screen bg-[#F6F1EC] text-[#20272B]">
       <header className="border-b border-[#E6D9D0] bg-white px-4 py-3.5 sm:px-8">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3">
+        <div className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4">
             <Link
               href="/nandana"
@@ -45,7 +45,7 @@ export default function NandanaMapPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
+      <main className="mx-auto max-w-[1560px] px-4 py-10 sm:px-6 lg:py-14">
         <InteractiveLayoutAndMap />
       </main>
     </div>

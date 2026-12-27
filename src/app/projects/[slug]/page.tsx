@@ -170,7 +170,7 @@ export default async function ProjectLandingPage({
                     src={heroImage}
                     alt={project.name}
                     fetchPriority="high"
-                    className="aspect-[16/10] w-full object-cover sm:aspect-auto sm:max-h-[min(640px,calc(100svh-250px))] sm:min-h-[320px] sm:rounded-2xl"
+                    className="aspect-[16/10] w-full object-cover sm:aspect-auto sm:max-h-[min(640px,calc(100svh/var(--screen-scale)-250px))] sm:min-h-[320px] sm:rounded-2xl"
                   />
                 </picture>
               )}

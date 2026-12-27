@@ -69,7 +69,7 @@ export default async function ProjectMicrositePage({
     >
       {/* Independent Microsite Header — Does NOT show ONR as developer */}
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1560px] items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             {brand.logo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -96,7 +96,7 @@ export default async function ProjectMicrositePage({
       <main className="flex-1">
         {/* Microsite Hero */}
         <section className="border-b border-slate-200/70 py-20">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="mx-auto grid max-w-[1560px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-6">
               {project.developer_name && (
                 <p
@@ -177,7 +177,7 @@ export default async function ProjectMicrositePage({
 
       {/* Independent Microsite Footer */}
       <footer className="border-t border-slate-200 bg-white py-10 text-xs text-slate-500">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1560px] flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
             <p className="font-medium text-slate-700">
               {project.name} {project.developer_name ? `— ${project.developer_name}` : ""}

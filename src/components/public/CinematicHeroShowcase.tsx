@@ -122,9 +122,9 @@ export function CinematicHeroShowcase({
 
   return (
     <>
-      <section className="relative flex flex-col justify-end overflow-hidden bg-slate-950 text-white sm:h-[calc(100svh-69px)] sm:max-h-[860px] sm:min-h-[600px]">
+      <section className="relative flex flex-col justify-end overflow-hidden bg-slate-950 text-white sm:h-[calc(100svh/var(--screen-scale)-69px)] sm:max-h-[860px] sm:min-h-[600px]">
         {/* Phones show the photo above the text; wider screens lay the text over it. */}
-        <div className="relative h-[44svh] min-h-[17rem] sm:absolute sm:inset-0 sm:h-auto">
+        <div className="relative h-[calc(44svh/var(--screen-scale))] min-h-[17rem] sm:absolute sm:inset-0 sm:h-auto">
         {scenes.map((scene, idx) => {
           const isCurrent = idx === activeIdx;
           const layer = `absolute inset-0 h-full w-full transition-opacity duration-1000 ${

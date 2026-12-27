@@ -84,7 +84,7 @@ export function NandanaHeroStage({
         id="top"
         ref={stage}
         data-cms-section="hero"
-        className="relative flex flex-col bg-[#0F2A1E] landscape:min-h-[calc(100svh-4rem)] landscape:justify-end"
+        className="relative flex flex-col bg-[#0F2A1E] landscape:min-h-[calc(100svh/var(--screen-scale)-4rem)] landscape:justify-end"
       >
         {/* The pictures. Above the words on an upright phone. */}
         <div className="relative aspect-[3/2] w-full overflow-hidden [@media(max-height:620px)_and_(orientation:portrait)]:aspect-[2/1] landscape:absolute landscape:inset-0 landscape:aspect-auto">
@@ -206,7 +206,7 @@ export function NandanaHeroStage({
           )}
           <h1
             data-cms-field="hero.headline"
-            className="max-w-[1000px] text-[1.75rem] font-semibold leading-[1.1] sm:text-[clamp(2.25rem,4.8vw,4rem)] tracking-[-0.015em] text-white [text-wrap:balance]"
+            className="max-w-[1000px] text-[clamp(1.5rem,7.2vw,1.75rem)] font-semibold leading-[1.1] sm:text-[clamp(2.25rem,4.8vw,4rem)] tracking-[-0.015em] text-white [text-wrap:balance]"
           >
             {resolvedHeadline === DEFAULT_HEADLINE ? (
               <>

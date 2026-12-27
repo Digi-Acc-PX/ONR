@@ -31,7 +31,7 @@ export default function InvestorsPage() {
   return (
     <CorporatePageShell slug="investors">
       <section className="py-16 lg:py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid max-w-[1560px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-5 lg:col-span-5">
             <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
               Capital Participation

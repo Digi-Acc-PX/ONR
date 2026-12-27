@@ -26,7 +26,7 @@ export default function LandownersPage() {
   return (
     <CorporatePageShell slug="landowners" heroBgClass="bg-[var(--onr-light-blue)]/60">
       <section className="py-16 lg:py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid max-w-[1560px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-8 lg:col-span-5">
             <div>
               <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">

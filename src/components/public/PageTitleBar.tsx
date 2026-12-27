@@ -52,7 +52,7 @@ export function PageTitleBar({
   if (style === "dark-band") {
     return (
       <section className="border-b border-white/10 bg-[#0B111E] py-20 text-white sm:py-24">
-        <div className="mount-enter mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mount-enter mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8">
           {eyebrow && (
             <p className="text-sm font-medium text-[var(--onr-primary-blue)]">
               {eyebrow}
@@ -74,7 +74,7 @@ export function PageTitleBar({
   if (style === "minimal-hairline") {
     return (
       <section className="border-b border-[var(--onr-hairline)] bg-[var(--onr-white)] py-16 sm:py-20">
-        <div className="mount-enter mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mount-enter mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8">
           {eyebrow && (
             <p className="text-sm font-medium text-[var(--onr-secondary-text)]">
               {eyebrow}
@@ -96,7 +96,7 @@ export function PageTitleBar({
   if (style === "accent-stripe") {
     return (
       <section className="border-b border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]/45 py-20">
-        <div className="mount-enter mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mount-enter mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8">
           <div className="border-l-4 border-[var(--onr-deep-blue)] pl-6 sm:pl-8">
             {eyebrow && (
               <p className="text-sm font-medium text-[var(--onr-deep-blue)]">
@@ -120,7 +120,7 @@ export function PageTitleBar({
   if (style === "architectural-grid") {
     return (
       <section className="border-b-2 border-[var(--onr-dark-text)] bg-[var(--onr-white)] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 border-2 border-[var(--onr-dark-text)] lg:grid-cols-12 lg:divide-x-2 lg:divide-[var(--onr-dark-text)]">
             <div className="p-6 sm:p-10 lg:col-span-7">
               {eyebrow && (
@@ -148,7 +148,7 @@ export function PageTitleBar({
   // Default: "editorial-split"
   return (
     <section className="border-b border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-20">
-      <div className="mount-enter mx-auto grid max-w-7xl grid-cols-1 items-end gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mount-enter mx-auto grid max-w-[1560px] grid-cols-1 items-end gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-7">
           {eyebrow && (
             <p

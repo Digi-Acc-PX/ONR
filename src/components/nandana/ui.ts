@@ -1,6 +1,6 @@
 /** Shared look for the Nandana page: one heading style, one button set, one tab style. */
 
-export const wrap = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
+export const wrap = "mx-auto w-full max-w-[1560px] px-5 sm:px-8";
 
 export const sectionPad = "scroll-mt-16 py-12 sm:py-20";
 

@@ -23,7 +23,7 @@ function getHeightClass(h?: PageBlock["sectionHeight"]) {
     case "tall":
       return "py-24";
     case "fullscreen":
-      return "min-h-[85vh] flex items-center py-20";
+      return "min-h-[calc(85vh/var(--screen-scale))] flex items-center py-20";
     default:
       return "py-16";
   }
@@ -38,7 +38,7 @@ function getWidthClass(w?: PageBlock["containerWidth"]) {
     case "full":
       return "max-w-full px-6 sm:px-10";
     default:
-      return "max-w-7xl";
+      return "max-w-[1560px]";
   }
 }
 

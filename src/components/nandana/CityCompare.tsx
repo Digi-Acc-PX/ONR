@@ -78,7 +78,7 @@ export function CityCompare() {
 
       <div
         ref={box}
-        className="relative aspect-square w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-2xl sm:aspect-[16/10] short:aspect-auto short:h-[62svh]"
+        className="relative aspect-square w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-2xl sm:aspect-[16/10] short:aspect-auto short:h-[calc(62svh/var(--screen-scale))]"
         onPointerDown={(e) => {
           stopSweep();
           dragging.current = true;

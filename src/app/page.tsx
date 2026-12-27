@@ -134,7 +134,7 @@ export default async function HomePage() {
                 <img
                   src={section.media_url || "/projects/nandana/hero.jpg"}
                   alt={section.title}
-                  className="h-[68vh] min-h-[460px] w-full object-cover opacity-55"
+                  className="h-[calc(68vh/var(--screen-scale))] min-h-[460px] w-full object-cover opacity-55"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/55 to-transparent" />
                 <div className="absolute inset-0 flex items-end p-8 sm:p-12 lg:p-16">
@@ -357,7 +357,7 @@ export default async function HomePage() {
           return (
             <section
               key={section.id}
-              className="relative flex min-h-[78vh] items-center overflow-hidden bg-slate-900 text-white"
+              className="relative flex min-h-[calc(78vh/var(--screen-scale))] items-center overflow-hidden bg-slate-900 text-white"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

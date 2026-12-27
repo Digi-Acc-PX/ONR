@@ -67,7 +67,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
       role="dialog"
       aria-modal="true"
       aria-label="Delivered Track Record"
-      className="fixed inset-0 z-[120] flex h-[100dvh] w-screen flex-col bg-[#080B10] text-[#E6DECD]"
+      className="fixed inset-0 z-[120] flex h-[calc(100dvh/var(--screen-scale))] w-screen flex-col bg-[#080B10] text-[#E6DECD]"
     >
       {/* Top Bar */}
       <div className="shrink-0 border-b border-white/10 bg-[#080B10] px-4 py-3.5 sm:px-8 sm:py-4">
@@ -170,7 +170,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
 
       {/* Fullscreen Viewport-Fitted Lightbox */}
       {activeItem && (
-        <div className="fixed inset-0 z-[130] flex h-[100dvh] w-screen flex-col bg-black/95 backdrop-blur-md">
+        <div className="fixed inset-0 z-[130] flex h-[calc(100dvh/var(--screen-scale))] w-screen flex-col bg-black/95 backdrop-blur-md">
           <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3 sm:px-8">
             <p className="text-xs font-medium text-white/75">
               {activeIndex + 1} / {filtered.length} — {activeItem.area}

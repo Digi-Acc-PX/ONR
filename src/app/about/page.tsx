@@ -275,7 +275,7 @@ export default async function AboutPage() {
               <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-white/90 via-white/75 to-white/40" />
             </>
           )}
-          <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="relative z-10 mx-auto grid max-w-[1560px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div
               className={
                 cmsPage?.hero_config?.imagePosition === "top" ||
@@ -386,7 +386,7 @@ export default async function AboutPage() {
               <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-white/90 via-white/80 to-white/45" />
             </>
           )}
-          <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="relative z-10 mx-auto grid max-w-[1560px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div
               className={
                 visionBlock?.imagePosition === "top" || visionBlock?.imagePosition === "background"
@@ -460,7 +460,7 @@ export default async function AboutPage() {
               : "py-16 lg:py-20"
           }
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="mx-auto grid max-w-[1560px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-7">
               <p
                 data-cms-field="section:about-story.subtitle"
@@ -531,7 +531,7 @@ export default async function AboutPage() {
               : "py-16 lg:py-20"
           }`}
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p
                 data-cms-field="section:about-philosophy.subtitle"
@@ -585,7 +585,7 @@ export default async function AboutPage() {
               : "py-16 lg:py-20"
           }
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
                 Leadership
@@ -667,7 +667,7 @@ export default async function AboutPage() {
           data-cms-section="about-portfolio"
           className="border-y border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16 lg:py-20"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p
@@ -733,7 +733,7 @@ export default async function AboutPage() {
 
         {/* Section 6: Landowner & Investor Partnerships */}
         <section data-cms-section="about-partnerships" className="py-16 lg:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-8">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[var(--onr-nature-green)]">
@@ -793,7 +793,7 @@ export default async function AboutPage() {
           data-cms-section="about-hq"
           className="border-t border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-16"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="mx-auto grid max-w-[1560px] grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-6">
               <p
                 data-cms-field="section:about-hq.subtitle"
@@ -858,7 +858,7 @@ export default async function AboutPage() {
 
         {/* Section 8: Bottom CTA Band */}
         <section data-cms-section="about-cta" className="bg-[var(--onr-deep-blue)] py-16 text-white">
-          <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+          <div className="mx-auto flex max-w-[1560px] flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
             <div className="max-w-2xl">
               <h2
                 data-cms-field="section:about-cta.title"

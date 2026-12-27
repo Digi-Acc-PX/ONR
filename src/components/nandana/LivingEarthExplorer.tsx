@@ -19,6 +19,7 @@ interface EarthZone {
   desc: string;
 }
 
+/** Each mediaUrl is a close-up of plot-top-view-1000.jpg, so photo and caption always match. */
 const EARTH_ZONES: EarthZone[] = [
   {
     id: 0,
@@ -29,7 +30,7 @@ const EARTH_ZONES: EarthZone[] = [
     eyebrow: "01 · Part of 80% Open Earth (~800 Sq. Yd.)",
     title: "Barefoot Lawn & Stepping-Stone Trail",
     shareBadge: "80% Open Living Earth",
-    mediaUrl: "/media/nandana/sports-courts.jpg",
+    mediaUrl: "/media/nandana/zone-lawn.jpg",
     desc: "Expansive natural grass, flowering boundary hedges, and stone walkways—giving children barefoot play space and room for kitchen beds.",
   },
   {
@@ -41,7 +42,7 @@ const EARTH_ZONES: EarthZone[] = [
     eyebrow: "02 · Part of 80% Open Earth",
     title: "Shaded Garden Pavilion & Orchard Corner",
     shareBadge: "Outdoor Hosting",
-    mediaUrl: "/media/nandana/garden-kitchen.jpg",
+    mediaUrl: "/media/nandana/zone-pavilion.jpg",
     desc: "A breezy corner gazebo framed by tropical foliage and flowering shrubs for weekend family lunches, reading, and evening tea.",
   },
   {
@@ -53,7 +54,7 @@ const EARTH_ZONES: EarthZone[] = [
     eyebrow: "03 · Part of 80% Open Earth",
     title: "Tree Courtyard & 3-Car Lawn Pavers",
     shareBadge: "Arrival & Shade",
-    mediaUrl: "/media/nandana/open-dining.jpg",
+    mediaUrl: "/media/nandana/zone-courtyard.jpg",
     desc: "A warm stone-plinth seating courtyard beneath a mature shade tree, paired with permeable grass-paver parking for visiting family and friends.",
   },
   {
@@ -65,22 +66,20 @@ const EARTH_ZONES: EarthZone[] = [
     eyebrow: "04 · 20% Optional Footprint (~200 Sq. Yd.)",
     title: "Optional Weekend Cottage & Terrace",
     shareBadge: "20% Optional Cottage",
-    mediaUrl: "/media/nandana/canopy-house.jpg",
+    mediaUrl: "/media/nandana/zone-cottage.jpg",
     desc: "Stone-and-terracotta cottage with an upper sit-out terrace and private veranda—built only when and how you choose (separate scope & cost).",
   },
 ];
 
 interface LivingEarthExplorerProps {
   plotImage?: string;
-  galleryImages?: Array<{ url: string; alt?: string }>;
 }
 
-export function LivingEarthExplorer({ plotImage, galleryImages }: LivingEarthExplorerProps) {
+export function LivingEarthExplorer({ plotImage }: LivingEarthExplorerProps) {
   const { addSanctuaryPref, scrollToBooking } = useNandanaExperience();
   const [activeIdx, setActiveIdx] = useState(0);
 
   const current = EARTH_ZONES[activeIdx];
-  const currentZoneImage = galleryImages?.[activeIdx]?.url || current.mediaUrl;
   const topViewSrc = plotImage || "/media/nandana/plot-top-view-1000.jpg";
 
   const handleSelect = (idx: number) => {
@@ -164,7 +163,7 @@ export function LivingEarthExplorer({ plotImage, galleryImages }: LivingEarthExp
             <p className="text-sm font-semibold text-[#07547A]">{current.shareBadge}</p>
             <h3 className={`mt-2 ${h3}`}>{current.title}</h3>
             <div className="relative my-4 aspect-video w-full overflow-hidden rounded-xl">
-              <Image src={currentZoneImage} alt={current.title} fill unoptimized className="object-cover" />
+              <Image src={current.mediaUrl} alt={current.title} fill unoptimized className="object-cover" />
             </div>
             <p className={bodyText}>{current.desc}</p>
             <button type="button" onClick={() => scrollToBooking("living_earth_walk")} className={`mt-3 ${textLink}`}>

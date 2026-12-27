@@ -228,10 +228,7 @@ export default async function NandanaLandingPage() {
             </section>
 
             {/* Chapter 7: Real-Photo 80:20 Living Earth Explorer */}
-            <LivingEarthExplorer
-              plotImage="/media/nandana/plot-top-view-1000.jpg"
-              galleryImages={cmsGallery}
-            />
+            <LivingEarthExplorer plotImage="/media/nandana/plot-top-view-1000.jpg" />
 
             {/* Chapter 8: Visual ₹5 Cr City Villa vs. Nandana Budget Realizer */}
             <BudgetDealRealizer />

@@ -2,7 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Compass, Copy, Eye, MapPin, Plus, Save, Sparkles, Trash2, Wind } from "lucide-react";
+import { Compass, Copy, Eye, MapPin, Plus, Save, Sparkles, Trash2, Wind,
+  CheckCircle2,
+} from "lucide-react";
+import { COMPLETED_STATUS, isCompletedProject } from "@/lib/content/completed";
 import { BlockBuilderEditor } from "@/components/admin/BlockBuilderEditor";
 import { InteractiveProjectCanvas } from "@/components/admin/InteractiveProjectCanvas";
 import { LivePreviewStudio } from "@/components/admin/LivePreviewStudio";
@@ -248,7 +251,7 @@ export default function AdminProjectsPage() {
     setMessage({ type: "ok", text: "Starter highlights, amenities & specs loaded. Customize and save." });
   }
 
-  async function handleSave(publishOverride?: boolean) {
+  async function handleSave(publishOverride?: boolean, changes?: Partial<Project>) {
     if (!selected) return;
     const isPublished = publishOverride !== undefined ? publishOverride : selected.is_published;
 
@@ -276,8 +279,10 @@ export default function AdminProjectsPage() {
 
     const payload = {
       ...selected,
+      ...changes,
       developer_details: {
         ...dev,
+        ...(changes?.developer_details as Record<string, unknown> | undefined),
         nearby_landmarks: ensuredLandmarks,
       },
       is_published: isPublished,
@@ -308,9 +313,30 @@ export default function AdminProjectsPage() {
     const liveUrl = getProjectLiveUrl(data.project.slug);
     setMessage({
       type: "ok",
-      text: isPublished
-        ? `Published! Live page updated at ${liveUrl}`
-        : "Project draft saved.",
+      text: changes?.status_label
+        ? isCompletedProject(data.project)
+          ? `${data.project.name} is now under Completed projects.`
+          : `${data.project.name} is back with the ongoing projects.`
+        : isPublished
+          ? `Published! Live page updated at ${liveUrl}`
+          : "Project draft saved.",
+    });
+  }
+
+  /** Moves a project between the ongoing and completed lists on the website, and saves it. */
+  function toggleCompleted() {
+    if (!selected) return;
+    const done = isCompletedProject(selected);
+    const before = (selected.developer_details || {}) as Record<string, unknown>;
+    const question = done
+      ? `Move "${selected.name}" back to ongoing projects?`
+      : `Mark "${selected.name}" as completed? It moves to Completed projects on the website. Any other edits you made are saved too.`;
+    if (!confirm(question)) return;
+    handleSave(undefined, {
+      status_label: done
+        ? String(before.status_before_completed || "Open for Enquiries")
+        : COMPLETED_STATUS,
+      developer_details: done ? {} : { status_before_completed: selected.status_label },
     });
   }
 
@@ -441,6 +467,15 @@ export default function AdminProjectsPage() {
                   {liveUrl}
                 </div>
               </div>
+              {isCompletedProject(p) && (
+                <span
+                  className={`rounded px-1.5 py-0.5 text-xs font-semibold ${
+                    isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-700"
+                  }`}
+                >
+                  Completed
+                </span>
+              )}
               {p.slug === "nandana" && (
                 <span
                   className={`rounded px-1.5 py-0.5 text-xs font-semibold ${
@@ -521,6 +556,22 @@ export default function AdminProjectsPage() {
                     >
                       <Eye className="h-3.5 w-3.5" /> Live
                     </Link>
+                  )}
+                  {!creating && (
+                    <button
+                      type="button"
+                      onClick={toggleCompleted}
+                      disabled={saving}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      {isCompletedProject(selected) ? (
+                        "Move back to ongoing"
+                      ) : (
+                        <>
+                          <CheckCircle2 className="h-3.5 w-3.5" /> Mark as completed
+                        </>
+                      )}
+                    </button>
                   )}
                   <button
                     type="button"
@@ -623,7 +674,7 @@ export default function AdminProjectsPage() {
                         type="text"
                         value={selected.status_label}
                         onChange={(e) => setSelected({ ...selected, status_label: e.target.value })}
-                        placeholder="Open for Enquiries / Concept / Ongoing / Sold Out"
+                        placeholder="Open for Enquiries / Ongoing / Completed"
                         className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
                       />
                     </div>

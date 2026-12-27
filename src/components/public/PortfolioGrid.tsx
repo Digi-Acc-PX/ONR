@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight, ChevronDown, ChevronUp, Images, MapPin } from "lucide-react";
 import type { Project } from "@/types/cms";
 import { DELIVERED_PROJECTS } from "@/lib/content/archive";
+import { isCompletedProject } from "@/lib/content/completed";
 import { RelationshipBadge } from "./RelationshipBadge";
 import { SoldProjectsGallery } from "./SoldProjectsGallery";
 
@@ -50,16 +51,103 @@ export function PortfolioGrid({
       p.slug !== "green-meadows-partnership"
   );
 
-  const filtered =
+  const inCategory =
     selectedCategory === "All"
       ? activeProjects
       : activeProjects.filter((p) => p.category === selectedCategory);
+  const filtered = inCategory.filter((p) => !isCompletedProject(p));
+  const completed = inCategory.filter(isCompletedProject);
 
   const hasMore = Boolean(
     (initialLimit > 0 && filtered.length > initialLimit) || DELIVERED_PROJECTS.length > 0
   );
   const visibleProjects =
     initialLimit > 0 && !expanded ? filtered.slice(0, initialLimit) : filtered;
+
+  const gridClass =
+    layoutVariant === "rows"
+      ? "space-y-8"
+      : layoutVariant === "bento"
+        ? "grid grid-cols-1 gap-6 lg:grid-cols-2"
+        : "grid grid-cols-1 gap-8 md:grid-cols-2";
+
+  function renderCard(project: Project) {
+    const heroImage =
+      project.hero_config?.image ||
+      project.gallery?.[0]?.url ||
+      "/projects/nandana/hero.jpg";
+
+    const isRow = layoutVariant === "rows";
+
+    return (
+      <article
+        key={project.id}
+        className={`onr-card group overflow-hidden rounded-xl transition-colors duration-200 hover:border-[var(--onr-deep-blue)] ${
+          isRow ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
+        }`}
+      >
+        <div
+          className={`relative overflow-hidden bg-[var(--onr-soft-bg)] ${
+            isRow ? "aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[260px]" : "aspect-[16/10] w-full"
+          }`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={heroImage}
+            alt={project.name}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+          <span
+            className="absolute top-3 left-3 bg-[var(--onr-white)]/95 px-2.5 py-1 text-xs font-medium text-[var(--onr-deep-blue)]"
+            style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
+          >
+            {project.status_label}
+          </span>
+        </div>
+
+        <div className={`flex flex-1 flex-col p-6 ${isRow ? "lg:col-span-7 lg:p-8" : ""}`}>
+          <div className="mb-2 flex items-center justify-between gap-2 text-xs text-[var(--onr-secondary-text)]">
+            <span className="font-medium text-[var(--onr-nature-green)]">
+              {project.category}
+            </span>
+          </div>
+
+          <h3 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)]">
+            {project.name}
+          </h3>
+
+          {project.location && (
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--onr-secondary-text)]">
+              <MapPin className="h-3.5 w-3.5 text-[var(--onr-primary-blue)]" />
+              {project.location}
+            </p>
+          )}
+
+          <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
+            {project.short_description}
+          </p>
+
+          <div className="mt-4">
+            <RelationshipBadge
+              relationshipType={project.relationship_type}
+              developerName={project.developer_name}
+            />
+          </div>
+
+          <div className="mt-5 border-t border-[var(--onr-hairline)] pt-4">
+            <Link
+              href={project.slug === "nandana" ? "/nandana" : `/projects/${project.slug}`}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[var(--onr-deep-blue)] transition-colors hover:text-[var(--onr-primary-blue)]"
+            >
+              View Development
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <div>
@@ -89,100 +177,23 @@ export function PortfolioGrid({
         </div>
       )}
 
-      {visibleProjects.length === 0 ? (
+      {visibleProjects.length === 0 && completed.length > 0 ? null : visibleProjects.length === 0 ? (
         <div className="onr-card bg-[var(--onr-soft-bg)] p-10 text-center">
           <p className="text-sm text-[var(--onr-secondary-text)]">
             No developments are currently listed under &ldquo;{selectedCategory}&rdquo;.
           </p>
         </div>
       ) : (
-        <div
-          className={
-            layoutVariant === "rows"
-              ? "space-y-8"
-              : layoutVariant === "bento"
-              ? "grid grid-cols-1 gap-6 lg:grid-cols-2"
-              : "grid grid-cols-1 gap-8 md:grid-cols-2"
-          }
-        >
-          {visibleProjects.map((project) => {
-            const heroImage =
-              project.hero_config?.image ||
-              project.gallery?.[0]?.url ||
-              "/projects/nandana/hero.jpg";
+        <div className={gridClass}>{visibleProjects.map(renderCard)}</div>
+      )}
 
-            const isRow = layoutVariant === "rows";
-
-            return (
-              <article
-                key={project.id}
-                className={`onr-card group overflow-hidden rounded-xl transition-colors duration-200 hover:border-[var(--onr-deep-blue)] ${
-                  isRow ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
-                }`}
-              >
-                <div
-                  className={`relative overflow-hidden bg-[var(--onr-soft-bg)] ${
-                    isRow ? "aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[260px]" : "aspect-[16/10] w-full"
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={heroImage}
-                    alt={project.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                  <span
-                    className="absolute top-3 left-3 bg-[var(--onr-white)]/95 px-2.5 py-1 text-xs font-medium text-[var(--onr-deep-blue)]"
-                    style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
-                  >
-                    {project.status_label}
-                  </span>
-                </div>
-
-                <div className={`flex flex-1 flex-col p-6 ${isRow ? "lg:col-span-7 lg:p-8" : ""}`}>
-                  <div className="mb-2 flex items-center justify-between gap-2 text-xs text-[var(--onr-secondary-text)]">
-                    <span className="font-medium text-[var(--onr-nature-green)]">
-                      {project.category}
-                    </span>
-                  </div>
-
-                  <h3 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)]">
-                    {project.name}
-                  </h3>
-
-                  {project.location && (
-                    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--onr-secondary-text)]">
-                      <MapPin className="h-3.5 w-3.5 text-[var(--onr-primary-blue)]" />
-                      {project.location}
-                    </p>
-                  )}
-
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                    {project.short_description}
-                  </p>
-
-                  <div className="mt-4">
-                    <RelationshipBadge
-                      relationshipType={project.relationship_type}
-                      developerName={project.developer_name}
-                    />
-                  </div>
-
-                  <div className="mt-5 border-t border-[var(--onr-hairline)] pt-4">
-                    <Link
-                      href={project.slug === "nandana" ? "/nandana" : `/projects/${project.slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[var(--onr-deep-blue)] transition-colors hover:text-[var(--onr-primary-blue)]"
-                    >
-                      View Development
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+      {completed.length > 0 && (
+        <section aria-labelledby="completed-projects" className="mt-14">
+          <h2 id="completed-projects" className="font-heading mb-6 text-2xl font-semibold text-[var(--onr-dark-text)]">
+            Completed projects
+          </h2>
+          <div className={gridClass}>{completed.map(renderCard)}</div>
+        </section>
       )}
 
       {hasMore && (

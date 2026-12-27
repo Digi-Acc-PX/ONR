@@ -5,13 +5,17 @@ import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 import { DEFAULT_PAGES } from "@/lib/default-data";
 
+/** The rows behind "Website text & photos" are not pages. */
+const onlyPages = <T>(rows: T[] | null): T[] =>
+  (rows || []).filter((row) => (row as { page_type?: string }).page_type !== "site_content");
+
 export async function GET() {
   const auth = await requirePermission("content.edit");
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
   }
   if (!isSupabaseConfigured()) {
-    return NextResponse.json({ pages: getDemoStore().pages });
+    return NextResponse.json({ pages: onlyPages(getDemoStore().pages) });
   }
   const supabase = await createCmsSupabase();
   await syncCodeToCms(false);
@@ -37,7 +41,7 @@ export async function GET() {
         .select("*")
         .order("is_system_page", { ascending: false })
         .order("title", { ascending: true });
-      return NextResponse.json({ pages: refreshed || data || [] });
+      return NextResponse.json({ pages: onlyPages(refreshed || data || []) });
     }
   }
 
@@ -71,11 +75,11 @@ export async function GET() {
         .select("*")
         .order("is_system_page", { ascending: false })
         .order("title", { ascending: true });
-      return NextResponse.json({ pages: migrated || data });
+      return NextResponse.json({ pages: onlyPages(migrated || data) });
     }
   }
 
-  return NextResponse.json({ pages: data });
+  return NextResponse.json({ pages: onlyPages(data) });
 }
 
 export async function POST(request: NextRequest) {

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Play } from "lucide-react";
 import { wrap } from "./ui";
+import { useNandanaContent } from "./content";
 import { getYouTubeId } from "@/lib/media/video-utils";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
@@ -12,6 +13,7 @@ import { nandanaTrack } from "@/lib/nandana/telemetry";
  */
 export function EstateFilms({ videos = [] }: { videos?: Array<{ title?: string; url?: string }> }) {
   const [playing, setPlaying] = useState<string | null>(null);
+  const { estate } = useNandanaContent();
   const films = videos.flatMap((video, i) => {
     const id = getYouTubeId(video.url);
     return id ? [{ id, key: `${id}-${i}`, title: video.title?.trim() || "NANDANA on film" }] : [];
@@ -21,7 +23,7 @@ export function EstateFilms({ videos = [] }: { videos?: Array<{ title?: string; 
   return (
     <div className="bg-[#0C1C13] pb-12 text-white">
       <div className={wrap}>
-        <h3 className="text-xl font-semibold sm:text-2xl">Watch</h3>
+        <h3 className="text-xl font-semibold sm:text-2xl">{estate.videosTitle}</h3>
         <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {films.map((film) => (
             <li key={film.key}>

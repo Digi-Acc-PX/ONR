@@ -1,0 +1,382 @@
+/**
+ * Every word and picture on /nandana. The team edits these in the CMS under
+ * "Website text & photos"; what is written here is what shows until they do.
+ *
+ * A photo is either the name of a picture that ships with the estate library
+ * (public/media/nandana/lib) or the address of an uploaded one.
+ */
+
+export type SoundName = "morning_birds" | "garden_breeze" | "water_calm" | "evening_dusk" | "night_fire" | "city";
+
+const shot = (photo: string, description: string) => ({ photo, description });
+const view = (photo: string, caption: string) => ({ photo, caption });
+
+export const NANDANA_CONTENT = {
+  search: {
+    title: "NANDANA by One Nine Rezo — 60-Acre Low-Density Weekend Cottage Plots Near Hyderabad (Shadnagar)",
+    description:
+      "Experience NANDANA at Eadulapally, 4 km off NH-44 near Shadnagar, Hyderabad. 60-acre walled weekend estate with ~4 cottages per acre, 80% open living earth, 1,585 avenue trees, 1,000 sq. yd. plots from ₹12,499/sq. yd. (first 30 plots), Swiggy & hospital minutes away.",
+    shareTitle: "NANDANA — Stay Rooted in Nature. Relive the G(olden) Days.",
+    shareDescription:
+      "60-acre connected countryside weekend estate near Shadnagar, Hyderabad. ~4 cottages/acre, 80% open earth, barefoot soil, native gardens & everyday city convenience.",
+    shareImage: "/media/nandana/hero-entrance.jpg",
+  },
+  contact: {
+    phone: "+91 95819 19198",
+    whatsappNumber: "919581919198",
+    email: "nandana@oneninerezo.com",
+  },
+  header: {
+    logo: "/media/nandana/nandana-logo.png",
+    companyLink: "One Nine Rezo",
+    bookButton: "Book a visit",
+    links: [
+      { label: "A weekend here", goesTo: "#weekend" },
+      { label: "The estate", goesTo: "#gallery" },
+      { label: "Your plot", goesTo: "#earth" },
+      { label: "Price", goesTo: "#value" },
+      { label: "Location", goesTo: "#connected" },
+    ],
+    menuLinks: [
+      { label: "A weekend at Nandana", goesTo: "#weekend" },
+      { label: "Walk the estate", goesTo: "#gallery" },
+      { label: "Your 1,000 sq. yd.", goesTo: "#earth" },
+      { label: "What gets planted", goesTo: "#planted" },
+      { label: "Price, next to a city villa", goesTo: "#value" },
+      { label: "Location and map", goesTo: "#connected" },
+      { label: "Book a 90-minute visit", goesTo: "#preview-booking" },
+    ],
+  },
+  opening: {
+    headline: "Stay Rooted in Nature.\nRelive the G(olden) Days.",
+    subheadline:
+      "Clean morning air, soil under bare feet, and 80% of your plot left open. 4 km off NH-44, near Shadnagar.",
+    singlePhoto: "",
+    bookButton: "Book a visit",
+    weekendButton: "Spend a weekend here",
+    filmButton: "Watch the film",
+    facts: ["60 Acres", "~4 Cottages per Acre", "Eadulapally", "4 km off NH-44"],
+    scenes: [
+      { label: "Arrive", line: "Friday evening, through the gate", photo: "arrive", focus: 68, mirrored: false, sound: "evening_dusk", seconds: 6 },
+      { label: "Morning", line: "Saturday, mist on the avenue", photo: "mist", focus: 50, mirrored: false, sound: "morning_birds", seconds: 6 },
+      { label: "Outside", line: "Bare feet on real grass", photo: "barefoot", focus: 55, mirrored: false, sound: "morning_birds", seconds: 6 },
+      { label: "Clubhouse", line: "The planned pool and lawn", photo: "lawn", focus: 35, mirrored: false, sound: "water_calm", seconds: 6 },
+      { label: "Rest", line: "An afternoon with nothing in it", photo: "swing", focus: 32, mirrored: true, sound: "garden_breeze", seconds: 6 },
+      { label: "Evening", line: "Sunset from the upper terrace", photo: "terrace", focus: 62, mirrored: false, sound: "evening_dusk", seconds: 6 },
+    ],
+  },
+  question: {
+    heading: "When did your family last spend a full Sunday without traffic, malls, or screens?",
+    intro: "Drag the line to trade the city for Nandana. Then spend the whole weekend there.",
+    button: "Spend a weekend here",
+    silentButton: "Without sound",
+    cityLabel: "City",
+    hereLabel: "Nandana",
+    times: [
+      { label: "Morning", cityPhoto: "city-balcony", cityDescription: "A balcony facing other apartment towers", herePhoto: "coffee", hereDescription: "Filter coffee on a veranda" },
+      { label: "Afternoon", cityPhoto: "city-kids", cityDescription: "Children on a sofa with a tablet", herePhoto: "barefoot", hereDescription: "Children running barefoot on a lawn" },
+      { label: "Evening", cityPhoto: "city-traffic", cityDescription: "City traffic at a standstill", herePhoto: "bonfire", hereDescription: "A family around a bonfire" },
+    ],
+  },
+  weekend: {
+    hours: [
+      {
+        day: "Friday", time: "6:30 pm", title: "Leave the highway. Breathe out.",
+        text: "Turn off NH-44. Four kilometres later, roll the windows down as 110 Kadamba avenue trees and the evening breeze bring your family in.",
+        cityLine: "The same red signal, for the third time.", cityPhoto: "city-traffic", sound: "evening_dusk", addToVisit: "",
+        photos: [shot("arrive", "A car arriving through the Nandana gate"), shot("gate", "The entry gateway in daylight"), shot("boulevard", "The jacaranda boulevard")],
+      },
+      {
+        day: "Saturday", time: "6:30 am", title: "Coffee before anyone calls.",
+        text: "Wake to birdsong instead of traffic. Filter coffee on a shaded veranda, then bare feet on real soil.",
+        cityLine: "An alarm, and a truck reversing under the window.", cityPhoto: "city-balcony", sound: "morning_birds", addToVisit: "Parents’ Slow Mornings",
+        photos: [shot("coffee", "Filter coffee on the veranda"), shot("cups", "Two hot cups on the veranda ledge"), shot("veranda", "A veranda chair facing the garden")],
+      },
+      {
+        day: "Saturday", time: "8:00 am", title: "Breakfast starts in your garden.",
+        text: "Pick coriander, tangy gongura and tomatoes from your own beds. Keep native cows or country hens, if you would like to.",
+        cityLine: "Vegetables arrive in a plastic bag, ordered on a phone.", cityPhoto: "city-street", sound: "garden_breeze", addToVisit: "Organic Kitchen Garden",
+        photos: [shot("gardeners", "A couple picking vegetables from their own beds"), shot("watering", "A mother and child watering the garden")],
+      },
+      {
+        day: "Saturday", time: "10:30 am", title: "The children are outside. All of them.",
+        text: "Cycling down traffic-free 30 ft lanes, climbing trees, playing barefoot in Isuka Tinnelu sand pits.",
+        cityLine: "A tablet, because there is nowhere safe to send them.", cityPhoto: "city-kids", sound: "morning_birds", addToVisit: "Screen-Free Childhood",
+        photos: [shot("barefoot", "Children running barefoot on the lawn"), shot("cycling", "A family cycling the boulevard"), shot("cricket", "Cricket on the back lawn")],
+      },
+      {
+        day: "Saturday", time: "12:30 pm", title: "Cook what you just picked.",
+        text: "At the planned Garden Kitchen, visiting families pick fresh vegetables straight from the beds, whether they own a plot or are here for the first time.",
+        cityLine: "Forty minutes waiting for a table at the mall.", cityPhoto: "city-street", sound: "garden_breeze", addToVisit: "Live Garden Kitchen",
+        photos: [shot("kitchen", "The planned Garden Kitchen"), shot("harvest", "A basket of tomatoes and curry leaves")],
+      },
+      {
+        day: "Saturday", time: "3:00 pm", title: "Nothing on the calendar.",
+        text: "A swing in the shade, a book, leaves moving overhead. Nobody needs you to be anywhere.",
+        cityLine: "An afternoon gone in a parking queue.", cityPhoto: "city-traffic", sound: "garden_breeze", addToVisit: "",
+        photos: [shot("swing", "Reading on the veranda swing"), shot("teak-swing", "A wooden swing under a tree"), shot("terrace", "Sitting out on the upper terrace")],
+      },
+      {
+        day: "Saturday", time: "5:00 pm", title: "A swim, then a match.",
+        text: "The planned 36,000 sq. ft. clubhouse has a bio-swimming pool, box cricket, 2 pickleball courts, a skating rink and an open-air theatre.",
+        cityLine: "Four walls, waiting for the day to cool down.", cityPhoto: "city-balcony", sound: "water_calm", addToVisit: "Bio-Pool & Sunset Plunge",
+        photos: [shot("pool-day", "Families in the clubhouse pool"), shot("lawn", "The pool and lawn"), shot("pickleball", "An evening game of pickleball"), shot("skating", "Children at the skating rink")],
+      },
+      {
+        day: "Saturday", time: "7:30 pm", title: "A long table, and nobody in a hurry.",
+        text: "Dinner in the open air, with grandparents, children and friends passing the same dishes.",
+        cityLine: "Dinner in front of a screen, everyone at a different time.", cityPhoto: "city-kids", sound: "evening_dusk", addToVisit: "",
+        photos: [shot("dining", "A long family dinner at the clubhouse"), shot("theatre", "A film on the lawn at the open-air theatre"), shot("pool-twilight", "The clubhouse pool at dusk")],
+      },
+      {
+        day: "Saturday", time: "9:30 pm", title: "A fire on your own lawn.",
+        text: "Chairs pulled close, stars overhead, and 800 sq. yd. of open earth around you.",
+        cityLine: "The neighbour’s television, through the wall.", cityPhoto: "city-balcony", sound: "night_fire", addToVisit: "Bonfire & Star-Gazing Lawn",
+        photos: [shot("bonfire", "A family around a bonfire"), shot("stars", "A night sky full of stars"), shot("embers", "Glowing embers")],
+      },
+      {
+        day: "Sunday", time: "6:30 am", title: "Up before the sun, for once.",
+        text: "Walk the avenue while the mist is still there, or sit quietly on your own lawn.",
+        cityLine: "Sleeping till ten, curtains drawn on the next tower.", cityPhoto: "city-balcony", sound: "morning_birds", addToVisit: "",
+        photos: [shot("mist", "Morning mist along the avenue"), shot("sunrise", "Sitting quietly on the lawn at sunrise"), shot("walkers", "An early walk under the trees")],
+      },
+      {
+        day: "Sunday", time: "10:00 am", title: "Breakfast on a blanket.",
+        text: "Under your own tree, with nothing booked and no bill at the end.",
+        cityLine: "Another delivery app, another plastic box.", cityPhoto: "city-street", sound: "garden_breeze", addToVisit: "",
+        photos: [shot("picnic", "A family picnic under a tree"), shot("shoulders", "A child riding on their father’s shoulders"), shot("neighbours", "Neighbours stopping to talk on the lane")],
+      },
+      {
+        day: "Sunday", time: "11:30 am", title: "Plant something that grows with them.",
+        text: "A sapling your child can measure themselves against, visit after visit.",
+        cityLine: "Tuition, homework, then a screen.", cityPhoto: "city-kids", sound: "garden_breeze", addToVisit: "",
+        photos: [shot("sapling", "A grandfather and child planting a sapling"), shot("tree-court", "Three generations sitting around a tree")],
+      },
+    ],
+    addButton: "Add to my visit",
+    addedButton: "Added to my visit",
+    inTheCity: "in the city",
+    sameHour: "Same hour in the city:",
+    homePhoto: "family",
+    homePhotoDescription: "Three generations on the cottage steps",
+    homeTitle: "Sunday, 6 pm. Time to head back.",
+    homeText:
+      "Tomorrow it is traffic, lifts and screens again. Or stay into Monday, work with the trees outside your window, and leave when you are ready. Estate care looks after the grounds from Monday to Friday.",
+    homeNote: "Fifteen resort weekends a year at ₹20,000 each is ₹3 lakh gone every year, on places you never own.",
+    visitButton: "Visit this Saturday",
+    againButton: "Live the weekend again",
+  },
+  tabs: {
+    estate: "Estate",
+    plot: "Your plot",
+    planting: "Planting",
+    price: "Price",
+    location: "Location",
+    nextWord: "Next:",
+    plotPhoto: "plot",
+    plantingPhoto: "boulevard",
+    pricePhoto: "cottage-west",
+    locationPhoto: "drive-nh44",
+  },
+  estate: {
+    title: "Walk the estate",
+    tourButton: "Take the tour",
+    tourShortButton: "Tour",
+    pauseButton: "Pause",
+    note: "Artist’s impressions. Final layout, buildings and planting may differ.",
+    videosTitle: "Watch",
+    places: [
+      { label: "The gate", cover: "gate", sound: "evening_dusk", pictures: [view("arrive", "Driving in"), view("gate", "The entry gateway"), view("lane", "A 30 ft internal lane")] },
+      { label: "The avenue", cover: "boulevard", sound: "morning_birds", pictures: [view("boulevard", "The jacaranda boulevard"), view("mist", "Early mist on the avenue"), view("cycling", "Cycling the boulevard"), view("walkers", "A morning walk")] },
+      { label: "Parks", cover: "park-gazebo", sound: "garden_breeze", pictures: [view("park-gazebo", "The gazebo in the circular park"), view("park-linear", "The linear park"), view("sunrise", "A quiet deck at sunrise")] },
+      { label: "Your plot", cover: "plot", sound: "garden_breeze", pictures: [view("plot", "One 1,000 sq. yd. plot, 90 × 100 ft"), view("plots", "Plots side by side"), view("plot-pool", "A garden of your own, with an optional plunge pool"), view("gardeners", "Your own vegetable beds"), view("sapling", "Planting together")] },
+      { label: "The cottage", cover: "cottage-west", sound: "garden_breeze", pictures: [view("cottage-west", "A west-facing cottage. Building one is optional."), view("cottage-east", "An east-facing cottage"), view("living", "The living room opens to the lawn"), view("veranda", "Morning on the veranda"), view("swing", "An afternoon on the swing"), view("terrace", "Sunset from the upper terrace")] },
+      { label: "Clubhouse", cover: "pool-twilight", sound: "water_calm", pictures: [view("club-aerial", "The planned clubhouse and courts"), view("pool-day", "The pool by day"), view("pool-twilight", "The pool at dusk"), view("dining", "Open-air dining"), view("lawn", "The clubhouse lawn and pool")] },
+      { label: "Play", cover: "pickleball", sound: "morning_birds", pictures: [view("courts", "Pickleball and box cricket"), view("pickleball", "An evening game"), view("skating", "The skating rink"), view("barefoot", "Barefoot on the grass"), view("cricket", "Cricket on your own lawn")] },
+      { label: "Evenings", cover: "bonfire", sound: "night_fire", pictures: [view("bonfire", "A fire on the lawn"), view("theatre", "The open-air theatre"), view("stars", "A sky you can see"), view("family", "Three generations on the steps")] },
+    ],
+  },
+  plot: {
+    title: "Your 1,000\u00a0sq.\u00a0yd., from above",
+    intro: "About 800 sq. yd. of open ground around an optional cottage of about 200 sq. yd. Tap a marker to look closer.",
+    photo: "/media/nandana/plot-top-view-1000.jpg",
+    photoDescription: "Top-view aerial layout of a 1,000 sq. yd. NANDANA plot showing 80% open earth and 20% optional cottage",
+    visitLink: "Stand on a real 1,000 sq. yd. plot",
+    note: "Land ownership is independent of optional cottage construction (separate scope, cost & approvals).",
+    areas: [
+      { tab: "1 · Living Lawn & Trail", badge: "80% Open Living Earth", title: "Barefoot Lawn & Stepping-Stone Trail", photo: "/media/nandana/zone-lawn.jpg", text: "Expansive natural grass, flowering boundary hedges, and stone walkways—giving children barefoot play space and room for kitchen beds.", markerFromTop: 33, markerFromLeft: 47 },
+      { tab: "2 · Garden Pavilion", badge: "Outdoor Hosting", title: "Shaded Garden Pavilion & Orchard Corner", photo: "/media/nandana/zone-pavilion.jpg", text: "A breezy corner gazebo framed by tropical foliage and flowering shrubs for weekend family lunches, reading, and evening tea.", markerFromTop: 14, markerFromLeft: 77 },
+      { tab: "3 · Tree Courtyard & Parking", badge: "Arrival & Shade", title: "Tree Courtyard & 3-Car Lawn Pavers", photo: "/media/nandana/zone-courtyard.jpg", text: "A warm stone-plinth seating courtyard beneath a mature shade tree, paired with permeable grass-paver parking for visiting family and friends.", markerFromTop: 64, markerFromLeft: 26 },
+      { tab: "4 · Optional Cottage", badge: "20% Optional Cottage", title: "Optional Weekend Cottage & Terrace", photo: "/media/nandana/zone-cottage.jpg", text: "Stone-and-terracotta cottage with an upper sit-out terrace and private veranda—built only when and how you choose (separate scope & cost).", markerFromTop: 49, markerFromLeft: 71 },
+    ],
+  },
+  planting: {
+    title: "Planted from day one",
+    note: "Quantities from the Sumanjali Landscape bill of quantities.",
+    cards: [
+      { photo: "/media/nandana/lib/boulevard-w.jpg", photoDescription: "Jacaranda and canopy trees lining the boulevard", title: "1,585 avenue and median trees", text: "6–10 ft mature saplings: 110 Kadamba entry boulevard trees, 100 tropical median trees, and 1,375 trees across 7 themed flowering and canopy lanes." },
+      { photo: "/media/nandana/lib/gate-w.jpg", photoDescription: "Layered shrubs around the entry gateway", title: "2,487 shrubs along the entry", text: "Dense layered plantings of Spider Lily, Bougainvillea, Torch Ginger, and Eugenia framing the 50 ft arrival corridor." },
+      { photo: "/media/nandana/lib/lane-w.jpg", photoDescription: "A planted internal lane", title: "Heritage Banyan and rainwater pits", text: "A preserved Heritage Banyan is the focal point, with rainwater harvesting pits along the internal lanes." },
+    ],
+  },
+  price: {
+    title: "What ₹5 crore buys in the city, and what it buys here.",
+    budgetLabel: "Pick a budget",
+    budgets: [
+      { label: "₹1.25 Cr · Land", crore: 1.25 },
+      { label: "₹2.50 Cr · Cottage", crore: 2.5 },
+      { label: "₹3.75 Cr · Row Villa", crore: 3.75 },
+      { label: "₹5.00 Cr · City Villa", crore: 5 },
+    ],
+    ratePerSqYd: 12499,
+    large: {
+      button: "1,000 sq. yd. (~₹1.25 Cr)",
+      landCrore: 1.25,
+      cottageCrore: 1,
+      saving: "₹25.01 Lakhs",
+      formSummary: "1,000 sq. yd. (~₹1.25 Cr Plot · First 30 Rate)",
+    },
+    small: {
+      button: "666.66 sq. yd. (~₹83.33 L)",
+      landCrore: 0.8333,
+      cottageCrore: 0.75,
+      saving: "₹16.67 Lakhs",
+      formSummary: "666.66 sq. yd. (~₹83.33 L Plot · First 30 Rate)",
+    },
+    cityHeading: "A typical West Hyderabad option",
+    cityOptions: {
+      villa: { title: "A villa on about 280 sq. yd.", density: "10–14+ Homes / Acre", sqYd: 280, text: "About 10–14+ homes to an acre, narrow paved edges and no room for an orchard.", photo: "city-street", photoDescription: "A tight row of city villas" },
+      rowVilla: { title: "A compact row villa", density: "14–18 Homes / Acre", sqYd: 200, text: "About 180–220 sq. yd. of land, close neighbours and city traffic every day.", photo: "city-street", photoDescription: "A tight row of city villas" },
+      flat: { title: "A high-rise 3BHK flat", density: "80–120 Families / Acre", sqYd: 45, text: "Shared lifts, a concrete balcony and no soil of your own, with about 80–120 families to an acre.", photo: "city-balcony", photoDescription: "A balcony facing other towers" },
+    },
+    cityGroundLabel: "Your own open ground",
+    cityGroundValue: "Minimal / Paved",
+    cityMoneyLabel: "Money left over",
+    cityMoneyValue: "₹0 Cr",
+    drawnAgainst: "drawn against 1,000",
+    hereHeading: "NANDANA, ₹{rate}/sq. yd. for the first 30 plots",
+    landOnlyTitle: "A full {size} sq. yd. freehold plot",
+    landOnlyText: "About ₹{land} Cr at the first-30 rate of ₹{rate}/sq. yd., with about ₹{left} Cr left for an optional cottage whenever you choose.",
+    landOnlyPhoto: "gardeners",
+    landOnlyPhotoDescription: "A couple in their own garden",
+    cottageTitle: "{size} sq. yd. and a cottage, with about ₹{left} Cr left",
+    cottageText: "About ₹{land} Cr buys the land. Add an optional cottage on about 20% of it, and about ₹{left} Cr is still yours.",
+    cottagePhoto: "cottage-west",
+    cottagePhotoDescription: "A cottage on its own lawn at Nandana",
+    openEarthLabel: "80% Open Earth",
+    cottageShareLabel: "20% Optional Cottage",
+    savingLine: "{saving} less than the Phase 4 price. Estate care Monday to Friday.",
+    costSheetButton: "Get the first-30 cost sheet",
+  },
+  location: {
+    title: "Quiet fields, with the town close by.",
+    groups: [
+      {
+        label: "Daily needs",
+        places: [
+          { name: "Shadnagar Town & Swiggy Hub", note: "Doorstep food delivery, groceries & pharmacies (4 km)", time: "~13–20 min", status: "Active", latitude: 17.0715, longitude: 78.2035 },
+          { name: "Shadnagar Government Hospital", note: "Accessible medical care minutes away", time: "13 min", status: "Active", latitude: 17.0695, longitude: 78.2062 },
+          { name: "Shadnagar Railway Station", note: "Rail connectivity with ongoing upgrade works", time: "20 min", status: "Active", latitude: 17.068, longitude: 78.2015 },
+          { name: "RGIA International Airport", note: "Direct NH-44 corridor to Shamshabad", time: "51 min", status: "Active", latitude: 17.2403, longitude: 78.4294 },
+        ],
+      },
+      {
+        label: "Study and wellbeing",
+        places: [
+          { name: "Symbiosis International University", note: "SIT & SIBM Hyderabad in Nandigama Mandal", time: "10 min", status: "Operational", latitude: 17.1368, longitude: 78.2141 },
+          { name: "Kanha Shanti Vanam", note: "Heartfulness global meditation sanctuary", time: "19 min", status: "Operational", latitude: 17.1764, longitude: 78.2741 },
+          { name: "Heartfulness International School", note: "Nature-integrated schooling nearby", time: "22 min", status: "Operational", latitude: 17.179, longitude: 78.279 },
+          { name: "NRSC (ISRO) Campus", note: "National Remote Sensing Centre, Shadnagar", time: "29 min", status: "Operational", latitude: 17.0285, longitude: 78.1872 },
+        ],
+      },
+      {
+        label: "Jobs and roads",
+        places: [
+          { name: "AWS Data Center (Chandanvelly)", note: "Operational Hyderabad cloud campus, expanding", time: "~25–30 min", status: "Operational", latitude: 17.2121, longitude: 78.1857 },
+          { name: "Penjerla & Kothur Industrial Belt", note: "Logistics & employment growth corridor", time: "33 min", status: "Operational", latitude: 17.152, longitude: 78.292 },
+          { name: "Regional Ring Road (RRR)", note: "Southern Telangana orbital connectivity", time: "Corridor", status: "Proposed", latitude: 17.095, longitude: 78.26 },
+          { name: "Isha Yoga Center (Shabad)", note: "300-acre wellness campus reported in Shabad", time: "Nearby Belt", status: "Reported / Proposed", latitude: 17.153, longitude: 78.141 },
+        ],
+      },
+    ],
+    mapLabel: "60 Acres · Eadulapally",
+    questionsTitle: "Before you drive down",
+    questions: [
+      { question: "How is NANDANA different from a remote farmhouse?", answer: "At Eadulapally (4 km off NH-44), NANDANA is 10 min from Symbiosis University, 13 min from Shadnagar Government Hospital, 19 min from Kanha Shanti Vanam, and minutes from Shadnagar Town with active Swiggy delivery and pharmacies." },
+      { question: "Do I have to build a cottage right away?", answer: "No. Plot ownership is independent of cottage construction—enjoy your 1,000 or 666.66 sq. yd. land as a garden first and build an optional ~20% footprint cottage on your own timeline (separate scope, cost & approvals)." },
+      { question: "Can I work from home here or host occasional weekend stays?", answer: "Yes—zero internal traffic and quick NH-44/Airport reach make it ideal for calm remote workweeks, and owners may explore occasional weekend hosting subject to community guidelines and local norms." },
+    ],
+  },
+  drive: {
+    title: "The drive down",
+    stages: [
+      { title: "Leave the towers", photo: "drive-district", photoDescription: "The city's office district at sunset" },
+      { title: "Out on the Ring Road", photo: "drive-orr", photoDescription: "A car on the expressway" },
+      { title: "South on NH-44", photo: "drive-nh44", photoDescription: "A car on the highway at golden hour" },
+      { title: "Turn off. Four km to go.", photo: "drive-orchard", photoDescription: "A quiet road under trees" },
+      { title: "You are here", photo: "gate", photoDescription: "The Nandana entry gateway" },
+    ],
+  },
+  booking: {
+    photo: "family",
+    photoDescription: "Three generations sitting together on the steps of a cottage",
+    title: "Come for 90 minutes. No pressure.",
+    intro: "Drive the 60 acres, stand on a real plot, and read the cost sheet over refreshments at the Garden Kitchen.",
+    planLabel: "What happens in the 90 minutes",
+    plan: [
+      { title: "Drive the estate, 25 minutes", text: "The Kadamba entry boulevard, the tree canopy and the preserved Heritage Banyan." },
+      { title: "Walk a real plot, 35 minutes", text: "Stand on a 1,000 or 666.66 sq. yd. plot and feel the space, the breeze and the open sky." },
+      { title: "Garden Kitchen and cost sheet, 30 minutes", text: "Refreshments, then an itemised plot and optional cottage cost sheet, valid for 7 days." },
+    ],
+    timeLabel: "Pick a time *",
+    times: [
+      { label: "This Saturday · 9:30 AM (Morning Light)", kind: "saturday_morning" },
+      { label: "This Saturday · 4:00 PM (Golden Hour)", kind: "saturday_afternoon" },
+      { label: "This Sunday · 9:30 AM (Family Preview)", kind: "sunday_morning" },
+      { label: "NRI Live Video Walkthrough (WhatsApp / Zoom)", kind: "advisor_call" },
+    ],
+    yourTime: "Your time",
+    plotSize: "Plot size",
+    wishes: "What you’d like to see",
+    nameLabel: "Full name *",
+    namePlaceholder: "Your full name",
+    phoneLabel: "Phone / WhatsApp *",
+    phonePlaceholder: "10 digits, or +country code",
+    profileLabel: "You are",
+    interestLabel: "Interested in",
+    button: "Book my visit",
+    sending: "Confirming...",
+    whatsappButton: "Book on WhatsApp",
+    whatsappMessage: "Hi One Nine Rezo Team, I'd like to confirm my 90-Minute Garden Kitchen Preview at NANDANA.",
+    thankYou: "Thank you. Your 90-minute visit ({time}) is reserved. A Nandana specialist will call you within 30 minutes.",
+    routeLink: "Open WhatsApp for your route pin",
+  },
+  phoneBar: {
+    whatsapp: "WhatsApp",
+    whatsappMessage: "Hi One Nine Rezo, I'd like to book a 90-minute Garden Kitchen Preview at NANDANA.",
+    questions: "Questions",
+    book: "Book a visit",
+  },
+  help: {
+    button: "Questions",
+    title: "Questions about Nandana",
+    whatsappButton: "Ask us on WhatsApp",
+    whatsappMessage: "Hi One Nine Rezo, I have a quick question about NANDANA.",
+    answers: [
+      { question: "Where is it, and what is nearby?", answer: "NANDANA is at Eadulapally, 4 km off NH-44 near Shadnagar. Symbiosis University is 10 minutes away, Shadnagar Government Hospital 13 and Kanha Shanti Vanam 19. Shadnagar town, with Swiggy delivery, is minutes away." },
+      { question: "What do the first 30 plots cost?", answer: "The first 30 plots are ₹12,499 per sq. yd., plot cost only: about ₹1.25 Cr for 1,000 sq. yd. or ₹83.33 L for 666.66 sq. yd. We are taking expressions of interest and private previews while TG RERA and LP approvals are in process." },
+      { question: "Do I have to build a cottage right away?", answer: "No. Owning the plot does not require building. Enjoy it as a garden first and add a cottage on about 20% of it whenever you choose. The cottage has its own scope, cost and approvals." },
+      { question: "What happens on a visit?", answer: "About 90 minutes, no pressure: a 25-minute estate drive past the Kadamba avenue and Heritage Banyan, a 35-minute walk on a real plot, then 30 minutes at the Garden Kitchen with refreshments and a cost sheet valid for 7 days." },
+    ],
+  },
+  footer: {
+    presentedBy: "Presented by One Nine Rezo Private Limited, led by Kranthi Kurapati.",
+    officeTitle: "Corporate Office",
+    address: "Unit 109, Block-B, First Floor, Asian Sun City, Behind AMB Mall, Kothaguda X Road, Kondapur, Hyderabad 500084",
+    disclosuresTitle: "Disclosures",
+    disclosure:
+      "Plot ownership is independent of optional cottage construction. TG RERA & LP approvals in process (Expression of Interest / Private Preview). Pictures on this page are artist’s impressions.",
+  },
+};
+
+export type NandanaContent = typeof NANDANA_CONTENT;

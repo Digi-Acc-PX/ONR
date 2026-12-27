@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { initGlobalNandanaTracker, nandanaTrack } from "@/lib/nandana/telemetry";
+import { useNandanaContent } from "./content";
 
 export type NandanaPlotTierId = "signature_1000" | "mid_666" | "entry_400";
 
@@ -10,13 +11,6 @@ export const LIFESTYLE_CHIPS = [
   "Mango & Guava Orchard",
   "Bonfire & Star-Gazing Lawn",
   "Organic Kitchen Garden",
-] as const;
-
-export const WEEKEND_SLOTS = [
-  "This Saturday · 9:30 AM (Morning Light)",
-  "This Saturday · 4:00 PM (Golden Hour)",
-  "This Sunday · 9:30 AM (Family Preview)",
-  "NRI Live Video Walkthrough (WhatsApp / Zoom)",
 ] as const;
 
 interface NandanaExperienceContextValue {
@@ -42,11 +36,10 @@ const NandanaExperienceContext = createContext<NandanaExperienceContextValue | n
 
 export function NandanaExperienceProvider({ children }: { children: React.ReactNode }) {
   const [selectedTier, setSelectedTier] = useState<NandanaPlotTierId>("signature_1000");
-  const [selectedPlotSummary, setSelectedPlotSummary] = useState<string>(
-    "1,000 sq. yd. (~₹1.25 Cr Plot · First 30 Rate)"
-  );
+  const { booking, price } = useNandanaContent();
+  const [selectedPlotSummary, setSelectedPlotSummary] = useState<string>(price.large.formSummary);
   const [sanctuaryPrefs, setSanctuaryPrefs] = useState<string[]>([]);
-  const [selectedSlot, setSelectedSlot] = useState<string>(WEEKEND_SLOTS[0]);
+  const [selectedSlot, setSelectedSlot] = useState<string>(booking.times[0].label);
   const [quickGuideOpen, setQuickGuideOpen] = useState(false);
   const [weekendOpen, setWeekendOpen] = useState(false);
 

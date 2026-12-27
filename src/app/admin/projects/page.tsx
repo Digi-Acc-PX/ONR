@@ -526,6 +526,15 @@ export default function AdminProjectsPage() {
                   <p className="text-xs text-slate-500">
                     Live URL: <code className="font-mono text-[var(--onr-deep-blue)]">{getProjectLiveUrl(selected.slug)}</code>
                   </p>
+                  {selected.slug === "nandana" && (
+                    <p className="mt-1 text-xs text-slate-600">
+                      To change the words and photos on this page, use{" "}
+                      <Link href="/admin/content" className="font-semibold text-[var(--onr-deep-blue)] underline">
+                        Website text & photos
+                      </Link>
+                      .
+                    </p>
+                  )}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {!creating && (

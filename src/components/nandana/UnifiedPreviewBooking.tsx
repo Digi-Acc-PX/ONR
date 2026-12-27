@@ -2,36 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import { Calendar, CheckCircle2, MessageCircle } from "lucide-react";
-import {
-  useNandanaExperience,
-  WEEKEND_SLOTS,
-} from "./NandanaExperienceContext";
+import { useNandanaExperience } from "./NandanaExperienceContext";
+import { useNandanaContent } from "./content";
 import { Photo } from "./Photo";
 import { bodyText, btnPrimary, btnSecondary, h2, sectionPad, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 import { normaliseBookingPhone } from "@/lib/nandana/phone";
-
-const AGENDA_STEPS = [
-  {
-    title: "Drive the estate, 25 minutes",
-    desc: "The Kadamba entry boulevard, the tree canopy and the preserved Heritage Banyan.",
-  },
-  {
-    title: "Walk a real plot, 35 minutes",
-    desc: "Stand on a 1,000 or 666.66 sq. yd. plot and feel the space, the breeze and the open sky.",
-  },
-  {
-    title: "Garden Kitchen and cost sheet, 30 minutes",
-    desc: "Refreshments, then an itemised plot and optional cottage cost sheet, valid for 7 days.",
-  },
-];
-
-const SLOT_CODES: Record<(typeof WEEKEND_SLOTS)[number], string> = {
-  [WEEKEND_SLOTS[0]]: "saturday_morning",
-  [WEEKEND_SLOTS[1]]: "saturday_afternoon",
-  [WEEKEND_SLOTS[2]]: "sunday_morning",
-  [WEEKEND_SLOTS[3]]: "advisor_call",
-};
 
 const INTEREST_OPTIONS = [
   "1,000 sq. yd. Plot + Optional Cottage",
@@ -48,6 +24,7 @@ export function UnifiedPreviewBooking() {
     setSelectedPlotSummary,
     sanctuaryPrefs,
   } = useNandanaExperience();
+  const { booking, contact } = useNandanaContent();
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -68,10 +45,10 @@ export function UnifiedPreviewBooking() {
   }, []);
 
   // Only what the visitor chose themselves. Nothing is filled in for them.
-  const prefsLabel = sanctuaryPrefs.join(", ");
+  const prefsLabel = sanctuaryPrefs.join(", ").slice(0, 400);
 
-  const waUrl = `https://wa.me/919581919198?text=${encodeURIComponent(
-    `Hi One Nine Rezo Team, I'd like to confirm my 90-Minute Garden Kitchen Preview at NANDANA.\n` +
+  const waUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
+    `${booking.whatsappMessage}\n` +
       `• Slot: ${selectedSlot}\n` +
       `• Name: ${name.trim() || "Guest"} (${phone.trim() || "Not entered"})\n` +
       `• Profile: ${buyerType}\n` +
@@ -105,7 +82,7 @@ export function UnifiedPreviewBooking() {
           slot_label: selectedSlot,
           preferences: prefsLabel,
           selected_tier: mappedTier,
-          preferred_slot: SLOT_CODES[selectedSlot as keyof typeof SLOT_CODES] ?? "saturday_morning",
+          preferred_slot: booking.times.find((t) => t.label === selectedSlot)?.kind ?? "saturday_morning",
           utm_source: utm.utm_source,
           utm_medium: utm.utm_medium,
           utm_campaign: utm.utm_campaign,
@@ -137,35 +114,34 @@ export function UnifiedPreviewBooking() {
     <section id="preview-booking" className={`bg-[#F8F8F4] ${sectionPad}`}>
       <div className={wrap}>
         <div className="relative mb-6 flex aspect-[4/3] items-end overflow-hidden rounded-2xl landscape:aspect-[21/8]">
-          <Photo k="family" alt="Three generations sitting together on the steps of a cottage" />
+          <Photo k={booking.photo} alt={booking.photoDescription} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
           <h2 className={`relative max-w-[22ch] p-5 sm:p-8 ${h2} !text-white`}>
-            Come for 90 minutes. No pressure.
+            {booking.title}
           </h2>
         </div>
         <p className={`max-w-[58ch] ${bodyText}`}>
-          Drive the 60 acres, stand on a real plot, and read the cost sheet over refreshments at
-          the Garden Kitchen.
+          {booking.intro}
         </p>
 
         {/* Phones get the plan folded away, so the form comes sooner. */}
         <details className="mt-5 border-y border-[#14231B]/15 md:hidden">
           <summary className="flex min-h-[48px] cursor-pointer items-center text-sm font-semibold text-[#07547A]">
-            What happens in the 90 minutes
+            {booking.planLabel}
           </summary>
-          {AGENDA_STEPS.map((item) => (
-            <div key={item.title} className="pb-4">
+          {booking.plan.map((item, i) => (
+            <div key={i} className="pb-4">
               <p className="text-sm font-semibold text-[#14231B]">{item.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-[#3C4C43]">{item.desc}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#3C4C43]">{item.text}</p>
             </div>
           ))}
         </details>
 
         <div className="mt-8 hidden gap-6 md:grid md:grid-cols-3">
-          {AGENDA_STEPS.map((item) => (
-            <div key={item.title} className="border-t border-[#14231B]/20 pt-4">
+          {booking.plan.map((item, i) => (
+            <div key={i} className="border-t border-[#14231B]/20 pt-4">
               <p className="text-sm font-semibold text-[#14231B]">{item.title}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#3C4C43]">{item.desc}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#3C4C43]">{item.text}</p>
             </div>
           ))}
         </div>
@@ -175,11 +151,11 @@ export function UnifiedPreviewBooking() {
           className="mt-10 rounded-2xl border border-[#14231B]/12 bg-white p-5 shadow-[0_24px_60px_-32px_rgba(8,20,13,0.25)] sm:p-9"
         >
           <div className="text-sm font-bold text-[#101C16]">
-            Pick a time *
+            {booking.timeLabel}
           </div>
 
           <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2" role="radiogroup">
-            {WEEKEND_SLOTS.map((slot) => {
+            {booking.times.map(({ label: slot }) => {
               const active = selectedSlot === slot;
               return (
                 <button
@@ -207,16 +183,16 @@ export function UnifiedPreviewBooking() {
             className={`mt-4 grid gap-3 border-y border-[#14231B]/12 py-4 ${prefsLabel ? "md:grid-cols-3" : "md:grid-cols-2"}`}
           >
             <div>
-              <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">Your time</div>
+              <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">{booking.yourTime}</div>
               <div className="text-[13px] font-bold text-[#101C16]">{selectedSlot}</div>
             </div>
             <div>
-              <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">Plot size</div>
+              <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">{booking.plotSize}</div>
               <div className="text-[13px] font-bold text-[#07547A]">{selectedPlotSummary}</div>
             </div>
             {prefsLabel && (
               <div>
-                <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">What you’d like to see</div>
+                <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">{booking.wishes}</div>
                 <div className="text-[13px] font-bold text-[#12432E]">{prefsLabel}</div>
               </div>
             )}
@@ -229,7 +205,7 @@ export function UnifiedPreviewBooking() {
                 htmlFor="nandana-vname"
                 className="mb-1.5 block text-xs font-bold text-[#101C16]"
               >
-                Full name *
+                {booking.nameLabel}
               </label>
               <input
                 id="nandana-vname"
@@ -237,7 +213,7 @@ export function UnifiedPreviewBooking() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Your full name"
+                placeholder={booking.namePlaceholder}
                 className="min-h-[44px] w-full rounded-lg border border-[#12432E]/25 bg-white px-3 py-2.5 text-sm text-[#101C16]"
               />
             </div>
@@ -247,7 +223,7 @@ export function UnifiedPreviewBooking() {
                 htmlFor="nandana-vphone"
                 className="mb-1.5 block text-xs font-bold text-[#101C16]"
               >
-                Phone / WhatsApp *
+                {booking.phoneLabel}
               </label>
               <input
                 id="nandana-vphone"
@@ -256,7 +232,7 @@ export function UnifiedPreviewBooking() {
                 maxLength={20}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="10 digits, or +country code"
+                placeholder={booking.phonePlaceholder}
                 className="min-h-[44px] w-full rounded-lg border border-[#12432E]/25 bg-white px-3 py-2.5 text-sm text-[#101C16]"
               />
             </div>
@@ -266,7 +242,7 @@ export function UnifiedPreviewBooking() {
                 htmlFor="nandana-vprofile"
                 className="mb-1.5 block text-xs font-bold text-[#101C16]"
               >
-                You are
+                {booking.profileLabel}
               </label>
               <select
                 id="nandana-vprofile"
@@ -285,7 +261,7 @@ export function UnifiedPreviewBooking() {
                 htmlFor="nandana-vinterest"
                 className="mb-1.5 block text-xs font-bold text-[#101C16]"
               >
-                Interested in
+                {booking.interestLabel}
               </label>
               <select
                 id="nandana-vinterest"
@@ -318,7 +294,7 @@ export function UnifiedPreviewBooking() {
               className={`w-full sm:w-auto ${btnPrimary}`}
             >
               <Calendar className="h-4 w-4" />
-              {submitting ? "Confirming..." : "Book my visit"}
+              {submitting ? booking.sending : booking.button}
             </button>
 
             <a
@@ -329,7 +305,7 @@ export function UnifiedPreviewBooking() {
               className={`w-full sm:w-auto ${btnSecondary}`}
             >
               <MessageCircle className="h-4 w-4" />
-              Book on WhatsApp
+              {booking.whatsappButton}
             </a>
           </div>
 
@@ -337,8 +313,7 @@ export function UnifiedPreviewBooking() {
             <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-[#12432E]/30 bg-white p-3.5 text-sm font-semibold text-[#0B2C1D]">
               <CheckCircle2 className="h-4 w-4 text-[#12432E]" />
               <span>
-                Thank you. Your 90-minute visit ({selectedSlot}) is reserved. A Nandana specialist
-                will call you within 30 minutes.
+                {booking.thankYou.replace("{time}", selectedSlot)}
               </span>
               <a
                 href={waUrl}
@@ -346,7 +321,7 @@ export function UnifiedPreviewBooking() {
                 rel="noopener noreferrer"
                 className="text-[#07547A] underline"
               >
-                Open WhatsApp for your route pin &rarr;
+                {booking.routeLink} &rarr;
               </a>
             </div>
           )}

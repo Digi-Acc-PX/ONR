@@ -11,7 +11,8 @@ export default async function CustomCmsPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const page = await getPageBySlug(slug);
+  // Rows starting "_" hold the editable text of other pages; they are not pages.
+  const page = slug.startsWith("_") ? null : await getPageBySlug(slug);
   if (!page) {
     notFound();
   }

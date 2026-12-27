@@ -2,129 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { LIB, Photo } from "./Photo";
+import { Photo } from "./Photo";
+import { useNandanaContent } from "./content";
+import { photoSrc } from "@/lib/site-content/photo";
 import { prefersStill } from "./motion";
 import { useNandanaAudio, type SoundScene } from "./NandanaAmbientAudio";
 import { useNandanaExperience } from "./NandanaExperienceContext";
 import { h2, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
-
-interface Shot {
-  k: string;
-  caption: string;
-}
-
-interface Place {
-  id: string;
-  label: string;
-  /** Picture used for this place in the row below the stage. */
-  cover: string;
-  /** What it sounds like there, when sound is on. */
-  sound: SoundScene;
-  shots: Shot[];
-}
-
-const PLACES: Place[] = [
-  {
-    id: "gate",
-    cover: "gate",
-    label: "The gate",
-    sound: "evening_dusk",
-    shots: [
-      { k: "arrive", caption: "Driving in" },
-      { k: "gate", caption: "The entry gateway" },
-      { k: "lane", caption: "A 30 ft internal lane" },
-    ],
-  },
-  {
-    id: "avenue",
-    cover: "boulevard",
-    label: "The avenue",
-    sound: "morning_birds",
-    shots: [
-      { k: "boulevard", caption: "The jacaranda boulevard" },
-      { k: "mist", caption: "Early mist on the avenue" },
-      { k: "cycling", caption: "Cycling the boulevard" },
-      { k: "walkers", caption: "A morning walk" },
-    ],
-  },
-  {
-    id: "parks",
-    cover: "park-gazebo",
-    label: "Parks",
-    sound: "garden_breeze",
-    shots: [
-      { k: "park-gazebo", caption: "The gazebo in the circular park" },
-      { k: "park-linear", caption: "The linear park" },
-      { k: "sunrise", caption: "A quiet deck at sunrise" },
-    ],
-  },
-  {
-    id: "plot",
-    cover: "plot",
-    label: "Your plot",
-    sound: "garden_breeze",
-    shots: [
-      { k: "plot", caption: "One 1,000 sq. yd. plot, 90 × 100 ft" },
-      { k: "plots", caption: "Plots side by side" },
-      { k: "plot-pool", caption: "A garden of your own, with an optional plunge pool" },
-      { k: "gardeners", caption: "Your own vegetable beds" },
-      { k: "sapling", caption: "Planting together" },
-    ],
-  },
-  {
-    id: "cottage",
-    cover: "cottage-west",
-    label: "The cottage",
-    sound: "garden_breeze",
-    shots: [
-      { k: "cottage-west", caption: "A west-facing cottage. Building one is optional." },
-      { k: "cottage-east", caption: "An east-facing cottage" },
-      { k: "living", caption: "The living room opens to the lawn" },
-      { k: "veranda", caption: "Morning on the veranda" },
-      { k: "swing", caption: "An afternoon on the swing" },
-      { k: "terrace", caption: "Sunset from the upper terrace" },
-    ],
-  },
-  {
-    id: "club",
-    cover: "pool-twilight",
-    label: "Clubhouse",
-    sound: "water_calm",
-    shots: [
-      { k: "club-aerial", caption: "The planned clubhouse and courts" },
-      { k: "pool-day", caption: "The pool by day" },
-      { k: "pool-twilight", caption: "The pool at dusk" },
-      { k: "dining", caption: "Open-air dining" },
-      { k: "lawn", caption: "The clubhouse lawn and pool" },
-    ],
-  },
-  {
-    id: "play",
-    cover: "pickleball",
-    label: "Play",
-    sound: "morning_birds",
-    shots: [
-      { k: "courts", caption: "Pickleball and box cricket" },
-      { k: "pickleball", caption: "An evening game" },
-      { k: "skating", caption: "The skating rink" },
-      { k: "barefoot", caption: "Barefoot on the grass" },
-      { k: "cricket", caption: "Cricket on your own lawn" },
-    ],
-  },
-  {
-    id: "evenings",
-    cover: "bonfire",
-    label: "Evenings",
-    sound: "night_fire",
-    shots: [
-      { k: "bonfire", caption: "A fire on the lawn" },
-      { k: "theatre", caption: "The open-air theatre" },
-      { k: "stars", caption: "A sky you can see" },
-      { k: "family", caption: "Three generations on the steps" },
-    ],
-  },
-];
 
 const SHOT_MS = 3600;
 
@@ -141,10 +26,12 @@ export function EstateWalk() {
   const stage = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const press = useRef<number | null>(null);
+  const { estate } = useNandanaContent();
+  const PLACES = estate.places;
   const place = PLACES[at.place];
-  const shot = place.shots[at.shot];
+  const shot = place.pictures[at.shot];
   const atStart = at.place === 0 && at.shot === 0;
-  const atEnd = at.place === PLACES.length - 1 && at.shot === place.shots.length - 1;
+  const atEnd = at.place === PLACES.length - 1 && at.shot === place.pictures.length - 1;
 
   useEffect(() => {
     setStill(prefersStill());
@@ -158,7 +45,7 @@ export function EstateWalk() {
   }, []);
 
   useEffect(() => {
-    if (onScreen && !weekendOpen) follow(place.sound);
+    if (onScreen && !weekendOpen) follow(place.sound as SoundScene);
   }, [onScreen, weekendOpen, place.sound, follow]);
 
   // Keep the current place in view in the row below, without moving the page.
@@ -175,27 +62,27 @@ export function EstateWalk() {
     if (!touring || !onScreen) return;
     const timer = setTimeout(() => {
       setAt((now) => {
-        if (now.shot + 1 < PLACES[now.place].shots.length) return { place: now.place, shot: now.shot + 1 };
+        if (now.shot + 1 < PLACES[now.place].pictures.length) return { place: now.place, shot: now.shot + 1 };
         return { place: (now.place + 1) % PLACES.length, shot: 0 };
       });
     }, SHOT_MS);
     return () => clearTimeout(timer);
-  }, [touring, onScreen, at]);
+  }, [touring, onScreen, at, PLACES]);
 
   const show = (next: { place: number; shot: number }) => {
     setTouring(false);
     setAt(next);
     if (next.place !== at.place) {
-      nandanaTrack("InteractiveIntent", { action: "estate_walk", place: PLACES[next.place].id });
+      nandanaTrack("InteractiveIntent", { action: "estate_walk", place: PLACES[next.place].label });
     }
   };
 
   const step = (by: 1 | -1) => {
     if (by === 1 ? atEnd : atStart) return;
     const s = at.shot + by;
-    if (s >= 0 && s < place.shots.length) show({ place: at.place, shot: s });
+    if (s >= 0 && s < place.pictures.length) show({ place: at.place, shot: s });
     else if (by === 1) show({ place: at.place + 1, shot: 0 });
-    else show({ place: at.place - 1, shot: PLACES[at.place - 1].shots.length - 1 });
+    else show({ place: at.place - 1, shot: PLACES[at.place - 1].pictures.length - 1 });
   };
 
   const startTour = () => {
@@ -208,15 +95,15 @@ export function EstateWalk() {
   return (
     <section id="gallery" data-cms-section="gallery" className="scroll-mt-16 bg-[#0C1C13] pb-10 pt-5 text-white sm:pt-12">
       <div className={`${wrap} flex items-center justify-between gap-4`}>
-        <h2 className={`${h2} !text-white`}>Walk the estate</h2>
+        <h2 className={`${h2} !text-white`}>{estate.title}</h2>
         <button
           type="button"
           onClick={startTour}
           className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white px-4 sm:px-6 text-sm font-semibold text-[#14231B] transition-colors hover:bg-[#E8EEE6]"
         >
           {touring ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
-          {touring ? "Pause" : <span className="sm:hidden">Tour</span>}
-          {!touring && <span className="hidden sm:inline">Take the tour</span>}
+          {touring ? estate.pauseButton : <span className="sm:hidden">{estate.tourShortButton}</span>}
+          {!touring && <span className="hidden sm:inline">{estate.tourButton}</span>}
         </button>
       </div>
 
@@ -234,14 +121,14 @@ export function EstateWalk() {
           if (from !== null && Math.abs(e.clientX - from) > 45) step(e.clientX < from ? 1 : -1);
         }}
       >
-        <div key={shot.k} className="nandana-fade absolute inset-0">
-          <Photo k={shot.k} alt={shot.caption} className={still ? "" : "nandana-zoom"} />
+        <div key={`${at.place}-${at.shot}`} className="nandana-fade absolute inset-0">
+          <Photo k={shot.photo} alt={shot.caption} className={still ? "" : "nandana-zoom"} />
         </div>
 
         {/* How far through this place you are. */}
         <div aria-hidden="true" className="absolute inset-x-4 top-3 flex gap-1.5 sm:inset-x-8">
-          {place.shots.map((s, i) => (
-            <span key={s.k} className={`h-[3px] flex-1 rounded-full ${i <= at.shot ? "bg-white" : "bg-white/35"}`} />
+          {place.pictures.map((_, i) => (
+            <span key={i} className={`h-[3px] flex-1 rounded-full ${i <= at.shot ? "bg-white" : "bg-white/35"}`} />
           ))}
         </div>
 
@@ -269,7 +156,7 @@ export function EstateWalk() {
       >
         {PLACES.map((p, i) => (
           <button
-            key={p.id}
+            key={i}
             type="button"
             aria-pressed={i === at.place}
             onClick={() => show({ place: i, shot: 0 })}
@@ -278,7 +165,7 @@ export function EstateWalk() {
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${LIB}/${p.cover}-t.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <img src={photoSrc(p.cover, "t")} alt="" loading="lazy" className="h-full w-full object-cover" />
             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 pb-1.5 pt-5 text-[13px] font-semibold leading-tight">
               {p.label}
             </span>
@@ -287,7 +174,7 @@ export function EstateWalk() {
       </div>
 
       <p className={`${wrap} mt-3 text-xs text-white/55`}>
-        Artist&rsquo;s impressions. Final layout, buildings and planting may differ.
+        {estate.note}
       </p>
     </section>
   );

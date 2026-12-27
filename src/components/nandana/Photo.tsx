@@ -1,6 +1,5 @@
 import React from "react";
-
-export const LIB = "/media/nandana/lib";
+import { isPhotoAddress, photoSrc } from "@/lib/site-content/photo";
 
 /** One picture in two shapes: wide for landscape screens, tall for phones held upright. */
 export function Photo({
@@ -18,10 +17,10 @@ export function Photo({
 }) {
   return (
     <picture>
-      <source media="(orientation: landscape)" srcSet={`${LIB}/${k}-w.jpg`} />
+      {!isPhotoAddress(k) && <source media="(orientation: landscape)" srcSet={photoSrc(k, "w")} />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`${LIB}/${k}-t.jpg`}
+        src={photoSrc(k, "t")}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
         decoding="async"

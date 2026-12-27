@@ -4,43 +4,32 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Pause, Play, Volume2, X } from "lucide-react";
 import { useNandanaExperience } from "./NandanaExperienceContext";
-import { LIB } from "./Photo";
+import { useNandanaContent } from "./content";
+import { photoSrc } from "@/lib/site-content/photo";
+import type { SoundScene } from "./NandanaAmbientAudio";
 import { useNandanaAudio } from "./NandanaAmbientAudio";
-import { REEL, useHeroReel } from "./useHeroReel";
+import { useHeroReel } from "./useHeroReel";
 import { useOpenWeekend } from "./useOpenWeekend";
 import { btnPrimary, wrap } from "./ui";
 import { getYouTubeId } from "@/lib/media/video-utils";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 interface NandanaHeroStageProps {
-  heroImage?: string;
   heroVideoUrl?: string;
-  headline?: string;
-  subheadline?: string;
   filmVideoUrl?: string;
 }
 
-/** Pictures the page ships with. A picture uploaded in the CMS replaces the presentation. */
-const BUILT_IN_PICTURES = "/media/nandana/";
-
-const DEFAULT_HEADLINE = "Stay Rooted in Nature. Relive the G(olden) Days.";
-const DEFAULT_SUBHEADLINE =
-  "Clean morning air, soil under bare feet, and 80% of your plot left open. 4 km off NH-44, near Shadnagar.";
-
-export function NandanaHeroStage({
-  heroImage,
-  heroVideoUrl,
-  headline,
-  subheadline,
-  filmVideoUrl,
-}: NandanaHeroStageProps) {
+export function NandanaHeroStage({ heroVideoUrl, filmVideoUrl }: NandanaHeroStageProps) {
+  const { opening } = useNandanaContent();
+  const scenes = opening.scenes;
   const { scrollToBooking, weekendOpen } = useNandanaExperience();
   const { follow } = useNandanaAudio();
   const openWeekend = useOpenWeekend();
   const stage = useRef<HTMLElement>(null);
   const [cinemaOpen, setCinemaOpen] = useState(false);
 
-  const customImage = heroImage && !heroImage.startsWith(BUILT_IN_PICTURES) ? heroImage : "";
+  /* One picture chosen in the CMS stands in for the presentation. */
+  const customImage = opening.singlePhoto ? photoSrc(opening.singlePhoto, "w") : "";
 
   const ytId = getYouTubeId(heroVideoUrl);
   const isMp4 = Boolean(heroVideoUrl && /\.(mp4|webm|mov)(\?.*)?$/i.test(heroVideoUrl));
@@ -50,33 +39,20 @@ export function NandanaHeroStage({
 
   const showReel = !ytId && !isMp4 && !customImage;
 
-  const reel = useHeroReel(showReel && !weekendOpen, stage);
-  const scene = REEL[reel.index];
+  const reel = useHeroReel(showReel && !weekendOpen, stage, scenes);
+  const scene = scenes[reel.index];
 
   // The sound belongs to whatever is on screen.
   useEffect(() => {
-    if (reel.onScreen && !weekendOpen) follow(scene.sound);
+    if (reel.onScreen && !weekendOpen) follow(scene.sound as SoundScene);
   }, [reel.onScreen, weekendOpen, scene.sound, follow]);
-  const nextIndex = (reel.index + 1) % REEL.length;
-  const prevIndex = (reel.index + REEL.length - 1) % REEL.length;
+  const nextIndex = (reel.index + 1) % scenes.length;
+  const prevIndex = (reel.index + scenes.length - 1) % scenes.length;
 
   function handleOpenCinema() {
     setCinemaOpen(true);
     nandanaTrack("InteractiveIntent", { action: "open_60s_daylight_film" });
   }
-
-  const rawHeadline = headline?.trim() || "";
-  const isLegacyHeadline =
-    !rawHeadline ||
-    rawHeadline === "When was the last time your family walked barefoot on real earth?";
-  const resolvedHeadline = isLegacyHeadline ? DEFAULT_HEADLINE : rawHeadline;
-
-  const rawSubheadline = subheadline?.trim() || "";
-  const isLegacySubheadline =
-    !rawSubheadline ||
-    rawSubheadline.startsWith("Clean morning air, barefoot soil, family picnics") ||
-    rawSubheadline.startsWith("Meet Nandana — a 60-acre compound-walled estate");
-  const resolvedSubheadline = isLegacySubheadline ? DEFAULT_SUBHEADLINE : rawSubheadline;
 
   return (
     <>
@@ -117,22 +93,22 @@ export function NandanaHeroStage({
             />
           ) : (
             <div data-cms-field="hero.image">
-              {[prevIndex, reel.index, nextIndex].map((i) => {
+              {[...new Set([prevIndex, reel.index, nextIndex])].map((i) => {
                 const on = i === reel.index;
                 return (
                   <div
-                    key={REEL[i].k}
+                    key={i}
                     className={`absolute inset-0 overflow-hidden transition-opacity duration-1000 ${on ? "opacity-100" : "opacity-0"}`}
                   >
                     {/* The one leaving keeps its drift, so it does not snap back while fading. */}
-                    <div className={`absolute inset-0 ${REEL[i].k === "swing" ? "landscape:-scale-x-100" : ""}`}>
+                    <div className={`absolute inset-0 ${scenes[i].mirrored ? "landscape:-scale-x-100" : ""}`}>
                       {/* Always the wide picture: the frame is wide on phones too. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={`${LIB}/${REEL[i].k}-w.jpg`}
-                        alt={on ? REEL[i].line : ""}
+                        src={photoSrc(scenes[i].photo, "w")}
+                        alt={on ? scenes[i].line : ""}
                         draggable={false}
-                        style={{ objectPosition: `${REEL[i].focus} 50%` }}
+                        style={{ objectPosition: `${scenes[i].focus}% 50%` }}
                         className={`h-full w-full object-cover ${!reel.still && i !== nextIndex ? "nandana-zoom" : ""}`}
                       />
                     </div>
@@ -161,10 +137,15 @@ export function NandanaHeroStage({
           {showReel && (
             <div className="order-first -mt-[68px] mb-4 landscape:order-3 landscape:mb-0 landscape:mt-8">
               <div className="flex items-center gap-3">
-                <div className="grid flex-1 grid-cols-6 gap-1.5 sm:gap-3" role="group" aria-label="Scenes">
-                  {REEL.map((item, i) => (
+                <div
+                  className="grid flex-1 gap-1.5 sm:gap-3"
+                  style={{ gridTemplateColumns: `repeat(${scenes.length}, minmax(0, 1fr))` }}
+                  role="group"
+                  aria-label="Scenes"
+                >
+                  {scenes.map((item, i) => (
                     <button
-                      key={item.k}
+                      key={i}
                       type="button"
                       aria-label={item.label}
                       aria-pressed={i === reel.index}
@@ -208,29 +189,26 @@ export function NandanaHeroStage({
             data-cms-field="hero.headline"
             className="max-w-[1000px] text-[clamp(1.5rem,7.2vw,1.75rem)] font-semibold leading-[1.1] sm:text-[clamp(2.25rem,4.8vw,4rem)] tracking-[-0.015em] text-white [text-wrap:balance]"
           >
-            {resolvedHeadline === DEFAULT_HEADLINE ? (
-              <>
-                Stay Rooted in Nature.
-                <br />
-                Relive the G(olden) Days.
-              </>
-            ) : (
-              resolvedHeadline
-            )}
+            {opening.headline.split("\n").map((line, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <br />}
+                {line}
+              </React.Fragment>
+            ))}
           </h1>
 
           <p
             data-cms-field="hero.subheadline"
             className="mt-3 max-w-[54ch] sm:mt-5 text-[clamp(1rem,1.3vw,1.125rem)] leading-relaxed text-white/90"
           >
-            {resolvedSubheadline}
+            {opening.subheadline}
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-7">
             {/* Phones have this button in the bottom bar already. */}
             <span className="hidden md:inline-flex">
               <button type="button" onClick={() => scrollToBooking("hero_reserve_slot")} className={btnPrimary}>
-                Book a visit
+                {opening.bookButton}
               </button>
             </span>
             <button
@@ -239,7 +217,7 @@ export function NandanaHeroStage({
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
             >
               <Volume2 className="h-4 w-4" />
-              Spend a weekend here
+              {opening.weekendButton}
             </button>
             {filmYtId && (
               <button
@@ -248,16 +226,15 @@ export function NandanaHeroStage({
                 className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-white/85 hover:text-white"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
-                Watch the film
+                {opening.filmButton}
               </button>
             )}
           </div>
 
           <ul className="order-last mt-6 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-white/25 pt-5 text-sm font-medium text-white/90 sm:flex sm:flex-wrap sm:justify-between">
-            <li>60 Acres</li>
-            <li>~4 Cottages per Acre</li>
-            <li>Eadulapally</li>
-            <li>4 km off NH-44</li>
+            {opening.facts.map((fact, i) => (
+              <li key={i}>{fact}</li>
+            ))}
           </ul>
         </div>
       </section>

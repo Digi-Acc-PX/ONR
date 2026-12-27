@@ -2,21 +2,14 @@
 
 import { useEffect, useState, type RefObject } from "react";
 import { prefersStill } from "./motion";
-import type { SoundScene } from "./NandanaAmbientAudio";
-
-/** The opening presentation, one picture after another. Edit the words here. */
-export const REEL: Array<{ k: string; label: string; line: string; focus: string; sound: SoundScene; ms: number }> = [
-  { k: "arrive", label: "Arrive", line: "Friday evening, through the gate", focus: "68%", sound: "evening_dusk", ms: 6000 },
-  { k: "mist", label: "Morning", line: "Saturday, mist on the avenue", focus: "50%", sound: "morning_birds", ms: 6000 },
-  { k: "barefoot", label: "Outside", line: "Bare feet on real grass", focus: "55%", sound: "morning_birds", ms: 6000 },
-  { k: "lawn", label: "Clubhouse", line: "The planned pool and lawn", focus: "35%", sound: "water_calm", ms: 6000 },
-  { k: "swing", label: "Rest", line: "An afternoon with nothing in it", focus: "32%", sound: "garden_breeze", ms: 6000 },
-  { k: "terrace", label: "Evening", line: "Sunset from the upper terrace", focus: "62%", sound: "evening_dusk", ms: 6000 },
-];
 
 const TICK_MS = 100;
 
-export function useHeroReel(enabled: boolean, stage: RefObject<HTMLElement | null>) {
+export function useHeroReel(
+  enabled: boolean,
+  stage: RefObject<HTMLElement | null>,
+  scenes: ReadonlyArray<{ seconds: number }>
+) {
   const [step, setStep] = useState({ index: 0, elapsed: 0 });
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(true);
@@ -47,17 +40,17 @@ export function useHeroReel(enabled: boolean, stage: RefObject<HTMLElement | nul
       if (document.hidden) return;
       setStep((s) => {
         const next = s.elapsed + TICK_MS;
-        return next >= REEL[s.index].ms
-          ? { index: (s.index + 1) % REEL.length, elapsed: 0 }
+        return next >= scenes[s.index].seconds * 1000
+          ? { index: (s.index + 1) % scenes.length, elapsed: 0 }
           : { index: s.index, elapsed: next };
       });
     }, TICK_MS);
     return () => clearInterval(timer);
-  }, [running]);
+  }, [running, scenes]);
 
   return {
     index: step.index,
-    progress: Math.min(1, step.elapsed / REEL[step.index].ms),
+    progress: Math.min(1, step.elapsed / (scenes[step.index].seconds * 1000)),
     paused,
     still,
     onScreen,

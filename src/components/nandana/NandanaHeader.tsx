@@ -4,31 +4,16 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { useNandanaContent } from "./content";
+import { photoSrc } from "@/lib/site-content/photo";
 import { SoundButton } from "./SoundButton";
 import { ScrollProgressBar } from "./ScrollProgressBar";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
-const NAV_LINKS = [
-  { href: "#weekend", label: "A weekend here" },
-  { href: "#gallery", label: "The estate" },
-  { href: "#earth", label: "Your plot" },
-  { href: "#value", label: "Price" },
-  { href: "#connected", label: "Location" },
-];
-
-const DRAWER_LINKS = [
-  { href: "#weekend", label: "A weekend at Nandana" },
-  { href: "#gallery", label: "Walk the estate" },
-  { href: "#earth", label: "Your 1,000 sq. yd." },
-  { href: "#planted", label: "What gets planted" },
-  { href: "#value", label: "Price, next to a city villa" },
-  { href: "#connected", label: "Location and map" },
-  { href: "#preview-booking", label: "Book a 90-minute visit" },
-];
-
-export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
+export function NandanaHeader() {
+  const { header } = useNandanaContent();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const resolvedLogo = logoUrl || "/media/nandana/nandana-logo.png";
+  const resolvedLogo = header.logo ? photoSrc(header.logo, "w") : "";
 
   return (
     <>
@@ -57,15 +42,15 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
               href="/"
               className="hidden border-l border-[#12432E]/15 pl-3 text-xs font-medium text-[#4A5F54] hover:text-[#0B71A2] md:inline"
             >
-              One Nine Rezo
+              {header.companyLink}
             </Link>
           </div>
 
           <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary Navigation">
-            {NAV_LINKS.map((item) => (
+            {header.links.map((item, i) => (
               <a
-                key={item.href}
-                href={item.href}
+                key={i}
+                href={item.goesTo}
                 className="whitespace-nowrap py-2 text-[13px] font-medium text-[#3C4C43] transition-colors hover:text-[#14231B]"
               >
                 {item.label}
@@ -82,7 +67,7 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
               }
               className="hidden min-h-[40px] items-center justify-center rounded-full bg-[#0B71A2] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#07547A] sm:inline-flex whitespace-nowrap"
             >
-              Book a visit
+              {header.bookButton}
             </a>
             <button
               type="button"
@@ -102,10 +87,10 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
           className="fixed inset-x-0 top-16 z-30 flex flex-col gap-1 border-b border-[#12432E]/25 bg-[#F8F8F4]/98 px-5 py-4 shadow-lg backdrop-blur-md xl:hidden"
           aria-label="Mobile navigation"
         >
-          {DRAWER_LINKS.map((item) => (
+          {header.menuLinks.map((item, i) => (
             <a
-              key={item.href}
-              href={item.href}
+              key={i}
+              href={item.goesTo}
               onClick={() => setDrawerOpen(false)}
               className="border-b border-[#12432E]/10 py-2.5 text-sm font-semibold text-[#101C16] last:border-b-0"
             >

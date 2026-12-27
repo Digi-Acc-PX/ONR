@@ -5,22 +5,24 @@ import { createPortal } from "react-dom";
 import { Check, ChevronLeft, ChevronRight, Pause, Play, Plus, Volume2, VolumeX, X } from "lucide-react";
 import { useNandanaAudio } from "./NandanaAmbientAudio";
 import { useNandanaExperience } from "./NandanaExperienceContext";
-import { LIB, Photo } from "./Photo";
+import { Photo } from "./Photo";
 import { btnPrimary } from "./ui";
-import { HOMEWARD, MOMENTS, type Day } from "./weekend-moments";
+import { useNandanaContent } from "./content";
+import type { SoundScene } from "./NandanaAmbientAudio";
+import { photoSrc } from "@/lib/site-content/photo";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 /** Each hour opens in the city, then shows its pictures one after another. */
 const CITY_MS = 2200;
 const SHOT_MS = 3400;
 const TICK_MS = 100;
-const LAST = MOMENTS.length; // The extra step after the last hour is the drive home.
-const DAYS: Day[] = ["Friday", "Saturday", "Sunday"];
+
+type Hour = { photos: unknown[] };
 
 /** How long an hour's pictures take, and which one is showing this far in. */
-const lasts = (i: number) => MOMENTS[i].shots.length * SHOT_MS;
-const shotAt = (i: number, here: number) =>
-  Math.max(0, Math.min(MOMENTS[i].shots.length - 1, Math.floor(here / SHOT_MS)));
+const lasts = (hour: Hour) => hour.photos.length * SHOT_MS;
+const shotAt = (hour: Hour, here: number) =>
+  Math.max(0, Math.min(hour.photos.length - 1, Math.floor(here / SHOT_MS)));
 
 const roundButton =
   "flex h-11 w-11 items-center justify-center rounded-full bg-black/45 text-white transition-colors hover:bg-black/70";
@@ -33,6 +35,10 @@ export function NandanaWeekendPlayer() {
     setWeekendOpen,
     scrollToBooking,
   } = useNandanaExperience();
+  const { weekend } = useNandanaContent();
+  const hours = weekend.hours;
+  const LAST = hours.length; // The extra step after the last hour is the drive home.
+  const days = [...new Set(hours.map((hour) => hour.day))];
 
   // Visitors who ask for less motion move through by hand, with no timed changes.
   const [calm] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -48,15 +54,15 @@ export function NandanaWeekendPlayer() {
 
   const { index, elapsed } = step;
   const home = index === LAST;
-  const moment = home ? null : MOMENTS[index];
+  const moment = home ? null : hours[index];
   const inCity = !home && !calm && elapsed < CITY_MS;
   const stopped = paused || holding;
-  const shotIndex = moment ? shotAt(index, elapsed - (calm ? 0 : CITY_MS)) : 0;
+  const shotIndex = moment ? shotAt(moment, elapsed - (calm ? 0 : CITY_MS)) : 0;
 
   const goTo = useCallback((next: number) => {
     setPaused(false);
     setStep({ index: Math.max(0, Math.min(LAST, next)), elapsed: 0 });
-  }, []);
+  }, [LAST]);
 
   /** A tap moves on one thing at a time: city, then each picture, then the next hour. */
   const forward = useCallback(() => {
@@ -65,12 +71,12 @@ export function NandanaWeekendPlayer() {
       if (s.index === LAST) return s;
       const lead = calm ? 0 : CITY_MS;
       if (!calm && s.elapsed < CITY_MS) return { index: s.index, elapsed: CITY_MS };
-      const next = shotAt(s.index, s.elapsed - lead) + 1;
-      return next < MOMENTS[s.index].shots.length
+      const next = shotAt(hours[s.index], s.elapsed - lead) + 1;
+      return next < hours[s.index].photos.length
         ? { index: s.index, elapsed: lead + next * SHOT_MS }
         : { index: s.index + 1, elapsed: 0 };
     });
-  }, [calm]);
+  }, [calm, hours, LAST]);
 
   const close = useCallback(() => window.history.back(), []);
 
@@ -107,17 +113,17 @@ export function NandanaWeekendPlayer() {
       setStep((s) => {
         if (s.index === LAST) return s;
         const next = s.elapsed + TICK_MS;
-        return next >= CITY_MS + lasts(s.index)
+        return next >= CITY_MS + lasts(hours[s.index])
           ? { index: s.index + 1, elapsed: 0 }
           : { index: s.index, elapsed: next };
       });
     }, TICK_MS);
     return () => clearInterval(timer);
-  }, [calm, stopped, home]);
+  }, [calm, stopped, home, hours, LAST]);
 
   // Traffic while you are in the city; the hour's own sound once you arrive.
   useEffect(() => {
-    follow(inCity ? "city" : (moment?.sound ?? "evening_dusk"));
+    follow(inCity ? "city" : ((moment?.sound ?? "evening_dusk") as SoundScene));
   }, [inCity, moment, follow]);
 
   useEffect(() => {
@@ -158,7 +164,7 @@ export function NandanaWeekendPlayer() {
     else forward();
   };
 
-  const kept = moment?.keep ? sanctuaryPrefs.includes(moment.keep) : false;
+  const kept = moment?.addToVisit ? sanctuaryPrefs.includes(moment.addToVisit) : false;
   // The next hour is loaded ahead, so it is ready when the city screen clears.
   const near = [index - 1, index, index + 1].filter((i) => i >= 0 && i < LAST);
 
@@ -174,22 +180,22 @@ export function NandanaWeekendPlayer() {
       {/* The pictures. On an upright phone they sit above the words. */}
       <div className="absolute inset-x-0 top-0 h-[60%] overflow-hidden landscape:h-full">
         {near.flatMap((i) =>
-          MOMENTS[i].shots.map((shot, s) => {
+          hours[i].photos.map((shot, s) => {
             const on = i === index && s === shotIndex;
             return (
               <div
-                key={`${i}-${shot.k}`}
+                key={`${i}-${s}`}
                 className={`absolute inset-0 transition-opacity duration-700 ${on ? "opacity-100" : "opacity-0"}`}
               >
-                <Photo k={shot.k} alt={on ? shot.alt : ""} eager className={on && !calm && !inCity ? "nandana-zoom" : ""} />
+                <Photo k={shot.photo} alt={on ? shot.description : ""} eager className={on && !calm && !inCity ? "nandana-zoom" : ""} />
               </div>
             );
           })
         )}
         {home && (
           <Photo
-            k={HOMEWARD.k}
-            alt={HOMEWARD.alt}
+            k={weekend.homePhoto}
+            alt={weekend.homePhotoDescription}
             eager
             className={`transition-[filter] duration-[3200ms] motion-reduce:transition-none ${
               drained ? "brightness-50 grayscale" : ""
@@ -210,14 +216,14 @@ export function NandanaWeekendPlayer() {
       >
         {moment && (
           <>
-            <Photo k={moment.cityShot} alt="" eager className="brightness-[0.42] grayscale" />
+            <Photo k={moment.cityPhoto} alt="" eager className="brightness-[0.42] grayscale" />
             <div className="absolute inset-0 flex flex-col justify-center px-7 sm:px-16">
               <div className="mx-auto w-full max-w-[760px]">
                 <p className="text-base text-white/75">
-                  {moment.day}, {moment.time}, in the city
+                  {moment.day}, {moment.time}, {weekend.inTheCity}
                 </p>
                 <p className="mt-4 text-[clamp(1.85rem,4.6vw,3.25rem)] font-light leading-[1.18] text-white [text-wrap:balance]">
-                  {moment.city}
+                  {moment.cityLine}
                 </p>
               </div>
             </div>
@@ -250,7 +256,7 @@ export function NandanaWeekendPlayer() {
                     i < index || (i === index && (home || calm))
                       ? 100
                       : i === index
-                        ? Math.min(100, (elapsed / (CITY_MS + lasts(i))) * 100)
+                        ? Math.min(100, (elapsed / (CITY_MS + lasts(hours[i]))) * 100)
                         : 0
                   }%`,
                 }}
@@ -260,15 +266,15 @@ export function NandanaWeekendPlayer() {
         </div>
         <div className="mt-3 flex items-center justify-between gap-2">
           <div className="pointer-events-auto flex gap-1" role="group" aria-label="Jump to a day">
-            {DAYS.map((day) => {
-              const on = (moment?.day ?? "Sunday") === day;
+            {days.map((day) => {
+              const on = (moment?.day ?? days[days.length - 1]) === day;
               return (
                 <button
                   key={day}
                   type="button"
                   aria-pressed={on}
                   aria-label={day}
-                  onClick={() => goTo(MOMENTS.findIndex((m) => m.day === day))}
+                  onClick={() => goTo(hours.findIndex((m) => m.day === day))}
                   className={`h-9 rounded-full px-3 text-[13px] font-semibold ${
                     on ? "bg-white text-[#14231B]" : "bg-black/45 text-white"
                   }`}
@@ -324,18 +330,18 @@ export function NandanaWeekendPlayer() {
                 {moment.title}
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-white/90 short:text-[13px] short:leading-snug">
-                {moment.copy}
+                {moment.text}
               </p>
-              {calm && <p className="mt-3 text-sm text-[#BEC4C1]">Same hour in the city: {moment.city}</p>}
+              {calm && <p className="mt-3 text-sm text-[#BEC4C1]">{weekend.sameHour} {moment.cityLine}</p>}
 
               {/* The other pictures from this hour. */}
               <div className="mt-3 flex gap-2 short:hidden" role="group" aria-label="Pictures from this hour">
-                {moment.shots.map((shot, s) => (
+                {moment.photos.map((shot, s) => (
                   <button
-                    key={shot.k}
+                    key={s}
                     type="button"
                     disabled={inCity}
-                    aria-label={shot.alt}
+                    aria-label={shot.description}
                     aria-pressed={s === shotIndex}
                     onClick={() => {
                       setPaused(true);
@@ -346,27 +352,27 @@ export function NandanaWeekendPlayer() {
                     } ${s === shotIndex ? "border-white" : "border-transparent opacity-60"}`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`${LIB}/${shot.k}-t.jpg`} alt="" className="h-full w-full object-cover" />
+                    <img src={photoSrc(shot.photo, "t")} alt="" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>
 
               <div className="mt-3 flex items-center gap-3 short:mt-2">
-                {moment.keep && (
+                {moment.addToVisit && (
                   <button
                     type="button"
                     disabled={inCity}
                     aria-pressed={kept}
                     onClick={() => {
-                      toggleLifestyleChip(moment.keep!);
-                      nandanaTrack("InteractiveIntent", { action: "weekend_keep", moment: moment.keep });
+                      toggleLifestyleChip(moment.addToVisit);
+                      nandanaTrack("InteractiveIntent", { action: "weekend_keep", moment: moment.addToVisit });
                     }}
                     className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 text-sm font-semibold ${
                       inCity ? "" : "pointer-events-auto"
                     } ${kept ? "border-white bg-white text-[#14231B]" : "border-white/45 text-white"}`}
                   >
                     {kept ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                    {kept ? "Added to my visit" : "Add to my visit"}
+                    {kept ? weekend.addedButton : weekend.addButton}
                   </button>
                 )}
                 <span className="ml-auto flex gap-2">
@@ -398,16 +404,13 @@ export function NandanaWeekendPlayer() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#08140D] via-[#08140D]/80 to-transparent px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-24 sm:px-16 lg:pb-14 short:pb-3 short:pt-4">
           <div className="mx-auto max-w-[1560px]">
             <h3 className="max-w-[16ch] text-[clamp(2rem,4.4vw,3.5rem)] font-semibold leading-[1.08] [text-wrap:balance] short:text-2xl">
-              Sunday, 6 pm. Time to head back.
+              {weekend.homeTitle}
             </h3>
             <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-white/90 short:mt-2 short:text-[13px]">
-              Tomorrow it is traffic, lifts and screens again. Or stay into Monday, work with the
-              trees outside your window, and leave when you are ready. Estate care looks after the
-              grounds from Monday to Friday.
+              {weekend.homeText}
             </p>
             <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-white/70 short:hidden">
-              Fifteen resort weekends a year at ₹20,000 each is ₹3 lakh gone every year, on places
-              you never own.
+              {weekend.homeNote}
             </p>
             <div className="pointer-events-auto mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 short:mt-3">
               <button
@@ -418,14 +421,14 @@ export function NandanaWeekendPlayer() {
                 }}
                 className={`${btnPrimary} w-full sm:w-auto`}
               >
-                Visit this Saturday
+                {weekend.visitButton}
               </button>
               <button
                 type="button"
                 onClick={() => goTo(0)}
                 className="min-h-[44px] text-sm font-semibold text-white/85 underline decoration-white/40 underline-offset-4"
               >
-                Live the weekend again
+                {weekend.againButton}
               </button>
             </div>
           </div>

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Photo } from "./Photo";
 import { wrap } from "./ui";
+import { useNandanaContent } from "./content";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 export interface ExplorePanel {
@@ -19,6 +20,7 @@ export interface ExplorePanel {
 
 /** Everything about the estate in one place, one topic at a time. */
 export function NandanaExplore({ panels }: { panels: ExplorePanel[] }) {
+  const { tabs } = useNandanaContent();
   const [active, setActive] = useState(panels[0].id);
   const [seen, setSeen] = useState<string[]>([panels[0].id]);
   const topRef = useRef<HTMLDivElement>(null);
@@ -114,7 +116,7 @@ export function NandanaExplore({ panels }: { panels: ExplorePanel[] }) {
             />
           )}
           <span className="relative flex h-full items-center justify-center gap-2 text-[clamp(1.25rem,2.4vw,2rem)] font-semibold text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.8)]">
-            Next: {next.label}
+            {tabs.nextWord} {next.label}
             <ArrowRight className="h-6 w-6" aria-hidden="true" />
           </span>
         </button>

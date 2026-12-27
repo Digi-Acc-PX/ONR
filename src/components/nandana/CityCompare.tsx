@@ -3,17 +3,16 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 import { Photo } from "./Photo";
+import { useNandanaContent } from "./content";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
-
-const PAIRS = [
-  { id: "morning", label: "Morning", city: "city-balcony", here: "coffee", cityAlt: "A balcony facing other apartment towers", hereAlt: "Filter coffee on a veranda" },
-  { id: "afternoon", label: "Afternoon", city: "city-kids", here: "barefoot", cityAlt: "Children on a sofa with a tablet", hereAlt: "Children running barefoot on a lawn" },
-  { id: "evening", label: "Evening", city: "city-traffic", here: "bonfire", cityAlt: "City traffic at a standstill", hereAlt: "A family around a bonfire" },
-];
 
 /** Drag the line: the city on one side, the same time of day at Nandana on the other. */
 export function CityCompare() {
-  const [pair, setPair] = useState(PAIRS[2]);
+  const { question } = useNandanaContent();
+  const times = question.times;
+  // Opens on the last one, the evening.
+  const [chosen, setChosen] = useState(times.length - 1);
+  const pair = times[chosen] ?? times[0];
   const [pos, setPos] = useState(50);
   const box = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -56,19 +55,19 @@ export function CityCompare() {
   return (
     <div>
       <div role="group" aria-label="Time of day" className="mb-3 flex gap-2">
-        {PAIRS.map((p) => (
+        {times.map((p, i) => (
           <button
-            key={p.id}
+            key={i}
             type="button"
-            aria-pressed={pair.id === p.id}
+            aria-pressed={chosen === i}
             onClick={() => {
               stopSweep();
-              setPair(p);
+              setChosen(i);
               setPos(50);
-              nandanaTrack("InteractiveIntent", { action: "city_compare", pair: p.id });
+              nandanaTrack("InteractiveIntent", { action: "city_compare", pair: p.label.toLowerCase() });
             }}
             className={`min-h-[40px] rounded-full border px-4 text-[13px] font-semibold transition-colors ${
-              pair.id === p.id ? "border-white bg-white text-[#14231B]" : "border-white/35 text-white"
+              chosen === i ? "border-white bg-white text-[#14231B]" : "border-white/35 text-white"
             }`}
           >
             {p.label}
@@ -89,15 +88,15 @@ export function CityCompare() {
         onPointerUp={() => (dragging.current = false)}
         onPointerCancel={() => (dragging.current = false)}
       >
-        <Photo k={pair.here} alt={pair.hereAlt} />
+        <Photo k={pair.herePhoto} alt={pair.hereDescription} />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <Photo k={pair.city} alt={pair.cityAlt} className="brightness-75 grayscale" />
+          <Photo k={pair.cityPhoto} alt={pair.cityDescription} className="brightness-75 grayscale" />
         </div>
         <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">
-          City
+          {question.cityLabel}
         </span>
         <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">
-          Nandana
+          {question.hereLabel}
         </span>
         <div
           aria-hidden="true"

@@ -1,0 +1,64 @@
+import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
+import { getEditableContent, isContentArea, saveSiteContent } from "@/lib/site-content/store";
+
+/** Hosting limit for one request. Photos are stored separately, so text stays far below it. */
+const MAX_BYTES = 4_000_000;
+
+type Context = { params: Promise<{ area: string }> };
+
+export async function GET(_request: NextRequest, context: Context) {
+  const auth = await requirePermission("content.edit");
+  if (!auth.authorized) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
+  }
+  const { area } = await context.params;
+  if (!isContentArea(area)) return NextResponse.json({ error: "Unknown page." }, { status: 404 });
+  try {
+    return NextResponse.json(await getEditableContent(area));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Could not load the text.";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
+
+export async function PUT(request: NextRequest, context: Context) {
+  const auth = await requirePermission("content.edit");
+  if (!auth.authorized || !auth.profile) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
+  }
+  const { area } = await context.params;
+  if (!isContentArea(area)) return NextResponse.json({ error: "Unknown page." }, { status: 404 });
+
+  const raw = await request.text();
+  if (raw.length > MAX_BYTES) {
+    return NextResponse.json({ error: "Too much to save at once. Upload large photos first." }, { status: 413 });
+  }
+  let body: { content?: unknown };
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return NextResponse.json({ error: "Could not read what was sent." }, { status: 400 });
+  }
+  if (!body?.content || typeof body.content !== "object") {
+    return NextResponse.json({ error: "Nothing to save." }, { status: 400 });
+  }
+
+  try {
+    const content = await saveSiteContent(area, body.content, auth.profile.id);
+    await recordAuditLog({
+      userId: auth.profile.id,
+      userEmail: auth.profile.email,
+      action: "content.updated",
+      entityType: "page",
+      entityId: area,
+      details: { area },
+    });
+    revalidatePath(`/${area}`);
+    return NextResponse.json({ content });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Could not save.";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}

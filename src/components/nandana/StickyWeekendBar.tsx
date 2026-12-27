@@ -4,14 +4,12 @@ import React from "react";
 import { Compass, MessageCircle } from "lucide-react";
 import { useNandanaExperience } from "./NandanaExperienceContext";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
+import { useNandanaContent } from "./content";
 
 export function StickyWeekendBar() {
   const { scrollToBooking, toggleQuickGuide } = useNandanaExperience();
-  const waUrl =
-    "https://wa.me/919581919198?text=" +
-    encodeURIComponent(
-      "Hi One Nine Rezo, I'd like to book a 90-minute Garden Kitchen Preview at NANDANA."
-    );
+  const { phoneBar, contact } = useNandanaContent();
+  const waUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(phoneBar.whatsappMessage)}`;
 
   return (
     <>
@@ -29,7 +27,7 @@ export function StickyWeekendBar() {
           className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#12432E] bg-white whitespace-nowrap px-2 text-[13px] font-semibold text-[#0B2C1D]"
         >
           <MessageCircle className="h-3.5 w-3.5" />
-          WhatsApp
+          {phoneBar.whatsapp}
         </a>
         <button
           type="button"
@@ -37,14 +35,14 @@ export function StickyWeekendBar() {
           className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#12432E]/25 bg-[#EFF5F0] whitespace-nowrap px-2 text-[13px] font-semibold text-[#0B2C1D]"
         >
           <Compass className="h-3.5 w-3.5" />
-          Questions
+          {phoneBar.questions}
         </button>
         <button
           type="button"
           onClick={() => scrollToBooking("mobile_reserve_slot")}
           className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0B71A2] whitespace-nowrap px-2 text-[13px] font-semibold text-white"
         >
-          Book a visit
+          {phoneBar.book}
         </button>
       </div>
     </>

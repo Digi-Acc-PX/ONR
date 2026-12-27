@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getProjectBySlug } from "@/lib/data/cms-queries";
+import { bodyText, h2, h3, sectionPad, wrap } from "@/components/nandana/ui";
 import { NandanaAmbientAudioProvider } from "@/components/nandana/NandanaAmbientAudio";
 import { NandanaExperienceProvider } from "@/components/nandana/NandanaExperienceContext";
 import { NandanaHeader } from "@/components/nandana/NandanaHeader";
@@ -166,7 +167,7 @@ export default async function NandanaLandingPage() {
   return (
     <NandanaAmbientAudioProvider>
       <NandanaExperienceProvider>
-        <div className="min-h-screen overflow-x-hidden bg-[#FAF8F4] text-[#101C16]">
+        <div className="min-h-screen overflow-x-hidden bg-[#F8F8F4] text-[#14231B]">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
@@ -204,40 +205,25 @@ export default async function NandanaLandingPage() {
             <section
               id="planted"
               data-cms-section="planted"
-              className="border-t border-[#12432E]/15 bg-[#FAF8F4] py-14 sm:py-20"
+              className={`bg-[#F8F8F4] ${sectionPad}`}
             >
-              <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
-                <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#12432E]">
-                  Sumanjali Landscape BOQ · Real Ecological Scale
-                </p>
-                <h2 className="mt-1.5 font-[family-name:var(--font-cormorant)] text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.07] tracking-[-0.015em] text-[#101C16]">
-                  Planted at Estate Scale from Day One
-                </h2>
+              <div className={wrap}>
+                <h2 className={h2}>Planted at Estate Scale from Day One</h2>
 
-                <div className="mt-6 grid gap-4 md:grid-cols-3">
+                <div className="-mx-5 mt-10 flex snap-x gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
                   {plantedCards.map((card) => (
-                    <article
-                      key={card.title}
-                      className="flex flex-col overflow-hidden rounded-xl border border-[#12432E]/25 bg-white"
-                    >
-                      <div className="relative aspect-video w-full overflow-hidden bg-[#F3EFE7]">
-                        <Image
-                          src={card.image}
-                          alt={card.alt}
-                          fill
-                          unoptimized
-                          className="object-cover"
-                        />
+                    <article key={card.title} className="w-[82%] shrink-0 snap-start md:w-auto">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+                        <Image src={card.image} alt={card.alt} fill unoptimized className="object-cover" />
                       </div>
-                      <div className="p-5">
-                        <h3 className="m-0 mb-1.5 font-sans text-[17px] font-bold text-[#101C16]">
-                          {card.title}
-                        </h3>
-                        <p className="m-0 text-sm leading-relaxed text-[#283B32]">{card.copy}</p>
-                      </div>
+                      <h3 className={`mt-4 ${h3}`}>{card.title}</h3>
+                      <p className={`mt-2 ${bodyText}`}>{card.copy}</p>
                     </article>
                   ))}
                 </div>
+                <p className="mt-6 border-t border-[#14231B]/12 pt-3 text-xs text-[#5A6A61]">
+                  Sumanjali Landscape BOQ · Real Ecological Scale
+                </p>
               </div>
             </section>
 
@@ -260,10 +246,10 @@ export default async function NandanaLandingPage() {
           {/* Footer */}
           <footer
             id="nandana-footer"
-            className="border-t border-[#12432E]/25 bg-[#F3EFE7] pb-28 pt-10 text-sm text-[#283B32]"
+            className="bg-[#EEF0EA] pb-28 pt-12 text-sm text-[#3C4C43] md:pb-14"
           >
-            <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
-              <div className="grid gap-6 md:grid-cols-[1.2fr_1fr_1fr]">
+            <div className={wrap}>
+              <div className="grid gap-8 md:grid-cols-[1.2fr_1fr_1fr]">
                 <div>
                   <Image
                     src={logoUrl}

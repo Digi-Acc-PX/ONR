@@ -259,7 +259,7 @@ export function MorningAudioButton() {
       type="button"
       onClick={toggle}
       aria-pressed={isPlaying}
-      className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+      className={`inline-flex min-h-[38px] items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
         isPlaying
           ? "border-[#12432E] bg-[#12432E] text-white"
           : "border-[#12432E]/25 bg-white text-[#101C16] hover:border-[#12432E]"

@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { useNandanaAudio } from "./NandanaAmbientAudio";
+import { sectionPad, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 const MIRROR_OPTIONS = [
@@ -67,10 +68,7 @@ export function WeekendMirrorSection() {
   };
 
   return (
-    <section
-      id="mirror"
-      className="relative overflow-hidden border-t border-[#12432E]/15 py-14 sm:py-20"
-    >
+    <section id="mirror" className={`relative overflow-hidden ${sectionPad}`}>
       <Image
         src="/media/nandana/canopy-house.jpg"
         alt="Shaded canopy pathway at NANDANA"
@@ -78,29 +76,19 @@ export function WeekendMirrorSection() {
         unoptimized
         className="object-cover"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(250,248,244,0.88) 0%, rgba(239,245,240,0.85) 100%)",
-        }}
-      />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#08140D]/80" />
 
-      <div className="relative z-[2] mx-auto max-w-[920px] px-4 sm:px-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#12432E]">
-          Pause &amp; Reflect
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-cormorant)] text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.07] tracking-[-0.015em] text-[#101C16]">
-          When did your family last spend a full Sunday{" "}
-          <span className="italic text-[#12432E]">without traffic, malls, or screens?</span>
+      <div className={`relative z-[2] text-white ${wrap}`}>
+        <h2 className="max-w-[24ch] text-[clamp(2rem,3.8vw,3rem)] font-semibold leading-[1.06] tracking-[-0.01em] text-white [text-wrap:balance]">
+          When did your family last spend a full Sunday without traffic, malls, or screens?
         </h2>
 
-        <div className="mt-5 grid gap-2.5 md:grid-cols-3">
+        <div className="mt-8 grid gap-3 md:grid-cols-3">
           {MIRROR_OPTIONS.map((opt) => (
             <button
               key={opt.id}
               type="button"
+              aria-pressed={selectedId === opt.id}
               onClick={() => {
                 setSelectedId(opt.id);
                 nandanaTrack("InteractiveIntent", {
@@ -108,10 +96,10 @@ export function WeekendMirrorSection() {
                   answer: opt.id,
                 });
               }}
-              className={`min-h-[62px] rounded-xl border p-4 text-left text-sm font-semibold transition-colors ${
+              className={`min-h-[60px] rounded-xl border px-5 py-4 text-left text-sm font-semibold transition-colors ${
                 selectedId === opt.id
-                  ? "border-[#0B2C1D] bg-[#0B2C1D] text-white"
-                  : "border-[#12432E]/25 bg-white/95 text-[#101C16] hover:border-[#12432E]"
+                  ? "border-white bg-white text-[#14231B]"
+                  : "border-white/35 text-white hover:border-white"
               }`}
             >
               {opt.prompt}
@@ -120,25 +108,17 @@ export function WeekendMirrorSection() {
         </div>
 
         {selectedOption && (
-          <div
-            aria-live="polite"
-            className="mt-3.5 rounded-xl border-l-[3px] border-[#12432E] bg-white/96 p-4 text-sm font-medium leading-relaxed text-[#101C16]"
-          >
+          <p aria-live="polite" className="mt-5 max-w-[70ch] text-base leading-relaxed text-white">
             {selectedOption.reply}
-          </div>
+          </p>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3.5 rounded-xl border border-[#12432E]/25 bg-white/92 p-4">
-          <div>
-            <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#12432E]">
-              Interactive Sensory Pause
-            </div>
-            <div className="mt-0.5 text-sm text-[#283B32]">
-              {breathDone
-                ? "Imagine waking up to that exact stillness every Saturday morning."
-                : "Press & hold for 3 seconds—with live morning breeze sound."}
-            </div>
-          </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-6">
+          <p className="text-sm text-white/85">
+            {breathDone
+              ? "Imagine waking up to that exact stillness every Saturday morning."
+              : "Press & hold for 3 seconds—with live morning breeze sound."}
+          </p>
 
           <button
             type="button"
@@ -146,11 +126,11 @@ export function WeekendMirrorSection() {
             onPointerUp={cancelHold}
             onPointerLeave={cancelHold}
             onPointerCancel={cancelHold}
-            className="relative min-h-[44px] select-none overflow-hidden rounded-full border-[1.5px] border-[#12432E] bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-[#0B2C1D]"
+            className="relative min-h-[48px] touch-none select-none overflow-hidden rounded-full border border-white/50 px-6 text-sm font-semibold text-white"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 bg-[#12432E]/20"
+              className="pointer-events-none absolute inset-y-0 left-0 bg-white/25"
               style={{ width: `${breathPct}%` }}
             />
             <span className="relative z-[1]">

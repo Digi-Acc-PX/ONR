@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
+import { h2, h3, sectionPad, tab, tabRow, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 type CategoryKey = "essentials" | "wellness" | "future";
@@ -243,36 +244,23 @@ export function ConnectedCountrysideMap() {
   };
 
   return (
-    <section
-      id="connected"
-      className="border-t border-[#12432E]/15 bg-[#FAF8F4] py-14 sm:py-20"
-    >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
-        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#07547A]">
-          First in Its Segment · Connected Countryside
-        </p>
-        <h2 className="mt-1.5 max-w-[22ch] font-[family-name:var(--font-cormorant)] text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.07] tracking-[-0.015em] text-[#101C16]">
-          Farmhouse calm—
-          <span className="italic text-[#12432E]">
-            with Swiggy, hospital &amp; universities minutes away.
-          </span>
+    <section id="connected" className={`bg-[#EEF0EA] ${sectionPad}`}>
+      <div className={wrap}>
+        <h2 className={`max-w-[26ch] ${h2}`}>
+          Farmhouse calm&#8288;—with Swiggy, hospital &amp; universities minutes away.
         </h2>
 
-        {/* 3 Filter Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className={`mt-8 ${tabRow}`}>
           {CATEGORIES.map((cat) => (
             <button
               key={cat.key}
               type="button"
+              aria-pressed={activeCat === cat.key}
               onClick={() => {
                 setActiveCat(cat.key);
                 setActiveIndex(0);
               }}
-              className={`min-h-[42px] rounded-lg border px-4 py-2.5 text-xs font-semibold transition-colors ${
-                activeCat === cat.key
-                  ? "border-[#0B71A2] bg-[#0B71A2] text-white"
-                  : "border-[#12432E]/25 bg-white text-[#101C16] hover:border-[#0B71A2]"
-              }`}
+              className={tab(activeCat === cat.key)}
             >
               {cat.label}
             </button>
@@ -280,8 +268,8 @@ export function ConnectedCountrysideMap() {
         </div>
 
         {/* Landmarks List + Keyless ArcGIS Leaflet Map */}
-        <div className="mt-5 grid items-start gap-6 lg:grid-cols-[0.92fr_1.08fr]">
-          <div className="border-t border-[#12432E]/25">
+        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+          <div>
             {items.map((item, idx) => (
               <button
                 key={item.name}
@@ -294,9 +282,7 @@ export function ConnectedCountrysideMap() {
                 <div>
                   <div className="text-[15px] font-semibold text-[#101C16]">
                     {item.name}{" "}
-                    <span className="ml-1 text-[10px] font-bold uppercase tracking-[0.06em] text-[#07547A]">
-                      {item.status}
-                    </span>
+                    <span className="ml-1 text-xs font-medium text-[#07547A]">{item.status}</span>
                   </div>
                   <div className="mt-0.5 text-xs text-[#4A5F54]">{item.note}</div>
                 </div>
@@ -310,30 +296,21 @@ export function ConnectedCountrysideMap() {
           <div
             ref={mapContainerRef}
             aria-label="Interactive Shadnagar corridor map"
-            className="z-[1] h-[320px] w-full rounded-xl border border-[#12432E]/25 bg-[#F3EFE7] sm:h-[390px]"
+            className="z-[1] h-[320px] w-full rounded-2xl bg-[#EEF0EA] sm:h-[390px]"
           />
         </div>
 
-        {/* Collapsed AEO FAQs */}
-        <div className="mt-9">
-          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#12432E]">
-            Quick Answers Before You Drive Down
-          </p>
-          <div className="mt-4 border-t border-[#12432E]/25">
+        <div className="mt-14 max-w-[820px]">
+          <h3 className={h3}>Quick Answers Before You Drive Down</h3>
+          <div className="mt-4 border-t border-[#14231B]/15">
             {QUICK_FAQS.map((faq) => (
-              <details key={faq.q} className="group border-b border-[#12432E]/15">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 font-[family-name:var(--font-cormorant)] text-[1.3rem] font-medium text-[#101C16] [&::-webkit-details-marker]:hidden">
+              <details key={faq.q} className="group border-b border-[#14231B]/15">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-semibold text-[#14231B] [&::-webkit-details-marker]:hidden">
                   <span>{faq.q}</span>
-                  <span className="font-sans text-base font-bold text-[#12432E] group-open:hidden">
-                    +
-                  </span>
-                  <span className="hidden font-sans text-base font-bold text-[#12432E] group-open:inline">
-                    &minus;
-                  </span>
+                  <span aria-hidden="true" className="text-lg text-[#12432E] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-lg text-[#12432E] group-open:inline">&minus;</span>
                 </summary>
-                <div className="max-w-[72ch] pb-4 text-sm leading-relaxed text-[#283B32]">
-                  {faq.a}
-                </div>
+                <div className="max-w-[68ch] pb-5 text-[15px] leading-relaxed text-[#3C4C43]">{faq.a}</div>
               </details>
             ))}
           </div>

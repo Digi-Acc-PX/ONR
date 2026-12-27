@@ -6,6 +6,7 @@ import {
   useNandanaExperience,
   WEEKEND_SLOTS,
 } from "./NandanaExperienceContext";
+import { bodyText, btnPrimary, btnSecondary, h2, sectionPad, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 import { normaliseBookingPhone } from "@/lib/nandana/phone";
 
@@ -134,41 +135,28 @@ export function UnifiedPreviewBooking() {
   }
 
   return (
-    <section
-      id="preview-booking"
-      className="border-t border-[#12432E]/25 bg-[#FAF8F4] py-14 sm:py-20"
-    >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
-        <div className="max-w-3xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#12432E]">
-            Zero-Pressure Site Experience · 90 Minutes
-          </p>
-          <h2 className="mt-1.5 font-[family-name:var(--font-cormorant)] text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.07] tracking-[-0.015em] text-[#101C16]">
-            Your 90-Minute Zero-Pressure Garden Kitchen Preview
-          </h2>
-          <p className="mt-2.5 max-w-[56ch] text-[15px] leading-relaxed text-[#283B32]">
-            Walk the actual 60-acre terrain, stand on a real plot, and review a transparent 7-day
-            validity cost sheet over refreshments.
-          </p>
-        </div>
+    <section id="preview-booking" className={`bg-[#F8F8F4] ${sectionPad}`}>
+      <div className={wrap}>
+        <h2 className={`max-w-[22ch] ${h2}`}>
+          Your 90-Minute Zero-Pressure Garden Kitchen Preview
+        </h2>
+        <p className={`mt-3 max-w-[58ch] ${bodyText}`}>
+          Walk the actual 60-acre terrain, stand on a real plot, and review a transparent 7-day
+          validity cost sheet over refreshments.
+        </p>
 
-        {/* 3-Step Visit Timeline */}
-        <div className="mt-6 grid gap-3.5 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {AGENDA_STEPS.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-xl border border-[#12432E]/15 bg-[#F3EFE7] p-5"
-            >
-              <div className="mb-1.5 text-sm font-bold text-[#07547A]">{item.title}</div>
-              <p className="m-0 text-[13px] leading-relaxed text-[#283B32]">{item.desc}</p>
+            <div key={item.title} className="border-t border-[#14231B]/20 pt-4">
+              <p className="text-sm font-semibold text-[#14231B]">{item.title}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#3C4C43]">{item.desc}</p>
             </div>
           ))}
         </div>
 
-        {/* Unified Booking Panel */}
         <form
           onSubmit={handleSubmit}
-          className="mt-5 rounded-2xl border border-[#12432E]/25 bg-[#F3EFE7] p-5 sm:p-8"
+          className="mt-10 rounded-2xl border border-[#14231B]/12 bg-white p-5 shadow-[0_24px_60px_-32px_rgba(8,20,13,0.25)] sm:p-9"
         >
           <div className="text-sm font-bold text-[#101C16]">
             1. Choose Your Preferred Preview Slot *
@@ -188,7 +176,7 @@ export function UnifiedPreviewBooking() {
                   className={`flex min-h-[48px] items-center gap-2.5 rounded-lg border px-4 py-3 text-left text-xs font-semibold transition-colors sm:text-[13px] ${
                     active
                       ? "border-[#0B71A2] bg-[#0B71A2] text-white"
-                      : "border-[#12432E]/25 bg-white text-[#101C16] hover:border-[#0B71A2]"
+                      : "border-[#14231B]/20 bg-white text-[#14231B] hover:border-[#0B71A2]"
                   }`}
                 >
                   <Calendar className="h-4 w-4 shrink-0" />
@@ -199,7 +187,7 @@ export function UnifiedPreviewBooking() {
           </div>
 
           {/* Live Personalized Summary Bar */}
-          <div className="mt-4 grid gap-4 rounded-xl border border-[#12432E]/15 bg-white p-4 md:grid-cols-3">
+          <div className="mt-4 grid gap-3 border-y border-[#14231B]/12 py-4 md:grid-cols-3">
             <div>
               <div className="mb-0.5 text-[11px] font-semibold text-[#4A5F54]">Selected Slot</div>
               <div className="text-[13px] font-bold text-[#101C16]">{selectedSlot}</div>
@@ -309,7 +297,7 @@ export function UnifiedPreviewBooking() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#0B71A2] px-6 py-3 text-xs font-bold text-white transition-colors hover:bg-[#07547A] disabled:opacity-60 sm:text-sm"
+              className={`w-full sm:w-auto ${btnPrimary}`}
             >
               <Calendar className="h-4 w-4" />
               {submitting ? "Confirming..." : "Confirm My Weekend Slot"}
@@ -320,7 +308,7 @@ export function UnifiedPreviewBooking() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => nandanaTrack("Contact", { channel: "whatsapp_booking" })}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border-[1.5px] border-[#12432E] bg-white px-5 py-2.5 text-xs font-bold text-[#0B2C1D] transition-colors hover:bg-[#EFF5F0] sm:text-sm"
+              className={`w-full sm:w-auto ${btnSecondary}`}
             >
               <MessageCircle className="h-4 w-4" />
               Confirm Directly on WhatsApp

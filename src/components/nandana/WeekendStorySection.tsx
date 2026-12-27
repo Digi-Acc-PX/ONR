@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Volume2 } from "lucide-react";
 import { type SoundScene, useNandanaAudio } from "./NandanaAmbientAudio";
 import { useNandanaExperience } from "./NandanaExperienceContext";
+import { bodyText, h2, h3, sectionPad, tab, tabRow, textLink, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 interface SunStop {
@@ -65,6 +66,9 @@ const SUN_STOPS: SunStop[] = [
   },
 ];
 
+/** Section colour for each stop, so the sky follows the sun. */
+const SKY = ["#F2E2D2", "#F5ECDB", "#E3EEF3", "#F4E3C6", "#E8F0E4"];
+
 const SUN_COORDS = [
   { x: 40, y: 108, color: "#0B71A2" },
   { x: 220, y: 58, color: "#D3922A" },
@@ -112,33 +116,14 @@ export function WeekendStorySection({ galleryImages }: WeekendStorySectionProps)
     <section
       id="sun-weekend"
       data-cms-section="sun_weekend"
-      className="border-t border-[#12432E]/15 bg-[#F3EFE7] py-14 sm:py-20"
+      className={`transition-colors duration-700 ${sectionPad}`}
+      style={{ backgroundColor: SKY[activeIdx] }}
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#12432E]">
-              Drag the Sun · 48 Hours at Nandana
-            </p>
-            <h2 className="mt-1.5 font-[family-name:var(--font-cormorant)] text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.07] tracking-[-0.015em] text-[#101C16]">
-              Feel the Light Move Across Your Weekend
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-3.5">
-            <div className="text-right">
-              <div className="text-base font-bold text-[#07547A]">{current.time}</div>
-              <div className="text-xs font-semibold text-[#12432E]">{current.sub}</div>
-            </div>
-            <button
-              type="button"
-              onClick={() => scrollToBooking("sun_pick_slot")}
-              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#0B71A2] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#07547A]"
-            >
-              Pick a Visit Slot
-            </button>
-          </div>
-        </div>
+      <div className={wrap}>
+        <h2 className={`mx-auto max-w-[20ch] text-center ${h2}`}>
+          Feel the Light Move Across Your Weekend
+        </h2>
+        <p className={`mt-3 text-center ${bodyText}`}>Drag the sun · 48 Hours at Nandana</p>
 
         {/* Interactive Curved Bezier Sun Arc */}
         <div
@@ -155,7 +140,7 @@ export function WeekendStorySection({ galleryImages }: WeekendStorySectionProps)
             draggingRef.current = false;
           }}
           aria-label="Drag the sun across 48 hours"
-          className="mx-auto mb-3.5 mt-6 max-w-[820px] select-none touch-none"
+          className="mx-auto mt-8 max-w-[860px] select-none touch-none"
         >
           <svg
             className="block h-auto w-full cursor-pointer overflow-visible"
@@ -212,11 +197,7 @@ export function WeekendStorySection({ galleryImages }: WeekendStorySectionProps)
           </svg>
         </div>
 
-        {/* 5 Clickable Time Pills */}
-        <div
-          className="mx-auto mb-6 grid max-w-[820px] grid-cols-3 gap-2 sm:grid-cols-5"
-          role="tablist"
-        >
+        <div className={`mx-auto mt-4 max-w-[860px] justify-between max-sm:gap-1 ${tabRow}`} role="tablist">
           {SUN_STOPS.map((stop, idx) => (
             <button
               key={stop.time}
@@ -224,58 +205,41 @@ export function WeekendStorySection({ galleryImages }: WeekendStorySectionProps)
               role="tab"
               aria-selected={activeIdx === idx}
               onClick={() => selectStop(idx)}
-              className={`min-h-[42px] rounded-lg border px-2 py-2.5 text-center text-xs font-semibold transition-colors ${
-                activeIdx === idx
-                  ? "border-[#0B71A2] bg-[#0B71A2] text-white"
-                  : "border-[#12432E]/25 bg-white text-[#283B32] hover:border-[#0B71A2]"
-              }`}
+              className={`${tab(activeIdx === idx)} max-sm:flex-1 max-sm:whitespace-normal max-sm:text-xs`}
             >
               {stop.time}
             </button>
           ))}
         </div>
 
-        {/* Active Stage Card */}
-        <div className="grid overflow-hidden rounded-2xl border border-[#12432E]/25 bg-white shadow-[0_12px_32px_rgba(16,28,22,0.05)] lg:grid-cols-[1.25fr_0.85fr]">
-          <div className="relative aspect-[16/10] overflow-hidden bg-[#F3EFE7]">
-            <Image
-              src={currentImage}
-              alt={current.title}
-              fill
-              unoptimized
-              className="object-cover"
-            />
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/10]">
+            <Image src={currentImage} alt={current.title} fill unoptimized className="object-cover" />
           </div>
 
-          <div className="flex flex-col justify-center p-6 sm:p-9">
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#EBF5FA] px-3 py-1 text-xs font-bold text-[#07547A]">
-              {current.time}
-            </span>
-            <h3 className="mt-3 font-[family-name:var(--font-cormorant)] text-[clamp(1.42rem,2.4vw,2rem)] font-medium leading-[1.16] text-[#101C16]">
-              {current.title}
-            </h3>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-[#283B32]">{current.copy}</p>
+          <div>
+            <p className="text-sm font-semibold text-[#07547A]">{current.sub}</p>
+            <h3 className={`mt-2 ${h3}`}>{current.title}</h3>
+            <p className={`mt-3 ${bodyText}`}>{current.copy}</p>
 
-            <button
-              type="button"
-              onClick={() => playScene(current.sound)}
-              className={`mt-4 inline-flex min-h-[38px] w-fit items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold transition-colors ${
-                soundActive
-                  ? "border-[#12432E] bg-[#12432E] text-white"
-                  : "border-[#12432E] bg-[#EFF5F0] text-[#0B2C1D] hover:bg-[#DFECE3]"
-              }`}
-            >
-              <Volume2 className="h-3.5 w-3.5" />
-              {current.soundLabel}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => scrollToBooking("sun_feel_saturday")}
-              className="mt-4 w-fit text-left text-sm font-bold text-[#07547A] hover:underline"
-            >
-              Feel This Saturday in Person &rarr;
-            </button>
+            <div className="mt-5 flex flex-col items-start gap-2">
+              <button
+                type="button"
+                onClick={() => playScene(current.sound)}
+                aria-pressed={soundActive}
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors ${
+                  soundActive
+                    ? "border-[#12432E] bg-[#12432E] text-white"
+                    : "border-[#14231B]/25 text-[#14231B] hover:border-[#14231B]"
+                }`}
+              >
+                <Volume2 className="h-4 w-4" />
+                {current.soundLabel}
+              </button>
+              <button type="button" onClick={() => scrollToBooking("sun_feel_saturday")} className={textLink}>
+                Feel This Saturday in Person
+              </button>
+            </div>
           </div>
         </div>
       </div>

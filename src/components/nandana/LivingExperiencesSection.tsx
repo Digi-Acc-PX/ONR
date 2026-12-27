@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Volume2 } from "lucide-react";
 import { type SoundScene, useNandanaAudio } from "./NandanaAmbientAudio";
 import { useNandanaExperience } from "./NandanaExperienceContext";
+import { bodyText, h2, h3, sectionPad, textLink, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 interface ExperienceTab {
@@ -111,93 +112,70 @@ export function LivingExperiencesSection({ galleryImages }: LivingExperiencesSec
     <section
       id="six-ways"
       data-cms-section="six_ways"
-      className="border-t border-[#12432E]/15 bg-[#FAF8F4] py-14 sm:py-20"
+      className={`bg-[#F8F8F4] ${sectionPad}`}
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#12432E]">
-              Six Ways Life Feels Different Here
-            </p>
-            <h2 className="mt-1.5 max-w-[19ch] font-[family-name:var(--font-cormorant)] text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.07] tracking-[-0.015em] text-[#101C16]">
-              We don’t sell square yards.{" "}
-              <span className="italic text-[#12432E]">
-                We give your family back its weekends.
-              </span>
-            </h2>
-          </div>
-
-          <p className="m-0 max-w-[38ch] text-sm leading-relaxed text-[#283B32]">
+      <div className={wrap}>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className={`max-w-[24ch] ${h2}`}>
+            We don’t sell square yards. We give your family back its weekends.
+          </h2>
+          <p className={`max-w-[40ch] ${bodyText}`}>
             Select any experience below to preview how your family spends Saturday and Sunday—and
             add it to your personalized site visit brief.
           </p>
         </div>
 
-        {/* 6 Experience Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2" role="tablist">
-          {SIX_WAYS.map((item, idx) => (
-            <button
-              key={item.label}
-              type="button"
-              role="tab"
-              aria-selected={activeIdx === idx}
-              onClick={() => handleSelect(idx)}
-              className={`min-h-[42px] rounded-lg border px-4 py-2.5 text-[13px] font-semibold transition-colors ${
-                activeIdx === idx
-                  ? "border-[#12432E] bg-[#12432E] text-white"
-                  : "border-[#12432E]/25 bg-white text-[#101C16] hover:border-[#12432E]"
-              }`}
-            >
-              {item.tabTitle}
-            </button>
-          ))}
-        </div>
-
-        {/* Showcase Card */}
-        <div className="mt-5 grid overflow-hidden rounded-2xl border border-[#12432E]/25 bg-white lg:grid-cols-[1.25fr_0.85fr]">
-          <div className="relative aspect-[16/10] overflow-hidden bg-[#F3EFE7]">
-            <Image
-              src={currentImage}
-              alt={current.title}
-              fill
-              unoptimized
-              className="object-cover"
-            />
+        <div className="mt-10 grid gap-8 lg:grid-cols-[0.34fr_0.66fr] lg:gap-12">
+          <div
+            className="grid grid-cols-2 content-start gap-x-4 lg:flex lg:flex-col lg:gap-0"
+            role="tablist"
+          >
+            {SIX_WAYS.map((item, idx) => (
+              <button
+                key={item.label}
+                type="button"
+                role="tab"
+                aria-selected={activeIdx === idx}
+                onClick={() => handleSelect(idx)}
+                className={`min-h-[48px] border-b-2 py-2 text-left text-[13px] font-semibold leading-snug transition-colors lg:border-b lg:py-4 lg:text-[17px] ${
+                  activeIdx === idx
+                    ? "border-[#12432E] text-[#14231B]"
+                    : "border-[#14231B]/12 text-[#5A6A61] hover:text-[#14231B]"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
-          <div className="flex flex-col justify-center p-6 sm:p-9">
-            <div className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#07547A]">
-              {current.kicker}
+          <div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/9]">
+              <Image src={currentImage} alt={current.title} fill unoptimized className="object-cover" />
             </div>
-            <h3 className="mt-2 font-[family-name:var(--font-cormorant)] text-[clamp(1.42rem,2.4vw,2rem)] font-medium leading-[1.16] text-[#101C16]">
-              {current.title}
-            </h3>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-[#283B32]">{current.desc}</p>
 
-            <div className="mt-3.5 rounded-lg border border-[#12432E]/15 bg-[#F3EFE7] px-3.5 py-3 text-[13px] font-semibold text-[#283B32]">
+            <p className="mt-5 text-sm font-semibold text-[#07547A]">{current.kicker}</p>
+            <h3 className={`mt-2 max-w-[30ch] ${h3}`}>{current.title}</h3>
+            <p className={`mt-3 max-w-[62ch] ${bodyText}`}>{current.desc}</p>
+            <p className="mt-4 border-t border-[#14231B]/12 pt-3 text-[13px] leading-relaxed text-[#5A6A61]">
               {current.strip}
-            </div>
+            </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-3.5">
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
               <button
                 type="button"
                 onClick={() => playScene(current.sound)}
-                className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold transition-colors ${
+                aria-pressed={soundActive}
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors ${
                   soundActive
                     ? "border-[#12432E] bg-[#12432E] text-white"
-                    : "border-[#12432E] bg-[#EFF5F0] text-[#0B2C1D] hover:bg-[#DFECE3]"
+                    : "border-[#14231B]/25 text-[#14231B] hover:border-[#14231B]"
                 }`}
               >
-                <Volume2 className="h-3.5 w-3.5" />
+                <Volume2 className="h-4 w-4" />
                 Hear This Moment
               </button>
-
-              <button
-                type="button"
-                onClick={() => scrollToBooking("six_walk_this")}
-                className="text-sm font-bold text-[#07547A] hover:underline"
-              >
-                Walk This Experience This Weekend &rarr;
+              <button type="button" onClick={() => scrollToBooking("six_walk_this")} className={textLink}>
+                Walk This Experience This Weekend
               </button>
             </div>
           </div>

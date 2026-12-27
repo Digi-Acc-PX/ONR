@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Play, Volume2, X } from "lucide-react";
 import { useNandanaAudio } from "./NandanaAmbientAudio";
+import { useNandanaExperience } from "./NandanaExperienceContext";
+import { btnPrimary, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 interface NandanaHeroStageProps {
@@ -88,6 +90,7 @@ export function NandanaHeroStage({
   filmVideoUrl,
 }: NandanaHeroStageProps) {
   const { playScene } = useNandanaAudio();
+  const { scrollToBooking } = useNandanaExperience();
   const [heroIdx, setHeroIdx] = useState(0);
   const [cinemaOpen, setCinemaOpen] = useState(false);
   const [cinemaIdx, setCinemaIdx] = useState(0);
@@ -164,9 +167,8 @@ export function NandanaHeroStage({
       <section
         id="top"
         data-cms-section="hero"
-        className="relative flex min-h-[92svh] items-center overflow-hidden bg-[#FAF8F4] py-20"
+        className="relative flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-[#0F2A1E]"
       >
-        {/* Background Media Stage */}
         <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
           {ytId ? (
             <iframe
@@ -195,72 +197,75 @@ export function NandanaHeroStage({
                 unoptimized
                 priority={i === 0}
                 data-cms-field={i === 0 ? "hero.image" : undefined}
-                className={`object-cover object-[center_42%] transition-all duration-[1300ms] ease-out ${
-                  i === heroIdx ? "scale-100 opacity-100" : "scale-105 opacity-0"
+                className={`object-cover object-[center_42%] transition-opacity duration-[1300ms] ${
+                  i === heroIdx ? "opacity-100" : "opacity-0"
                 }`}
               />
             ))
           )}
         </div>
 
-        {/* Soft Sunlit Ivory Veil for WCAG AAA Readability */}
+        {/* Shade only where the words sit, so the photograph keeps its colour. */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
-              "linear-gradient(180deg, rgba(250,248,244,0.22) 0%, rgba(250,248,244,0.04) 38%, rgba(250,248,244,0.74) 76%, rgba(250,248,244,0.97) 100%), linear-gradient(90deg, rgba(250,248,244,0.9) 0%, rgba(250,248,244,0.52) 45%, rgba(250,248,244,0.03) 82%)",
+              "linear-gradient(180deg, rgba(8,20,13,0) 30%, rgba(8,20,13,0.55) 66%, rgba(8,20,13,0.9) 100%), linear-gradient(90deg, rgba(8,20,13,0.45) 0%, rgba(8,20,13,0) 70%)",
           }}
         />
 
-        <div className="relative z-[2] mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-12">
-          <div className="max-w-[680px] py-10 sm:py-14">
-            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#07547A]">
-              Eadulapally · 4 km off NH-44 · 60 Acres · ~4 Cottages per Acre
-            </p>
+        <div className={`relative z-[2] ${wrap} pb-24 pt-24 md:pb-10`}>
+          <h1
+            data-cms-field="hero.headline"
+            className="max-w-[1000px] text-[clamp(2.25rem,4.8vw,4rem)] font-semibold leading-[1.08] tracking-[-0.015em] text-white [text-wrap:balance]"
+          >
+            {resolvedHeadline === DEFAULT_HEADLINE ? (
+              <>
+                Stay Rooted in Nature.
+                <br />
+                Relive the G(olden) Days.
+              </>
+            ) : (
+              resolvedHeadline
+            )}
+          </h1>
 
-            <h1
-              data-cms-field="hero.headline"
-              className="mt-3 font-[family-name:var(--font-cormorant)] text-[clamp(2.55rem,6vw,5.15rem)] font-medium leading-[1.01] tracking-[-0.015em] text-[#101C16]"
+          <p
+            data-cms-field="hero.subheadline"
+            className="mt-5 max-w-[54ch] text-[clamp(1rem,1.3vw,1.125rem)] leading-relaxed text-white/90"
+          >
+            {resolvedSubheadline}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <button type="button" onClick={() => scrollToBooking("hero_reserve_slot")} className={btnPrimary}>
+              Reserve Slot
+            </button>
+            <button
+              type="button"
+              onClick={handleOpenCinema}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/50 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
             >
-              {resolvedHeadline === DEFAULT_HEADLINE ? (
-                <>
-                  Stay Rooted in Nature.
-                  <br />
-                  Relive the <span className="italic text-[#12432E]">G(olden)</span> Days.
-                </>
-              ) : (
-                resolvedHeadline
-              )}
-            </h1>
-
-            <p
-              data-cms-field="hero.subheadline"
-              className="mt-4 max-w-[50ch] text-[clamp(1rem,1.3vw,1.15rem)] font-medium leading-relaxed text-[#101C16]"
+              <Play className="h-3.5 w-3.5 fill-current" />
+              60s Daylight Film
+            </button>
+            <button
+              type="button"
+              onClick={handleStepInSound}
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-white/85 hover:text-white"
             >
-              {resolvedSubheadline}
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={handleStepInSound}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#12432E] bg-[#12432E] px-6 py-3 text-xs font-bold uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#0B2C1D]"
-              >
-                <Volume2 className="h-4 w-4" />
-                Step In With Morning Sound
-              </button>
-
-              <button
-                type="button"
-                onClick={handleOpenCinema}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#12432E]/25 bg-white/95 px-6 py-3 text-xs font-bold uppercase tracking-[0.09em] text-[#101C16] transition-colors hover:border-[#12432E] hover:text-[#12432E]"
-              >
-                <Play className="h-3.5 w-3.5 fill-current" />
-                60s Daylight Film
-              </button>
-            </div>
+              <Volume2 className="h-4 w-4" />
+              Step In With Morning Sound
+            </button>
           </div>
+
+          <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-white/25 pt-5 text-sm font-medium text-white/90 sm:flex sm:flex-wrap sm:justify-between">
+            <li>60 Acres</li>
+            <li>~4 Cottages per Acre</li>
+            <li>Eadulapally</li>
+            <li>4 km off NH-44</li>
+          </ul>
         </div>
       </section>
 

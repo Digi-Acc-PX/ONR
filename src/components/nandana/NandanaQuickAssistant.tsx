@@ -21,15 +21,21 @@ export function NandanaQuickAssistant() {
   const [hideFab, setHideFab] = useState(false);
 
   useEffect(() => {
-    const footerEl = document.getElementById("nandana-footer");
-    if (!footerEl) return;
+    // Stay out of the way of the hero, the booking form and the footer.
+    const targets = ["top", "preview-booking", "nandana-footer"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const inView = new Set<Element>();
     const obs = new IntersectionObserver(
       (entries) => {
-        setHideFab(entries[0]?.isIntersecting ?? false);
+        entries.forEach((entry) =>
+          entry.isIntersecting ? inView.add(entry.target) : inView.delete(entry.target)
+        );
+        setHideFab(inView.size > 0);
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
-    obs.observe(footerEl);
+    targets.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
   }, []);
 
@@ -46,10 +52,10 @@ export function NandanaQuickAssistant() {
           type="button"
           onClick={toggleQuickGuide}
           aria-expanded={quickGuideOpen}
-          className="fixed bottom-5 right-6 z-30 hidden min-h-[48px] items-center gap-2 rounded-xl bg-[#0B71A2] px-4 py-3 text-xs font-bold text-white shadow-[0_10px_28px_rgba(11,113,162,0.28)] transition-colors hover:bg-[#07547A] md:inline-flex"
+          className="fixed bottom-5 right-6 z-30 hidden min-h-[44px] items-center gap-2 rounded-full border border-[#14231B]/15 bg-white px-4 text-[13px] font-semibold text-[#14231B] shadow-[0_8px_24px_rgba(8,20,13,0.14)] transition-colors hover:border-[#14231B]/40 md:inline-flex"
         >
           <MessageSquare className="h-4 w-4" />
-          Nandana Quick Guide
+          Quick Guide
         </button>
       )}
 

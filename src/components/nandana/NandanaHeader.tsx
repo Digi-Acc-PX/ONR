@@ -18,15 +18,15 @@ const NAV_LINKS = [
 ];
 
 const DRAWER_LINKS = [
-  { href: "#city-loop", label: "01 · City Weekend Loop vs. Nandana" },
-  { href: "#sun-weekend", label: "02 · Drag the Sun (48 Hours)" },
-  { href: "#six-ways", label: "03 · Six Ways Life Feels Different" },
-  { href: "#mirror", label: "04 · Weekend Mirror & Breath" },
-  { href: "#planted", label: "05 · Planted at Estate Scale" },
-  { href: "#earth", label: "06 · 80:20 Living Earth" },
-  { href: "#value", label: "07 · ₹5 Cr City Villa vs. Nandana" },
-  { href: "#connected", label: "08 · Connected Countryside Map" },
-  { href: "#preview-booking", label: "09 · 90-Min Garden Kitchen Preview" },
+  { href: "#city-loop", label: "City Weekend Loop vs. Nandana" },
+  { href: "#sun-weekend", label: "Drag the Sun (48 Hours)" },
+  { href: "#six-ways", label: "Six Ways Life Feels Different" },
+  { href: "#mirror", label: "Weekend Mirror & Breath" },
+  { href: "#planted", label: "Planted at Estate Scale" },
+  { href: "#earth", label: "80:20 Living Earth" },
+  { href: "#value", label: "₹5 Cr City Villa vs. Nandana" },
+  { href: "#connected", label: "Connected Countryside Map" },
+  { href: "#preview-booking", label: "90-Min Garden Kitchen Preview" },
 ];
 
 export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
@@ -35,9 +35,9 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#12432E]/15 bg-[#FAF8F4]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#14231B]/10 bg-[#F8F8F4]/95 backdrop-blur-md">
         <ScrollProgressBar />
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-5 sm:px-8">
           <div className="flex items-center gap-3">
             <a href="#top" className="inline-flex items-center" aria-label="NANDANA Home">
               {resolvedLogo ? (
@@ -64,12 +64,12 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary Navigation">
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary Navigation">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#283B32] transition-colors hover:text-[#12432E] whitespace-nowrap"
+                className="whitespace-nowrap text-[13px] font-medium text-[#3C4C43] transition-colors hover:text-[#14231B]"
               >
                 {item.label}
               </a>
@@ -83,7 +83,7 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
               onClick={() =>
                 nandanaTrack("InteractiveIntent", { action: "cta_click", source: "header_reserve" })
               }
-              className="hidden min-h-[40px] items-center justify-center rounded-lg bg-[#0B71A2] px-4 py-2 text-xs font-bold tracking-[0.03em] text-white transition-colors hover:bg-[#07547A] sm:inline-flex whitespace-nowrap"
+              className="hidden min-h-[40px] items-center justify-center rounded-full bg-[#0B71A2] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#07547A] sm:inline-flex whitespace-nowrap"
             >
               Reserve Slot
             </a>
@@ -92,7 +92,7 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
               onClick={() => setDrawerOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={drawerOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#12432E]/25 bg-white text-[#101C16] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#12432E]/25 bg-white text-[#101C16] xl:hidden"
             >
               {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -102,7 +102,7 @@ export function NandanaHeader({ logoUrl }: { logoUrl?: string }) {
 
       {drawerOpen && (
         <div
-          className="fixed inset-x-0 top-16 z-30 flex flex-col gap-1 border-b border-[#12432E]/25 bg-[#FAF8F4]/98 px-5 py-4 shadow-lg backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 top-16 z-30 flex flex-col gap-1 border-b border-[#12432E]/25 bg-[#F8F8F4]/98 px-5 py-4 shadow-lg backdrop-blur-md xl:hidden"
           aria-label="Mobile navigation"
         >
           {DRAWER_LINKS.map((item) => (

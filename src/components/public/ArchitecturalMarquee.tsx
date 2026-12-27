@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { wrap } from "./home-ui";
 
 export interface MarqueeTile {
   src: string;
@@ -24,97 +26,43 @@ export const DEFAULT_MARQUEE_TILES: MarqueeTile[] = [
   { src: "/projects/nandana/footage/veranda-morning.jpg", label: "Built for Generations", href: "/about" },
 ];
 
+/** One row of project photos that the visitor scrolls. */
 export function ArchitecturalMarquee({ tiles }: { tiles?: MarqueeTile[] }) {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const source = tiles && tiles.length > 0 ? tiles : DEFAULT_MARQUEE_TILES;
+  // A photo listed twice under different captions is shown once.
+  const photos = source.filter((t, i) => source.findIndex((o) => o.src === t.src) === i);
 
-  const sourceTiles = tiles && tiles.length > 0 ? tiles : DEFAULT_MARQUEE_TILES;
-  const mid = Math.ceil(sourceTiles.length / 2);
-  const baseRow1 = sourceTiles.slice(0, mid);
-  const baseRow2 = sourceTiles.slice(mid).length > 0 ? sourceTiles.slice(mid) : baseRow1;
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    function onScroll() {
-      if (paused) return;
-      const el = sectionRef.current;
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      const val = (window.scrollY - top + window.innerHeight) * 0.22;
-      setOffset(val);
-    }
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [paused]);
-
-  const row1 = [...baseRow1, ...baseRow1, ...baseRow1];
-  const row2 = [...baseRow2, ...baseRow2, ...baseRow2];
+  const scroll = (direction: 1 | -1) => {
+    const row = rowRef.current;
+    row?.scrollBy({ left: direction * row.clientWidth * 0.8, behavior: "smooth" });
+  };
+  const arrow =
+    "flex h-10 w-10 items-center justify-center rounded-full border border-[var(--onr-hairline)] bg-white text-[var(--onr-dark-text)] transition-colors hover:border-[var(--onr-deep-blue)] hover:text-[var(--onr-deep-blue)]";
 
   return (
-    <section
-      ref={sectionRef}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      aria-label="One Nine Rezo Brand Worldview"
-      className="overflow-hidden bg-[var(--onr-soft-bg)] py-10 sm:py-14"
-    >
-      <div className="space-y-3.5">
-        <div className="overflow-hidden">
-          <div
-            className="flex gap-3.5"
-            style={{ transform: `translateX(${-(offset % 600)}px)`, willChange: "transform" }}
-          >
-            {row1.map((tile, idx) => (
-              <Link
-                key={`r1-${idx}`}
-                href={tile.href}
-                className="group relative h-[170px] w-[260px] shrink-0 overflow-hidden rounded-2xl border border-[var(--onr-hairline)] sm:h-[210px] sm:w-[340px]"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={tile.src}
-                  alt={tile.label}
-                  loading="lazy"
-                  className="h-full w-full object-cover brightness-[0.98] contrast-[1.03] saturate-[0.96]"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5">
-                  <span className="text-xs font-medium text-white">{tile.label}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <div className="overflow-hidden">
-          <div
-            className="flex gap-3.5"
-            style={{ transform: `translateX(${(offset % 600) - 320}px)`, willChange: "transform" }}
-          >
-            {row2.map((tile, idx) => (
-              <Link
-                key={`r2-${idx}`}
-                href={tile.href}
-                className="group relative h-[170px] w-[260px] shrink-0 overflow-hidden rounded-2xl border border-[var(--onr-hairline)] sm:h-[210px] sm:w-[340px]"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={tile.src}
-                  alt={tile.label}
-                  loading="lazy"
-                  className="h-full w-full object-cover brightness-[0.98] contrast-[1.03] saturate-[0.96]"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5">
-                  <span className="text-xs font-medium text-white">{tile.label}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+    <section aria-label="Project photos" className="bg-[var(--onr-soft-bg)] py-8 sm:py-10">
+      <div
+        ref={rowRef}
+        className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scroll-padding-inline:1rem] [scrollbar-width:none] sm:px-6 sm:[scroll-padding-inline:1.5rem] lg:px-[max(2rem,calc((100%-1560px)/2+2rem))] lg:[scroll-padding-inline:max(2rem,calc((100%-1560px)/2+2rem))]"
+      >
+        {photos.map((tile) => (
+          <Link key={tile.src} href={tile.href} className="group w-[78%] shrink-0 snap-start sm:w-[360px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={tile.src} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" />
+            <span className="mt-2 block text-sm text-[var(--onr-dark-text)] underline-offset-4 group-hover:underline">
+              {tile.label}
+            </span>
+          </Link>
+        ))}
+      </div>
+      <div className={`${wrap} mt-4 hidden justify-end gap-2 sm:flex`}>
+        <button type="button" onClick={() => scroll(-1)} aria-label="Previous photos" className={arrow}>
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+        <button type="button" onClick={() => scroll(1)} aria-label="Next photos" className={arrow}>
+          <ArrowRight className="h-4 w-4" />
+        </button>
       </div>
     </section>
   );

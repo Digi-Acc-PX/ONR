@@ -7,17 +7,14 @@ import { Footer } from "@/components/public/Footer";
 import { Reveal } from "@/components/public/Reveal";
 import { Signature } from "@/components/public/Signature";
 import { PageThemeScope } from "@/components/public/PageThemeScope";
-import { MotionScrollProgress } from "@/components/public/MotionScrollProgress";
 import { ArchitecturalReelFrame } from "@/components/public/ArchitecturalReelFrame";
-import { InteractiveApproachTimeline } from "@/components/public/InteractiveApproachTimeline";
+import { ApproachSteps } from "@/components/public/ApproachSteps";
+import { h2, lead, sectionPad, textLink, wrap } from "@/components/public/home-ui";
 import { BlendedPartnershipsSection } from "@/components/public/BlendedPartnershipsSection";
 import { ArchitecturalMarquee, type MarqueeTile } from "@/components/public/ArchitecturalMarquee";
 import { CinematicHeroShowcase, type HeroScene } from "@/components/public/CinematicHeroShowcase";
 import { NandanaSpotlightSection } from "@/components/public/NandanaSpotlightSection";
 import { InteractiveFaqSection } from "@/components/public/InteractiveFaqSection";
-import { InteractiveSectionShell } from "@/components/public/InteractiveSectionShell";
-import { Magnet } from "@/components/public/Magnet";
-import { ScrollEditorialText } from "@/components/public/ScrollEditorialText";
 import { ContactDock } from "@/components/public/ContactDock";
 import { getEmbedVideoUrl } from "@/lib/media/video-utils";
 import type { HomepageSection } from "@/types/cms";
@@ -123,8 +120,8 @@ export default async function HomePage() {
                     : undefined
                 }
               />
-              <ArchitecturalMarquee tiles={marqueeTiles} />
               <NandanaSpotlightSection />
+              <ArchitecturalMarquee tiles={marqueeTiles} />
             </React.Fragment>
           );
         }
@@ -728,65 +725,48 @@ export default async function HomePage() {
 
         // Default: editorial-alternating / card-framed
         return (
-          <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
-            <Reveal
-              className={`mx-auto grid max-w-[1480px] grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
+          <section key={section.id} className={`${baseSurface} ${sectionPad}`}>
+            <div
+              className={`${wrap} grid items-center gap-10 lg:grid-cols-12 lg:gap-12 ${
                 isCardFramed ? "onr-card p-8 sm:p-12" : ""
               }`}
             >
-              <div className={isCardFramed ? "lg:col-span-6 lg:order-2" : "lg:col-span-6"}>
-                <p className="text-xs font-semibold text-[var(--onr-primary-blue)]">
-                  One Nine Rezo
-                </p>
-                <h2 className="font-heading mt-3 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <ScrollEditorialText
-                  text={section.subtitle}
-                  className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]"
-                />
+              <div className={isCardFramed ? "lg:order-2 lg:col-span-6" : "lg:col-span-5"}>
+                <h2 className={h2}>{section.title}</h2>
+                <p className={`mt-4 ${lead}`}>{section.subtitle}</p>
                 {Boolean(content.body_secondary) && (
-                  <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                    {String(content.body_secondary)}
-                  </p>
+                  <p className={`mt-4 ${lead}`}>{String(content.body_secondary)}</p>
                 )}
 
-                <div className="mt-8 space-y-4">
+                <dl className="mt-6">
                   {principles.map((p, idx) => (
-                    <div key={idx} className="flex items-start gap-3.5 border-l-2 border-[var(--onr-primary-blue)] pl-4">
-                      <div>
-                        <h3 className="font-heading text-sm font-semibold text-[var(--onr-dark-text)]">
-                          {p.title}
-                        </h3>
-                        <p className="mt-0.5 text-sm text-[var(--onr-secondary-text)]">
-                          {p.description}
-                        </p>
-                      </div>
+                    <div key={idx} className="border-t border-[var(--onr-hairline)] py-3.5">
+                      <dt className="text-sm font-semibold text-[var(--onr-dark-text)]">{p.title}</dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
+                        {p.description}
+                      </dd>
                     </div>
                   ))}
-                </div>
+                </dl>
 
                 {section.cta_primary_label && (
-                  <Link
-                    href={section.cta_primary_href || "/about"}
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[var(--onr-deep-blue)] hover:text-[var(--onr-primary-blue)]"
-                  >
+                  <Link href={section.cta_primary_href || "/about"} className={`mt-4 ${textLink}`}>
                     {section.cta_primary_label}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 )}
               </div>
 
-              <div className={isCardFramed ? "lg:col-span-6 lg:order-1" : "lg:col-span-6"}>
+              <div className={isCardFramed ? "lg:order-1 lg:col-span-6" : "lg:col-span-7"}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={section.media_url || "/projects/mycasa/gardens.jpg"}
                   alt={section.title}
                   loading="lazy"
-                  className="onr-card w-full object-cover"
+                  className="aspect-[4/3] w-full rounded-2xl object-cover"
                 />
               </div>
-            </Reveal>
+            </div>
           </section>
         );
       }
@@ -800,19 +780,11 @@ export default async function HomePage() {
         const stages =
           (content.stages as Array<{ step: string; title: string; description: string }>) || [];
         return (
-          <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
-            <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
-                  Our Approach
-                </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-3 text-base text-[var(--onr-secondary-text)]">{section.subtitle}</p>
-              </div>
-
-              <InteractiveApproachTimeline stages={stages} />
+          <section key={section.id} className={`${altSurface} ${sectionPad}`}>
+            <div className={wrap}>
+              <h2 className={h2}>{section.title}</h2>
+              <p className={`mt-3 max-w-2xl ${lead}`}>{section.subtitle}</p>
+              <ApproachSteps stages={stages} />
             </div>
           </section>
         );
@@ -843,6 +815,28 @@ export default async function HomePage() {
       case "why_onr": {
         const pillars = (content.pillars as Array<{ title: string; description: string }>) || [];
         const icons = [Compass, Eye, Layers, ShieldCheck];
+        if (!isMinimalLined && !isAsymmetricMag && !isBrutalist && !isCardFramed) {
+          return (
+            <section key={section.id} className={`${baseSurface} ${sectionPad}`}>
+              <div className={`${wrap} grid gap-8 lg:grid-cols-12 lg:gap-12`}>
+                <div className="lg:col-span-4">
+                  <h2 className={h2}>{section.title}</h2>
+                  <p className={`mt-3 ${lead}`}>{section.subtitle}</p>
+                </div>
+                <dl className="grid gap-x-8 sm:grid-cols-2 lg:col-span-8">
+                  {pillars.map((pillar, idx) => (
+                    <div key={idx} className="border-t border-[var(--onr-hairline)] py-5">
+                      <dt className="font-heading text-lg font-semibold text-[var(--onr-dark-text)]">{pillar.title}</dt>
+                      <dd className="mt-2 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
+                        {pillar.description}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+          );
+        }
         return (
           <section key={section.id} className={`${baseSurface} py-16 sm:py-20`}>
             <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
@@ -968,9 +962,9 @@ export default async function HomePage() {
         }
 
         return (
-          <section key={section.id} className={`${altSurface} py-16 sm:py-20`}>
+          <section key={section.id} className={`${altSurface} py-14 sm:py-20`}>
             <div
-              className={`mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 ${
+              className={`${wrap} grid items-center gap-8 lg:grid-cols-12 lg:gap-12 ${
                 isCardFramed ? "onr-card p-8 sm:p-12" : ""
               }`}
             >
@@ -980,14 +974,14 @@ export default async function HomePage() {
                   src={resolveFootage(section.media_url, "/projects/nandana/footage/veranda-morning.jpg")}
                   alt={founderName}
                   loading="lazy"
-                  className="onr-card aspect-[4/5] w-full object-cover"
+                  className="aspect-[4/5] w-full max-w-[16rem] rounded-2xl object-cover lg:max-w-none"
                 />
               </div>
-              <div className="lg:col-span-8">
-                <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
+              <div className="max-w-3xl lg:col-span-8">
+                <p className="text-sm font-medium text-[var(--onr-deep-blue)]">
                   Founder&apos;s Message
                 </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
+                <h2 className={`mt-2 ${h2}`}>
                   {section.title}
                 </h2>
                 <blockquote className="mt-5 border-l-2 border-[var(--onr-primary-blue)] pl-5 text-lg italic leading-relaxed text-[var(--onr-dark-text)]">
@@ -1087,35 +1081,34 @@ export default async function HomePage() {
         }
 
         return (
-          <section key={section.id} className="relative overflow-hidden bg-[var(--onr-deep-blue)] py-16 sm:py-20 text-white">
+          <section key={section.id} className={`relative overflow-hidden bg-[var(--onr-deep-blue)] text-white ${sectionPad}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={resolveFootage(section.media_url, "/projects/nandana/footage/open-dining-twilight.jpg")}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-35"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover opacity-25"
             />
-            <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-              <h2 className="font-heading text-3xl font-semibold sm:text-4xl">{section.title}</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85">
-                {section.subtitle}
-              </p>
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <div className={`${wrap} relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
+              <div className="max-w-2xl">
+                <h2 className="font-heading text-balance text-[1.75rem] font-semibold leading-tight sm:text-4xl">
+                  {section.title}
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-white/90">{section.subtitle}</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
                 {section.cta_primary_label && (
-                  <Magnet strength={6}>
-                    <Link
-                      href={section.cta_primary_href || "/landowners"}
-                      className="inline-block bg-white px-6 py-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-white/90"
-                      style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
-                    >
-                      {section.cta_primary_label}
-                    </Link>
-                  </Magnet>
+                  <Link
+                    href={section.cta_primary_href || "/landowners"}
+                    className="rounded-lg bg-white px-5 py-3 text-sm font-medium text-[var(--onr-dark-text)] transition-colors hover:bg-white/90"
+                  >
+                    {section.cta_primary_label}
+                  </Link>
                 )}
                 {section.cta_secondary_label && (
                   <Link
                     href={section.cta_secondary_href || "/contact"}
-                    className="border border-white/50 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-                    style={{ borderRadius: "var(--onr-radius, 0.375rem)" }}
+                    className="rounded-lg border border-white/60 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
                   >
                     {section.cta_secondary_label}
                   </Link>
@@ -1142,22 +1135,10 @@ export default async function HomePage() {
   return (
     <PageThemeScope settings={settings} pageKey="home">
       <div className="flex min-h-screen flex-col">
-        <MotionScrollProgress />
         <Navbar settings={settings} />
         <main className="flex-1">
-          {sections.map((sec) => {
-            const rendered = renderSection(sec);
-            if (!rendered) return null;
-            if (sec.section_key === "hero") return rendered;
-            return (
-              <InteractiveSectionShell key={sec.id}>
-                {rendered}
-              </InteractiveSectionShell>
-            );
-          })}
-          <InteractiveSectionShell>
-            <InteractiveFaqSection />
-          </InteractiveSectionShell>
+          {sections.map((sec) => renderSection(sec))}
+          <InteractiveFaqSection />
         </main>
         <Footer settings={settings} />
         <ContactDock />

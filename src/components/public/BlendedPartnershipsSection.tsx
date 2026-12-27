@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Building2, CheckCircle2, Landmark } from "lucide-react";
 import { EnquiryForm } from "./EnquiryForm";
+import { h2, lead, sectionPad, wrap } from "./home-ui";
 
 interface BlendedPartnershipsSectionProps {
   investorTitle?: string;
@@ -40,85 +40,57 @@ export function BlendedPartnershipsSection({
 }: BlendedPartnershipsSectionProps) {
   const [activeTab, setActiveTab] = useState<"investor" | "landowner">("investor");
 
+  const tabs = [
+    { id: "investor" as const, label: "Investors & Capital" },
+    { id: "landowner" as const, label: "Landowners & JD" },
+  ];
+
   return (
     <section
       id="partnerships"
-      className={`${
-        isBrutalist
-          ? "border-b-2 border-[var(--onr-dark-text)]"
-          : "border-y border-[var(--onr-hairline)]"
-      } bg-[var(--onr-soft-bg)] py-16 sm:py-20`}
+      className={`scroll-mt-16 ${
+        isBrutalist ? "border-b-2 border-[var(--onr-dark-text)]" : ""
+      } bg-[var(--onr-soft-bg)] ${sectionPad}`}
     >
-      <div className="mx-auto grid max-w-[1480px] grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
-        {/* Left: Blended Header + Interactive Switcher */}
+      <div className={`${wrap} grid items-start gap-10 lg:grid-cols-12 lg:gap-12`}>
         <div className="lg:col-span-5">
-          <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
-            Capital &amp; Land Partnerships
-          </p>
+          <p className="text-sm font-medium text-[var(--onr-deep-blue)]">Capital &amp; Land Partnerships</p>
 
-          {/* Interactive Tab Switcher */}
-          <div className="mt-4 inline-flex w-full flex-wrap gap-2 rounded-lg border border-[var(--onr-hairline)] bg-[var(--onr-white)] p-1.5 sm:w-auto">
-            <button
-              type="button"
-              onClick={() => setActiveTab("investor")}
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition sm:flex-initial ${
-                activeTab === "investor"
-                  ? "bg-[var(--onr-deep-blue)] text-white shadow-xs"
-                  : "text-[var(--onr-secondary-text)] hover:text-[var(--onr-dark-text)]"
-              }`}
-            >
-              <Landmark className="h-3.5 w-3.5" /> Investors &amp; Capital
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("landowner")}
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition sm:flex-initial ${
-                activeTab === "landowner"
-                  ? "bg-[var(--onr-deep-blue)] text-white shadow-xs"
-                  : "text-[var(--onr-secondary-text)] hover:text-[var(--onr-dark-text)]"
-              }`}
-            >
-              <Building2 className="h-3.5 w-3.5" /> Landowners &amp; JD
-            </button>
+          <div className="mt-3 flex gap-6 border-b border-[var(--onr-hairline)]">
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={activeTab === t.id}
+                onClick={() => setActiveTab(t.id)}
+                className={`-mb-px whitespace-nowrap border-b-2 py-3 text-sm font-medium transition-colors ${
+                  activeTab === t.id
+                    ? "border-[var(--onr-deep-blue)] text-[var(--onr-dark-text)]"
+                    : "border-transparent text-[var(--onr-secondary-text)] hover:text-[var(--onr-dark-text)]"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
 
+          <h2 className={`mt-6 ${h2}`}>{activeTab === "investor" ? investorTitle : landownerTitle}</h2>
+          <p className={`mt-4 ${lead}`}>{activeTab === "investor" ? investorSubtitle : landownerSubtitle}</p>
+
           {activeTab === "investor" ? (
-            <div className="mt-6">
-              <h2 className="font-heading text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                {investorTitle}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)] sm:text-base">
-                {investorSubtitle}
-              </p>
-              <div className="mt-6 space-y-3.5">
-                {investorPoints.map((pt, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--onr-deep-blue)]" />
-                    <div>
-                      <h3 className="text-sm font-semibold text-[var(--onr-dark-text)]">
-                        {pt.title}
-                      </h3>
-                      <p className="text-xs leading-relaxed text-[var(--onr-secondary-text)] sm:text-sm">
-                        {pt.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <dl className="mt-6">
+              {investorPoints.map((pt, idx) => (
+                <div key={idx} className="border-t border-[var(--onr-hairline)] py-3.5">
+                  <dt className="text-sm font-semibold text-[var(--onr-dark-text)]">{pt.title}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{pt.description}</dd>
+                </div>
+              ))}
+            </dl>
           ) : (
-            <div className="mt-6">
-              <h2 className="font-heading text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                {landownerTitle}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)] sm:text-base">
-                {landownerSubtitle}
-              </p>
-              <div className="onr-card mt-6 bg-[var(--onr-white)] p-5 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                We evaluate urban residential plots, joint-development parcels, and weekend-home or
-                farmland opportunities across Hyderabad and surrounding growth corridors.
-              </div>
-            </div>
+            <p className="mt-6 border-t border-[var(--onr-hairline)] pt-4 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
+              We evaluate urban residential plots, joint-development parcels, and weekend-home or farmland
+              opportunities across Hyderabad and surrounding growth corridors.
+            </p>
           )}
 
           <p className="mt-6 text-xs text-[var(--onr-secondary-text)]">

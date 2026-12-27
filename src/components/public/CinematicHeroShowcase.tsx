@@ -2,10 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { Magnet } from "./Magnet";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { SmartMedia } from "./SmartMedia";
 import { isVideoUrl } from "@/lib/media/video-utils";
+import { btnPrimary, wrap } from "./home-ui";
 
 export interface HeroScene {
   id: string;
@@ -59,6 +59,21 @@ interface CinematicHeroShowcaseProps {
   scenes?: HeroScene[];
 }
 
+const DESTINATIONS = [
+  { href: "/nandana", label: "Flagship Community", title: "Nandana: Weekend Villas", detail: "60 Acres, near Shadnagar" },
+  {
+    href: "/projects/bollinenis-mycasa",
+    label: "Signature Presentation",
+    title: "Bollineni's MyCasa",
+    detail: "391 villas, Isnapur NH-65. Presented by One Nine Rezo",
+  },
+  { href: "/projects", label: "Delivered", title: "10 completed communities", detail: "Shankarpally, Bachupally and Mallampet" },
+  { href: "/landowners", label: "Partnerships", title: "JD/JV & Co-Investment", detail: "Landowners & Investors" },
+];
+
+/** Scene labels arrive as "01 · Name"; the number adds nothing on a button. */
+const sceneName = (label: string) => label.replace(/^\s*\d+\s*[·.\-–]\s*/, "");
+
 export function CinematicHeroShowcase({
   eyebrow = "ONE NINE REZO PRIVATE LIMITED • HYDERABAD",
   title,
@@ -106,25 +121,23 @@ export function CinematicHeroShowcase({
   const active = scenes[activeIdx] || scenes[0];
 
   return (
-    <section className="bg-[var(--onr-white)] px-2 pb-8 pt-2 sm:px-4 lg:px-6">
-      <div className="mount-enter relative mx-auto flex min-h-[80vh] w-full max-w-[1680px] flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-slate-950 text-white sm:min-h-[85vh]">
-        {/* Crossfading Architectural Photography & Video */}
+    <>
+      <section className="relative flex flex-col justify-end overflow-hidden bg-slate-950 text-white sm:h-[calc(100svh-69px)] sm:max-h-[860px] sm:min-h-[600px]">
+        {/* Phones show the photo above the text; wider screens lay the text over it. */}
+        <div className="relative h-[44svh] min-h-[17rem] sm:absolute sm:inset-0 sm:h-auto">
         {scenes.map((scene, idx) => {
           const isCurrent = idx === activeIdx;
-          const hasVideo = Boolean(scene.videoUrl || isVideoUrl(scene.image));
-          if (hasVideo) {
+          const layer = `absolute inset-0 h-full w-full transition-opacity duration-1000 ${
+            isCurrent ? "opacity-100" : "pointer-events-none opacity-0"
+          }`;
+          if (scene.videoUrl || isVideoUrl(scene.image)) {
             return (
-              <div
-                key={scene.id}
-                className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${
-                  isCurrent ? "opacity-100 z-0" : "opacity-0 pointer-events-none"
-                }`}
-              >
+              <div key={scene.id} className={layer}>
                 {isCurrent && (
                   <SmartMedia
                     src={scene.image}
                     videoUrl={scene.videoUrl}
-                    alt={scene.label}
+                    alt={sceneName(scene.label)}
                     autoPlayVideo
                     controls={false}
                     className="h-full w-full object-cover"
@@ -135,186 +148,100 @@ export function CinematicHeroShowcase({
           }
           return (
             // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={scene.id}
-              src={scene.image}
-              alt={scene.label}
-              className={`absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-1000 ${
-                isCurrent ? "scale-100 opacity-100" : "scale-105 opacity-0"
-              }`}
-            />
+            <img key={scene.id} src={scene.image} alt={sceneName(scene.label)} className={`${layer} object-cover`} />
           );
         })}
 
-        {/* Atmospheric Architectural Gradient Overlay — keeps center photo clear, grounds bottom text */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(8,12,18,0.34) 0%, rgba(8,12,18,0.04) 38%, rgba(8,12,18,0.68) 74%, rgba(8,12,18,0.92) 100%)",
-          }}
-        />
-
-        {/* Top Bar Inside Hero: Scene Switcher + Play/Pause */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 p-6 sm:p-8">
-          <div className="rounded-lg border border-white/15 bg-black/65 px-3 py-1.5 text-xs font-medium text-white/95">
-            {eyebrow}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-black/35 p-1 ring-1 ring-white/15 backdrop-blur-md">
-            {scenes.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => {
-                  setActiveIdx(idx);
-                  setPlaying(false);
-                }}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                  idx === activeIdx
-                    ? "bg-white text-slate-950"
-                    : "text-white/80 hover:bg-white/10 hover:text-white"
-                }`}
-              >
-                {s.label}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pause showcase" : "Play showcase"}
-              className="flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-white/20"
-            >
-              {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            </button>
-          </div>
+        {/* Darkens only where text sits, so faces and architecture stay clear. */}
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-slate-950 to-transparent sm:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-t from-slate-950/95 via-slate-950/45 via-40% to-transparent to-65% sm:block" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-slate-950/45 to-transparent to-50% lg:block" />
         </div>
 
-        {/* Architectural Breathing Room (keeps house/pool unobstructed) */}
-        <div className="min-h-[22vh] flex-1 sm:min-h-[30vh]" />
-
-        {/* Bottom Content Grid: Anchored cleanly at bottom above Quick Finder */}
-        <div className="relative z-10 grid grid-cols-1 items-end gap-6 px-6 pb-6 pt-4 sm:px-8 lg:grid-cols-12 lg:px-10">
-          <div className="lg:col-span-7">
-            <h1
-              data-cms-field="section:hero.title"
-              className="font-heading text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl"
-            >
-              {title}
-            </h1>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Magnet strength={6}>
-                <Link
-                  href={primaryCtaHref}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-slate-100"
-                >
-                  <span>{primaryCtaLabel}</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </Magnet>
-
-              <Link
-                href={secondaryCtaHref}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-black/45 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-black/60"
+        <div className={`${wrap} relative pb-4 pt-1`}>
+          <div className="grid items-end gap-x-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-sm text-white/80">{eyebrow}</p>
+              <h1
+                data-cms-field="section:hero.title"
+                className="font-heading mt-3 max-w-[14ch] text-balance text-[2rem] font-semibold leading-[1.1] text-white sm:text-5xl lg:text-6xl"
               >
-                {secondaryCtaLabel}
-              </Link>
+                {title}
+              </h1>
             </div>
-          </div>
-
-          <div className="space-y-5 lg:col-span-5">
             <p
               data-cms-field="section:hero.subtitle"
-              className="text-sm leading-relaxed text-white/90 sm:text-base"
+              className="mt-4 max-w-xl text-base leading-relaxed text-white/90 lg:col-span-5 lg:mt-0 lg:pb-1"
             >
               {subtitle}
             </p>
-
-            {/* Clean Tabular Figures (No nested card-in-card) */}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={primaryCtaHref} className={`${btnPrimary} max-sm:px-4`}>
+              {primaryCtaLabel}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
             <Link
-              href={active.href}
-              className="group flex items-center justify-between gap-4 border-t border-white/20 pt-4 transition-colors hover:border-white/40"
+              href={secondaryCtaHref}
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-white/45 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
             >
-              <div className="grid grid-cols-3 gap-4 divide-x divide-white/20">
-                <div>
-                  <div className="font-heading text-xl font-medium tabular-nums text-white">10</div>
-                  <div className="text-xs text-white/75">Delivered</div>
-                </div>
-                <div className="pl-4">
-                  <div className="font-heading text-xl font-medium tabular-nums text-white">60 Ac</div>
-                  <div className="text-xs text-white/75">Nandana</div>
-                </div>
-                <div className="pl-4">
-                  <div className="font-heading text-xl font-medium tabular-nums text-white">391</div>
-                  <div className="text-xs text-white/75">MyCasa Villas</div>
-                </div>
+              {secondaryCtaLabel}
+            </Link>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-2 border-t sm:mt-8 border-white/25 pt-3 sm:flex-row sm:items-center sm:justify-between">
+            <Link href={active.href} className="group inline-flex items-center gap-2 text-sm text-white">
+              <span className="underline-offset-4 group-hover:underline">{active.location}</span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </Link>
+            <div className="flex items-center gap-2">
+              <div className="flex min-w-0 gap-x-4 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+              {scenes.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={idx === activeIdx}
+                  onClick={() => {
+                    setActiveIdx(idx);
+                    setPlaying(false);
+                  }}
+                  className={`border-b-2 py-2 text-xs font-medium transition-colors ${
+                    idx === activeIdx ? "border-white text-white" : "border-transparent text-white/70 hover:text-white"
+                  }`}
+                >
+                  {sceneName(s.label)}
+                </button>
+              ))}
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-white/80 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                aria-label={playing ? "Pause showcase" : "Play showcase"}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white/80 hover:bg-white/15 hover:text-white"
+              >
+                {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+              </button>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Curated Quick-Navigation Bar */}
-        <div className="relative z-10 mx-4 mb-6 grid grid-cols-1 items-stretch gap-4 rounded-xl border border-white/60 bg-white p-4 text-[var(--onr-dark-text)] sm:mx-8 sm:mb-8 sm:p-4 lg:grid-cols-12 lg:items-center lg:gap-0">
-          <div className="grid grid-cols-1 divide-y divide-[var(--onr-hairline)] lg:col-span-9 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-            <Link
-              href="/nandana"
-              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-[var(--onr-soft-bg)] lg:py-1 lg:pl-2"
-            >
-              <span className="text-xs font-medium text-[var(--onr-deep-blue)]">
-                Flagship Community
+      <nav aria-label="Our developments and partnerships" className="border-b border-[var(--onr-hairline)] bg-white">
+        <div className={`${wrap} grid grid-cols-2 gap-x-4 gap-y-1 py-4 lg:grid-cols-4 lg:gap-x-8`}>
+          {DESTINATIONS.map((d) => (
+            <Link key={d.href} href={d.href} className="group py-2">
+              <span className="block text-xs text-[var(--onr-deep-blue)]">{d.label}</span>
+              <span className="font-heading mt-1 block text-sm font-semibold text-[var(--onr-dark-text)] underline-offset-4 group-hover:underline sm:text-base">
+                {d.title}
               </span>
-              <span className="mt-0.5 text-sm font-medium text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
-                Nandana: Weekend Villas
-              </span>
-              <span className="text-xs text-[var(--onr-secondary-text)]">
-                60 Acres · Near Shadnagar
-              </span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-[var(--onr-secondary-text)]">{d.detail}</span>
             </Link>
-
-            <Link
-              href="/projects/bollinenis-mycasa"
-              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-[var(--onr-soft-bg)] lg:px-5 lg:py-1"
-            >
-              <span className="text-xs font-medium text-[var(--onr-deep-blue)]">
-                Signature Presentation
-              </span>
-              <span className="mt-0.5 text-sm font-medium text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
-                Bollineni&apos;s MyCasa
-              </span>
-              <span className="text-xs text-[var(--onr-secondary-text)]">
-                Isnapur, NH-65 · Presented by ONR
-              </span>
-            </Link>
-
-            <Link
-              href="/landowners"
-              className="group flex flex-col justify-center py-2.5 pr-4 transition-colors hover:bg-[var(--onr-soft-bg)] lg:px-5 lg:py-1"
-            >
-              <span className="text-xs font-medium text-[var(--onr-deep-blue)]">
-                Partnerships
-              </span>
-              <span className="mt-0.5 text-sm font-medium text-[var(--onr-dark-text)] group-hover:text-[var(--onr-deep-blue)]">
-                JD/JV &amp; Co-Investment
-              </span>
-              <span className="text-xs text-[var(--onr-secondary-text)]">
-                Landowners &amp; Investors
-              </span>
-            </Link>
-          </div>
-
-          <div className="pt-2 lg:col-span-3 lg:pl-4 lg:pt-0">
-            <Link
-              href="/contact"
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-5 py-3 text-xs font-medium text-white transition-colors hover:opacity-90 sm:text-sm"
-            >
-              Book a Site Visit
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
+          ))}
+          <Link href="/contact" className={`${btnPrimary} col-span-2 mt-2 lg:hidden`}>
+            Book a Site Visit
+          </Link>
         </div>
-      </div>
-    </section>
+      </nav>
+    </>
   );
 }

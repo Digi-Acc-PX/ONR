@@ -14,7 +14,12 @@ export function ContactDock() {
     const onScroll = () => {
       const nearBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 420;
-      setVisible(window.scrollY > 480 && !nearBottom);
+      // Never sit on top of a form the visitor is filling in.
+      const overForm = Array.from(document.querySelectorAll("main form")).some((form) => {
+        const r = form.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      });
+      setVisible(window.scrollY > 480 && !nearBottom && !overForm);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

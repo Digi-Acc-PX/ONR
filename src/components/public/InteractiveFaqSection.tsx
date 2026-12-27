@@ -1,7 +1,6 @@
-"use client";
-
-import React, { useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import React from "react";
+import { Plus } from "lucide-react";
+import { h2, lead, sectionPad, wrap } from "./home-ui";
 
 const HOME_FAQS = [
   {
@@ -31,62 +30,24 @@ const HOME_FAQS = [
 ];
 
 export function InteractiveFaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
-    <section className="bg-[var(--onr-white)] py-16 sm:py-20">
-      <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-10">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
-            Clarity &amp; Answers
-          </p>
-          <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-3 text-sm text-[var(--onr-secondary-text)] sm:text-base">
-            Quick answers on active developments, partnerships, and site visits.
-          </p>
+    <section className={`bg-white ${sectionPad}`}>
+      <div className={`${wrap} grid gap-8 lg:grid-cols-12 lg:gap-12`}>
+        <div className="lg:col-span-4">
+          <h2 className={h2}>Frequently Asked Questions</h2>
+          <p className={`mt-3 ${lead}`}>Quick answers on active developments, partnerships, and site visits.</p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 items-start gap-4 md:grid-cols-2">
-          {HOME_FAQS.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className={`rounded-2xl border transition-colors ${
-                  isOpen
-                    ? "border-[var(--onr-deep-blue)]/40 bg-[var(--onr-soft-bg)] shadow-xs"
-                    : "border-[var(--onr-hairline)] bg-[var(--onr-white)] hover:border-slate-300"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left"
-                >
-                  <span className="font-heading text-sm font-semibold text-[var(--onr-dark-text)] sm:text-base">
-                    {item.q}
-                  </span>
-                  <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors ${
-                      isOpen
-                        ? "bg-[var(--onr-deep-blue)] text-white"
-                        : "bg-[var(--onr-soft-bg)] text-[var(--onr-dark-text)]"
-                    }`}
-                  >
-                    {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 text-xs leading-relaxed text-[var(--onr-secondary-text)] sm:text-sm">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+        <div className="border-b border-[var(--onr-hairline)] lg:col-span-8">
+          {HOME_FAQS.map((item, idx) => (
+            <details key={item.q} open={idx === 0} className="group border-t border-[var(--onr-hairline)]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+                <span className="font-heading text-base font-semibold text-[var(--onr-dark-text)]">{item.q}</span>
+                <Plus className="h-4 w-4 shrink-0 text-[var(--onr-deep-blue)] transition-transform group-open:rotate-45" />
+              </summary>
+              <p className="max-w-2xl pb-5 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{item.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

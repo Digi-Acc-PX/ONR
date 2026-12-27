@@ -763,7 +763,7 @@ export default async function HomePage() {
                   src={section.media_url || "/projects/mycasa/gardens.jpg"}
                   alt={section.title}
                   loading="lazy"
-                  className="aspect-[4/3] w-full rounded-2xl object-cover"
+                  className="w-full rounded-2xl"
                 />
               </div>
             </div>

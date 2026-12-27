@@ -135,6 +135,23 @@ describe("Nandana booking", () => {
     expect(sent.notes).toBe("Category: landowner | Source: /landowners | Land Extent: 5 acres");
   });
 
+  it("gives each project page its own CRM form name", async () => {
+    state.configured = true;
+    await sendEnquiry(
+      new NextRequest("http://localhost/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-forwarded-for": "mycasa-test" },
+        body: JSON.stringify({
+          name: "Test Person", phone: "9000000000", email: "t@example.com", enquiry_category: "project",
+          project_name: "Bollineni's MyCasa", source_page: "/projects/bollinenis-mycasa",
+        }),
+      })
+    );
+    const sent = JSON.parse(String(crm.mock.calls[0][1].body));
+    expect(sent.formId).toBe("onr-project-bollinenis-mycasa");
+    expect(sent.notes).toContain("Project: Bollineni's MyCasa");
+  });
+
   it("still accepts the long combined text sent by pages that are already open", async () => {
     const { interest, slot_label, preferences } = choices;
     expect((await book({ interest: `${interest} | ${slot_label} | ${preferences}` })).status).toBe(201);

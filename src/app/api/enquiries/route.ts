@@ -51,6 +51,15 @@ function crmNotes(enquiry: {
     .join(" | ");
 }
 
+/**
+ * The CRM (Reclave OS) files a lead under a project by its form name, so every project page sends
+ * its own. Each name is mapped to a project inside the CRM; other pages share the general name.
+ */
+function crmFormId(sourcePage: string): string {
+  const slug = sourcePage.match(/^\/projects\/([a-z0-9-]+)$/)?.[1];
+  return slug ? `onr-project-${slug}` : "onr-enquiry-form";
+}
+
 async function sendNotification(enquiry: Record<string, unknown>) {
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
   if (webhookUrl) {
@@ -280,7 +289,7 @@ export async function POST(request: NextRequest) {
       phone: insertPayload.phone,
       email: insertPayload.email,
       notes: crmNotes(insertPayload),
-      formId: "onr-enquiry-form",
+      formId: crmFormId(insertPayload.source_page),
       fillMs: 3000,
       pageTitle: insertPayload.project_name || "One Nine Rezo",
       host: insertPayload.domain,

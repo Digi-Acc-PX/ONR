@@ -17,7 +17,6 @@ const NAV_LINKS = [
 ];
 
 const DRAWER_LINKS = [
-  { href: "#mirror", label: "Your Last Free Sunday" },
   { href: "#weekend", label: "A Weekend at Nandana" },
   { href: "#planted", label: "Planted at Estate Scale" },
   { href: "#earth", label: "80:20 Living Earth" },

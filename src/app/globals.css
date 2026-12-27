@@ -247,3 +247,15 @@ h1, h2, h3, h4, .font-heading {
   outline: 2px solid var(--onr-deep-blue);
   outline-offset: 2px;
 }
+
+/* Nandana weekend: on narrow screens the picture pans across the whole scene. */
+@keyframes nandana-pan {
+  from { object-position: var(--pan-from) 50%; transform: scale(1); }
+  to { object-position: var(--pan-to) 50%; transform: scale(1.06); }
+}
+.nandana-pan {
+  animation: nandana-pan 7s ease-in-out both;
+}
+
+/* Phones held sideways. */
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));

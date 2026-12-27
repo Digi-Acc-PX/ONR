@@ -7,8 +7,8 @@ import { NandanaAmbientAudioProvider } from "@/components/nandana/NandanaAmbient
 import { NandanaExperienceProvider } from "@/components/nandana/NandanaExperienceContext";
 import { NandanaHeader } from "@/components/nandana/NandanaHeader";
 import { NandanaHeroStage } from "@/components/nandana/NandanaHeroStage";
-import { NandanaWeekend } from "@/components/nandana/NandanaWeekend";
-import { WeekendMirrorSection } from "@/components/nandana/WeekendMirrorSection";
+import { NandanaWeekendDoor } from "@/components/nandana/NandanaWeekendDoor";
+import { NandanaExplore } from "@/components/nandana/NandanaExplore";
 import { LivingEarthExplorer } from "@/components/nandana/LivingEarthExplorer";
 import { BudgetDealRealizer } from "@/components/nandana/BudgetDealRealizer";
 import { ConnectedCountrysideMap } from "@/components/nandana/ConnectedCountrysideMap";
@@ -185,48 +185,52 @@ export default async function NandanaLandingPage() {
               filmVideoUrl={filmVideoUrl}
             />
 
-            {/* Chapter 2: The question that starts the weekend */}
-            <WeekendMirrorSection />
+            {/* The question, then one weekend full screen */}
+            <NandanaWeekendDoor />
 
-            {/* Chapter 3: One weekend, hour by hour */}
-            <NandanaWeekend />
-
-            {/* Chapter 6: Planted at Estate Scale from Day One */}
-            <section
-              id="planted"
-              data-cms-section="planted"
-              className={`bg-[#F8F8F4] ${sectionPad}`}
-            >
-              <div className={wrap}>
-                <h2 className={h2}>Planted at Estate Scale from Day One</h2>
-
-                <div className="-mx-5 mt-10 flex snap-x gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
-                  {plantedCards.map((card) => (
-                    <article key={card.title} className="w-[82%] shrink-0 snap-start md:w-auto">
-                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
-                        <Image src={card.image} alt={card.alt} fill unoptimized className="object-cover" />
+            {/* Everything about the estate, one topic at a time */}
+            <NandanaExplore
+              panels={[
+                {
+                  id: "earth",
+                  label: "Your plot",
+                  node: <LivingEarthExplorer plotImage="/media/nandana/plot-top-view-1000.jpg" />,
+                },
+                {
+                  id: "planted",
+                  label: "Planting",
+                  node: (
+                    <section
+                      id="planted"
+                      data-cms-section="planted"
+                      className={`bg-[#F8F8F4] ${sectionPad}`}
+                    >
+                      <div className={wrap}>
+                        <h2 className={h2}>Planted at Estate Scale from Day One</h2>
+        
+                        <div className="-mx-5 mt-10 flex snap-x gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+                          {plantedCards.map((card) => (
+                            <article key={card.title} className="w-[82%] shrink-0 snap-start md:w-auto">
+                              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+                                <Image src={card.image} alt={card.alt} fill unoptimized className="object-cover" />
+                              </div>
+                              <h3 className={`mt-4 ${h3}`}>{card.title}</h3>
+                              <p className={`mt-2 ${bodyText}`}>{card.copy}</p>
+                            </article>
+                          ))}
+                        </div>
+                        <p className="mt-6 border-t border-[#14231B]/12 pt-3 text-xs text-[#5A6A61]">
+                          Sumanjali Landscape BOQ · Real Ecological Scale
+                        </p>
                       </div>
-                      <h3 className={`mt-4 ${h3}`}>{card.title}</h3>
-                      <p className={`mt-2 ${bodyText}`}>{card.copy}</p>
-                    </article>
-                  ))}
-                </div>
-                <p className="mt-6 border-t border-[#14231B]/12 pt-3 text-xs text-[#5A6A61]">
-                  Sumanjali Landscape BOQ · Real Ecological Scale
-                </p>
-              </div>
-            </section>
-
-            {/* Chapter 7: Real-Photo 80:20 Living Earth Explorer */}
-            <LivingEarthExplorer plotImage="/media/nandana/plot-top-view-1000.jpg" />
-
-            {/* Chapter 8: Visual ₹5 Cr City Villa vs. Nandana Budget Realizer */}
-            <BudgetDealRealizer />
-
-            <NandanaGallery />
-
-            {/* Chapter 9: Connected Countryside + Keyless ArcGIS Leaflet Map + Collapsed AEO FAQs */}
-            <ConnectedCountrysideMap />
+                    </section>
+                  ),
+                },
+                { id: "value", label: "The deal", node: <BudgetDealRealizer /> },
+                { id: "connected", label: "Location", node: <ConnectedCountrysideMap />, lazy: true },
+                { id: "gallery", label: "Gallery", node: <NandanaGallery /> },
+              ]}
+            />
 
             {/* Chapter 10: 90-Minute Zero-Pressure Garden Kitchen Preview */}
             <UnifiedPreviewBooking />

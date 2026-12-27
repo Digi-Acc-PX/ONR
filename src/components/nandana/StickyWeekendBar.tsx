@@ -26,7 +26,7 @@ export function StickyWeekendBar() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => nandanaTrack("Contact", { channel: "mobile_sticky_wa" })}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#12432E] bg-white px-2 text-[13px] font-semibold text-[#0B2C1D]"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#12432E] bg-white whitespace-nowrap px-2 text-[13px] font-semibold text-[#0B2C1D]"
         >
           <MessageCircle className="h-3.5 w-3.5" />
           WhatsApp
@@ -34,7 +34,7 @@ export function StickyWeekendBar() {
         <button
           type="button"
           onClick={toggleQuickGuide}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#12432E]/25 bg-[#EFF5F0] px-2 text-[13px] font-semibold text-[#0B2C1D]"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#12432E]/25 bg-[#EFF5F0] whitespace-nowrap px-2 text-[13px] font-semibold text-[#0B2C1D]"
         >
           <Compass className="h-3.5 w-3.5" />
           Quick Guide
@@ -42,7 +42,7 @@ export function StickyWeekendBar() {
         <button
           type="button"
           onClick={() => scrollToBooking("mobile_reserve_slot")}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0B71A2] px-2 text-[13px] font-semibold text-white"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0B71A2] whitespace-nowrap px-2 text-[13px] font-semibold text-white"
         >
           Reserve Slot
         </button>

@@ -7,17 +7,24 @@ export type SoundScene =
   | "garden_breeze"
   | "water_calm"
   | "evening_dusk"
+  | "city"
   | "dawn"
   | "breeze"
   | "water";
 
-type CanonicalScene = "morning_birds" | "garden_breeze" | "water_calm" | "evening_dusk";
+type CanonicalScene =
+  | "morning_birds"
+  | "garden_breeze"
+  | "water_calm"
+  | "evening_dusk"
+  | "city";
 
 const SCENE_ALIASES: Record<SoundScene, CanonicalScene> = {
   morning_birds: "morning_birds",
   garden_breeze: "garden_breeze",
   water_calm: "water_calm",
   evening_dusk: "evening_dusk",
+  city: "city",
   dawn: "morning_birds",
   breeze: "garden_breeze",
   water: "water_calm",
@@ -31,6 +38,7 @@ const SCENE_PRESETS: Record<
   garden_breeze: { freq: 480, q: 0.55, vol: 0.28, label: "Tree Breeze" },
   water_calm: { freq: 920, q: 1.1, vol: 0.2, label: "Bio-Pool Calm" },
   evening_dusk: { freq: 240, q: 0.9, vol: 0.15, label: "Evening Dusk" },
+  city: { freq: 130, q: 0.4, vol: 0.55, label: "City Traffic" },
 };
 
 interface AudioContextValue {
@@ -139,6 +147,10 @@ export function NandanaAmbientAudioProvider({ children }: { children: React.Reac
     } else if (activeScene === "water_calm") {
       const d = 520 + Math.random() * 480;
       chirp(d, d * 1.45, 0.09, 0.018);
+    } else if (activeScene === "city") {
+      // Two flat tones together, like a horn somewhere down the road.
+      chirp(392, 396, 0.28, 0.022);
+      chirp(494, 498, 0.28, 0.016);
     } else if (activeScene === "evening_dusk") {
       chirp(3900, 4050, 0.06, 0.012);
       setTimeout(() => chirp(3900, 4050, 0.06, 0.012), 110);

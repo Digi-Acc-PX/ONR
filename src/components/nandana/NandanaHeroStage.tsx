@@ -36,39 +36,6 @@ const DEFAULT_HERO_FRAMES = [
   },
 ];
 
-const DEFAULT_CINEMA_FRAMES = [
-  {
-    img: "/media/nandana/hero-entrance.jpg",
-    ch: "01 / 06 · 7:15 AM Arrival",
-    txt: "Turn off NH-44. The first thing you notice is silence.",
-  },
-  {
-    img: "/media/nandana/gallery-jacaranda-boulevard.jpg",
-    ch: "02 / 06 · 7:45 AM Avenue",
-    txt: "1,585+ planned avenue trees and open morning sky.",
-  },
-  {
-    img: "/media/nandana/canopy-house.jpg",
-    ch: "03 / 06 · 9:00 AM Lawn",
-    txt: "Cool dew on natural grass while breakfast comes from your garden.",
-  },
-  {
-    img: "/media/nandana/sports-courts.jpg",
-    ch: "04 / 06 · 10:30 AM Childhood",
-    txt: "Isuka Tinnelu sand pits and barefoot play—not screens.",
-  },
-  {
-    img: "/media/nandana/garden-kitchen.jpg",
-    ch: "05 / 06 · 4:30 PM Clubhouse",
-    txt: "Bio-pool, pickleball, and fresh produce at the Garden Kitchen.",
-  },
-  {
-    img: "/media/nandana/open-dining.jpg",
-    ch: "06 / 06 · 6:15 PM Dusk",
-    txt: "60 acres, ~4 cottages per acre—your weekend sanctuary.",
-  },
-];
-
 function extractYouTubeId(url: string): string | null {
   if (!url) return null;
   const match = url.match(
@@ -90,10 +57,9 @@ export function NandanaHeroStage({
   filmVideoUrl,
 }: NandanaHeroStageProps) {
   const { playScene } = useNandanaAudio();
-  const { scrollToBooking } = useNandanaExperience();
+  const { scrollToBooking, setWeekendOpen } = useNandanaExperience();
   const [heroIdx, setHeroIdx] = useState(0);
   const [cinemaOpen, setCinemaOpen] = useState(false);
-  const [cinemaIdx, setCinemaIdx] = useState(0);
 
   const cmsGalleryFrames =
     galleryImages && galleryImages.length > 0
@@ -116,11 +82,6 @@ export function NandanaHeroStage({
   const activeFilmUrl = filmVideoUrl || heroVideoUrl || "";
   const filmYtId = activeFilmUrl ? extractYouTubeId(activeFilmUrl) : null;
 
-  const cinemaFrames = DEFAULT_CINEMA_FRAMES.map((frame, i) => ({
-    ...frame,
-    img: galleryImages?.[i]?.url || frame.img,
-  }));
-
   useEffect(() => {
     if (ytId || isMp4 || frames.length < 2) return;
     const timer = setInterval(() => {
@@ -129,27 +90,17 @@ export function NandanaHeroStage({
     return () => clearInterval(timer);
   }, [frames.length, isMp4, ytId]);
 
-  useEffect(() => {
-    if (!cinemaOpen || filmYtId) return;
-    const timer = setInterval(() => {
-      setCinemaIdx((prev) => (prev + 1) % cinemaFrames.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, [cinemaOpen, cinemaFrames.length, filmYtId]);
-
-  function handleStepInSound() {
+  function handleStepInside() {
     playScene("evening_dusk");
-    nandanaTrack("InteractiveIntent", { action: "hero_morning_sound" });
-    document.getElementById("weekend")?.scrollIntoView({ behavior: "smooth" });
+    nandanaTrack("InteractiveIntent", { action: "hero_open_weekend" });
+    setWeekendOpen(true);
   }
 
   function handleOpenCinema() {
-    setCinemaIdx(0);
     setCinemaOpen(true);
     nandanaTrack("InteractiveIntent", { action: "open_60s_daylight_film" });
   }
 
-  const currentCinema = cinemaFrames[cinemaIdx] || cinemaFrames[0];
   const rawHeadline = headline?.trim() || "";
   const isLegacyHeadline =
     !rawHeadline ||
@@ -215,10 +166,13 @@ export function NandanaHeroStage({
           }}
         />
 
-        <div className={`relative z-[2] ${wrap} pb-24 pt-24 md:pb-10`}>
+        {/* On a phone the words cover the whole picture, so shade it a little more. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[#08140D]/35 md:hidden" />
+
+        <div className={`relative z-[2] ${wrap} pb-24 pt-20 md:pb-10`}>
           <h1
             data-cms-field="hero.headline"
-            className="max-w-[1000px] text-[clamp(2.25rem,4.8vw,4rem)] font-semibold leading-[1.08] tracking-[-0.015em] text-white [text-wrap:balance]"
+            className="max-w-[1000px] text-[2rem] font-semibold leading-[1.08] sm:text-[clamp(2.25rem,4.8vw,4rem)] tracking-[-0.015em] text-white [text-wrap:balance]"
           >
             {resolvedHeadline === DEFAULT_HEADLINE ? (
               <>
@@ -244,20 +198,22 @@ export function NandanaHeroStage({
             </button>
             <button
               type="button"
-              onClick={handleOpenCinema}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/50 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
-            >
-              <Play className="h-3.5 w-3.5 fill-current" />
-              60s Daylight Film
-            </button>
-            <button
-              type="button"
-              onClick={handleStepInSound}
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-white/85 hover:text-white"
+              onClick={handleStepInside}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
             >
               <Volume2 className="h-4 w-4" />
-              Step Into a Weekend, With Sound
+              Spend a Weekend Here
             </button>
+            {filmYtId && (
+              <button
+                type="button"
+                onClick={handleOpenCinema}
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-white/85 hover:text-white"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                Watch the Film
+              </button>
+            )}
           </div>
 
           <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-white/25 pt-5 text-sm font-medium text-white/90 sm:flex sm:flex-wrap sm:justify-between">
@@ -269,66 +225,30 @@ export function NandanaHeroStage({
         </div>
       </section>
 
-      {/* 60s Daylight Film Modal */}
-      {cinemaOpen && (
+      {cinemaOpen && filmYtId && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="60-second daylight film"
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#FAF8F4]/97 p-4 backdrop-blur-sm"
+          aria-label="NANDANA film"
+          className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-4 bg-[#08140D]/95 p-4"
         >
-          <div className="w-full max-w-[960px] overflow-hidden rounded-xl border border-[#12432E]/25 bg-white shadow-2xl">
-            <div className="relative aspect-video overflow-hidden bg-[#F3EFE7]">
-              {filmYtId ? (
-                <iframe
-                  className="h-full w-full border-0"
-                  src={`https://www.youtube.com/embed/${filmYtId}?autoplay=1&rel=0`}
-                  title="NANDANA Daylight Film"
-                  allow="autoplay; encrypted-media; fullscreen"
-                  allowFullScreen
-                />
-              ) : (
-                <Image
-                  src={currentCinema.img}
-                  alt={currentCinema.ch}
-                  fill
-                  unoptimized
-                  className="object-cover"
-                />
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#12432E]">
-                  {filmYtId ? "NANDANA Official Film" : currentCinema.ch}
-                </div>
-                <div className="mt-0.5 font-[family-name:var(--font-cormorant)] text-[1.38rem] font-medium text-[#101C16]">
-                  {filmYtId ? "60 acres of daylight living at Eadulapally." : currentCinema.txt}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                {!filmYtId && (
-                  <button
-                    type="button"
-                    onClick={() => setCinemaIdx((prev) => (prev + 1) % cinemaFrames.length)}
-                    className="inline-flex min-h-[38px] items-center rounded-full border border-[#12432E]/25 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#101C16] hover:border-[#12432E]"
-                  >
-                    Next &rarr;
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setCinemaOpen(false)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#12432E] px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-white hover:bg-[#0B2C1D]"
-                >
-                  <X className="h-3.5 w-3.5" />
-                  Close
-                </button>
-              </div>
-            </div>
+          <div className="aspect-video w-full max-w-[960px]">
+            <iframe
+              className="h-full w-full border-0"
+              src={`https://www.youtube.com/embed/${filmYtId}?autoplay=1&rel=0`}
+              title="NANDANA film"
+              allow="autoplay; encrypted-media; fullscreen"
+              allowFullScreen
+            />
           </div>
+          <button
+            type="button"
+            onClick={() => setCinemaOpen(false)}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[#14231B]"
+          >
+            <X className="h-4 w-4" />
+            Close
+          </button>
         </div>
       )}
     </>

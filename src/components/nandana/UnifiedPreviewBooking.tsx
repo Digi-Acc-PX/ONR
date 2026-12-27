@@ -145,7 +145,20 @@ export function UnifiedPreviewBooking() {
           validity cost sheet over refreshments.
         </p>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        {/* Phones get the plan folded away, so the form comes sooner. */}
+        <details className="mt-5 border-y border-[#14231B]/15 md:hidden">
+          <summary className="flex min-h-[48px] cursor-pointer items-center text-sm font-semibold text-[#07547A]">
+            What happens in the 90 minutes
+          </summary>
+          {AGENDA_STEPS.map((item) => (
+            <div key={item.title} className="pb-4">
+              <p className="text-sm font-semibold text-[#14231B]">{item.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#3C4C43]">{item.desc}</p>
+            </div>
+          ))}
+        </details>
+
+        <div className="mt-8 hidden gap-6 md:grid md:grid-cols-3">
           {AGENDA_STEPS.map((item) => (
             <div key={item.title} className="border-t border-[#14231B]/20 pt-4">
               <p className="text-sm font-semibold text-[#14231B]">{item.title}</p>

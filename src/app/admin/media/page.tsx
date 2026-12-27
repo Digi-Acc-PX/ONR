@@ -69,10 +69,10 @@ export default function AdminMediaPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-          Media &amp; Document Library
+          Photos &amp; files
         </h1>
         <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-          Manage architectural photography, videos, brochures, floor plans, and private documents.
+          Photos, videos, brochures and floor plans used on your website.
         </p>
       </div>
 

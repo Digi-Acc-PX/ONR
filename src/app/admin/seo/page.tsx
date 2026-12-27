@@ -59,10 +59,10 @@ export default function AdminSeoPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-            SEO Manager
+            Google search
           </h1>
           <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-            Manage titles, meta descriptions, Open Graph tags, canonical URLs, and indexing for pages, projects, and microsites.
+            The title and description people see when your pages appear on Google or are shared.
           </p>
         </div>
         <div className="flex gap-3 text-xs">
@@ -214,7 +214,7 @@ export default function AdminSeoPage() {
       {records.length > 0 && (
         <div className="rounded-sm border border-slate-200 bg-white p-6">
           <h2 className="font-heading mb-3 text-sm font-semibold text-[var(--onr-dark-text)]">
-            Configured SEO Records
+            Saved pages
           </h2>
           <div className="divide-y divide-slate-100 text-xs">
             {records.map((r, i) => (

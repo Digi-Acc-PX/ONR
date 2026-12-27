@@ -61,10 +61,10 @@ export default function AdminGlobalSettingsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-            Brand Studio, Logos, Header &amp; Theme
+            Brand &amp; contacts
           </h1>
           <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-            Drag and drop logos or favicon, pick a header layout template, and switch colour themes with one click.
+            Logo, phone numbers, address, header style and site colours.
           </p>
         </div>
         <button
@@ -85,7 +85,7 @@ export default function AdminGlobalSettingsPage() {
       {/* Visual Drag & Drop Logos & Favicon */}
       <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
         <h2 className="font-heading text-base font-semibold text-[var(--onr-dark-text)]">
-          Logos &amp; Favicon (Drag &amp; Drop Upload)
+          Logos and browser icon
         </h2>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <MediaDropzone
@@ -140,7 +140,7 @@ export default function AdminGlobalSettingsPage() {
       {/* Visual Header Templates */}
       <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
         <h2 className="font-heading text-base font-semibold text-[var(--onr-dark-text)]">
-          Header Layout Templates
+          Header style
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {HEADER_TEMPLATES.map((tpl) => {
@@ -339,7 +339,7 @@ export default function AdminGlobalSettingsPage() {
       <div className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
         <div>
           <h2 className="font-heading text-base font-semibold text-[var(--onr-dark-text)]">
-            5 Blue, Green &amp; White Colour Themes (Editable &amp; Per-Page)
+            Colour themes
           </h2>
           <p className="mt-1 text-xs text-slate-500">
             Select a palette to load and edit its colours, then apply it globally or assign it to specific pages.

@@ -81,6 +81,8 @@ export function LiveThemeStudio() {
   const [future, setFuture] = useState<HomepageSection[][]>([]);
   const [selection, setSelection] = useState<SelectionTarget>({ kind: "section", id: "" });
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
+  /** Below the large breakpoint only one editor panel fits, so the others are hidden. */
+  const [panel, setPanel] = useState<"sections" | "preview" | "edit">("preview");
   const [previewMode, setPreviewMode] = useState<"editor" | "live">("live");
   const [liveRefreshKey, setLiveRefreshKey] = useState(0);
   const [editingImage, setEditingImage] = useState<{ field: string; currentSrc: string } | null>(
@@ -235,6 +237,7 @@ export function LiveThemeStudio() {
         };
     commitSections([...sections, created]);
     setSelection({ kind: "section", id });
+    setPanel("edit");
     setShowSectionPicker(false);
     if (bp) setToast(`Added "${bp.name}" section.`);
   }
@@ -260,6 +263,7 @@ export function LiveThemeStudio() {
     commitSections(next);
     if (next[0]) setSelection({ kind: "section", id: next[0].id });
     setShowTemplates(false);
+    setPanel("preview");
     setToast(`Applied "${tpl.name}" template.`);
   }
 
@@ -294,44 +298,42 @@ export function LiveThemeStudio() {
   if (loading) {
     return (
       <div className="flex h-[80vh] items-center justify-center text-sm text-slate-500">
-        Loading Live Theme Studio...
+        Loading the home page editor...
       </div>
     );
+  }
+
+  function choose(target: SelectionTarget) {
+    setSelection(target);
+    setPanel("edit");
   }
 
   const headerStyle =
     ((settings.header_ctas as Record<string, unknown>)?.style as string) || "classic";
 
   return (
-    <div className="fixed inset-0 z-50 flex h-screen flex-col bg-[#F1F2F4]">
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#F1F2F4]">
       {/* ==================== TOP STUDIO BAR ==================== */}
-      <header className="flex h-14 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white px-2 sm:px-4">
         <div className="flex items-center gap-3">
           <Link
             href="/admin"
             className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Exit
+            <ArrowLeft className="h-3.5 w-3.5" /> <span className="sr-only sm:not-sr-only">Exit</span>
           </Link>
-          <div className="hidden items-center gap-2 sm:flex">
-            <span className="font-heading text-sm font-semibold text-slate-900">
-              One Nine Rezo
-            </span>
-            <span className="rounded-full bg-[#EEF4EA] px-2 py-0.5 text-[10px] font-semibold text-[#2f4527]">
-              Live Studio
-            </span>
-          </div>
+          <span className="hidden font-heading text-sm font-semibold text-slate-900 sm:block">Home page</span>
         </div>
 
         {/* Center Page & Template Switcher */}
-        <div className="flex items-center gap-2">
+        <div className="hidden items-center gap-2 sm:flex">
           <button
             type="button"
             onClick={() => setShowTemplates((v) => !v)}
             className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100"
           >
             <LayoutTemplate className="h-3.5 w-3.5 text-[var(--onr-deep-blue)]" />
-            Home Page Templates (5)
+            Templates
           </button>
         </div>
 
@@ -340,28 +342,32 @@ export function LiveThemeStudio() {
           <div className="flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 text-xs">
             <button
               type="button"
-              onClick={() => setPreviewMode("editor")}
-              className={`rounded px-2.5 py-1 font-medium ${
+              onClick={() => {
+                setPreviewMode("editor");
+                setPanel("preview");
+              }}
+              className={`whitespace-nowrap rounded px-2.5 py-1 font-medium ${
                 previewMode === "editor"
                   ? "bg-white text-[var(--onr-deep-blue)] shadow-xs"
                   : "text-slate-600"
               }`}
             >
-              Visual Editor
+              Draft
             </button>
             <button
               type="button"
               onClick={() => {
                 setPreviewMode("live");
+                setPanel("preview");
                 setLiveRefreshKey((k) => k + 1);
               }}
-              className={`inline-flex items-center gap-1 rounded px-2.5 py-1 font-medium ${
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded px-2.5 py-1 font-medium ${
                 previewMode === "live"
                   ? "bg-[var(--onr-deep-blue)] text-white shadow-xs"
                   : "text-slate-600"
               }`}
             >
-              <Eye className="h-3.5 w-3.5" /> Live Site (/)
+              <Eye className="hidden h-3.5 w-3.5 sm:block" /> Live site
             </button>
           </div>
 
@@ -388,7 +394,7 @@ export function LiveThemeStudio() {
             </button>
           </div>
 
-          <div className="hidden items-center gap-1 sm:flex">
+          <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={handleUndo}
@@ -415,7 +421,7 @@ export function LiveThemeStudio() {
             disabled={saving}
             className="inline-flex items-center gap-1.5 rounded-md bg-[#1F2937] px-4 py-1.5 text-xs font-medium text-white hover:bg-black disabled:opacity-50"
           >
-            <Save className="h-3.5 w-3.5" />
+            <Save className="hidden h-3.5 w-3.5 sm:block" />
             {saving ? "Publishing..." : "Publish"}
           </button>
         </div>
@@ -423,7 +429,7 @@ export function LiveThemeStudio() {
 
       {/* Template Switcher Popover */}
       {showTemplates && (
-        <div className="border-b border-slate-200 bg-white px-5 py-4 shadow-sm">
+        <div className="max-h-[50vh] overflow-y-auto border-b border-slate-200 bg-white px-4 py-4 shadow-sm">
           <div className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
             <Sparkles className="h-3.5 w-3.5" /> Select a Homepage Template
           </div>
@@ -449,16 +455,50 @@ export function LiveThemeStudio() {
         </div>
       )}
 
+      {/* Panel switcher for phones and tablets */}
+      <div className="grid grid-cols-3 gap-1 border-b border-slate-200 bg-white p-1.5 lg:hidden">
+        {(
+          [
+            ["sections", "Sections"],
+            ["preview", "Preview"],
+            ["edit", "Edit"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setPanel(id)}
+            aria-pressed={panel === id}
+            className={`min-h-10 rounded-md text-sm font-medium ${
+              panel === id ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]" : "text-slate-600"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {/* ==================== 3-PANE WORKSPACE ==================== */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* LEFT PANE: Hierarchy Outline */}
-        <aside className="w-64 shrink-0 overflow-y-auto border-r border-slate-200 bg-white p-3">
-          <div className="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <aside
+          className={`w-full overflow-y-auto bg-white p-3 lg:block lg:w-64 lg:shrink-0 lg:border-r lg:border-slate-200 ${
+            panel === "sections" ? "" : "hidden"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => setShowTemplates((v) => !v)}
+            className="mb-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-md border border-slate-200 text-sm font-medium text-slate-700 sm:hidden"
+          >
+            <LayoutTemplate className="h-4 w-4" /> Templates
+          </button>
+          <div className="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
             Header
           </div>
           <button
             type="button"
-            onClick={() => setSelection({ kind: "header" })}
+            onClick={() => choose({ kind: "header" })}
             className={`mb-2 flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-xs font-medium ${
               selection.kind === "header"
                 ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
@@ -470,7 +510,7 @@ export function LiveThemeStudio() {
 
           <button
             type="button"
-            onClick={() => setSelection({ kind: "marquee" })}
+            onClick={() => choose({ kind: "marquee" })}
             className={`mb-4 flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-xs font-medium ${
               selection.kind === "marquee"
                 ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
@@ -481,7 +521,7 @@ export function LiveThemeStudio() {
           </button>
 
           <div className="mb-2 flex items-center justify-between px-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Template Sections
             </span>
           </div>
@@ -492,7 +532,7 @@ export function LiveThemeStudio() {
               return (
                 <div
                   key={sec.id}
-                  onClick={() => setSelection({ kind: "section", id: sec.id })}
+                  onClick={() => choose({ kind: "section", id: sec.id })}
                   className={`group flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs ${
                     selected
                       ? "bg-[#EFF6FF] font-semibold text-[#1D4ED8]"
@@ -528,7 +568,7 @@ export function LiveThemeStudio() {
             <span className="inline-flex items-center gap-1.5">
               <Plus className="h-3.5 w-3.5" /> Add section
             </span>
-            <span className="text-[10px] text-slate-400">{showSectionPicker ? "Close" : "5 layouts"}</span>
+            <span className="text-xs text-slate-400">{showSectionPicker ? "Close" : "5 layouts"}</span>
           </button>
 
           {showSectionPicker && (
@@ -540,19 +580,19 @@ export function LiveThemeStudio() {
                   onClick={() => addSectionFromBlueprint(bp)}
                   className="w-full rounded border border-slate-200 bg-white p-2 text-left transition-colors hover:border-[#2563EB] hover:bg-blue-50/40"
                 >
-                  <div className="text-[11px] font-semibold text-slate-900">{bp.name}</div>
-                  <div className="mt-0.5 text-[10px] text-slate-500">{bp.description}</div>
+                  <div className="text-xs font-semibold text-slate-900">{bp.name}</div>
+                  <div className="mt-0.5 text-xs text-slate-500">{bp.description}</div>
                 </button>
               ))}
             </div>
           )}
 
-          <div className="mt-5 mb-2 border-t border-slate-100 px-2 pt-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <div className="mt-5 mb-2 border-t border-slate-100 px-2 pt-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
             Footer
           </div>
           <button
             type="button"
-            onClick={() => setSelection({ kind: "footer" })}
+            onClick={() => choose({ kind: "footer" })}
             className={`flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-xs font-medium ${
               selection.kind === "footer"
                 ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
@@ -564,7 +604,7 @@ export function LiveThemeStudio() {
         </aside>
 
         {/* CENTER PANE: Live Interactive Preview Canvas OR Real Live Route Iframe */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div className={`min-w-0 flex-1 overflow-y-auto p-2 sm:p-6 lg:block ${panel === "preview" ? "" : "hidden"}`}>
           {previewMode === "live" ? (
             <div
               className={`mx-auto h-full min-h-[640px] overflow-hidden rounded-lg border border-slate-300 bg-white shadow-lg transition-all ${
@@ -586,7 +626,7 @@ export function LiveThemeStudio() {
             >
             {/* Live Header Preview */}
             <div
-              onClick={() => setSelection({ kind: "header" })}
+              onClick={() => choose({ kind: "header" })}
               className={`relative cursor-pointer border-b transition-all ${
                 selection.kind === "header"
                   ? "ring-2 ring-[#2563EB] ring-inset"
@@ -644,7 +684,7 @@ export function LiveThemeStudio() {
                 return (
                   <div
                     key={sec.id}
-                    onClick={() => setSelection({ kind: "section", id: sec.id })}
+                    onClick={() => choose({ kind: "section", id: sec.id })}
                     style={{ backgroundColor: bg, color: fg }}
                     className={`group relative cursor-pointer border-b border-slate-100 px-6 transition-all ${pad} ${
                       isSelected
@@ -937,7 +977,7 @@ export function LiveThemeStudio() {
 
             {/* Live Footer Preview */}
             <div
-              onClick={() => setSelection({ kind: "footer" })}
+              onClick={() => choose({ kind: "footer" })}
               className={`relative cursor-pointer bg-[var(--onr-soft-bg)] px-6 py-8 text-xs text-slate-600 ${
                 selection.kind === "footer"
                   ? "ring-2 ring-[#2563EB] ring-inset"
@@ -959,7 +999,11 @@ export function LiveThemeStudio() {
         </div>
 
         {/* RIGHT PANE: Contextual Visual Inspector */}
-        <aside className="w-80 shrink-0 overflow-y-auto border-l border-slate-200 bg-white p-4">
+        <aside
+          className={`w-full overflow-y-auto bg-white p-4 lg:block lg:w-80 lg:shrink-0 lg:border-l lg:border-slate-200 ${
+            panel === "edit" ? "" : "hidden"
+          }`}
+        >
           {selection.kind === "marquee" && (() => {
             const footerMeta = (settings.footer_config || {}) as Record<string, unknown>;
             const tiles: MarqueeTile[] = Array.isArray(footerMeta.marquee_tiles) && footerMeta.marquee_tiles.length > 0
@@ -999,7 +1043,7 @@ export function LiveThemeStudio() {
                     + Add Card
                   </button>
                 </div>
-                <p className="text-[11px] leading-relaxed text-slate-500">
+                <p className="text-xs leading-relaxed text-slate-500">
                   Edit the scrolling photo cards and labels shown right below the Homepage Hero.
                   Click <strong>Publish</strong> to sync live.
                 </p>
@@ -1009,7 +1053,7 @@ export function LiveThemeStudio() {
                       key={tIdx}
                       className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5"
                     >
-                      <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700">
+                      <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                         <span>Card {tIdx + 1}</span>
                         {tiles.length > 2 && (
                           <button
@@ -1158,11 +1202,11 @@ export function LiveThemeStudio() {
           {selection.kind === "section" && activeSection && (
             <div className="space-y-4">
               <div className="border-b border-slate-100 pb-3">
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#2563EB]">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                   {activeSection.section_key}
                 </div>
                 <h3 className="font-heading text-sm font-semibold text-slate-900">
-                  Section Inspector
+                  Section settings
                 </h3>
               </div>
 
@@ -1283,14 +1327,14 @@ export function LiveThemeStudio() {
                               <div className="text-xs font-semibold text-slate-800">
                                 Hero Showcase Slides ({slides.length})
                               </div>
-                              <p className="text-[10px] text-slate-500">
+                              <p className="text-xs text-slate-500">
                                 Controls all 01–04+ top-right hero pills &amp; images
                               </p>
                             </div>
                             <button
                               type="button"
                               onClick={() => void syncFromProjects()}
-                              className="rounded border border-slate-300 bg-white px-2 py-1 text-[10px] font-semibold text-[var(--onr-deep-blue)] hover:bg-slate-50"
+                              className="rounded border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-[var(--onr-deep-blue)] hover:bg-slate-50"
                             >
                               Sync from Projects
                             </button>
@@ -1303,7 +1347,7 @@ export function LiveThemeStudio() {
                                 className="space-y-2 rounded-md border border-slate-200 bg-white p-2.5"
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[11px] font-semibold text-slate-700">
+                                  <span className="text-xs font-semibold text-slate-700">
                                     Slide {sIdx + 1}
                                   </span>
                                   {slides.length > 1 && (
@@ -1312,7 +1356,7 @@ export function LiveThemeStudio() {
                                       onClick={() =>
                                         saveSlides(slides.filter((_, i) => i !== sIdx), true)
                                       }
-                                      className="text-[10px] text-red-600 hover:underline"
+                                      className="text-xs text-red-600 hover:underline"
                                     >
                                       Remove
                                     </button>
@@ -1392,7 +1436,7 @@ export function LiveThemeStudio() {
                                 },
                               ], true)
                             }
-                            className="inline-flex w-full items-center justify-center gap-1 rounded border border-dashed border-slate-300 bg-white py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50"
+                            className="inline-flex w-full items-center justify-center gap-1 rounded border border-dashed border-slate-300 bg-white py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                           >
                             <Plus className="h-3 w-3" /> Add Hero Slide
                           </button>
@@ -1401,7 +1445,7 @@ export function LiveThemeStudio() {
                     })()}
                 </>
               ) : (
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600">
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
                   This section renders structured cards/timeline on the live website (no standalone
                   image slot). Edit its heading and description below.
                 </div>
@@ -1444,7 +1488,7 @@ export function LiveThemeStudio() {
                         key={mode}
                         type="button"
                         onClick={() => updateContent(activeIdx, "overlayStyle", mode)}
-                        className={`rounded-md border py-1.5 text-[11px] font-medium ${
+                        className={`rounded-md border py-1.5 text-xs font-medium ${
                           (activeContent.overlayStyle || "dark") === mode
                             ? "border-[#2563EB] bg-blue-50 font-semibold text-[#1D4ED8]"
                             : "border-slate-200 text-slate-600 hover:bg-slate-50"
@@ -1466,7 +1510,7 @@ export function LiveThemeStudio() {
                       key={h}
                       type="button"
                       onClick={() => updateContent(activeIdx, "sectionHeight", h)}
-                      className={`rounded-md border py-1.5 text-[11px] capitalize ${
+                      className={`rounded-md border py-1.5 text-xs capitalize ${
                         (activeContent.sectionHeight || "standard") === h
                           ? "border-[#2563EB] bg-blue-50 font-semibold text-[#1D4ED8]"
                           : "border-slate-200 text-slate-600"
@@ -1489,7 +1533,7 @@ export function LiveThemeStudio() {
                       key={a}
                       type="button"
                       onClick={() => updateContent(activeIdx, "textAlignment", a)}
-                      className={`rounded-md border py-1.5 text-[11px] capitalize ${
+                      className={`rounded-md border py-1.5 text-xs capitalize ${
                         (activeContent.textAlignment || "left") === a
                           ? "border-[#2563EB] bg-blue-50 font-semibold text-[#1D4ED8]"
                           : "border-slate-200 text-slate-600"
@@ -1512,7 +1556,7 @@ export function LiveThemeStudio() {
                       key={pos}
                       type="button"
                       onClick={() => updateContent(activeIdx, "imagePosition", pos)}
-                      className={`rounded-md border py-1.5 text-[11px] capitalize ${
+                      className={`rounded-md border py-1.5 text-xs capitalize ${
                         (activeContent.imagePosition || "right") === pos
                           ? "border-[#2563EB] bg-blue-50 font-semibold text-[#1D4ED8]"
                           : "border-slate-200 text-slate-600"
@@ -1538,7 +1582,7 @@ export function LiveThemeStudio() {
                         updateContent(activeIdx, "backgroundColor", theme.bg);
                         updateContent(activeIdx, "textColor", theme.text);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-2.5 py-1 text-[10px] font-medium hover:border-[#2563EB]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-2.5 py-1 text-xs font-medium hover:border-[#2563EB]"
                     >
                       <span
                         className="h-2.5 w-2.5 rounded-full border border-slate-300"
@@ -1576,7 +1620,7 @@ export function LiveThemeStudio() {
               {/* Buttons */}
               <div className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
                 <div>
-                  <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                  <label className="mb-1 block text-xs font-medium text-slate-500">
                     Primary Button
                   </label>
                   <input
@@ -1589,7 +1633,7 @@ export function LiveThemeStudio() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                  <label className="mb-1 block text-xs font-medium text-slate-500">
                     Link
                   </label>
                   <input

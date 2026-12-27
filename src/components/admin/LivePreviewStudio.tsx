@@ -90,7 +90,7 @@ export function LivePreviewStudio({
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                <Pencil className="h-3 w-3" /> Live Edit
+                <Pencil className="h-3 w-3" /> Edit
               </button>
               <button
                 type="button"
@@ -101,7 +101,7 @@ export function LivePreviewStudio({
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                <Eye className="h-3 w-3" /> Live Route
+                <Eye className="h-3 w-3" /> Live site
               </button>
             </div>
           )}

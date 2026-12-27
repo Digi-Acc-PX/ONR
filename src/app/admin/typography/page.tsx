@@ -270,10 +270,10 @@ export default function AdminTypographyStudioPage() {
           <div className="flex items-center gap-2">
             <Type className="h-5 w-5 text-[var(--onr-deep-blue)]" />
             <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-              Fonts &amp; Typography Studio
+              Fonts
             </h1>
             <span className="rounded-full bg-[#EEF4EA] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F5736]">
-              30+ Ready-Made Pairings
+              Changes the whole website
             </span>
           </div>
           <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">

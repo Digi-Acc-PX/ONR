@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Building2,
+  ChevronDown,
   ExternalLink,
   FileText,
   Globe,
@@ -24,61 +25,55 @@ import {
 } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { hasPermission } from "@/lib/auth/rbac";
+import { roleLabel } from "@/lib/admin/format";
 import type { Permission, UserProfile } from "@/types/cms";
-
-interface AdminSidebarProps {
-  profile: UserProfile;
-}
 
 interface NavItem {
   label: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   permission?: Permission;
-  keywords?: string;
 }
 
-const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
-  {
-    title: "Overview",
-    items: [
-      { label: "Dashboard & Sync", href: "/admin", icon: LayoutDashboard, keywords: "home overview stats sync" },
-    ],
-  },
-  {
-    title: "Live Site Editors",
-    items: [
-      { label: "Homepage (/)", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit", keywords: "edit homepage sections hero marquee" },
-      { label: "Nandana & Projects", href: "/admin/projects", icon: Building2, permission: "projects.edit", keywords: "projects nandana mycasa developments microsite" },
-      { label: "Site Pages", href: "/admin/pages", icon: FileText, permission: "content.edit", keywords: "pages landing legal about contact" },
-      { label: "Media Library", href: "/admin/media", icon: ImageIcon, permission: "media.upload", keywords: "upload image photo video" },
-    ],
-  },
-  {
-    title: "CRM & Enquiries",
-    items: [
-      { label: "Enquiries & Leads", href: "/admin/enquiries", icon: Inbox, permission: "enquiries.view", keywords: "leads enquiries crm export" },
-    ],
-  },
-  {
-    title: "Site Configuration",
-    items: [
-      { label: "Brand & Contacts", href: "/admin/settings", icon: Settings, permission: "settings.manage", keywords: "brand navigation footer settings" },
-      { label: "SEO & Metadata", href: "/admin/seo", icon: Search, permission: "seo.manage", keywords: "seo meta google" },
-      { label: "Domains & Microsites", href: "/admin/domains", icon: Globe, permission: "domains.manage", keywords: "domain subdomain custom" },
-      { label: "Team & Access", href: "/admin/users", icon: Users, permission: "users.manage", keywords: "users permissions team" },
-      { label: "Themes", href: "/admin/themes", icon: Palette, permission: "settings.manage", keywords: "theme colors style" },
-      { label: "Typography", href: "/admin/typography", icon: Type, permission: "settings.manage", keywords: "font typography pairing" },
-      { label: "Assets", href: "/admin/assets", icon: Shapes, permission: "content.edit", keywords: "assets canvas" },
-    ],
-  },
+const MAIN: NavItem[] = [
+  { label: "Home", href: "/admin", icon: LayoutDashboard },
+  { label: "Enquiries", href: "/admin/enquiries", icon: Inbox, permission: "enquiries.view" },
 ];
 
-export function AdminSidebar({ profile }: AdminSidebarProps) {
+const WEBSITE: NavItem[] = [
+  { label: "Home page", href: "/admin/homepage", icon: LayoutTemplate, permission: "content.edit" },
+  { label: "Projects", href: "/admin/projects", icon: Building2, permission: "projects.edit" },
+  { label: "Pages", href: "/admin/pages", icon: FileText, permission: "content.edit" },
+  { label: "Photos & files", href: "/admin/media", icon: ImageIcon, permission: "media.upload" },
+];
+
+const SETTINGS: NavItem[] = [
+  { label: "Brand & contacts", href: "/admin/settings", icon: Settings, permission: "settings.manage" },
+  { label: "Google search", href: "/admin/seo", icon: Search, permission: "seo.manage" },
+  { label: "Team", href: "/admin/users", icon: Users, permission: "users.manage" },
+];
+
+/** Tools that change the look of the whole site. Kept out of the way of daily work. */
+const ADVANCED: NavItem[] = [
+  { label: "Themes", href: "/admin/themes", icon: Palette, permission: "settings.manage" },
+  { label: "Fonts", href: "/admin/typography", icon: Type, permission: "settings.manage" },
+  { label: "Design blocks", href: "/admin/assets", icon: Shapes, permission: "content.edit" },
+  { label: "Domains", href: "/admin/domains", icon: Globe, permission: "domains.manage" },
+];
+
+const isActive = (pathname: string, href: string) =>
+  href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+
+export function AdminSidebar({ profile, newEnquiries = 0 }: { profile: UserProfile; newEnquiries?: number }) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [quickSearch, setQuickSearch] = useState("");
+  const inAdvanced = ADVANCED.some((item) => isActive(pathname, item.href));
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+
+  const allowed = (items: NavItem[]) =>
+    items.filter((item) => !item.permission || hasPermission(profile.role, item.permission));
+  const current = [...MAIN, ...WEBSITE, ...SETTINGS, ...ADVANCED].find((item) => isActive(pathname, item.href));
 
   async function handleSignOut() {
     if (!isSupabaseConfigured()) {
@@ -91,146 +86,126 @@ export function AdminSidebar({ profile }: AdminSidebarProps) {
     router.refresh();
   }
 
+  function renderItems(items: NavItem[]) {
+    return allowed(items).map((item) => {
+      const active = isActive(pathname, item.href);
+      const Icon = item.icon;
+      return (
+        <Link
+          key={item.href}
+          href={item.href}
+          onClick={() => setMobileOpen(false)}
+          aria-current={active ? "page" : undefined}
+          className={`flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            active
+              ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
+              : "text-[var(--onr-secondary-text)] hover:bg-slate-50 hover:text-[var(--onr-dark-text)]"
+          }`}
+        >
+          <Icon className="h-4 w-4 shrink-0" />
+          <span className="flex-1">{item.label}</span>
+          {item.href === "/admin/enquiries" && newEnquiries > 0 && (
+            <span className="rounded-full bg-[var(--onr-deep-blue)] px-2 py-0.5 text-xs font-semibold text-white">
+              {newEnquiries}
+              <span className="sr-only"> new</span>
+            </span>
+          )}
+        </Link>
+      );
+    });
+  }
+
+  const groupTitle = "px-3 pb-1 pt-5 text-xs font-semibold text-slate-500";
+
   return (
     <>
-      {/* Mobile Header */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
-        <Link href="/admin" className="flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo-onr-light.svg" alt="One Nine Rezo" className="h-7 w-auto" />
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--onr-secondary-text)]">
-            CMS
-          </span>
-        </Link>
+      {/* Phone header */}
+      <div className="sticky top-0 z-30 flex items-center gap-3 border-b border-slate-200 bg-white px-3 py-2 lg:hidden">
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? "Close CMS menu" : "Open CMS menu"}
-          className="rounded-sm border border-slate-200 p-2 text-[var(--onr-dark-text)] hover:bg-slate-50"
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open menu"
+          className="relative flex h-10 w-10 items-center justify-center rounded-lg text-[var(--onr-dark-text)] hover:bg-slate-50"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <Menu className="h-5 w-5" />
+          {newEnquiries > 0 && (
+            <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--onr-deep-blue)]" />
+          )}
         </button>
+        <span className="flex-1 text-base font-semibold text-[var(--onr-dark-text)]">{current?.label || "CMS"}</span>
+        <Link href="/admin">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/logo-onr-light.svg" alt="One Nine Rezo" className="h-7 w-auto" />
+        </Link>
       </div>
 
-      {/* Mobile Backdrop */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
+      {mobileOpen && <div className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden" onClick={() => setMobileOpen(false)} />}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:translate-x-0 ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] shrink-0 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:visible lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-60 lg:translate-x-0 ${
+          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <div>
-            <Link href="/admin" onClick={() => setMobileOpen(false)} className="block">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo-onr-light.svg" alt="One Nine Rezo" className="h-8 w-auto" />
-            </Link>
-            <div className="mt-2 text-[11px] font-medium uppercase tracking-wider text-[var(--onr-secondary-text)]">
-              CMS Control Panel
-            </div>
-          </div>
+        <div className="flex items-center justify-between px-5 py-4">
+          <Link href="/admin" onClick={() => setMobileOpen(false)}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/logo-onr-light.svg" alt="One Nine Rezo" className="h-8 w-auto" />
+          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            aria-label="Close CMS menu"
-            className="rounded-sm p-1 text-slate-400 hover:bg-slate-100 lg:hidden"
+            aria-label="Close menu"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 lg:hidden"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Smart Universal Search */}
-        <div className="border-b border-slate-100 px-3 py-2.5">
-          <div className="relative">
-            <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
-            <input
-              type="text"
-              value={quickSearch}
-              onChange={(e) => setQuickSearch(e.target.value)}
-              placeholder="Search tools, themes, fonts..."
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2 text-xs outline-none focus:border-[var(--onr-deep-blue)] focus:bg-white"
-            />
-          </div>
-        </div>
-
-        <nav className="flex-1 space-y-4 overflow-y-auto p-3">
-          {NAV_GROUPS.map((group) => {
-            const q = quickSearch.trim().toLowerCase();
-            const visibleItems = group.items.filter((item) => {
-              if (item.permission && !hasPermission(profile.role, item.permission)) return false;
-              if (!q) return true;
-              return (
-                item.label.toLowerCase().includes(q) ||
-                (item.keywords && item.keywords.includes(q))
-              );
-            });
-            if (visibleItems.length === 0) return null;
-            return (
-              <div key={group.title}>
-                <div className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  {group.title}
-                </div>
-                <div className="space-y-0.5">
-                  {visibleItems.map((item) => {
-                    const active =
-                      item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
-                    const Icon = item.icon;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
-                          active
-                            ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)]"
-                            : "text-[var(--onr-secondary-text)] hover:bg-slate-50 hover:text-[var(--onr-dark-text)]"
-                        }`}
-                      >
-                        <Icon className="h-4 w-4 shrink-0" />
-                        <span>{item.label}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
+        <nav className="flex-1 overflow-y-auto px-3 pb-4">
+          <div className="space-y-0.5">{renderItems(MAIN)}</div>
+          {allowed(WEBSITE).length > 0 && <div className={groupTitle}>Website</div>}
+          <div className="space-y-0.5">{renderItems(WEBSITE)}</div>
+          {allowed(SETTINGS).length > 0 && <div className={groupTitle}>Settings</div>}
+          <div className="space-y-0.5">{renderItems(SETTINGS)}</div>
+          {allowed(ADVANCED).length > 0 && (
+            <>
+              <button
+                type="button"
+                onClick={() => setAdvancedOpen((open) => !open)}
+                aria-expanded={advancedOpen || inAdvanced}
+                className="mt-4 flex min-h-10 w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-slate-500 hover:bg-slate-50"
+              >
+                Design and advanced
+                <ChevronDown className={`h-4 w-4 transition-transform ${advancedOpen || inAdvanced ? "rotate-180" : ""}`} />
+              </button>
+              {(advancedOpen || inAdvanced) && <div className="space-y-0.5">{renderItems(ADVANCED)}</div>}
+            </>
+          )}
         </nav>
 
-        <div className="border-t border-slate-200 p-4 text-xs">
-          <div className="mb-3">
-            <div className="truncate font-semibold text-[var(--onr-dark-text)]">
+        <div className="border-t border-slate-200 p-3">
+          <div className="px-3 pb-2">
+            <div className="truncate text-sm font-semibold text-[var(--onr-dark-text)]">
               {profile.full_name || profile.email}
             </div>
-            <div className="mt-0.5 uppercase tracking-wider text-[10px] text-[var(--onr-deep-blue)]">
-              {profile.role.replace("_", " ")}
-            </div>
+            <div className="text-xs text-slate-500">{roleLabel(profile.role)}</div>
           </div>
-
-          <div className="flex flex-col gap-2">
-            <Link
-              href="/"
-              target="_blank"
-              className="flex items-center gap-2 rounded-sm border border-slate-200 px-3 py-1.5 text-[var(--onr-dark-text)] hover:bg-slate-50"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              View Live Website
-            </Link>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="flex items-center gap-2 rounded-sm border border-slate-200 px-3 py-1.5 text-left text-red-600 hover:bg-red-50"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Sign Out
-            </button>
-          </div>
+          <Link
+            href="/"
+            target="_blank"
+            className="flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[var(--onr-secondary-text)] hover:bg-slate-50"
+          >
+            <ExternalLink className="h-4 w-4" />
+            View website
+          </Link>
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-[var(--onr-secondary-text)] hover:bg-slate-50"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign out
+          </button>
         </div>
       </aside>
     </>

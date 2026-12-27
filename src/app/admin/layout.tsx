@@ -4,8 +4,24 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getCurrentAuthUser, getCurrentUserProfile } from "@/lib/auth/permissions";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { hasPermission } from "@/lib/auth/rbac";
+import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { getDemoStore } from "@/lib/data/demo-store";
 
 export const dynamic = "force-dynamic";
+
+/** Count shown beside "Enquiries" in the menu. */
+async function countNewEnquiries(): Promise<number> {
+  if (!isSupabaseConfigured()) {
+    return getDemoStore().enquiries.filter((e) => e.status === "New").length;
+  }
+  const supabase = await createCmsSupabase();
+  const { count } = await supabase
+    .from("enquiries")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "New");
+  return count || 0;
+}
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const headersList = await headers();
@@ -55,9 +71,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     redirect("/admin/login");
   }
 
+  const newEnquiries = hasPermission(profile.role, "enquiries.view") ? await countNewEnquiries() : 0;
+
   return (
     <div className="flex min-h-screen flex-col bg-[var(--onr-soft-bg)] lg:flex-row">
-      <AdminSidebar profile={profile} />
+      <AdminSidebar profile={profile} newEnquiries={newEnquiries} />
       <main className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">{children}</main>
     </div>
   );

@@ -65,10 +65,10 @@ export default function AdminDomainsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-          Multi-Domain &amp; Subdomain Architecture
+          Domains
         </h1>
         <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-          Map <code>projectname.oneninerezo.com</code> subdomains or custom domains to independent project microsites.
+          Give a project its own web address, such as projectname.oneninerezo.com.
         </p>
       </div>
 

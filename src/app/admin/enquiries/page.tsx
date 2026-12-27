@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Download, Search } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Download, Mail, MessageCircle, Phone, Search } from "lucide-react";
+import { PageHeader, btnPrimary, btnSecondary, card, field } from "@/components/admin/ui";
+import { categoryLabel, formatDateTime, sentenceCase, telHref, whatsAppHref } from "@/lib/admin/format";
 import type { Enquiry, EnquiryStatus } from "@/types/cms";
 
 const STATUSES: EnquiryStatus[] = [
@@ -21,6 +24,9 @@ export default function AdminEnquiriesPage() {
   const [categoryFilter, setCategoryFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [noteText, setNoteText] = useState("");
+  /** Phones show either the list or one enquiry, not both. */
+  const [openOnPhone, setOpenOnPhone] = useState(false);
+  const router = useRouter();
 
   async function loadEnquiries() {
     const params = new URLSearchParams();
@@ -32,7 +38,12 @@ export default function AdminEnquiriesPage() {
     const data = await res.json();
     if (data.enquiries) {
       setEnquiries(data.enquiries);
-      if (data.enquiries[0] && !selected) setSelected(data.enquiries[0]);
+      const wantedId = new URLSearchParams(window.location.search).get("id");
+      const wanted = data.enquiries.find((e: Enquiry) => e.id === wantedId);
+      if (!selected && data.enquiries[0]) {
+        setSelected(wanted || data.enquiries[0]);
+        if (wanted) setOpenOnPhone(true);
+      }
     }
   }
 
@@ -51,6 +62,7 @@ export default function AdminEnquiriesPage() {
     if (res.ok && data.enquiry) {
       setEnquiries(enquiries.map((e) => (e.id === id ? data.enquiry : e)));
       if (selected?.id === id) setSelected(data.enquiry);
+      router.refresh(); // keeps the "new" count in the menu right
     }
   }
 
@@ -70,220 +82,212 @@ export default function AdminEnquiriesPage() {
     }
   }
 
+  function openEnquiry(item: Enquiry) {
+    setSelected(item);
+    setOpenOnPhone(true);
+    window.scrollTo({ top: 0 });
+  }
+
+  const whatsApp = selected ? whatsAppHref(selected.phone || "") : null;
+  const extra = selected
+    ? Object.entries(selected.metadata || {}).filter(([k, v]) => {
+        if (v === null || v === undefined || v === "") return false;
+        if (k === "submitted_at_iso" || k === "document_path") return false;
+        if (k === "utm" && typeof v === "object") {
+          return Object.values(v as Record<string, unknown>).some(Boolean);
+        }
+        return true;
+      })
+    : [];
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-            Lead &amp; Enquiry Management
-          </h1>
-          <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-            Track homebuyer, investor, landowner, and microsite enquiries with full source attribution.
-          </p>
+    <div className="mx-auto max-w-6xl space-y-5">
+      <div className={openOnPhone ? "hidden space-y-5 lg:block" : "space-y-5"}>
+        <PageHeader title="Enquiries" description="Everyone who filled in a form on your website.">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/api/enquiries/export" download className={btnSecondary}>
+            <Download className="h-4 w-4" /> Download spreadsheet
+          </a>
+        </PageHeader>
+
+        <div className="flex flex-wrap gap-2">
+          <div className="relative min-w-[220px] flex-1">
+            <Search className="absolute top-3 left-3 h-4 w-4 text-slate-400" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && loadEnquiries()}
+              placeholder="Search name, phone or project, then press Enter"
+              aria-label="Search enquiries"
+              className={`w-full !pl-9 ${field}`}
+            />
+          </div>
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            aria-label="Filter by status"
+            className={`flex-1 sm:flex-none ${field}`}
+          >
+            <option value="All">All statuses</option>
+            {STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            aria-label="Filter by type"
+            className={`flex-1 sm:flex-none ${field}`}
+          >
+            <option value="All">All types</option>
+            {["general", "project", "weekend_homes", "investor", "landowner"].map((c) => (
+              <option key={c} value={c}>
+                {categoryLabel(c)}
+              </option>
+            ))}
+          </select>
         </div>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a
-          href="/api/enquiries/export"
-          download
-          className="inline-flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-[var(--onr-dark-text)] hover:bg-slate-50"
-        >
-          <Download className="h-4 w-4" /> Export CSV
-        </a>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-3">
-        <div className="relative flex-1 min-w-[220px]">
-          <Search className="absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && loadEnquiries()}
-            placeholder="Search name, email, phone, or project..."
-            className="w-full rounded-sm border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm"
-          />
-        </div>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
-        >
-          <option value="All">All Statuses</option>
-          {STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-        <select
-          value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
-          className="rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
-        >
-          <option value="All">All Categories</option>
-          <option value="general">General</option>
-          <option value="project">Project</option>
-          <option value="weekend_homes">Weekend Homes</option>
-          <option value="investor">Investor</option>
-          <option value="landowner">Landowner</option>
-        </select>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* List */}
-        <div className="space-y-2 lg:col-span-5">
-          {enquiries.length === 0 ? (
-            <div className="rounded-sm border border-slate-200 bg-white p-6 text-sm text-slate-500">
-              No enquiries match the current filter.
-            </div>
-          ) : (
-            enquiries.map((item) => (
-              <div
-                key={item.id}
-                onClick={() => setSelected(item)}
-                className={`cursor-pointer rounded-sm border p-4 ${
-                  selected?.id === item.id
-                    ? "border-[var(--onr-deep-blue)] bg-[var(--onr-light-blue)]/40"
-                    : "border-slate-200 bg-white hover:border-slate-300"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="font-semibold text-sm text-[var(--onr-dark-text)]">
+      {enquiries.length === 0 ? (
+        <p className={`p-6 text-sm text-[var(--onr-secondary-text)] ${card}`}>
+          No enquiries to show. Try clearing the search or filters.
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+          {/* List */}
+          <ul className={`divide-y divide-slate-100 overflow-hidden lg:col-span-5 ${card} ${openOnPhone ? "hidden lg:block" : ""}`}>
+            {enquiries.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => openEnquiry(item)}
+                  aria-current={selected?.id === item.id}
+                  className={`flex w-full items-start justify-between gap-3 p-4 text-left ${
+                    selected?.id === item.id ? "lg:bg-[var(--onr-light-blue)]" : "hover:bg-slate-50"
+                  }`}
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate text-base font-semibold text-[var(--onr-dark-text)]">
                       {item.name}
-                    </div>
-                    <div className="text-xs text-slate-500">
-                      {item.enquiry_category} • {item.domain}
-                    </div>
-                  </div>
-                  <span className="rounded-sm bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                    </span>
+                    <span className="block text-sm text-[var(--onr-secondary-text)]">
+                      {item.project_name || categoryLabel(item.enquiry_category)}
+                    </span>
+                    <span className="block text-xs text-slate-500">{formatDateTime(item.created_at)}</span>
+                  </span>
+                  <span
+                    className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
+                      item.status === "New" ? "bg-[var(--onr-deep-blue)] text-white" : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
                     {item.status}
                   </span>
-                </div>
-                <div className="mt-2 text-[11px] text-slate-400">
-                  {new Date(item.created_at).toLocaleString()}
-                </div>
-              </div>
-            ))
-          )}
-        </div>
+                </button>
+              </li>
+            ))}
+          </ul>
 
-        {/* Detail */}
-        <div className="lg:col-span-7">
+          {/* Detail */}
           {selected && (
-            <div className="space-y-5 rounded-sm border border-slate-200 bg-white p-6">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
-                <div>
-                  <h2 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)]">
-                    {selected.name}
-                  </h2>
-                  <p className="mt-1 text-sm text-slate-600">
-                    {selected.email} • {selected.phone}
+            <div className={`space-y-5 p-5 sm:p-6 lg:col-span-7 lg:block ${card} ${openOnPhone ? "" : "hidden"}`}>
+              <button
+                type="button"
+                onClick={() => setOpenOnPhone(false)}
+                className="-mt-1 flex min-h-10 items-center gap-2 text-sm font-semibold text-[var(--onr-deep-blue)] lg:hidden"
+              >
+                <ArrowLeft className="h-4 w-4" /> All enquiries
+              </button>
+
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)]">{selected.name}</h2>
+                  <p className="mt-1 break-words text-sm text-[var(--onr-secondary-text)]">
+                    {selected.phone}
+                    {selected.email && <span className="block">{selected.email}</span>}
                   </p>
                 </div>
-                <select
-                  value={selected.status}
-                  onChange={(e) => updateStatus(selected.id, e.target.value as EnquiryStatus)}
-                  className="rounded-sm border border-slate-300 px-3 py-1.5 text-sm font-medium"
-                >
-                  {STATUSES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
+                <label className="flex items-center gap-2 text-sm text-slate-500">
+                  Status
+                  <select
+                    value={selected.status}
+                    onChange={(e) => updateStatus(selected.id, e.target.value as EnquiryStatus)}
+                    className={`font-medium ${field}`}
+                  >
+                    {STATUSES.map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                </label>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 text-xs sm:grid-cols-3">
-                <div>
-                  <span className="text-slate-400">Category</span>
-                  <div className="font-medium text-slate-800">{selected.enquiry_category}</div>
-                </div>
-                <div>
-                  <span className="text-slate-400">Domain</span>
-                  <div className="font-medium text-slate-800">{selected.domain}</div>
-                </div>
-                <div>
-                  <span className="text-slate-400">Source Page</span>
-                  <div className="font-medium text-slate-800">{selected.source_page}</div>
-                </div>
-                {selected.project_name && (
-                  <div>
-                    <span className="text-slate-400">Project</span>
-                    <div className="font-medium text-slate-800">{selected.project_name}</div>
-                  </div>
+              <div className="flex flex-wrap gap-2">
+                {selected.phone && (
+                  <a href={telHref(selected.phone)} className={btnPrimary}>
+                    <Phone className="h-4 w-4" /> Call
+                  </a>
                 )}
-                {selected.organisation && (
-                  <div>
-                    <span className="text-slate-400">Organisation</span>
-                    <div className="font-medium text-slate-800">{selected.organisation}</div>
-                  </div>
+                {whatsApp && (
+                  <a href={whatsApp} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+                    <MessageCircle className="h-4 w-4" /> WhatsApp
+                  </a>
+                )}
+                {selected.email && (
+                  <a href={`mailto:${selected.email}`} className={btnSecondary}>
+                    <Mail className="h-4 w-4" /> Email
+                  </a>
                 )}
               </div>
 
               {selected.message && (
-                <div className="rounded-sm bg-[var(--onr-soft-bg)] p-4 text-sm text-slate-700">
+                <p className="rounded-lg bg-[var(--onr-soft-bg)] p-4 text-sm text-[var(--onr-dark-text)]">
                   {selected.message}
-                </div>
+                </p>
               )}
 
-              {selected.metadata && Object.keys(selected.metadata).length > 0 && (() => {
-                const entries = Object.entries(selected.metadata).filter(([k, v]) => {
-                  if (v === null || v === undefined || v === "") return false;
-                  if (k === "submitted_at_iso" || k === "document_path") return false;
-                  if (k === "utm" && typeof v === "object") {
-                    return Object.values(v as Record<string, unknown>).some(Boolean);
-                  }
-                  return true;
-                });
-                if (entries.length === 0) return null;
-                return (
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs">
-                    <div className="mb-3 font-semibold uppercase tracking-wider text-slate-500">
-                      Lead Qualification &amp; Additional Details
+              <dl className="divide-y divide-slate-100 border-y border-slate-100 text-sm">
+                {(
+                  [
+                    ["Project", selected.project_name],
+                    ["Type", categoryLabel(selected.enquiry_category)],
+                    ["Organisation", selected.organisation],
+                    ["Received", formatDateTime(selected.created_at)],
+                    ["Sent from", `${selected.domain}${selected.source_page || ""}`],
+                    ...extra.map(([key, val]) => [
+                      sentenceCase(key),
+                      typeof val === "object" && val !== null
+                        ? Object.entries(val as Record<string, unknown>)
+                            .filter(([, x]) => Boolean(x))
+                            .map(([uk, uv]) => `${uk}: ${String(uv)}`)
+                            .join(", ")
+                        : String(val),
+                    ]),
+                  ] as Array<[string, string | undefined]>
+                )
+                  .filter(([, value]) => Boolean(value))
+                  .map(([label, value]) => (
+                    <div key={label} className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)] gap-3 py-2">
+                      <dt className="text-slate-500">{label}</dt>
+                      <dd className="break-words text-[var(--onr-dark-text)]">{value}</dd>
                     </div>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      {entries.map(([key, val]) => {
-                        const label = key
-                          .replace(/_/g, " ")
-                          .replace(/\b\w/g, (c) => c.toUpperCase());
-                        const displayVal =
-                          typeof val === "object" && val !== null
-                            ? Object.entries(val as Record<string, unknown>)
-                                .filter(([, x]) => Boolean(x))
-                                .map(([uk, uv]) => `${uk}: ${String(uv)}`)
-                                .join(" · ")
-                            : String(val);
-                        return (
-                          <div
-                            key={key}
-                            className="rounded-lg border border-slate-200/80 bg-white px-3 py-2"
-                          >
-                            <div className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
-                              {label}
-                            </div>
-                            <div className="mt-0.5 font-medium text-slate-800">{displayVal}</div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })()}
+                  ))}
+              </dl>
 
               {/* Notes */}
-              <div className="border-t border-slate-100 pt-4">
-                <h3 className="font-heading mb-3 text-sm font-semibold text-[var(--onr-dark-text)]">
-                  Internal Notes
-                </h3>
-                <div className="mb-4 space-y-2">
+              <div>
+                <h3 className="font-heading mb-3 text-sm font-semibold text-[var(--onr-dark-text)]">Notes</h3>
+                <div className="mb-3 space-y-2">
                   {(selected.notes || []).map((n, i) => (
-                    <div key={i} className="rounded-sm bg-slate-50 p-3 text-xs">
-                      <div className="font-medium text-slate-700">
-                        {n.author} • {new Date(n.created_at).toLocaleString()}
+                    <div key={i} className="rounded-lg bg-slate-50 p-3 text-sm">
+                      <p className="text-[var(--onr-dark-text)]">{n.text}</p>
+                      <div className="mt-1 text-xs text-slate-500">
+                        {n.author} · {formatDateTime(n.created_at)}
                       </div>
-                      <p className="mt-1 text-slate-600">{n.text}</p>
                     </div>
                   ))}
                 </div>
@@ -292,21 +296,19 @@ export default function AdminEnquiriesPage() {
                     type="text"
                     value={noteText}
                     onChange={(e) => setNoteText(e.target.value)}
-                    placeholder="Add internal follow-up note..."
-                    className="flex-1 rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    placeholder="What was discussed?"
+                    aria-label="New note"
+                    className={`min-w-0 flex-1 ${field}`}
                   />
-                  <button
-                    type="submit"
-                    className="rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
-                  >
-                    Add Note
+                  <button type="submit" className={btnSecondary}>
+                    Save note
                   </button>
                 </form>
               </div>
             </div>
           )}
         </div>
-      </div>
+      )}
     </div>
   );
 }

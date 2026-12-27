@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Plus, Shield } from "lucide-react";
 import type { AuditLog, UserProfile, UserRole } from "@/types/cms";
+import { activityLabel, roleLabel } from "@/lib/admin/format";
 
 const ROLES: UserRole[] = [
   "super_admin",
@@ -71,10 +72,10 @@ export default function AdminUsersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-          User Permissions &amp; Audit Logs
+          Team
         </h1>
         <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-          Manage team roles (Super Admin, Administrator, Content Editor, Project Manager, Lead Manager) and review administrative audit logs.
+          Who can sign in, what they can change, and what changed recently.
         </p>
       </div>
 
@@ -145,7 +146,7 @@ export default function AdminUsersPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-sm border border-slate-200 bg-white p-6">
           <h2 className="font-heading mb-4 flex items-center gap-2 text-base font-semibold text-[var(--onr-dark-text)]">
-            <Shield className="h-4 w-4 text-[var(--onr-deep-blue)]" /> Team Accounts
+            <Shield className="h-4 w-4 text-[var(--onr-deep-blue)]" /> People with access
           </h2>
           <div className="divide-y divide-slate-100">
             {users.map((u) => (
@@ -161,7 +162,7 @@ export default function AdminUsersPage() {
                 >
                   {ROLES.map((r) => (
                     <option key={r} value={r}>
-                      {r}
+                      {roleLabel(r)}
                     </option>
                   ))}
                 </select>
@@ -172,13 +173,13 @@ export default function AdminUsersPage() {
 
         <div className="rounded-sm border border-slate-200 bg-white p-6">
           <h2 className="font-heading mb-4 text-base font-semibold text-[var(--onr-dark-text)]">
-            Administrative Audit Log
+            Recent changes
           </h2>
           <div className="max-h-96 divide-y divide-slate-100 overflow-y-auto text-xs">
             {logs.map((log) => (
               <div key={log.id} className="py-2.5">
                 <div className="flex justify-between font-medium text-slate-800">
-                  <span>{log.action}</span>
+                  <span>{activityLabel(log.action)}</span>
                   <span className="text-slate-400">
                     {new Date(log.created_at).toLocaleString()}
                   </span>

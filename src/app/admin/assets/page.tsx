@@ -462,7 +462,7 @@ export default function DesignAssetsStudioPage() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-heading text-lg font-semibold text-slate-900">
-                Design Asset Library &amp; Visual Studio
+                Design blocks
               </h1>
               <span className="rounded-full bg-[#EEF4EA] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F5736]">
                 {DESIGN_ASSETS_CATALOG.length} Assets

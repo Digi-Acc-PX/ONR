@@ -356,23 +356,23 @@ export default function AdminProjectsPage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="font-heading text-xl font-semibold text-[var(--onr-dark-text)]">
-              Project Visual Studio
+              Projects
             </h1>
             <span className="rounded-full bg-[#EEF4EA] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F5736]">
-              Live Frontend Preview
+              Preview updates as you type
             </span>
           </div>
           <p className="mt-0.5 text-xs text-[var(--onr-secondary-text)]">
-            Edit project content on the left and inspect the live frontend experience on the right.
+            Choose a project, edit its details and check the preview before you save.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
             {(
               [
-                ["split", "Split Studio"],
-                ["edit", "Editor Only"],
-                ["preview", "Full Preview"],
+                ["split", "Side by side"],
+                ["edit", "Form only"],
+                ["preview", "Preview only"],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -394,7 +394,7 @@ export default function AdminProjectsPage() {
             onClick={() => loadProjects(true)}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[var(--onr-deep-blue)]" /> Add Missing Defaults
+            <Sparkles className="h-3.5 w-3.5 text-[var(--onr-deep-blue)]" /> Add missing content
           </button>
           <button
             type="button"
@@ -443,7 +443,7 @@ export default function AdminProjectsPage() {
               </div>
               {p.slug === "nandana" && (
                 <span
-                  className={`rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase ${
+                  className={`rounded px-1.5 py-0.5 text-xs font-semibold ${
                     isActive
                       ? "bg-white/20 text-white"
                       : "bg-[#EEF4EA] text-[#3F5736]"
@@ -484,7 +484,7 @@ export default function AdminProjectsPage() {
                     </h2>
                     {selected.slug === "nandana" && (
                       <span className="rounded-full bg-[#EEF4EA] px-2 py-0.5 text-[10px] font-semibold text-[#3F5736]">
-                        Dedicated Route
+                        Own page
                       </span>
                     )}
                   </div>
@@ -2023,7 +2023,7 @@ export default function AdminProjectsPage() {
               title={selected.name}
               refreshKey={previewKey}
               isPublished={selected.is_published}
-              badgeText={selected.slug === "nandana" ? "Flagship Route" : undefined}
+              badgeText={selected.slug === "nandana" ? "Flagship" : undefined}
               expanded={studioMode === "preview"}
               onToggleExpand={() =>
                 setStudioMode(studioMode === "preview" ? "split" : "preview")

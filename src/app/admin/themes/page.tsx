@@ -209,10 +209,10 @@ export default function AdminThemesGalleryPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-            Website Themes Library ({themes.length})
+            Themes
           </h1>
           <p className="mt-1 text-sm text-[var(--onr-secondary-text)]">
-            26+ curated website themes with distinct color worlds, hero structures, and card styles. Preview live, customize, or apply in one click while keeping all your content.
+            Applying a theme changes the colours and layout of the whole website. Your text and photos stay. Preview first.
           </p>
         </div>
         {undoSettings && (

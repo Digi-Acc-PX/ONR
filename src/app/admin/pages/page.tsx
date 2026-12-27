@@ -371,7 +371,7 @@ export default function AdminPagesManager() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="font-heading text-lg font-semibold text-[var(--onr-dark-text)]">
-              Live Page Editor
+              Pages
             </h1>
             <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF4EA] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F5736]">
               <Pencil className="h-3 w-3" /> Click any text or photo on the page to edit
@@ -420,7 +420,7 @@ export default function AdminPagesManager() {
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
-            {showAssets ? "Hide Assets" : "+ Drag Assets"}
+            {showAssets ? "Hide blocks" : "Add blocks"}
           </button>
 
           <button
@@ -611,7 +611,7 @@ export default function AdminPagesManager() {
                             {asset.description}
                           </div>
                         </div>
-                        <span className="shrink-0 rounded bg-slate-200/80 px-1.5 py-0.5 text-[9px] font-medium uppercase text-slate-600">
+                        <span className="shrink-0 rounded bg-slate-200/80 px-1.5 py-0.5 text-xs font-medium text-slate-600">
                           {asset.category}
                         </span>
                       </div>

@@ -56,6 +56,7 @@ vi.mock("next/headers", () => ({
 }));
 
 import { POST as bookNandana } from "@/app/api/leads/nandana/route";
+import { POST as sendEnquiry } from "@/app/api/enquiries/route";
 import { getCurrentUserProfile } from "@/lib/auth/permissions";
 import { demoSessionToken } from "@/lib/auth/demo-session";
 import { syncCodeToCms } from "@/lib/cms/sync-engine";
@@ -98,6 +99,40 @@ describe("Nandana booking", () => {
     for (const text of ["4:00 PM", "NRI / Overseas Family", "Optional Cottage", "Slow Mornings"]) {
       expect(sent.notes).toContain(text);
     }
+  });
+
+  it("keeps the request the CRM already receives", async () => {
+    state.configured = true;
+    await book(choices);
+    const [url, init] = crm.mock.calls[0];
+    expect(url).toBe("https://re.productionx.in/api/capture");
+    expect(init.headers).toMatchObject({ Origin: "https://oneninerezo.com" });
+    expect(init.signal).toBeUndefined();
+    const sent = JSON.parse(String(init.body));
+    expect(sent).toMatchObject({ formId: "nandana-3tap-widget", budget: "signature_1000", unit: "signature_1000", fillMs: 4000 });
+    expect(sent.notes).toMatch(
+      /^Project: NANDANA \| Qualification: \S+ \| Tier: signature_1000 \| Preferred Slot: saturday_afternoon/
+    );
+  });
+
+  it("forwards website enquiry forms to the CRM", async () => {
+    state.configured = true;
+    const res = await sendEnquiry(
+      new NextRequest("http://localhost/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-forwarded-for": "enquiry-test" },
+        body: JSON.stringify({
+          name: "Test Person", phone: "9000000000", email: "t@example.com",
+          enquiry_category: "landowner", source_page: "/landowners", metadata: { land_extent: "5 acres" },
+        }),
+      })
+    );
+    expect(res.ok).toBe(true);
+    const [url, init] = crm.mock.calls[0];
+    expect(url).toBe("https://re.productionx.in/api/capture");
+    const sent = JSON.parse(String(init.body));
+    expect(sent).toMatchObject({ formId: "onr-enquiry-form", email: "t@example.com", fillMs: 3000 });
+    expect(sent.notes).toBe("Category: landowner | Source: /landowners | Land Extent: 5 acres");
   });
 
   it("still accepts the long combined text sent by pages that are already open", async () => {

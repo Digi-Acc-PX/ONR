@@ -149,11 +149,17 @@ export async function POST(request: NextRequest) {
     phone: lead.whatsapp_phone,
     email: lead.email,
     notes: [
+      // The first four entries and the UTM entries keep the format the CRM already receives.
       "Project: NANDANA",
-      messageSummary,
       `Qualification: ${lead.qualification_status}`,
+      `Tier: ${lead.selected_tier}`,
+      `Preferred Slot: ${lead.preferred_slot}`,
       lead.utm.utm_source ? `UTM Source: ${lead.utm.utm_source}` : "",
       lead.utm.utm_campaign ? `UTM Campaign: ${lead.utm.utm_campaign}` : "",
+      lead.slot_label ? `Slot Time: ${lead.slot_label}` : "",
+      `Buyer: ${lead.buyer_type}`,
+      lead.interest ? `Interest: ${lead.interest}` : "",
+      lead.preferences ? `Preferences: ${lead.preferences}` : "",
     ]
       .filter(Boolean)
       .join(" | "),

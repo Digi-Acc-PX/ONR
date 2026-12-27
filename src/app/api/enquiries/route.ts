@@ -59,7 +59,6 @@ async function sendNotification(enquiry: Record<string, unknown>) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ event: "new_enquiry", enquiry }),
-        signal: AbortSignal.timeout(5000),
       });
     } catch {
       // Do not fail enquiry submission if notification webhook fails
@@ -282,6 +281,7 @@ export async function POST(request: NextRequest) {
       email: insertPayload.email,
       notes: crmNotes(insertPayload),
       formId: "onr-enquiry-form",
+      fillMs: 3000,
       pageTitle: insertPayload.project_name || "One Nine Rezo",
       host: insertPayload.domain,
       path: insertPayload.source_page,

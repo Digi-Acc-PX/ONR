@@ -15,6 +15,7 @@ export interface ReCrmLead {
   path: string;
   budget?: string;
   unit?: string;
+  fillMs?: number;
 }
 
 /** Forwards a saved lead to the CRM. A CRM failure never fails the visitor's submission. */
@@ -45,9 +46,9 @@ export async function forwardToReCrm(lead: ReCrmLead): Promise<void> {
         first: null,
         last: null,
         pages: 1,
-        fillMs: 4000,
+        fillMs: lead.fillMs ?? 4000,
       }),
-      signal: AbortSignal.timeout(5000),
+      // No time limit: cutting a slow CRM off would lose the lead there.
     });
     if (!res.ok) console.error(`[CRM] forward rejected with status ${res.status} for lead ${lead.token}`);
   } catch (err) {

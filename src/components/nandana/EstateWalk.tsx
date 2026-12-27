@@ -220,7 +220,7 @@ export function EstateWalk() {
     if (onPlan) setAt({ place: 0, shot: 1 });
     setTouring(true);
     nandanaTrack("InteractiveIntent", { action: "estate_tour" });
-    stage.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    stage.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const pins = PLACES.filter((p) => p.pin);
@@ -242,7 +242,7 @@ export function EstateWalk() {
 
       <div
         ref={stage}
-        className="relative mt-4 aspect-[4/5] sm:mt-6 max-h-[74svh] w-full touch-pan-y select-none overflow-hidden bg-[#0C1C13] landscape:aspect-auto landscape:h-[min(84svh,860px)] landscape:max-h-none"
+        className="relative mt-4 aspect-[4/5] sm:mt-6 max-h-[calc(100svh-184px)] w-full scroll-mt-28 touch-pan-y select-none overflow-hidden bg-[#0C1C13] landscape:aspect-auto landscape:h-[min(84svh,860px)] landscape:max-h-none"
         onPointerDown={(e) => {
           // Buttons on the picture handle their own taps.
           press.current = (e.target as HTMLElement).closest("button") ? null : e.clientX;

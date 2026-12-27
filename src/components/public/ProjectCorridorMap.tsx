@@ -224,16 +224,16 @@ export function ProjectCorridorMap({
       {/* Header & Category Filter */}
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="eyebrow" style={{ color: accentColor }}>
-            Location &amp; Connectivity · {location || "Hyderabad"}
-          </p>
-          <h2 className="font-heading mt-2 text-2xl font-semibold text-[var(--onr-dark-text)] sm:text-3xl">
+          <h2 className="font-heading text-[1.75rem] font-semibold leading-tight text-[var(--onr-dark-text)] sm:text-4xl">
             Interactive Corridor &amp; Drive Map
           </h2>
+          <p className="mt-2 text-sm text-[var(--onr-secondary-text)]">
+            {location || "Hyderabad"}. Select a place to see the drive distance and time.
+          </p>
         </div>
 
         {showLandmarksList && availableCategories.length > 2 && (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] md:flex-wrap md:overflow-visible">
             {availableCategories.map((cat) => (
               <button
                 key={cat}
@@ -271,17 +271,8 @@ export function ProjectCorridorMap({
             showLandmarksList ? "lg:col-span-8" : "lg:col-span-12"
           }`}
         >
-          <div className="flex items-center justify-between border-b border-[var(--onr-hairline)] bg-white px-4 py-2.5 text-[11px] font-medium text-[var(--onr-secondary-text)]">
-            <span className="truncate">
-              Interactive Map · {projectName} ({location || "Hyderabad"})
-            </span>
-            <span className="hidden items-center gap-1.5 sm:inline-flex">
-              Click any pin to view drive distance &amp; time
-            </span>
-          </div>
-
-          <div className="relative flex-1 min-h-[420px]">
-            <div ref={mapContainerRef} className="h-full min-h-[420px] w-full z-10" />
+          <div className="relative flex-1 min-h-[300px] sm:min-h-[420px]">
+            <div ref={mapContainerRef} className="h-full min-h-[300px] sm:min-h-[420px] w-full z-10" />
             <style jsx global>{`
               .onr-map-pin {
                 background: transparent !important;

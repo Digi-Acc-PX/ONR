@@ -1,4 +1,4 @@
-/** Shared layout and type styles for the home page. */
+/** Shared layout and type styles for the home and project pages. */
 
 /** Same width and gutters as the header, so every section starts under the logo. */
 export const wrap = "mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8";

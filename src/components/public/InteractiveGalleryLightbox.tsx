@@ -93,6 +93,20 @@ export function InteractiveGalleryLightbox({
 
   const activeItem = openIdx !== null ? items[openIdx] : null;
 
+  // Choose columns by item count so the last row is not left with a lone photo.
+  const count = items.length;
+  const bento = count === 5;
+  const columns =
+    count === 1
+      ? "sm:grid-cols-1"
+      : count === 2 || count === 4
+      ? "sm:grid-cols-2"
+      : bento
+      ? "sm:grid-cols-2 lg:grid-cols-4"
+      : count % 4 === 0
+      ? "sm:grid-cols-2 lg:grid-cols-4"
+      : "sm:grid-cols-2 lg:grid-cols-3";
+
   return (
     <>
       {hasPhotos && hasVideos && (
@@ -121,16 +135,26 @@ export function InteractiveGalleryLightbox({
         </div>
       )}
 
-      {/* 7thCreation-style Interactive Card Grid (horizontal snap on mobile, editorial bento on desktop) */}
-      <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
+      {/* Swipe row on phones, grid from tablet up */}
+      <div className={`flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:gap-5 sm:overflow-visible sm:pb-0 ${columns}`}>
         {items.map((item, idx) => (
           <button
             key={`${item.kind}-${item.url}-${idx}`}
             type="button"
             onClick={() => setOpenIdx(idx)}
-            className="group relative w-[82vw] shrink-0 snap-center overflow-hidden rounded-xl border border-[var(--onr-hairline)] bg-slate-950 text-left transition-colors duration-200 hover:border-[var(--onr-deep-blue)] sm:w-auto"
+            className={`group relative w-[82vw] shrink-0 snap-center overflow-hidden rounded-xl border border-[var(--onr-hairline)] bg-slate-950 text-left transition-colors duration-200 hover:border-[var(--onr-deep-blue)] sm:w-auto ${
+              bento && idx === 0 ? "sm:col-span-2 lg:row-span-2" : ""
+            }`}
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden">
+            <div
+              className={`relative w-full overflow-hidden ${
+                bento && idx === 0 ? "aspect-[4/3] lg:h-full" : count === 1
+                  ? "aspect-[4/3] lg:aspect-[21/9]"
+                  : count === 2 || count === 4
+                  ? "aspect-[4/3] lg:aspect-[16/10]"
+                  : "aspect-[4/3]"
+              }`}
+            >
               {item.kind === "image" ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -172,10 +196,7 @@ export function InteractiveGalleryLightbox({
               )}
 
               <div className="absolute inset-x-0 bottom-0 p-4">
-                <span className="text-xs font-medium text-[#E8D599]">
-                  {item.kind === "video" ? "Video / Walkthrough" : "Gallery"}
-                </span>
-                <p className="mt-0.5 line-clamp-1 text-sm font-medium text-white">{item.title}</p>
+                <p className="line-clamp-1 text-sm font-medium text-white">{item.title}</p>
               </div>
             </div>
           </button>

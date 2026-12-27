@@ -26,6 +26,18 @@ import type { PageBlock, PageData } from "@/types/cms";
 
 type ViewportMode = "desktop" | "tablet" | "mobile";
 
+/** Pages whose wording has its own simple screen. */
+const WORDS_SCREEN: Record<string, string> = {
+  about: "about",
+  investors: "investors",
+  landowners: "landowners",
+  contact: "contact",
+  approach: "approach",
+  "privacy-policy": "legal",
+  "terms-and-conditions": "legal",
+  disclaimer: "legal",
+};
+
 export default function AdminPagesManager() {
   const [pages, setPages] = useState<PageData[]>([]);
   const [selected, setSelected] = useState<PageData | null>(null);
@@ -527,6 +539,17 @@ export default function AdminPagesManager() {
       )}
 
       {/* Main Wix-Style Workspace */}
+      {selected && WORDS_SCREEN[selected.slug] && (
+          <p className="rounded-lg border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)] px-4 py-3 text-sm">
+            {WORDS_SCREEN[selected.slug] === "legal"
+              ? "The wording of this page is edited under Website text & photos. Blocks here are not shown on it."
+              : "All the words and photos on this page can also be edited as simple fields."}{" "}
+            <a href={`/admin/content?page=${WORDS_SCREEN[selected.slug]}`} className="font-semibold text-[var(--onr-deep-blue)] underline">
+              Open them
+            </a>
+          </p>
+      )}
+
       {selected && (
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
           {/* Draggable Asset Library Drawer */}

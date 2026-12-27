@@ -2,48 +2,34 @@ import React from "react";
 import { ShieldCheck, Compass, Building2 } from "lucide-react";
 import { CorporatePageShell } from "@/components/public/CorporatePageShell";
 import { EnquiryForm } from "@/components/public/EnquiryForm";
+import { getInvestorsContent } from "@/lib/site-content/store";
 
-export const metadata = {
-  title: "Investors & Capital Partners | One Nine Rezo",
-  description:
-    "Structured real estate capital partnerships across Hyderabad growth corridors including Kollur, West Hyderabad 30–40 acre estates, and Shadnagar.",
-};
+export async function generateMetadata() {
+  const { search } = await getInvestorsContent();
+  return { title: search.pageTitle, description: search.summary };
+}
 
-const FOCUS_AREAS = [
-  {
-    icon: Compass,
-    title: "Kollur & West Hyderabad Corridors",
-    desc: "Active evaluation of 30–40 acre gated community land banks and residential development opportunities along the ORR West growth spine.",
-  },
-  {
-    icon: Building2,
-    title: "Nandana & South ORR Expansion",
-    desc: "Flagship weekend-living and plotted estate execution backed by clean title and transparent project-level governance.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Governance & Role Clarity",
-    desc: "Documented legal structures, clear capital deployment milestones, and zero speculative or guaranteed-return claims.",
-  },
-];
+const ICONS = [Compass, Building2, ShieldCheck];
 
-export default function InvestorsPage() {
+export default async function InvestorsPage() {
+  const { focus, form } = await getInvestorsContent();
+
   return (
     <CorporatePageShell slug="investors">
       <section className="py-16 lg:py-20">
         <div className="mx-auto grid max-w-[1560px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-5 lg:col-span-5">
             <p className="text-xs font-semibold text-[var(--onr-deep-blue)]">
-              Capital Participation
+              {focus.eyebrow}
             </p>
             <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-              Disciplined Corridors &amp; Governance
+              {focus.heading}
             </h2>
-            {FOCUS_AREAS.map((item) => {
-              const Icon = item.icon;
+            {focus.cards.map((item, i) => {
+              const Icon = ICONS[i % ICONS.length];
               return (
                 <div
-                  key={item.title}
+                  key={i}
                   className="rounded-xl border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-5"
                 >
                   <div className="flex items-center gap-2.5">
@@ -53,7 +39,7 @@ export default function InvestorsPage() {
                     </h3>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--onr-secondary-text)]">
-                    {item.desc}
+                    {item.text}
                   </p>
                 </div>
               );
@@ -63,17 +49,16 @@ export default function InvestorsPage() {
           <div className="lg:col-span-7">
             <div className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-8 sm:p-10">
               <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-                Discuss Investment Opportunities
+                {form.heading}
               </h2>
               <p className="mt-2 mb-6 text-sm text-[var(--onr-secondary-text)]">
-                Connect with our leadership team for structured, transparent discussions regarding
-                upcoming development opportunities.
+                {form.text}
               </p>
               <EnquiryForm
                 category="investor"
                 sourcePage="/investors"
-                submitLabel="Submit Investor Enquiry"
-                disclaimerText="All discussions are exploratory and subject to formal documentation. One Nine Rezo does not claim guaranteed returns or assured appreciation."
+                submitLabel={form.button}
+                disclaimerText={form.smallPrint}
               />
             </div>
           </div>

@@ -66,6 +66,96 @@ export const AREA_INFO: AreaInfo[] = [
     },
   },
   {
+    id: "about",
+    path: "/about",
+    name: "About",
+    description: "Every word and photo on the About page, in the order visitors meet them.",
+    sections: {
+      search: { title: "Google search and sharing" },
+      hero: { title: "Opening section" },
+      vision: { title: "Vision" },
+      story: { title: "Company story" },
+      company: { title: "Company details box" },
+      philosophy: { title: "Principles" },
+      founder: { title: "Founder" },
+      portfolio: { title: "Developments" },
+      partnerships: { title: "Landowner and investor cards" },
+      headquarters: { title: "Office and map" },
+      blocks: {
+        title: "Extra blocks added under “Pages”",
+        help: "Untick “Show on the page” to hide a block. Add or rearrange blocks under “Pages” in the menu.",
+      },
+      closing: { title: "Closing banner" },
+    },
+  },
+  {
+    id: "investors",
+    path: "/investors",
+    name: "Investors",
+    description: "The words on the Investors page. The enquiry form's own fields stay as they are, so enquiries keep reaching the CRM.",
+    sections: {
+      search: { title: "Google search and sharing" },
+      hero: { title: "Page heading" },
+      blocks: { title: "Blocks added under “Pages”", help: "Untick “Show on the page” to hide a block." },
+      focus: { title: "Focus areas" },
+      form: { title: "Words around the enquiry form" },
+    },
+  },
+  {
+    id: "landowners",
+    path: "/landowners",
+    name: "Landowners",
+    description: "The words on the Landowners page. The enquiry form's own fields stay as they are, so enquiries keep reaching the CRM.",
+    sections: {
+      search: { title: "Google search and sharing" },
+      hero: { title: "Page heading" },
+      blocks: { title: "Blocks added under “Pages”", help: "Untick “Show on the page” to hide a block." },
+      criteria: { title: "What we look for" },
+      process: { title: "Steps" },
+      office: { title: "Office box" },
+      form: { title: "Words around the enquiry form" },
+    },
+  },
+  {
+    id: "contact",
+    path: "/contact",
+    name: "Contact",
+    description: "The words on the Contact page. The enquiry form's own fields stay as they are, so enquiries keep reaching the CRM.",
+    sections: {
+      search: { title: "Google search and sharing" },
+      hero: { title: "Page heading" },
+      blocks: { title: "Blocks added under “Pages”", help: "Untick “Show on the page” to hide a block." },
+      office: {
+        title: "Office details",
+        help: "Address, phone and email follow the company details until you change them here. This changes the Contact page only.",
+      },
+      form: { title: "Words above the enquiry form" },
+    },
+  },
+  {
+    id: "approach",
+    path: "/approach",
+    name: "Approach",
+    description: "The words on the Our Approach page.",
+    sections: {
+      search: { title: "Google search and sharing" },
+      hero: { title: "Page heading" },
+      blocks: { title: "Page content", help: "Add or rearrange blocks under “Pages” in the menu." },
+    },
+  },
+  {
+    id: "legal",
+    path: "/privacy-policy",
+    name: "Legal pages",
+    description:
+      "Privacy Policy, Terms and Disclaimer. Leave a blank line between paragraphs, start a list line with “- ”, and put **two stars** around words to make them bold. Change the “Last updated” date when you change the wording.",
+    sections: {
+      privacy: { title: "Privacy Policy" },
+      terms: { title: "Terms and Conditions" },
+      disclaimer: { title: "Disclaimer" },
+    },
+  },
+  {
     id: "site",
     path: "/",
     name: "Header & footer",
@@ -129,6 +219,24 @@ const LABELS: Record<string, string> = {
   notes: "Extra line under each step, in the same order",
   developments: "Drop-down under the menu item that opens /projects",
   floatingButton: "Floating button",
+  pageTitle: "Title in Google and on the browser tab",
+  summary: "Summary under the title in Google",
+  updated: "“Last updated” date",
+  show: "Show on the page",
+  addressName: "Words before the address",
+  phoneName: "Words before the phone numbers",
+  emailName: "Words before the email",
+  hoursName: "Words before the visiting hours",
+  directorName: "Director: heading",
+  mapPlace: "Place shown on the map",
+  landTag: "Landowner card: small tag",
+  landTitle: "Landowner card: heading",
+  landText: "Landowner card: text",
+  landButton: "Landowner card: link",
+  capitalTag: "Investor card: small tag",
+  capitalTitle: "Investor card: heading",
+  capitalText: "Investor card: text",
+  capitalButton: "Investor card: link",
 };
 
 export const labelFor = (key: string) =>
@@ -145,7 +253,7 @@ export function itemName(item: unknown, index: number): string {
   if (typeof item === "string") return item || `Item ${index + 1}`;
   const bag = (item ?? {}) as Record<string, unknown>;
   const when = [bag.day, bag.time].filter((v) => typeof v === "string" && v).join(" ");
-  const name = [bag.label, bag.tab, bag.title, bag.name, bag.question, bag.caption, bag.description].find(
+  const name = [bag.label, bag.tab, bag.title, bag.heading, bag.name, bag.question, bag.caption, bag.description].find(
     (v) => typeof v === "string" && v
   ) as string | undefined;
   return [bag.day ? when : "", name].filter(Boolean).join(" · ") || `Item ${index + 1}`;

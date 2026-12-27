@@ -4,10 +4,11 @@ import { LEGAL_CONFIG } from "@/config/legal";
 
 interface LegalPageLayoutProps {
   title: string;
+  updated: string;
   children: React.ReactNode;
 }
 
-export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
+export function LegalPageLayout({ title, updated, children }: LegalPageLayoutProps) {
   return (
     <div className="min-h-screen bg-[#F7F5EF] text-[#1E2622]">
       {/* Top Breadcrumb Bar */}
@@ -39,7 +40,7 @@ export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
       <main className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 sm:py-16">
         <article className="rounded-xl border border-[#D6D0C4] bg-white p-6 shadow-sm sm:p-10">
           <p className="text-[11px] font-semibold text-[#A67C00]">
-            Last Updated: {LEGAL_CONFIG.lastUpdated}
+            Last Updated: {updated}
           </p>
           <h1 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold leading-tight text-[#1B3B2B] sm:text-4xl">
             {title}

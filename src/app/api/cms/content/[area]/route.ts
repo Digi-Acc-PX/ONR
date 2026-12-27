@@ -6,6 +6,12 @@ import { areaPermission, getEditableContent, isContentArea, saveSiteContent } fr
 /** Hosting limit for one request. Photos are stored separately, so text stays far below it. */
 const MAX_BYTES = 4_000_000;
 
+/** Areas whose pages are not simply "/" plus their name. */
+const PATHS: Record<string, string[]> = {
+  home: ["/"],
+  legal: ["/privacy-policy", "/terms-and-conditions", "/disclaimer"],
+};
+
 type Context = { params: Promise<{ area: string }> };
 
 async function allow(context: Context) {
@@ -61,7 +67,7 @@ export async function PUT(request: NextRequest, context: Context) {
       details: { area },
     });
     if (area === "site") revalidatePath("/", "layout");
-    else revalidatePath(area === "home" ? "/" : `/${area}`);
+    else for (const path of PATHS[area] ?? [`/${area}`]) revalidatePath(path);
     return NextResponse.json({ content });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not save.";

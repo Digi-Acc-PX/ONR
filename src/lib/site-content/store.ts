@@ -10,6 +10,14 @@ import { SITE_OWN, type SiteOwn } from "./areas/site";
 import { readHomeRecords, writeHomeRecords, type HomeRecords } from "./records/home";
 import { siteRecords, writeSiteRecords, type SiteRecords } from "./records/site";
 import { readSettings } from "./records/shared";
+import { ABOUT_OWN, type AboutOwn } from "./areas/about";
+import {
+  APPROACH_OWN, INVESTORS_OWN, LANDOWNERS_OWN, contactOwn,
+  type ApproachOwn, type ContactOwn, type InvestorsOwn, type LandownersOwn,
+} from "./areas/enquiry-pages";
+import { LEGAL_OWN, type LegalOwn } from "./areas/legal";
+import { aboutRecords, writeAboutRecords, type AboutRecords } from "./records/about";
+import { readPageRow, simplePageRecords, writeSimplePage, type SimplePageRecords } from "./records/pages";
 import type { NandanaContent } from "./areas/nandana";
 import type { PageData, Permission } from "@/types/cms";
 
@@ -24,6 +32,12 @@ export interface ContentAreas {
   nandana: NandanaContent;
   home: HomeOwn & HomeRecords;
   site: SiteOwn & SiteRecords;
+  about: AboutOwn & AboutRecords;
+  investors: InvestorsOwn & SimplePageRecords;
+  landowners: LandownersOwn & SimplePageRecords;
+  contact: ContactOwn & SimplePageRecords;
+  approach: ApproachOwn & SimplePageRecords;
+  legal: LegalOwn;
 }
 export type ContentAreaId = keyof ContentAreas;
 
@@ -33,7 +47,7 @@ interface Area {
   title: string;
   permission: Permission;
   /** Wording that ships with the code. */
-  own: () => Promise<object>;
+  own: (forEditing: boolean) => Promise<object>;
   /** Wording kept elsewhere in the CMS. */
   records?: {
     read: () => Promise<object>;
@@ -42,6 +56,13 @@ interface Area {
     order: string[];
   };
 }
+
+/** A page whose heading and added blocks stay in its row under "Pages". */
+const simplePage = (slug: string, order: string[]) => ({
+  read: async () => simplePageRecords(await readPageRow(slug)),
+  write: writeSimplePage(slug),
+  order,
+});
 
 const AREAS: Record<ContentAreaId, Area> = {
   nandana: {
@@ -70,6 +91,49 @@ const AREAS: Record<ContentAreaId, Area> = {
       order: ["header", "footer"],
     },
   },
+  about: {
+    title: "Website text: About",
+    permission: "content.edit",
+    own: async () => ABOUT_OWN,
+    records: {
+      read: async () => aboutRecords(await readPageRow("about")),
+      write: writeAboutRecords,
+      order: [
+        "search", "hero", "vision", "story", "company", "philosophy", "founder",
+        "portfolio", "partnerships", "headquarters", "blocks", "closing",
+      ],
+    },
+  },
+  investors: {
+    title: "Website text: Investors",
+    permission: "content.edit",
+    own: async () => INVESTORS_OWN,
+    records: simplePage("investors", ["search", "hero", "blocks", "focus", "form"]),
+  },
+  landowners: {
+    title: "Website text: Landowners",
+    permission: "content.edit",
+    own: async () => LANDOWNERS_OWN,
+    records: simplePage("landowners", ["search", "hero", "blocks", "criteria", "process", "office", "form"]),
+  },
+  contact: {
+    title: "Website text: Contact",
+    permission: "content.edit",
+    // Saving compares against these, so a failed read must not stand in as defaults.
+    own: async (forEditing) => contactOwn(forEditing ? await readSettings() : await getGlobalSettings()),
+    records: simplePage("contact", ["search", "hero", "blocks", "office", "form"]),
+  },
+  approach: {
+    title: "Website text: Approach",
+    permission: "content.edit",
+    own: async () => APPROACH_OWN,
+    records: simplePage("approach", ["search", "hero", "blocks"]),
+  },
+  legal: {
+    title: "Website text: Legal pages",
+    permission: "content.edit",
+    own: async () => LEGAL_OWN,
+  },
 };
 
 export const isContentArea = (id: string): id is ContentAreaId => Object.hasOwn(AREAS, id);
@@ -96,7 +160,7 @@ async function readChanges(area: ContentAreaId, forEditing: boolean): Promise<un
 
 /** Wording that shipped with the code, with the team's changes on top. */
 async function ownContent(area: ContentAreaId, forEditing: boolean) {
-  const base = (await AREAS[area].own()) as Bag;
+  const base = (await AREAS[area].own(forEditing)) as Bag;
   try {
     return { base, content: mergeContent(base, await readChanges(area, forEditing)) };
   } catch (error) {
@@ -109,7 +173,10 @@ async function ownContent(area: ContentAreaId, forEditing: boolean) {
 function combine(area: ContentAreaId, own: Bag, records: Bag): Bag {
   const order = AREAS[area].records?.order ?? Object.keys(own);
   return Object.fromEntries(
-    order.map((part) => [part, { ...(records[part] as Bag | undefined), ...(own[part] as Bag | undefined) }])
+    order
+      .map((part) => [part, { ...(records[part] as Bag | undefined), ...(own[part] as Bag | undefined) }] as const)
+      // A part with nothing in it, like a page with no added blocks, is left out.
+      .filter(([, fields]) => Object.keys(fields).length)
   );
 }
 
@@ -127,6 +194,19 @@ export const getSiteChrome = cache(async (): Promise<SiteOwn & SiteRecords> => {
   return combine("site", own.content, siteRecords(settings)) as unknown as SiteOwn & SiteRecords;
 });
 
+/** A page as visitors see it: its row under "Pages", with the rest of its wording. */
+async function pageContent<T>(area: ContentAreaId, records: object): Promise<T> {
+  return combine(area, (await ownContent(area, false)).content, records as Bag) as T;
+}
+
+export const getAboutContent = (page: PageData) => pageContent<ContentAreas["about"]>("about", aboutRecords(page));
+export const getAboutOwn = cache(async () => (await ownContent("about", false)).content as unknown as AboutOwn);
+export const getInvestorsContent = cache(async () => (await ownContent("investors", false)).content as unknown as InvestorsOwn);
+export const getLandownersContent = cache(async () => (await ownContent("landowners", false)).content as unknown as LandownersOwn);
+export const getContactContent = cache(async () => (await ownContent("contact", false)).content as unknown as ContactOwn);
+export const getApproachContent = cache(async () => (await ownContent("approach", false)).content as unknown as ApproachOwn);
+export const getLegalContent = cache(async () => (await ownContent("legal", false)).content as unknown as LegalOwn);
+
 /** For the editor: what is live now, and what "use the original" returns to. */
 export async function getEditableContent(area: ContentAreaId) {
   const records = ((await AREAS[area].records?.read()) ?? {}) as Bag;
@@ -137,7 +217,7 @@ export async function getEditableContent(area: ContentAreaId) {
 
 export async function saveSiteContent(area: ContentAreaId, value: unknown, loaded: unknown, userId?: string) {
   const { records, title } = AREAS[area];
-  const own = (await AREAS[area].own()) as Bag;
+  const own = (await AREAS[area].own(true)) as Bag;
 
   if (records) {
     // Only what changed since the screen was opened, so another screen's edits survive.

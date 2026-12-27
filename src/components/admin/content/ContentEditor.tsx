@@ -13,6 +13,10 @@ type Path = Array<string | number>;
 type Bag = Record<string, unknown>;
 
 const isBag = (v: unknown): v is Bag => typeof v === "object" && v !== null && !Array.isArray(v);
+/** Blocks are filed under an internal id, so they are called by their heading. */
+const blockName = (path: Path, value: unknown) =>
+  path.length === 2 && path[0] === "blocks" && isBag(value) ? String(value.title || "Block without a heading") : null;
+
 const isPhotoKey = (key: string) => /^(photo|cover|logo)$|Photo$|^shareImage$/.test(key);
 
 function read(source: unknown, path: Path): unknown {
@@ -37,7 +41,7 @@ function leaves(value: unknown, path: Path, trail: string[]): Array<{ path: Path
   }
   if (isBag(value)) {
     return fieldsOf(value).flatMap(([key, v]) =>
-      leaves(v, [...path, key], isBag(v) || Array.isArray(v) ? [...trail, labelFor(key)] : trail)
+      leaves(v, [...path, key], isBag(v) || Array.isArray(v) ? [...trail, blockName([...path, key], v) ?? labelFor(key)] : trail)
     );
   }
   return [{ path, trail, value }];
@@ -204,7 +208,7 @@ export function ContentEditor({ area, tabs }: { area: AreaInfo; tabs?: React.Rea
     if (isBag(value)) {
       return (
         <fieldset key={path.join(".")} className="space-y-4 rounded-lg border border-slate-200 p-4">
-          <legend className="px-1 text-sm font-semibold">{label}</legend>
+          <legend className="px-1 text-sm font-semibold">{blockName(path, value) ?? label}</legend>
           {fieldsOf(value).map(([k]) => renderValue([...path, k], k, labelFor(k)))}
         </fieldset>
       );

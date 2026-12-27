@@ -16,13 +16,13 @@ export default async function WebsiteTextPage({ searchParams }: { searchParams: 
 
   // Plain links, so the browser warns before unsaved changes are left behind.
   const tabs = (
-    <nav aria-label="Which part of the website" className="flex gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1">
+    <nav aria-label="Which part of the website" className="flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1">
       {allowed.map((a) => (
         <a
           key={a.id}
           href={`/admin/content?page=${a.id}`}
           aria-current={a.id === area.id ? "page" : undefined}
-          className={`flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-md px-3 text-sm font-medium ${
+          className={`flex min-h-10 items-center justify-center whitespace-nowrap rounded-md px-3 text-sm font-medium ${
             a.id === area.id ? "bg-[var(--onr-deep-blue)] text-white" : "text-slate-600 hover:bg-slate-50"
           }`}
         >

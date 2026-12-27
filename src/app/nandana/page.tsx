@@ -14,6 +14,7 @@ import { WeekendMirrorSection } from "@/components/nandana/WeekendMirrorSection"
 import { LivingEarthExplorer } from "@/components/nandana/LivingEarthExplorer";
 import { BudgetDealRealizer } from "@/components/nandana/BudgetDealRealizer";
 import { ConnectedCountrysideMap } from "@/components/nandana/ConnectedCountrysideMap";
+import { NandanaGallery } from "@/components/nandana/NandanaGallery";
 import { UnifiedPreviewBooking } from "@/components/nandana/UnifiedPreviewBooking";
 import { StickyWeekendBar } from "@/components/nandana/StickyWeekendBar";
 import { NandanaQuickAssistant } from "@/components/nandana/NandanaQuickAssistant";
@@ -233,6 +234,8 @@ export default async function NandanaLandingPage() {
             {/* Chapter 8: Visual ₹5 Cr City Villa vs. Nandana Budget Realizer */}
             <BudgetDealRealizer />
 
+            <NandanaGallery />
+
             {/* Chapter 9: Connected Countryside + Keyless ArcGIS Leaflet Map + Collapsed AEO FAQs */}
             <ConnectedCountrysideMap />
 
@@ -284,7 +287,8 @@ export default async function NandanaLandingPage() {
                   <div className="mb-1.5 font-bold text-[#101C16]">Disclosures</div>
                   <p className="m-0 text-xs leading-relaxed text-[#4A5F54]">
                     Plot ownership is independent of optional cottage construction. TG RERA &amp;
-                    LP approvals in process (Expression of Interest / Private Preview).
+                    LP approvals in process (Expression of Interest / Private Preview). Pictures
+                    on this page are artist&rsquo;s impressions.
                   </p>
                 </div>
               </div>

@@ -44,10 +44,13 @@ export function InteractiveGalleryLightbox({
   images = [],
   videos = [],
   projectName,
+  wideLead = false,
 }: {
   images?: GalleryImage[];
   videos?: GalleryVideo[];
   projectName: string;
+  /** Show the first picture across the full width, the rest three to a row. */
+  wideLead?: boolean;
 }) {
   const [filter, setFilter] = useState<"all" | "photos" | "videos">("all");
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -95,9 +98,10 @@ export function InteractiveGalleryLightbox({
 
   // Choose columns by item count so the last row is not left with a lone photo.
   const count = items.length;
-  const bento = count === 5;
-  const columns =
-    count === 1
+  const bento = !wideLead && count === 5;
+  const columns = wideLead
+    ? "sm:grid-cols-2 lg:grid-cols-3"
+    : count === 1
       ? "sm:grid-cols-1"
       : count === 2 || count === 4
       ? "sm:grid-cols-2"
@@ -144,11 +148,13 @@ export function InteractiveGalleryLightbox({
             onClick={() => setOpenIdx(idx)}
             className={`group relative w-[82vw] shrink-0 snap-center overflow-hidden rounded-xl border border-[var(--onr-hairline)] bg-slate-950 text-left transition-colors duration-200 hover:border-[var(--onr-deep-blue)] sm:w-auto ${
               bento && idx === 0 ? "sm:col-span-2 lg:row-span-2" : ""
-            }`}
+            } ${wideLead && idx === 0 ? "sm:col-span-2 lg:col-span-3" : ""}`}
           >
             <div
               className={`relative w-full overflow-hidden ${
-                bento && idx === 0 ? "aspect-[4/3] lg:h-full" : count === 1
+                wideLead && idx === 0
+                  ? "aspect-[4/3] sm:aspect-video"
+                  : bento && idx === 0 ? "aspect-[4/3] lg:h-full" : count === 1
                   ? "aspect-[4/3] lg:aspect-[21/9]"
                   : count === 2 || count === 4
                   ? "aspect-[4/3] lg:aspect-[16/10]"

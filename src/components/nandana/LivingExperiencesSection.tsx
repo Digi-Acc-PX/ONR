@@ -39,7 +39,7 @@ const SIX_WAYS: ExperienceTab[] = [
     desc: "Grow fresh coriander, tangy gongura, tomatoes, and seasonal fruit trees—with the freedom to nurture native cows or country hens for an honest, earth-rooted lifestyle.",
     strip:
       "80% Open Living Earth · Organic Kitchen Beds · Option to Nurture Native Cows & Hens",
-    mediaUrl: "/media/nandana/single-plot-1000-concept.jpg",
+    mediaUrl: "/media/nandana/gallery-garden-harvest.jpg",
     sound: "garden_breeze",
   },
   {

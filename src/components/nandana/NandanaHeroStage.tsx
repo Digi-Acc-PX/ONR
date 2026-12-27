@@ -24,7 +24,7 @@ const DEFAULT_HERO_FRAMES = [
   },
   {
     src: "/media/nandana/single-plot-1000-concept.jpg",
-    alt: "60-acre NANDANA estate in golden daylight",
+    alt: "A 1,000 sq. yd. plot with cottage and garden at NANDANA",
   },
   {
     src: "/media/nandana/plunge-pool.jpg",
@@ -43,7 +43,7 @@ const DEFAULT_CINEMA_FRAMES = [
     txt: "Turn off NH-44. The first thing you notice is silence.",
   },
   {
-    img: "/media/nandana/single-plot-1000-concept.jpg",
+    img: "/media/nandana/gallery-jacaranda-boulevard.jpg",
     ch: "02 / 06 · 7:45 AM Avenue",
     txt: "1,585+ planned avenue trees and open morning sky.",
   },

@@ -4,8 +4,10 @@ import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
 function csvEscape(val: unknown): string {
-  const str = String(val ?? "").replace(/"/g, '""');
-  return `"${str}"`;
+  let str = String(val ?? "");
+  // Stop spreadsheet apps from running visitor input as a formula. Plain phone numbers are left alone.
+  if (/^[=@\t\r]/.test(str) || (/^[+-]/.test(str) && !/^[+-][\d\s()-]*$/.test(str))) str = `'${str}`;
+  return `"${str.replace(/"/g, '""')}"`;
 }
 
 export async function GET() {

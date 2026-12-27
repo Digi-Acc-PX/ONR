@@ -62,9 +62,7 @@ export default function AdminLoginPage() {
     setNotice("");
 
     if (!configured) {
-      setEmail("admin@oneninerezo.com");
-      setPassword("ONR2026!");
-      setNotice("Local preview mode active: temporary Super Admin credentials filled.");
+      setNotice("Preview mode has no password recovery. The password is DEMO_ADMIN_PASSWORD on the server.");
       return;
     }
 
@@ -124,23 +122,10 @@ export default function AdminLoginPage() {
 
             {!configured && (
               <div className="mb-5 rounded-lg border border-[#78B5E8]/30 bg-[#78B5E8]/10 p-4 text-xs leading-relaxed text-slate-200">
-                <div className="font-semibold text-[#78B5E8]">
-                  Local Preview Mode (Temporary Credentials)
+                <div className="font-semibold text-[#78B5E8]">Database not connected</div>
+                <div className="mt-1.5 text-slate-300">
+                  Preview sign-in works only if DEMO_ADMIN_PASSWORD is set on the server.
                 </div>
-                <div className="mt-1.5 font-mono text-[11px] text-slate-300">
-                  <div>Email: admin@oneninerezo.com</div>
-                  <div>Password: ONR2026!</div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail("admin@oneninerezo.com");
-                    setPassword("ONR2026!");
-                  }}
-                  className="mt-2 text-xs font-semibold text-[#78B5E8] underline"
-                >
-                  Fill Temporary Credentials
-                </button>
               </div>
             )}
 

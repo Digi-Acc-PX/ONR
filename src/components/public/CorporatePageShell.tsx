@@ -1,4 +1,5 @@
 import React from "react";
+import { notFound } from "next/navigation";
 import { getGlobalSettings, getPageBySlug } from "@/lib/data/cms-queries";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
@@ -19,16 +20,9 @@ export async function CorporatePageShell({
 }: CorporatePageShellProps) {
   const [settings, page] = await Promise.all([getGlobalSettings(), getPageBySlug(slug)]);
 
-  const pageData: PageData = page || {
-    id: slug,
-    slug,
-    title: slug,
-    page_type: "corporate",
-    hero_config: { headline: slug },
-    sections: [],
-    is_published: true,
-    is_system_page: true,
-  };
+  // Null means the page was unpublished in the CMS.
+  if (!page) notFound();
+  const pageData: PageData = page;
 
   return (
     <PageThemeScope settings={settings} pageKey={slug}>

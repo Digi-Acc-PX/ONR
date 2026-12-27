@@ -96,8 +96,7 @@ export default function AdminProjectsPage() {
           body: JSON.stringify({ forceAll: false }),
         });
       }
-      const url = syncDefaults ? "/api/cms/projects?sync=defaults" : "/api/cms/projects";
-      const r = await fetch(url);
+      const r = await fetch("/api/cms/projects");
       const d = await r.json();
       if (!r.ok) {
         setMessage({ type: "err", text: d.error || "Failed to load projects." });
@@ -108,7 +107,7 @@ export default function AdminProjectsPage() {
         if (d.projects[0] && !selected) setSelected(d.projects[0]);
         if (syncDefaults) {
           setPreviewKey((k) => k + 1);
-          setMessage({ type: "ok", text: "Synced latest code updates into CMS and refreshed live preview." });
+          setMessage({ type: "ok", text: "Added any missing default content. Your edits were kept." });
         }
       }
     } catch {
@@ -344,6 +343,9 @@ export default function AdminProjectsPage() {
       setProjects(remaining);
       setSelected(remaining[0] || null);
       setMessage({ type: "ok", text: "Project deleted." });
+    } else {
+      const data = await res.json().catch(() => ({}));
+      setMessage({ type: "err", text: data.error || "Could not delete this project." });
     }
   }
 
@@ -392,7 +394,7 @@ export default function AdminProjectsPage() {
             onClick={() => loadProjects(true)}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[var(--onr-deep-blue)]" /> Sync NANDANA &amp; Defaults
+            <Sparkles className="h-3.5 w-3.5 text-[var(--onr-deep-blue)]" /> Add Missing Defaults
           </button>
           <button
             type="button"

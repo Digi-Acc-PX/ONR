@@ -33,6 +33,14 @@ export function CmsSyncPanel() {
   }, []);
 
   async function runSync(forceAll: boolean) {
+    if (
+      forceAll &&
+      !window.confirm(
+        "Reset all projects, pages and homepage sections to the built-in defaults?\n\nThis replaces the text and photos you set in the CMS. It cannot be undone."
+      )
+    ) {
+      return;
+    }
     setSyncing(true);
     setFeedback("");
     try {
@@ -49,7 +57,7 @@ export function CmsSyncPanel() {
       setFeedback(
         forceAll
           ? `Full reset complete: synced ${data.syncedProjects} projects, ${data.syncedPages} pages, and ${data.syncedHomepageSections} homepage sections.`
-          : `Code updates synced to CMS (${data.codeVersion}) and all live routes revalidated.`
+          : `Added any new content from the code (${data.codeVersion}). Your edits were kept.`
       );
       await loadStatus();
     } catch {

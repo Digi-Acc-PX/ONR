@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import React from "react";
 import Link from "next/link";
 import {
@@ -91,6 +92,8 @@ const PORTFOLIO_SNAPSHOT = [
 
 export default async function AboutPage() {
   const [settings, cmsPage] = await Promise.all([getGlobalSettings(), getPageBySlug("about")]);
+  // Null means the page was unpublished in the CMS.
+  if (!cmsPage) notFound();
 
   const heroEyebrow = cmsPage?.hero_config?.eyebrow || "About One Nine Rezo";
   const heroHeadline =

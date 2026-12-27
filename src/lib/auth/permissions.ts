@@ -7,6 +7,7 @@ import {
 } from "@/lib/supabase/server";
 import { ROLE_PERMISSIONS, hasPermission } from "@/lib/auth/rbac";
 import { getDemoStore } from "@/lib/data/demo-store";
+import { DEMO_ADMIN_EMAIL, DEMO_COOKIE_NAME, isValidDemoSession } from "@/lib/auth/demo-session";
 import type { Permission, UserProfile } from "@/types/cms";
 
 export { ROLE_PERMISSIONS, hasPermission };
@@ -23,11 +24,10 @@ export async function getCurrentAuthUser() {
 export async function getCurrentUserProfile(): Promise<UserProfile | null> {
   if (!isSupabaseConfigured()) {
     const cookieStore = await cookies();
-    const demoSession = cookieStore.get("onr_demo_session")?.value;
-    if (demoSession === "super_admin") {
+    if (isValidDemoSession(cookieStore.get(DEMO_COOKIE_NAME)?.value)) {
       return {
         id: "demo-super-admin",
-        email: "admin@oneninerezo.com",
+        email: DEMO_ADMIN_EMAIL,
         full_name: "Temporary Preview Admin",
         role: "super_admin",
         assigned_project_ids: [],
@@ -55,20 +55,6 @@ export async function getCurrentUserProfile(): Promise<UserProfile | null> {
     return profile as UserProfile;
   }
 
-  const isDefaultAdmin = user.email?.toLowerCase() === "admin@oneninerezo.com";
-  const fallbackAdminProfile: UserProfile | null = isDefaultAdmin && user.email
-    ? {
-        id: user.id,
-        email: user.email,
-        full_name:
-          (user.user_metadata?.full_name as string | undefined) || "Super Administrator",
-        role: "super_admin",
-        assigned_project_ids: [],
-        is_active: true,
-      }
-    : null;
-
-  // Auto-provision Super Admin profile if this is admin@oneninerezo.com or the very first CMS user
   try {
     const admin = createAdminSupabase();
     const { data: existingById } = await admin
@@ -81,43 +67,46 @@ export async function getCurrentUserProfile(): Promise<UserProfile | null> {
       return existingById.is_active ? (existingById as UserProfile) : null;
     }
 
-    const { count } = await admin
-      .from("user_profiles")
-      .select("id", { count: "exact", head: true });
-
-    if ((count === 0 || isDefaultAdmin) && user.email) {
-      // Remove any stale row with the same email from a deleted auth user so UNIQUE(email) never blocks upsert
-      await admin
-        .from("user_profiles")
-        .delete()
-        .eq("email", user.email)
-        .neq("id", user.id);
-
-      const { data: created } = await admin
-        .from("user_profiles")
-        .upsert(
-          {
-            id: user.id,
-            email: user.email,
-            full_name:
-              (user.user_metadata?.full_name as string | undefined) || "Super Administrator",
-            role: "super_admin",
-            is_active: true,
-          },
-          { onConflict: "id" }
-        )
-        .select("*")
-        .single();
-
-      if (created) {
-        return created as UserProfile;
-      }
+    // First-time setup only: the one bootstrap address, with a confirmed email, and only while
+    // there is no active Super Admin. Everyone else must be added under Team & Access.
+    const bootstrapEmail = (
+      process.env.CMS_BOOTSTRAP_ADMIN_EMAIL || "admin@oneninerezo.com"
+    ).toLowerCase();
+    if (!user.email || user.email.toLowerCase() !== bootstrapEmail || !user.email_confirmed_at) {
+      return null;
     }
-  } catch {
-    // Fall back below if service role key is missing or DB is uninitialized
-  }
 
-  return fallbackAdminProfile;
+    const { count, error: countError } = await admin
+      .from("user_profiles")
+      .select("id", { count: "exact", head: true })
+      .eq("role", "super_admin")
+      .eq("is_active", true);
+    if (countError || count !== 0) return null;
+
+    // A stale row from a deleted sign-in would block the unique email.
+    await admin.from("user_profiles").delete().eq("email", user.email).neq("id", user.id);
+
+    const { data: created } = await admin
+      .from("user_profiles")
+      .upsert(
+        {
+          id: user.id,
+          email: user.email,
+          full_name:
+            (user.user_metadata?.full_name as string | undefined) || "Super Administrator",
+          role: "super_admin",
+          is_active: true,
+        },
+        { onConflict: "id" }
+      )
+      .select("*")
+      .single();
+
+    return (created as UserProfile | null) ?? null;
+  } catch {
+    // No service role key or database not initialised: no access.
+    return null;
+  }
 }
 
 export async function requirePermission(permission: Permission): Promise<{

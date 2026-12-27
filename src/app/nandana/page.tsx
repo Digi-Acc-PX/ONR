@@ -16,7 +16,6 @@ import { ConnectedCountrysideMap } from "@/components/nandana/ConnectedCountrysi
 import { UnifiedPreviewBooking } from "@/components/nandana/UnifiedPreviewBooking";
 import { StickyWeekendBar } from "@/components/nandana/StickyWeekendBar";
 import { NandanaQuickAssistant } from "@/components/nandana/NandanaQuickAssistant";
-import { NandanaTelemetryDrawer } from "@/components/nandana/NandanaTelemetryDrawer";
 
 export const metadata: Metadata = {
   title: {
@@ -299,12 +298,11 @@ export default async function NandanaLandingPage() {
                 </div>
 
                 <div>
-                  <div className="mb-1.5 font-bold text-[#101C16]">Disclosures &amp; Telemetry</div>
+                  <div className="mb-1.5 font-bold text-[#101C16]">Disclosures</div>
                   <p className="m-0 text-xs leading-relaxed text-[#4A5F54]">
                     Plot ownership is independent of optional cottage construction. TG RERA &amp;
                     LP approvals in process (Expression of Interest / Private Preview).
                   </p>
-                  <NandanaTelemetryDrawer />
                 </div>
               </div>
             </div>

@@ -5,6 +5,7 @@ import { checkRateLimit, hashIp } from "@/lib/security/rate-limit";
 import { createAdminSupabase, createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { requirePermission } from "@/lib/auth/permissions";
 import { getDemoStore } from "@/lib/data/demo-store";
+import { forwardToReCrm } from "@/lib/crm/re-capture";
 
 const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(120),
@@ -26,24 +27,16 @@ const enquirySchema = z.object({
   website_hp: z.string().optional(), // Honeypot field
 });
 
-async function forwardToReCrm(enquiry: {
-  id: string;
-  name: string;
-  phone: string;
-  email: string;
-  organisation?: string;
+function crmNotes(enquiry: {
   enquiry_category: string;
   project_name?: string;
   source_page: string;
-  domain: string;
+  organisation?: string;
   message?: string;
   metadata?: Record<string, unknown>;
 }) {
-  const reKey = process.env.RE_CRM_KEY || "fc1d581e-ece3-4e72-a19e-4a6779361a59";
-  if (!reKey) return;
-
   const meta = enquiry.metadata || {};
-  const noteParts = [
+  return [
     enquiry.project_name ? `Project: ${enquiry.project_name}` : "",
     `Category: ${enquiry.enquiry_category}`,
     enquiry.source_page ? `Source: ${enquiry.source_page}` : "",
@@ -53,43 +46,9 @@ async function forwardToReCrm(enquiry: {
     meta.land_extent ? `Land Extent: ${String(meta.land_extent)}` : "",
     meta.opportunity_type ? `Opportunity: ${String(meta.opportunity_type)}` : "",
     enquiry.message ? `Message: ${enquiry.message}` : "",
-  ].filter(Boolean);
-
-  const cleanDomain = (enquiry.domain || "www.oneninerezo.com").replace(/^https?:\/\//, "").split("/")[0];
-  const origin = `https://${cleanDomain}`;
-  const pageUrl = `${origin}${enquiry.source_page.startsWith("/") ? enquiry.source_page : `/${enquiry.source_page}`}`;
-
-  try {
-    await fetch("https://re.productionx.in/api/capture", {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain",
-        Origin: origin,
-        Referer: pageUrl,
-      },
-      body: JSON.stringify({
-        key: reKey,
-        token: enquiry.id,
-        name: enquiry.name,
-        phone: enquiry.phone,
-        email: enquiry.email,
-        notes: noteParts.join(" | ").slice(0, 1000),
-        budget: "",
-        unit: "",
-        hp: "",
-        formId: "onr-enquiry-form",
-        projectId: null,
-        pageUrl,
-        pageTitle: enquiry.project_name || "One Nine Rezo",
-        first: null,
-        last: null,
-        pages: 1,
-        fillMs: 3000,
-      }),
-    });
-  } catch (err) {
-    console.error("[POST /api/enquiries] CRM forward failed:", err);
-  }
+  ]
+    .filter(Boolean)
+    .join(" | ");
 }
 
 async function sendNotification(enquiry: Record<string, unknown>) {
@@ -100,6 +59,7 @@ async function sendNotification(enquiry: Record<string, unknown>) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ event: "new_enquiry", enquiry }),
+        signal: AbortSignal.timeout(5000),
       });
     } catch {
       // Do not fail enquiry submission if notification webhook fails
@@ -218,7 +178,7 @@ export async function POST(request: NextRequest) {
       website_hp: formData.get("website_hp") || "",
     };
   } else {
-    body = await request.json();
+    body = (await request.json().catch(() => null)) ?? {};
   }
 
   // Honeypot spam check
@@ -313,7 +273,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: msg }, { status: 500 });
   }
 
-  await Promise.all([sendNotification(insertPayload), forwardToReCrm(insertPayload)]);
+  await Promise.all([
+    sendNotification(insertPayload),
+    forwardToReCrm({
+      token: insertPayload.id,
+      name: insertPayload.name,
+      phone: insertPayload.phone,
+      email: insertPayload.email,
+      notes: crmNotes(insertPayload),
+      formId: "onr-enquiry-form",
+      pageTitle: insertPayload.project_name || "One Nine Rezo",
+      host: insertPayload.domain,
+      path: insertPayload.source_page,
+    }),
+  ]);
 
   return NextResponse.json(
     {

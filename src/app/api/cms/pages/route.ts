@@ -5,7 +5,7 @@ import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 import { DEFAULT_PAGES } from "@/lib/default-data";
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   const auth = await requirePermission("content.edit");
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
@@ -14,8 +14,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ pages: getDemoStore().pages });
   }
   const supabase = await createCmsSupabase();
-  const syncDefaults = request.nextUrl.searchParams.get("sync") === "defaults";
-  await syncCodeToCms(syncDefaults);
+  await syncCodeToCms(false);
 
   const { data, error } = await supabase
     .from("pages")
@@ -24,7 +23,7 @@ export async function GET(request: NextRequest) {
     .order("title", { ascending: true });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-  if (!data || data.length === 0 || syncDefaults) {
+  if (!data || data.length === 0) {
     const existingSlugs = new Set((data || []).map((p: { slug: string }) => p.slug));
     const toInsert = DEFAULT_PAGES.filter((p) => !existingSlugs.has(p.slug)).map((p) => {
       const { id, ...rest } = p;

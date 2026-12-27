@@ -5,6 +5,7 @@ import { checkRateLimit, hashIp } from "@/lib/security/rate-limit";
 import { createAdminSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 import { NANDANA_CONFIG } from "@/lib/nandana/config";
+import { forwardToReCrm } from "@/lib/crm/re-capture";
 
 const nandanaLeadSchema = z
   .object({
@@ -17,10 +18,13 @@ const nandanaLeadSchema = z
     phone: z.string().trim().max(20).optional(),
     email: z.string().trim().max(160).optional().default(""),
     buyer_type: z.string().trim().max(80).optional().default(""),
-    interest: z.string().trim().max(120).optional().default(""),
+    // Generous limit: pages already open in a browser still send slot and preferences in this field.
+    interest: z.string().trim().max(500).optional().default(""),
+    slot_label: z.string().trim().max(120).optional().default(""),
+    preferences: z.string().trim().max(400).optional().default(""),
     qualification_status: z.enum(["QUALIFIED_FAMILY", "DISQUALIFIED_ROI"]).optional().default("QUALIFIED_FAMILY"),
     selected_tier: z.enum(["entry_400", "mid_666", "signature_1000"]).optional().default("signature_1000"),
-    preferred_slot: z.enum(["saturday_morning", "sunday_morning", "advisor_call"]).optional().default("saturday_morning"),
+    preferred_slot: z.enum(["saturday_morning", "saturday_afternoon", "sunday_morning", "advisor_call"]).optional().default("saturday_morning"),
     sla_escalation_minutes: z.number().int().min(1).max(120).default(30),
     utm_source: z.string().optional().default(""),
     utm_medium: z.string().optional().default(""),
@@ -45,67 +49,6 @@ const nandanaLeadSchema = z
     message: "Please enter a valid 10-digit WhatsApp / mobile number.",
   });
 
-async function forwardNandanaToCrm(payload: {
-  id: string;
-  lead_name: string;
-  whatsapp_phone: string;
-  qualification_status: string;
-  selected_tier: string;
-  preferred_slot: string;
-  source_host: string;
-  utm?: Record<string, string>;
-}) {
-  const reKey = process.env.RE_CRM_KEY || "fc1d581e-ece3-4e72-a19e-4a6779361a59";
-  if (!reKey) return;
-
-  const cleanHost = (payload.source_host || "www.oneninerezo.com").replace(/^https?:\/\//, "").split("/")[0];
-  const origin = `https://${cleanHost}`;
-  const pageUrl = `${origin}/nandana`;
-
-  const notes = [
-    "Project: NANDANA",
-    `Qualification: ${payload.qualification_status}`,
-    `Tier: ${payload.selected_tier}`,
-    `Preferred Slot: ${payload.preferred_slot}`,
-    payload.utm?.utm_source ? `UTM Source: ${payload.utm.utm_source}` : "",
-    payload.utm?.utm_campaign ? `UTM Campaign: ${payload.utm.utm_campaign}` : "",
-  ]
-    .filter(Boolean)
-    .join(" | ");
-
-  try {
-    await fetch("https://re.productionx.in/api/capture", {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain",
-        Origin: origin,
-        Referer: pageUrl,
-      },
-      body: JSON.stringify({
-        key: reKey,
-        token: payload.id,
-        name: payload.lead_name,
-        phone: payload.whatsapp_phone,
-        email: "",
-        notes,
-        budget: payload.selected_tier,
-        unit: payload.selected_tier,
-        hp: "",
-        formId: "nandana-3tap-widget",
-        projectId: null,
-        pageUrl,
-        pageTitle: "NANDANA — Weekend Cottages Near Shadnagar & ORR South",
-        first: null,
-        last: null,
-        pages: 1,
-        fillMs: 4000,
-      }),
-    });
-  } catch (err) {
-    console.error("[POST /api/leads/nandana] CRM forward failed:", err);
-  }
-}
-
 export async function POST(request: NextRequest) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -120,7 +63,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = nandanaLeadSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
@@ -134,7 +77,7 @@ export async function POST(request: NextRequest) {
     ...raw,
     lead_name: (raw.lead_name || raw.name || "").trim(),
     whatsapp_phone: (raw.whatsapp_phone || raw.phone || "").trim(),
-    email: raw.email?.trim() || "nandana@oneninerezo.com",
+    email: raw.email?.trim() || "",
     utm: {
       utm_source: raw.utm?.utm_source || raw.utm_source || "",
       utm_medium: raw.utm?.utm_medium || raw.utm_medium || "",
@@ -149,8 +92,9 @@ export async function POST(request: NextRequest) {
     `Project Code: ${lead.project_code}`,
     lead.buyer_type ? `Buyer: ${lead.buyer_type}` : "",
     lead.interest ? `Interest: ${lead.interest}` : "",
+    lead.preferences ? `Preferences: ${lead.preferences}` : "",
     `Tier: ${lead.selected_tier}`,
-    `Slot: ${lead.preferred_slot}`,
+    `Slot: ${lead.slot_label || lead.preferred_slot}`,
   ]
     .filter(Boolean)
     .join(" | ");
@@ -199,15 +143,26 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  await forwardNandanaToCrm({
-    id: leadId,
-    lead_name: lead.lead_name,
-    whatsapp_phone: lead.whatsapp_phone,
-    qualification_status: lead.qualification_status,
-    selected_tier: lead.selected_tier,
-    preferred_slot: lead.preferred_slot,
-    source_host: lead.source_host,
-    utm: lead.utm,
+  await forwardToReCrm({
+    token: leadId,
+    name: lead.lead_name,
+    phone: lead.whatsapp_phone,
+    email: lead.email,
+    notes: [
+      "Project: NANDANA",
+      messageSummary,
+      `Qualification: ${lead.qualification_status}`,
+      lead.utm.utm_source ? `UTM Source: ${lead.utm.utm_source}` : "",
+      lead.utm.utm_campaign ? `UTM Campaign: ${lead.utm.utm_campaign}` : "",
+    ]
+      .filter(Boolean)
+      .join(" | "),
+    budget: lead.selected_tier,
+    unit: lead.selected_tier,
+    formId: "nandana-3tap-widget",
+    pageTitle: "NANDANA — Weekend Cottages Near Shadnagar & ORR South",
+    host: lead.source_host,
+    path: "/nandana",
   });
 
   const phoneDigits = NANDANA_CONFIG.contactPhone.replace(/[^0-9]/g, "");
@@ -218,6 +173,7 @@ export async function POST(request: NextRequest) {
   };
   const slotLabels: Record<string, string> = {
     saturday_morning: "This Saturday Morning (Garden Kitchen Preview)",
+    saturday_afternoon: "This Saturday Afternoon (Garden Kitchen Preview)",
     sunday_morning: "This Sunday Morning (Garden Kitchen Preview)",
     advisor_call: "10-Min Advisor Call",
   };

@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     forceAll = false;
   }
 
-  const result = await syncCodeToCms(forceAll);
+  const result = await syncCodeToCms(forceAll, true);
 
   await recordAuditLog({
     userId: auth.profile.id,

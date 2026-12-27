@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
+import {
+  DEMO_ADMIN_EMAIL,
+  DEMO_COOKIE_NAME,
+  demoPassword,
+  demoSessionToken,
+} from "@/lib/auth/demo-session";
 
-const DEMO_ADMIN_EMAIL = "admin@oneninerezo.com";
-const DEMO_ADMIN_PASSWORD = "ONR2026!";
-const DEMO_COOKIE_NAME = "onr_demo_session";
 
 export async function POST(request: NextRequest) {
   if (isSupabaseConfigured()) {
@@ -13,11 +16,20 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const body = await request.json();
+  const expectedPassword = demoPassword();
+  const token = demoSessionToken();
+  if (!expectedPassword || !token) {
+    return NextResponse.json(
+      { error: "Preview sign-in is off. Set DEMO_ADMIN_PASSWORD (8+ characters) to use it." },
+      { status: 403 }
+    );
+  }
+
+  const body = (await request.json().catch(() => null)) ?? {};
   const email = String(body.email || "").trim().toLowerCase();
   const password = String(body.password || "");
 
-  if (email !== DEMO_ADMIN_EMAIL || password !== DEMO_ADMIN_PASSWORD) {
+  if (email !== DEMO_ADMIN_EMAIL || password !== expectedPassword) {
     return NextResponse.json(
       { error: "Invalid temporary credentials." },
       { status: 401 }
@@ -25,7 +37,7 @@ export async function POST(request: NextRequest) {
   }
 
   const response = NextResponse.json({ ok: true });
-  response.cookies.set(DEMO_COOKIE_NAME, "super_admin", {
+  response.cookies.set(DEMO_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
     path: "/",

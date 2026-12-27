@@ -49,9 +49,9 @@ export default function AdminPagesManager() {
   const selectedRef = useRef<PageData | null>(null);
   selectedRef.current = selected;
 
-  async function loadPages(syncDefaults = false) {
+  async function loadPages() {
     try {
-      const r = await fetch(syncDefaults ? "/api/cms/pages?sync=defaults" : "/api/cms/pages");
+      const r = await fetch("/api/cms/pages");
       const d = await r.json();
       if (!r.ok) {
         setMessage(d.error || "Failed to load pages.");
@@ -61,7 +61,6 @@ export default function AdminPagesManager() {
         const visiblePages = (d.pages as PageData[]).filter((p) => p.slug !== "vision");
         setPages(visiblePages);
         if (visiblePages[0] && !selected) setSelected(visiblePages[0]);
-        if (syncDefaults) setMessage("Default pages synced into CMS.");
       }
     } catch {
       setMessage("Unable to load pages from CMS API.");
@@ -69,7 +68,7 @@ export default function AdminPagesManager() {
   }
 
   useEffect(() => {
-    loadPages(false);
+    loadPages();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

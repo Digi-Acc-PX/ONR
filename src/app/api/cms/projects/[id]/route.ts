@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { hasPermission, recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
+import { DEFAULT_PROJECTS } from "@/lib/default-data";
 
 export async function PATCH(
   request: NextRequest,
@@ -125,6 +126,15 @@ export async function DELETE(
     return NextResponse.json({ success: true });
   }
   const supabase = await createCmsSupabase();
+
+  // A deleted built-in project would be re-added by the next code update.
+  const { data: target } = await supabase.from("projects").select("slug").eq("id", id).maybeSingle();
+  if (target && DEFAULT_PROJECTS.some((p) => p.slug === target.slug)) {
+    return NextResponse.json(
+      { error: "Built-in projects cannot be deleted. Save it as a draft to hide it." },
+      { status: 400 }
+    );
+  }
 
   const { error } = await supabase.from("projects").delete().eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

@@ -47,12 +47,16 @@ export function revalidateAllPublicRoutes(extraSlugs: string[] = []): void {
   }
 }
 
-export async function syncCodeToCms(forceAll = false): Promise<CmsSyncResult> {
+/**
+ * forceAll replaces CMS content with the code defaults. checkMissing only adds what is absent,
+ * even when this code version has already been synced.
+ */
+export async function syncCodeToCms(forceAll = false, checkMissing = false): Promise<CmsSyncResult> {
   const now = new Date().toISOString();
 
   if (!isSupabaseConfigured()) {
     const store = getDemoStore();
-    if (forceAll || lastCheckedVersionInMemory !== CMS_CODE_VERSION) {
+    if (forceAll || checkMissing || lastCheckedVersionInMemory !== CMS_CODE_VERSION) {
       for (const proj of DEFAULT_PROJECTS) {
         const idx = store.projects.findIndex((p) => p.slug === proj.slug);
         if (idx === -1) {
@@ -89,7 +93,7 @@ export async function syncCodeToCms(forceAll = false): Promise<CmsSyncResult> {
 
   const supabase = createAdminSupabase();
 
-  if (!forceAll && lastCheckedVersionInMemory === CMS_CODE_VERSION) {
+  if (!forceAll && !checkMissing && lastCheckedVersionInMemory === CMS_CODE_VERSION) {
     return {
       ok: true,
       codeVersion: CMS_CODE_VERSION,
@@ -111,7 +115,7 @@ export async function syncCodeToCms(forceAll = false): Promise<CmsSyncResult> {
   const currentSeo = (settingsRow?.seo_defaults || {}) as Record<string, unknown>;
   const storedVersion = String(currentSeo.cms_code_version || "");
 
-  if (!forceAll && storedVersion === CMS_CODE_VERSION) {
+  if (!forceAll && !checkMissing && storedVersion === CMS_CODE_VERSION) {
     lastCheckedVersionInMemory = CMS_CODE_VERSION;
     return {
       ok: true,
@@ -124,7 +128,8 @@ export async function syncCodeToCms(forceAll = false): Promise<CmsSyncResult> {
     };
   }
 
-  // 1. Sync Projects (upsert by slug so code updates to Nandana / defaults reflect in CMS)
+  // 1. Sync Projects. A code update only adds what is missing; edits made in the CMS are kept.
+  //    Existing rows are replaced only by an explicit, confirmed reset (forceAll).
   for (const proj of DEFAULT_PROJECTS) {
     const { data: existing } = await supabase
       .from("projects")
@@ -133,7 +138,7 @@ export async function syncCodeToCms(forceAll = false): Promise<CmsSyncResult> {
       .maybeSingle();
 
     if (existing?.id) {
-      if (forceAll || proj.slug === "nandana" || storedVersion !== CMS_CODE_VERSION) {
+      if (forceAll) {
         await supabase
           .from("projects")
           .update({

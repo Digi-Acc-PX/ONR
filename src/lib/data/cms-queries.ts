@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createAdminSupabase, createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import {
   DEFAULT_GLOBAL_SETTINGS,
   DEFAULT_HOMEPAGE_SECTIONS,
@@ -15,6 +15,19 @@ import type {
   Project,
   SeoMetadata,
 } from "@/types/cms";
+
+/**
+ * True when a row exists, published or not. Visitors cannot read drafts, so without this check an
+ * unpublished item looks "missing" and the built-in default would be shown in its place.
+ */
+async function existsInDatabase(table: "pages" | "projects", slug: string): Promise<boolean> {
+  try {
+    const { data } = await createAdminSupabase().from(table).select("id").eq("slug", slug).maybeSingle();
+    return Boolean(data);
+  } catch {
+    return false;
+  }
+}
 
 export async function getGlobalSettings(): Promise<GlobalSettings> {
   let settings: GlobalSettings = DEFAULT_GLOBAL_SETTINGS;
@@ -115,6 +128,7 @@ export async function getPageBySlug(slug: string): Promise<PageData | null> {
       .eq("is_published", true)
       .single();
     if (error || !data) {
+      if (await existsInDatabase("pages", slug)) return null;
       return DEFAULT_PAGES.find((p) => p.slug === slug && p.is_published) ?? null;
     }
     return data as PageData;
@@ -163,6 +177,7 @@ export async function getProjectBySlug(
     }
     const { data, error } = await query.single();
     if (error || !data) {
+      if (publishedOnly && (await existsInDatabase("projects", slug))) return null;
       return (
         DEFAULT_PROJECTS.find(
           (p) => p.slug === slug && (!publishedOnly || p.is_published)

@@ -4,7 +4,7 @@ import { syncCodeToCms } from "@/lib/cms/sync-engine";
 import { createCmsSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getDemoStore } from "@/lib/data/demo-store";
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   const auth = await requirePermission("projects.edit");
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
@@ -13,10 +13,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ projects: getDemoStore().projects });
   }
   const supabase = await createCmsSupabase();
-  const syncDefaults = request.nextUrl.searchParams.get("sync") === "defaults";
 
-  // Automatically sync code updates when CMS_CODE_VERSION advances, or force-sync on request
-  await syncCodeToCms(syncDefaults);
+  // Adds anything new from a code update. Never overwrites CMS edits.
+  await syncCodeToCms(false);
 
   const { data, error } = await supabase
     .from("projects")

@@ -7,6 +7,7 @@ import {
   WEEKEND_SLOTS,
 } from "./NandanaExperienceContext";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
+import { normaliseBookingPhone } from "@/lib/nandana/phone";
 
 const AGENDA_STEPS = [
   {
@@ -22,6 +23,13 @@ const AGENDA_STEPS = [
     desc: "Refreshments + itemized 7-day validity plot & optional cottage cost sheet—zero pressure.",
   },
 ];
+
+const SLOT_CODES: Record<(typeof WEEKEND_SLOTS)[number], string> = {
+  [WEEKEND_SLOTS[0]]: "saturday_morning",
+  [WEEKEND_SLOTS[1]]: "saturday_afternoon",
+  [WEEKEND_SLOTS[2]]: "sunday_morning",
+  [WEEKEND_SLOTS[3]]: "advisor_call",
+};
 
 const INTEREST_OPTIONS = [
   "1,000 sq. yd. Plot + Optional Cottage",
@@ -74,9 +82,9 @@ export function UnifiedPreviewBooking() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    const digits = phone.replace(/\D/g, "");
-    if (!/^[6-9]\d{9}$/.test(digits)) {
-      setError("Please enter a valid 10-digit Indian mobile / WhatsApp number.");
+    const number = normaliseBookingPhone(phone);
+    if (!number) {
+      setError("Enter a 10-digit Indian mobile number, or + and your country code if you are abroad.");
       return;
     }
 
@@ -91,15 +99,13 @@ export function UnifiedPreviewBooking() {
           project: "NANDANA",
           project_code: "ONR-NWV",
           name: name.trim(),
-          phone: digits,
+          phone: number,
           buyer_type: buyerType,
-          interest: `${interest} | ${selectedSlot} | ${prefsLabel}`,
+          interest,
+          slot_label: selectedSlot,
+          preferences: prefsLabel,
           selected_tier: mappedTier,
-          preferred_slot: selectedSlot.toLowerCase().includes("sunday")
-            ? "sunday_morning"
-            : selectedSlot.toLowerCase().includes("video")
-              ? "advisor_call"
-              : "saturday_morning",
+          preferred_slot: SLOT_CODES[selectedSlot as keyof typeof SLOT_CODES] ?? "saturday_morning",
           utm_source: utm.utm_source,
           utm_medium: utm.utm_medium,
           utm_campaign: utm.utm_campaign,
@@ -235,16 +241,16 @@ export function UnifiedPreviewBooking() {
                 htmlFor="nandana-vphone"
                 className="mb-1.5 block text-xs font-bold text-[#101C16]"
               >
-                Phone / WhatsApp (10 digits) *
+                Phone / WhatsApp *
               </label>
               <input
                 id="nandana-vphone"
                 type="tel"
                 required
-                maxLength={10}
+                maxLength={20}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="10-digit WhatsApp number"
+                placeholder="10 digits, or +country code"
                 className="min-h-[44px] w-full rounded-lg border border-[#12432E]/25 bg-white px-3 py-2.5 text-sm text-[#101C16]"
               />
             </div>

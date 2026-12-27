@@ -43,10 +43,7 @@ export function NandanaExperienceProvider({ children }: { children: React.ReactN
   const [selectedPlotSummary, setSelectedPlotSummary] = useState<string>(
     "1,000 sq. yd. (~₹1.25 Cr Plot · First 30 Rate)"
   );
-  const [sanctuaryPrefs, setSanctuaryPrefs] = useState<string[]>([
-    "Parents’ Slow Mornings",
-    "Organic Kitchen Garden",
-  ]);
+  const [sanctuaryPrefs, setSanctuaryPrefs] = useState<string[]>([]);
   const [selectedSlot, setSelectedSlot] = useState<string>(WEEKEND_SLOTS[0]);
   const [quickGuideOpen, setQuickGuideOpen] = useState(false);
 

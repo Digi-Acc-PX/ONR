@@ -138,9 +138,9 @@ export function NandanaHeroStage({
   }, [cinemaOpen, cinemaFrames.length, filmYtId]);
 
   function handleStepInSound() {
-    playScene("morning_birds");
+    playScene("evening_dusk");
     nandanaTrack("InteractiveIntent", { action: "hero_morning_sound" });
-    document.getElementById("city-loop")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("weekend")?.scrollIntoView({ behavior: "smooth" });
   }
 
   function handleOpenCinema() {
@@ -256,7 +256,7 @@ export function NandanaHeroStage({
               className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-white/85 hover:text-white"
             >
               <Volume2 className="h-4 w-4" />
-              Step In With Morning Sound
+              Step Into a Weekend, With Sound
             </button>
           </div>
 

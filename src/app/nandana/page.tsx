@@ -7,9 +7,7 @@ import { NandanaAmbientAudioProvider } from "@/components/nandana/NandanaAmbient
 import { NandanaExperienceProvider } from "@/components/nandana/NandanaExperienceContext";
 import { NandanaHeader } from "@/components/nandana/NandanaHeader";
 import { NandanaHeroStage } from "@/components/nandana/NandanaHeroStage";
-import { CityVsNandanaVeil } from "@/components/nandana/CityVsNandanaVeil";
-import { WeekendStorySection } from "@/components/nandana/WeekendStorySection";
-import { LivingExperiencesSection } from "@/components/nandana/LivingExperiencesSection";
+import { NandanaWeekend } from "@/components/nandana/NandanaWeekend";
 import { WeekendMirrorSection } from "@/components/nandana/WeekendMirrorSection";
 import { LivingEarthExplorer } from "@/components/nandana/LivingEarthExplorer";
 import { BudgetDealRealizer } from "@/components/nandana/BudgetDealRealizer";
@@ -168,7 +166,7 @@ export default async function NandanaLandingPage() {
   return (
     <NandanaAmbientAudioProvider>
       <NandanaExperienceProvider>
-        <div className="min-h-screen overflow-x-hidden bg-[#F8F8F4] text-[#14231B]">
+        <div className="min-h-screen overflow-x-clip bg-[#F8F8F4] text-[#14231B]">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
@@ -187,20 +185,11 @@ export default async function NandanaLandingPage() {
               filmVideoUrl={filmVideoUrl}
             />
 
-            {/* Chapter 2: City Weekend Loop vs. Nandana Living Canopy */}
-            <CityVsNandanaVeil
-              rightImage={cmsGallery[1]?.url}
-              leftImage={heroImage}
-            />
-
-            {/* Chapter 3: Drag the Sun · 48 Hours at Nandana */}
-            <WeekendStorySection galleryImages={cmsGallery} />
-
-            {/* Chapter 4: Six Ways Life Feels Different Here */}
-            <LivingExperiencesSection galleryImages={cmsGallery} />
-
-            {/* Chapter 5: Photo-Backed Weekend Mirror + 3-Second Breath */}
+            {/* Chapter 2: The question that starts the weekend */}
             <WeekendMirrorSection />
+
+            {/* Chapter 3: One weekend, hour by hour */}
+            <NandanaWeekend />
 
             {/* Chapter 6: Planted at Estate Scale from Day One */}
             <section

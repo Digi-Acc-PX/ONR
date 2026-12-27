@@ -14,7 +14,7 @@ const PICTURES = [
 
 export function NandanaGallery() {
   return (
-    <section id="gallery" className={`bg-white ${sectionPad}`}>
+    <section id="gallery" data-cms-section="gallery" className={`bg-white ${sectionPad}`}>
       <div className={wrap}>
         <h2 className={h2}>A look around NANDANA</h2>
         <p className={`mt-3 ${bodyText}`}>

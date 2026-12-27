@@ -9,21 +9,19 @@ import { ScrollProgressBar } from "./ScrollProgressBar";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 const NAV_LINKS = [
-  { href: "#city-loop", label: "City vs. Earth" },
-  { href: "#sun-weekend", label: "48 Hours" },
-  { href: "#six-ways", label: "6 Experiences" },
+  { href: "#weekend", label: "A Weekend Here" },
   { href: "#earth", label: "80:20 Earth" },
+  { href: "#gallery", label: "Gallery" },
   { href: "#value", label: "The Deal" },
   { href: "#connected", label: "Location" },
 ];
 
 const DRAWER_LINKS = [
-  { href: "#city-loop", label: "City Weekend Loop vs. Nandana" },
-  { href: "#sun-weekend", label: "Drag the Sun (48 Hours)" },
-  { href: "#six-ways", label: "Six Ways Life Feels Different" },
-  { href: "#mirror", label: "Weekend Mirror & Breath" },
+  { href: "#mirror", label: "Your Last Free Sunday" },
+  { href: "#weekend", label: "A Weekend at Nandana" },
   { href: "#planted", label: "Planted at Estate Scale" },
   { href: "#earth", label: "80:20 Living Earth" },
+  { href: "#gallery", label: "Gallery" },
   { href: "#value", label: "₹5 Cr City Villa vs. Nandana" },
   { href: "#connected", label: "Connected Countryside Map" },
   { href: "#preview-booking", label: "90-Min Garden Kitchen Preview" },

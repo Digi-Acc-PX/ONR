@@ -16,6 +16,7 @@ import {
   type ApproachOwn, type ContactOwn, type InvestorsOwn, type LandownersOwn,
 } from "./areas/enquiry-pages";
 import { LEGAL_OWN, type LegalOwn } from "./areas/legal";
+import { DEVELOPMENTS_OWN, type DevelopmentsOwn } from "./areas/developments";
 import { aboutRecords, writeAboutRecords, type AboutRecords } from "./records/about";
 import { readPageRow, simplePageRecords, writeSimplePage, type SimplePageRecords } from "./records/pages";
 import type { NandanaContent } from "./areas/nandana";
@@ -31,6 +32,7 @@ import type { PageData, Permission } from "@/types/cms";
 export interface ContentAreas {
   nandana: NandanaContent;
   home: HomeOwn & HomeRecords;
+  developments: DevelopmentsOwn;
   site: SiteOwn & SiteRecords;
   about: AboutOwn & AboutRecords;
   investors: InvestorsOwn & SimplePageRecords;
@@ -79,6 +81,11 @@ const AREAS: Record<ContentAreaId, Area> = {
       write: writeHomeRecords,
       order: ["hero", "developments", "nandana", "photoStrip", "intro", "approach", "partnerships", "investors", "landowners", "reasons", "founder", "closing", "faq"],
     },
+  },
+  developments: {
+    title: "Website text: Developments",
+    permission: "content.edit",
+    own: async () => DEVELOPMENTS_OWN,
   },
   site: {
     title: "Website text: Header and footer",
@@ -188,6 +195,10 @@ export async function getNandanaContent(): Promise<NandanaContent> {
 export async function getHomeOwn(): Promise<HomeOwn> {
   return (await ownContent("home", false)).content as unknown as HomeOwn;
 }
+
+export const getDevelopmentsContent = cache(
+  async () => (await ownContent("developments", false)).content as unknown as DevelopmentsOwn
+);
 
 export const getSiteChrome = cache(async (): Promise<SiteOwn & SiteRecords> => {
   const [own, settings] = await Promise.all([ownContent("site", false), getGlobalSettings()]);

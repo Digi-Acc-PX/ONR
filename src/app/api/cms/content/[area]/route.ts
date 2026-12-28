@@ -9,6 +9,7 @@ const MAX_BYTES = 4_000_000;
 /** Areas whose pages are not simply "/" plus their name. */
 const PATHS: Record<string, string[]> = {
   home: ["/"],
+  developments: ["/projects"],
   legal: ["/privacy-policy", "/terms-and-conditions", "/disclaimer"],
 };
 

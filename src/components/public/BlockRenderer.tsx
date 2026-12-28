@@ -4,7 +4,7 @@ import { CheckCircle2, FileText } from "lucide-react";
 import { getEmbedVideoUrl, isVideoUrl } from "@/lib/media/video-utils";
 import type { PageBlock, Project } from "@/types/cms";
 import { EnquiryForm } from "./EnquiryForm";
-import { PortfolioGrid } from "./PortfolioGrid";
+import { DevelopmentsGrid } from "./DevelopmentsGrid";
 import { SmartMedia } from "./SmartMedia";
 
 interface BlockRendererProps {
@@ -391,7 +391,7 @@ export function BlockRenderer({
                     {block.title && (
                       <h2 className={`mb-6 ${headingCls} ${alignCls}`}>{block.title}</h2>
                     )}
-                    <PortfolioGrid projects={projects} />
+                    <DevelopmentsGrid projects={projects} />
                   </div>
                 </section>
               );

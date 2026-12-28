@@ -4,14 +4,20 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight, X } from "lucide-react";
-import type { DeliveredProject } from "@/lib/content/archive";
+import type { DevelopmentsOwn } from "@/lib/site-content/areas/developments";
+import { photoSrc } from "@/lib/site-content/photo";
 
 interface SoldProjectsGalleryProps {
-  projects: DeliveredProject[];
+  words: DevelopmentsOwn["delivered"];
   onClose: () => void;
 }
 
-export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryProps) {
+export function SoldProjectsGallery({ words, onClose }: SoldProjectsGalleryProps) {
+  // Position stands in for an identifier: two projects may share a name.
+  const projects = useMemo(
+    () => words.projects.map((p, i) => ({ ...p, slug: String(i), image: p.photo && photoSrc(p.photo, "w") })),
+    [words.projects]
+  );
   const [mounted, setMounted] = useState(false);
   const [areaFilter, setAreaFilter] = useState<string>("All");
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -66,7 +72,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Delivered Track Record"
+      aria-label={words.heading}
       className="fixed inset-0 z-[120] flex h-[calc(100dvh/var(--screen-scale))] w-screen flex-col bg-[#080B10] text-[#E6DECD]"
     >
       {/* Top Bar */}
@@ -74,10 +80,10 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-medium text-[#C6A15B]">
-              Delivered Track Record
+              {words.heading}
             </p>
             <p className="mt-0.5 text-xs text-white/65">
-              {filtered.length} of {projects.length} completed &amp; sold out developments across Hyderabad
+              {words.countLine.replace("{shown}", String(filtered.length)).replace("{total}", String(projects.length))}
             </p>
           </div>
 
@@ -109,7 +115,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
               className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-white/5 px-3.5 text-xs font-medium text-white transition hover:bg-white/15"
             >
               <X className="h-4 w-4" />
-              <span className="hidden sm:inline">Close</span>
+              <span className="hidden sm:inline">{words.closeButton}</span>
             </button>
           </div>
         </div>
@@ -143,7 +149,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/30 bg-black/65 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
-                    <CheckCircle2 className="h-3 w-3" /> Sold Out
+                    <CheckCircle2 className="h-3 w-3" /> {words.soldBadge}
                   </span>
                 </div>
               </div>
@@ -159,7 +165,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
                 </div>
 
                 <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-medium text-[#C6A15B]">
-                  <span>Delivered — View Gallery</span>
+                  <span>{words.cardLine}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </div>
               </div>
@@ -182,7 +188,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
               className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-white/5 px-3.5 text-xs font-medium text-white transition hover:bg-white/15"
             >
               <X className="h-4 w-4" />
-              <span>Back to Grid</span>
+              <span>{words.backButton}</span>
             </button>
           </div>
 
@@ -227,7 +233,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-black/80 px-4 py-4 sm:px-8">
             <div>
               <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
-                Delivered &amp; Sold Out
+                {words.largeBadge}
               </span>
               <h3 className="font-heading mt-1 text-xl font-semibold text-white sm:text-2xl">
                 {activeItem.name}
@@ -241,7 +247,7 @@ export function SoldProjectsGallery({ projects, onClose }: SoldProjectsGalleryPr
               onClick={onClose}
               className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-5 py-2.5 text-xs font-semibold text-[#11151A] transition hover:bg-[#d8b46d]"
             >
-              Enquire Upcoming Launches <ArrowUpRight className="h-4 w-4" />
+              {words.enquireButton} <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

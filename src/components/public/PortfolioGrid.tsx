@@ -5,13 +5,15 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, ChevronDown, ChevronUp, Images, MapPin } from "lucide-react";
 import type { Project } from "@/types/cms";
-import { DELIVERED_PROJECTS } from "@/lib/content/archive";
 import { isCompletedProject } from "@/lib/content/completed";
+import type { DevelopmentsOwn } from "@/lib/site-content/areas/developments";
 import { RelationshipBadge } from "./RelationshipBadge";
 import { SoldProjectsGallery } from "./SoldProjectsGallery";
 
 interface PortfolioGridProps {
   projects: Project[];
+  words: DevelopmentsOwn["list"];
+  delivered: DevelopmentsOwn["delivered"];
   categories?: string[];
   showFilters?: boolean;
   initialLimit?: number;
@@ -26,6 +28,8 @@ const DEFAULT_CATEGORIES = [
 
 export function PortfolioGrid({
   projects,
+  words,
+  delivered,
   categories = DEFAULT_CATEGORIES,
   showFilters = true,
   initialLimit = 2,
@@ -59,7 +63,7 @@ export function PortfolioGrid({
   const completed = inCategory.filter(isCompletedProject);
 
   const hasMore = Boolean(
-    (initialLimit > 0 && filtered.length > initialLimit) || DELIVERED_PROJECTS.length > 0
+    (initialLimit > 0 && filtered.length > initialLimit) || delivered.projects.length > 0
   );
   const visibleProjects =
     initialLimit > 0 && !expanded ? filtered.slice(0, initialLimit) : filtered;
@@ -140,7 +144,7 @@ export function PortfolioGrid({
               href={project.slug === "nandana" ? "/nandana" : `/projects/${project.slug}`}
               className="inline-flex items-center gap-2 text-sm font-medium text-[var(--onr-deep-blue)] transition-colors hover:text-[var(--onr-primary-blue)]"
             >
-              View Development
+              {words.cardButton}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -180,7 +184,7 @@ export function PortfolioGrid({
       {visibleProjects.length === 0 && completed.length > 0 ? null : visibleProjects.length === 0 ? (
         <div className="onr-card bg-[var(--onr-soft-bg)] p-10 text-center">
           <p className="text-sm text-[var(--onr-secondary-text)]">
-            No developments are currently listed under &ldquo;{selectedCategory}&rdquo;.
+            {words.emptyMessage.replace("{filter}", selectedCategory)}
           </p>
         </div>
       ) : (
@@ -190,7 +194,7 @@ export function PortfolioGrid({
       {completed.length > 0 && (
         <section aria-labelledby="completed-projects" className="mt-14">
           <h2 id="completed-projects" className="font-heading mb-6 text-2xl font-semibold text-[var(--onr-dark-text)]">
-            Completed projects
+            {words.completedHeading}
           </h2>
           <div className={gridClass}>{completed.map(renderCard)}</div>
         </section>
@@ -198,14 +202,14 @@ export function PortfolioGrid({
 
       {hasMore && (
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          {DELIVERED_PROJECTS.length > 0 && (
+          {delivered.projects.length > 0 && (
             <button
               type="button"
               onClick={() => setSoldGalleryOpen(true)}
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--onr-deep-blue)] bg-[var(--onr-deep-blue)] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:opacity-90"
             >
               <Images className="h-4 w-4" />
-              View Completed &amp; Delivered Projects ({DELIVERED_PROJECTS.length})
+              {delivered.openButton.replace("{total}", String(delivered.projects.length))}
             </button>
           )}
           {initialLimit > 0 && filtered.length > initialLimit && (
@@ -230,7 +234,7 @@ export function PortfolioGrid({
 
       {soldGalleryOpen && (
         <SoldProjectsGallery
-          projects={DELIVERED_PROJECTS}
+          words={delivered}
           onClose={() => setSoldGalleryOpen(false)}
         />
       )}

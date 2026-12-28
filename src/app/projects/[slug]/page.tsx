@@ -11,6 +11,7 @@ import { BlockRenderer } from "@/components/public/BlockRenderer";
 import { EnquiryForm } from "@/components/public/EnquiryForm";
 import { ProjectAqiBadge } from "@/components/public/ProjectAqiBadge";
 import { ProjectCorridorMap } from "@/components/public/ProjectCorridorMap";
+import { getProjectPagesContent } from "@/lib/site-content/store";
 import { InteractiveGalleryLightbox } from "@/components/public/InteractiveGalleryLightbox";
 import { ContactDock } from "@/components/public/ContactDock";
 import { btnPrimary, btnSecondary, h2, lead, sectionPad, wrap } from "@/components/public/home-ui";
@@ -52,9 +53,10 @@ export default async function ProjectLandingPage({
   if (slug === "nandana") {
     redirect("/nandana");
   }
-  const [settings, project] = await Promise.all([
+  const [settings, project, words] = await Promise.all([
     getGlobalSettings(),
     getProjectBySlug(slug, true),
+    getProjectPagesContent(),
   ]);
 
   if (!project) {
@@ -82,11 +84,11 @@ export default async function ProjectLandingPage({
   const heroEmbed = getEmbedVideoUrl(project.hero_config?.video_url);
   const heroPosition = project.hero_config?.image_position || "right";
 
-  const primaryCtaLabel = project.hero_config?.primary_cta_label || "Enquire About This Project";
+  const primaryCtaLabel = project.hero_config?.primary_cta_label || words.top.mainButton;
   const primaryCtaHref = project.hero_config?.primary_cta_href || "#project-enquiry";
   const secondaryCtaLabel =
     project.hero_config?.secondary_cta_label ||
-    (project.brochures && project.brochures.length > 0 ? "Download Brochure" : "");
+    (project.brochures && project.brochures.length > 0 ? words.top.brochureButton : "");
   const secondaryCtaHref =
     project.hero_config?.secondary_cta_href ||
     (project.brochures && project.brochures.length > 0 ? project.brochures[0].url : "#downloads");
@@ -293,43 +295,43 @@ export default async function ProjectLandingPage({
               <div className="flex min-w-0 flex-1 gap-6 overflow-x-auto py-3 whitespace-nowrap text-[var(--onr-secondary-text)] [scrollbar-width:none]">
                 {sectionNav.items.overview && (
                   <a href="#overview" className="hover:text-[var(--onr-deep-blue)]">
-                    {navLabels.overview || "Overview"}
+                    {navLabels.overview || words.menu.overview}
                   </a>
                 )}
                 {sectionNav.items.highlights && hasHighlights && (
                   <a href="#highlights" className="hover:text-[var(--onr-deep-blue)]">
-                    {navLabels.highlights || "Highlights"}
+                    {navLabels.highlights || words.menu.highlights}
                   </a>
                 )}
                 {sectionNav.items.amenities && hasAmenities && (
                   <a href="#amenities" className="hover:text-[var(--onr-deep-blue)]">
-                    {navLabels.amenities || "Amenities"}
+                    {navLabels.amenities || words.menu.amenities}
                   </a>
                 )}
                 {sectionNav.items.gallery && (hasGallery || hasVideos) && (
                   <a href="#gallery" className="hover:text-[var(--onr-deep-blue)]">
-                    {navLabels.gallery || "Gallery & Footage"}
+                    {navLabels.gallery || words.menu.gallery}
                   </a>
                 )}
                 {sectionNav.items.specifications && (hasSpecs || hasLocation) && (
                   <a href="#specifications" className="hover:text-[var(--onr-deep-blue)]">
-                    {navLabels.specifications || "Specifications & Location"}
+                    {navLabels.specifications || words.menu.specifications}
                   </a>
                 )}
                 {sectionNav.items.location_map && hasCorridorMap && (
                   <a href="#location-map" className="hover:text-[var(--onr-deep-blue)]">
-                    {navLabels.location_map || "Map & Connectivity"}
+                    {navLabels.location_map || words.menu.map}
                   </a>
                 )}
                 {sectionNav.items.downloads && (hasBrochures || hasFloorPlans) && (
                   <a href="#downloads" className="hover:text-[var(--onr-deep-blue)]">
-                    {navLabels.downloads || "Brochures & Plans"}
+                    {navLabels.downloads || words.menu.downloads}
                   </a>
                 )}
               </div>
               {sectionNav.items.enquiry && (
                 <a href="#project-enquiry" style={{ color: primaryColor }} className="shrink-0 py-3 font-semibold">
-                  {navLabels.enquiry || "Enquire"}
+                  {navLabels.enquiry || words.menu.enquire}
                 </a>
               )}
             </div>
@@ -339,7 +341,7 @@ export default async function ProjectLandingPage({
         {/* Overview */}
         <section id="overview" className={`${sectionPad} ${anchor}`}>
           <div className={`${wrap} grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-12`}>
-            <h2 className={`${h2} lg:col-span-4`}>Project Overview</h2>
+            <h2 className={`${h2} lg:col-span-4`}>{words.headings.overview}</h2>
             <p className="max-w-3xl whitespace-pre-line text-lg leading-relaxed text-[var(--onr-secondary-text)] lg:col-span-8">
               {project.full_description || project.short_description}
             </p>
@@ -352,7 +354,7 @@ export default async function ProjectLandingPage({
             <div className={`${wrap} grid grid-cols-1 items-start gap-12 lg:grid-cols-2`}>
               {hasHighlights && (
                 <div id="highlights" className={anchor}>
-                  <h2 className={listHeading}>What Defines This Development</h2>
+                  <h2 className={listHeading}>{words.headings.highlights}</h2>
                   <ul className={list}>
                     {project.highlights.map((highlight, i) => (
                       <li key={i} className={listItem}>
@@ -364,7 +366,7 @@ export default async function ProjectLandingPage({
               )}
               {hasAmenities && (
                 <div id="amenities" className={anchor}>
-                  <h2 className={listHeading}>Planned Amenities</h2>
+                  <h2 className={listHeading}>{words.headings.amenities}</h2>
                   <ul className={list}>
                     {project.amenities.map((amenity, i) => (
                       <li key={i} className={listItem}>
@@ -382,7 +384,7 @@ export default async function ProjectLandingPage({
         {(hasGallery || hasVideos) && (
           <section id="gallery" className={`${sectionPad} ${anchor}`}>
             <div className={wrap}>
-              <h2 className={`mb-8 ${h2}`}>Project Gallery</h2>
+              <h2 className={`mb-8 ${h2}`}>{words.headings.gallery}</h2>
               <InteractiveGalleryLightbox
                 images={project.gallery || []}
                 videos={project.videos || []}
@@ -398,7 +400,7 @@ export default async function ProjectLandingPage({
             <div className={`${wrap} grid grid-cols-1 items-start gap-12 lg:grid-cols-2`}>
               {hasSpecs && (
                 <div>
-                  <h2 className={listHeading}>Project Specifications</h2>
+                  <h2 className={listHeading}>{words.headings.specifications}</h2>
                   <dl className={list}>
                     {project.specifications.map((spec, i) => (
                       <div key={i} className="grid grid-cols-5 gap-4 py-4 text-base">
@@ -411,7 +413,7 @@ export default async function ProjectLandingPage({
               )}
               {hasLocation && (
                 <div>
-                  <h2 className={listHeading}>Location Advantages</h2>
+                  <h2 className={listHeading}>{words.headings.location}</h2>
                   <ul className={list}>
                     {project.location_advantages.map((advantage, i) => (
                       <li key={i} className={listItem}>
@@ -438,6 +440,8 @@ export default async function ProjectLandingPage({
                 showLandmarksList={displayConfig.showNearbyLandmarks}
                 primaryColor={primaryColor}
                 accentColor={accentColor}
+                heading={words.headings.mapHeading}
+                hint={words.headings.mapHint}
               />
             </div>
           </section>
@@ -450,7 +454,7 @@ export default async function ProjectLandingPage({
             className={`border-t border-[var(--onr-hairline)] ${sectionPad} ${anchor}`}
           >
             <div className={`${wrap} grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12`}>
-              <h2 className={`${h2} lg:col-span-4`}>Brochures &amp; Floor Plans</h2>
+              <h2 className={`${h2} lg:col-span-4`}>{words.headings.downloads}</h2>
               <ul className="max-w-3xl divide-y divide-[var(--onr-hairline)] border-y border-[var(--onr-hairline)] lg:col-span-8">
                 {[...(project.brochures || []), ...(project.floor_plans || [])].map((file, i) => (
                   <li key={i}>
@@ -491,9 +495,9 @@ export default async function ProjectLandingPage({
         >
           <div className={`${wrap} grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12`}>
             <div className="lg:col-span-5">
-              <h2 className={h2}>Enquire About {project.name}</h2>
+              <h2 className={h2}>{words.enquiry.heading.replace("{project}", project.name)}</h2>
               <p className={`mt-3 max-w-md ${lead}`}>
-                Submit your details to connect with our team regarding this development.
+                {words.enquiry.text}
               </p>
             </div>
             <div className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-5 sm:p-8 lg:col-span-7">

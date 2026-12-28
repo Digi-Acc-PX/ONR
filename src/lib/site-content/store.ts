@@ -17,6 +17,7 @@ import {
 } from "./areas/enquiry-pages";
 import { LEGAL_OWN, type LegalOwn } from "./areas/legal";
 import { DEVELOPMENTS_OWN, type DevelopmentsOwn } from "./areas/developments";
+import { PROJECT_PAGES_OWN, type ProjectPagesOwn } from "./areas/project-pages";
 import { aboutRecords, writeAboutRecords, type AboutRecords } from "./records/about";
 import { readPageRow, simplePageRecords, writeSimplePage, type SimplePageRecords } from "./records/pages";
 import type { NandanaContent } from "./areas/nandana";
@@ -33,6 +34,7 @@ export interface ContentAreas {
   nandana: NandanaContent;
   home: HomeOwn & HomeRecords;
   developments: DevelopmentsOwn;
+  projectPages: ProjectPagesOwn;
   site: SiteOwn & SiteRecords;
   about: AboutOwn & AboutRecords;
   investors: InvestorsOwn & SimplePageRecords;
@@ -86,6 +88,11 @@ const AREAS: Record<ContentAreaId, Area> = {
     title: "Website text: Developments",
     permission: "content.edit",
     own: async () => DEVELOPMENTS_OWN,
+  },
+  projectPages: {
+    title: "Website text: Project pages",
+    permission: "content.edit",
+    own: async () => PROJECT_PAGES_OWN,
   },
   site: {
     title: "Website text: Header and footer",
@@ -195,6 +202,10 @@ export async function getNandanaContent(): Promise<NandanaContent> {
 export async function getHomeOwn(): Promise<HomeOwn> {
   return (await ownContent("home", false)).content as unknown as HomeOwn;
 }
+
+export const getProjectPagesContent = cache(
+  async () => (await ownContent("projectPages", false)).content as unknown as ProjectPagesOwn
+);
 
 export const getDevelopmentsContent = cache(
   async () => (await ownContent("developments", false)).content as unknown as DevelopmentsOwn

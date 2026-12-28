@@ -142,7 +142,7 @@ export const HOME_OWN = {
       {
         question: "Where can I see your previously delivered and sold projects?",
         answer:
-          "Click 'View Sold & Delivered Gallery (10)' inside the Developments section to browse all 10 completed residential communities across Shankarpally, Bachupally, and Mallampet.",
+          "Click 'View Completed & Delivered Projects (10)' on the Developments page to browse all 10 completed residential communities across Shankarpally, Bachupally, and Mallampet.",
       },
       {
         question: "Is cottage construction mandatory when I buy a plot at Nandana?",

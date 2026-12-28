@@ -76,6 +76,13 @@ export const LANDOWNERS_OWN = {
 };
 
 /** Address, phone and email follow the company details until changed here. */
+/** The settings field can already hold both numbers, so each is listed once. */
+function uniquePhones(list: string): string {
+  const seen = new Map(list.split(/[|·,/]/).map((n) => [n.replace(/\D/g, "").slice(-10), n.trim()]));
+  seen.delete("");
+  return [...seen.values()].join(" · ");
+}
+
 export function contactOwn(settings: GlobalSettings) {
   const details = settings.contact_details;
   const address = details?.office_address || "";
@@ -95,7 +102,7 @@ export function contactOwn(settings: GlobalSettings) {
           ? address
           : "Unit 109, Block-B, First Floor, Asian Sun City, Behind Sarath City Capital Mall (AMB Mall), Kothaguda X Road, Kondapur, Hyderabad, Telangana 500084",
       phoneName: "Phone & WhatsApp:",
-      phones: `${phone && !phone.includes("2300 1900") ? phone : "+91 95819 19198"} · +91 95819 51919`,
+      phones: uniquePhones(`${phone && !phone.includes("2300 1900") ? phone : "+91 95819 19198"} | +91 95819 51919`),
       emailName: "Email:",
       emails: `${details?.email || "info@oneninerezo.com"} · sales@oneninerezo.com`,
       hoursName: "Visiting Hours:",

@@ -1,3 +1,4 @@
+import { withOwnPhotos } from "@/lib/content/own-photos";
 import { cookies } from "next/headers";
 import { createAdminSupabase, createServerSupabase, isSupabaseConfigured } from "@/lib/supabase/server";
 import {
@@ -137,7 +138,7 @@ export async function getPageBySlug(slug: string): Promise<PageData | null> {
   }
 }
 
-export async function getProjects(publishedOnly = true): Promise<Project[]> {
+async function readProjects(publishedOnly: boolean): Promise<Project[]> {
   if (!isSupabaseConfigured()) {
     const list = getDemoStore().projects;
     return publishedOnly ? list.filter((p) => p.is_published) : list;
@@ -158,9 +159,9 @@ export async function getProjects(publishedOnly = true): Promise<Project[]> {
   }
 }
 
-export async function getProjectBySlug(
+async function readProjectBySlug(
   slug: string,
-  publishedOnly = true
+  publishedOnly: boolean
 ): Promise<Project | null> {
   if (!isSupabaseConfigured()) {
     return (
@@ -190,7 +191,7 @@ export async function getProjectBySlug(
   }
 }
 
-export async function getProjectByDomain(hostOrDomain: string): Promise<Project | null> {
+async function readProjectByDomain(hostOrDomain: string): Promise<Project | null> {
   const cleanHost = hostOrDomain.toLowerCase().split(":")[0];
   const rootDomain = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || "oneninerezo.com").toLowerCase();
 
@@ -253,6 +254,20 @@ export async function getProjectByDomain(hostOrDomain: string): Promise<Project 
   } catch {
     return null;
   }
+}
+
+export async function getProjects(publishedOnly = true): Promise<Project[]> {
+  const projects = await readProjects(publishedOnly);
+  return publishedOnly ? projects.map((project) => withOwnPhotos(project)) : projects;
+}
+
+export async function getProjectBySlug(slug: string, publishedOnly = true): Promise<Project | null> {
+  const project = await readProjectBySlug(slug, publishedOnly);
+  return publishedOnly ? withOwnPhotos(project) : project;
+}
+
+export async function getProjectByDomain(hostOrDomain: string): Promise<Project | null> {
+  return withOwnPhotos(await readProjectByDomain(hostOrDomain));
 }
 
 export async function getSeoMetadata(

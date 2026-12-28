@@ -10,6 +10,7 @@ const MAX_BYTES = 4_000_000;
 const PATHS: Record<string, string[]> = {
   home: ["/"],
   developments: ["/projects"],
+  projectPages: ["/projects/bollinenis-mycasa", "/projects/vasavi-enclave", "/projects/vajra-residences-and-villas"],
   legal: ["/privacy-policy", "/terms-and-conditions", "/disclaimer"],
 };
 

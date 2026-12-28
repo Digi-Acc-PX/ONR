@@ -8,6 +8,8 @@ import { Photo } from "./Photo";
 import { bodyText, btnPrimary, btnSecondary, h2, sectionPad, wrap } from "./ui";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 import { normaliseBookingPhone } from "@/lib/nandana/phone";
+import { visitDate } from "@/lib/nandana/visit-dates";
+import { NandanaBrochure } from "./NandanaBrochure";
 
 const INTEREST_OPTIONS = [
   "1,000 sq. yd. Plot + Optional Cottage",
@@ -16,7 +18,7 @@ const INTEREST_OPTIONS = [
   "Weekend Hosting & WFH Sanctuary",
 ];
 
-export function UnifiedPreviewBooking() {
+export function UnifiedPreviewBooking({ hasBrochure }: { hasBrochure?: boolean }) {
   const {
     selectedSlot,
     setSelectedSlot,
@@ -34,6 +36,10 @@ export function UnifiedPreviewBooking() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  // Set once the page is in the browser, so the server and the visitor cannot disagree on the day.
+  const [today, setToday] = useState<Date | null>(null);
+
+  useEffect(() => setToday(new Date()), []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -47,9 +53,14 @@ export function UnifiedPreviewBooking() {
   // Only what the visitor chose themselves. Nothing is filled in for them.
   const prefsLabel = sanctuaryPrefs.join(", ").slice(0, 400);
 
+  const kindOf = (slot: string) => booking.times.find((t) => t.label === slot)?.kind ?? "saturday_morning";
+  const dateOf = (slot: string) => (today ? visitDate(kindOf(slot), today) : "");
+  const slotDate = dateOf(selectedSlot);
+  const slotWithDate = slotDate ? `${selectedSlot}, ${slotDate}` : selectedSlot;
+
   const waUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     `${booking.whatsappMessage}\n` +
-      `• Slot: ${selectedSlot}\n` +
+      `• Slot: ${slotWithDate}\n` +
       `• Name: ${name.trim() || "Guest"} (${phone.trim() || "Not entered"})\n` +
       `• Profile: ${buyerType}\n` +
       `• Interest: ${interest}` +
@@ -82,7 +93,8 @@ export function UnifiedPreviewBooking() {
           slot_label: selectedSlot,
           preferences: prefsLabel,
           selected_tier: mappedTier,
-          preferred_slot: booking.times.find((t) => t.label === selectedSlot)?.kind ?? "saturday_morning",
+          preferred_slot: kindOf(selectedSlot),
+          visit_date: slotDate,
           utm_source: utm.utm_source,
           utm_medium: utm.utm_medium,
           utm_campaign: utm.utm_campaign,
@@ -172,7 +184,14 @@ export function UnifiedPreviewBooking() {
                   }`}
                 >
                   <Calendar className="h-4 w-4 shrink-0" />
-                  <span>{slot}</span>
+                  <span>
+                    {slot}
+                    {dateOf(slot) && (
+                      <span className={`mt-0.5 block text-xs font-medium ${active ? "text-white/80" : "text-[#4A5F54]"}`}>
+                        {dateOf(slot)}
+                      </span>
+                    )}
+                  </span>
                 </button>
               );
             })}
@@ -184,7 +203,7 @@ export function UnifiedPreviewBooking() {
           >
             <div>
               <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">{booking.yourTime}</div>
-              <div className="text-[13px] font-bold text-[#101C16]">{selectedSlot}</div>
+              <div className="text-[13px] font-bold text-[#101C16]">{slotWithDate}</div>
             </div>
             <div>
               <div className="mb-0.5 text-xs font-semibold text-[#4A5F54]">{booking.plotSize}</div>
@@ -307,13 +326,17 @@ export function UnifiedPreviewBooking() {
               <MessageCircle className="h-4 w-4" />
               {booking.whatsappButton}
             </a>
+
+            {hasBrochure && <NandanaBrochure className={`w-full sm:w-auto ${btnSecondary}`} />}
           </div>
+
+          {booking.approvals && <p className="mt-3 text-xs leading-relaxed text-[#4A5F54]">{booking.approvals}</p>}
 
           {submitted && (
             <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-[#12432E]/30 bg-white p-3.5 text-sm font-semibold text-[#0B2C1D]">
               <CheckCircle2 className="h-4 w-4 text-[#12432E]" />
               <span>
-                {booking.thankYou.replace("{time}", selectedSlot)}
+                {booking.thankYou.replace("{time}", slotWithDate)}
               </span>
               <a
                 href={waUrl}

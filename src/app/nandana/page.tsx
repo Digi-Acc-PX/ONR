@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getProjectBySlug } from "@/lib/data/cms-queries";
+import { brochureLink } from "@/lib/nandana/brochure";
 import { getNandanaContent } from "@/lib/site-content/store";
 import { photoSrc } from "@/lib/site-content/photo";
 import { NandanaContentProvider } from "@/components/nandana/content";
@@ -55,6 +56,8 @@ export default async function NandanaLandingPage() {
   const heroVideoUrl =
     cmsProject?.hero_config?.video_url || process.env.NEXT_PUBLIC_NANDANA_FILM_URL || "";
   const filmVideoUrl = cmsProject?.videos?.[0]?.url || heroVideoUrl;
+  // The address itself stays on the server until a visitor leaves their details.
+  const hasBrochure = Boolean(brochureLink(cmsProject));
   const telephone = contact.phone.replace(/[^\d+]/g, "");
 
   const jsonLdGraph = {
@@ -144,7 +147,7 @@ export default async function NandanaLandingPage() {
 
           <main>
             {/* Chapter 1: Full-Bleed 100svh Cinema Hero */}
-            <NandanaHeroStage heroVideoUrl={heroVideoUrl} filmVideoUrl={filmVideoUrl} />
+            <NandanaHeroStage heroVideoUrl={heroVideoUrl} filmVideoUrl={filmVideoUrl} hasBrochure={hasBrochure} />
 
             {/* The question, then one weekend full screen */}
             <NandanaWeekendDoor />
@@ -216,7 +219,7 @@ export default async function NandanaLandingPage() {
             />
 
             {/* Chapter 10: 90-Minute Zero-Pressure Garden Kitchen Preview */}
-            <UnifiedPreviewBooking />
+            <UnifiedPreviewBooking hasBrochure={hasBrochure} />
           </main>
 
           {/* Footer */}

@@ -11,16 +11,18 @@ import { useNandanaAudio } from "./NandanaAmbientAudio";
 import { useHeroReel } from "./useHeroReel";
 import { useOpenWeekend } from "./useOpenWeekend";
 import { btnPrimary, wrap } from "./ui";
+import { NandanaBrochure } from "./NandanaBrochure";
 import { getYouTubeId } from "@/lib/media/video-utils";
 import { nandanaTrack } from "@/lib/nandana/telemetry";
 
 interface NandanaHeroStageProps {
   heroVideoUrl?: string;
   filmVideoUrl?: string;
+  hasBrochure?: boolean;
 }
 
-export function NandanaHeroStage({ heroVideoUrl, filmVideoUrl }: NandanaHeroStageProps) {
-  const { opening } = useNandanaContent();
+export function NandanaHeroStage({ heroVideoUrl, filmVideoUrl, hasBrochure }: NandanaHeroStageProps) {
+  const { opening, price } = useNandanaContent();
   const scenes = opening.scenes;
   const { scrollToBooking, weekendOpen } = useNandanaExperience();
   const { follow } = useNandanaAudio();
@@ -204,6 +206,12 @@ export function NandanaHeroStage({ heroVideoUrl, filmVideoUrl }: NandanaHeroStag
             {opening.subheadline}
           </p>
 
+          {opening.priceLine && (
+            <p className="mt-3 text-base font-semibold text-white sm:mt-4 sm:text-lg">
+              {opening.priceLine.replace("{rate}", price.ratePerSqYd.toLocaleString("en-IN"))}
+            </p>
+          )}
+
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-7">
             {/* Phones have this button in the bottom bar already. */}
             <span className="hidden md:inline-flex">
@@ -228,6 +236,9 @@ export function NandanaHeroStage({ heroVideoUrl, filmVideoUrl }: NandanaHeroStag
                 <Play className="h-3.5 w-3.5 fill-current" />
                 {opening.filmButton}
               </button>
+            )}
+            {hasBrochure && (
+              <NandanaBrochure className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-white/85 hover:text-white" />
             )}
           </div>
 

@@ -52,6 +52,7 @@ export const NANDANA_CONTENT = {
     subheadline:
       "Clean morning air, soil under bare feet, and 80% of your plot left open. 4 km off NH-44, near Shadnagar.",
     singlePhoto: "",
+    priceLine: "₹{rate} per sq. yd. for the first 30 plots, plot cost only",
     bookButton: "Book a visit",
     weekendButton: "Spend a weekend here",
     filmButton: "Watch the film",
@@ -350,6 +351,18 @@ export const NANDANA_CONTENT = {
     whatsappMessage: "Hi One Nine Rezo Team, I'd like to confirm my 90-Minute Garden Kitchen Preview at NANDANA.",
     thankYou: "Thank you. Your 90-minute visit ({time}) is reserved. A Nandana specialist will call you within 30 minutes.",
     routeLink: "Open WhatsApp for your route pin",
+    approvals: "TG RERA & LP approvals in process (Expression of Interest / Private Preview).",
+  },
+  brochure: {
+    button: "Get the brochure",
+    title: "The Nandana brochure",
+    text: "Leave your name and mobile number to download it. Our team may call you about Nandana.",
+    nameLabel: "Full name",
+    phoneLabel: "Phone / WhatsApp",
+    submit: "Get the download",
+    sending: "One moment...",
+    ready: "Your brochure is ready.",
+    download: "Download the PDF",
   },
   phoneBar: {
     whatsapp: "WhatsApp",

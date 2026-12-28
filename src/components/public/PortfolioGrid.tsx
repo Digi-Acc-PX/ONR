@@ -76,10 +76,8 @@ export function PortfolioGrid({
         : "grid grid-cols-1 gap-8 md:grid-cols-2";
 
   function renderCard(project: Project) {
-    const heroImage =
-      project.hero_config?.image ||
-      project.gallery?.[0]?.url ||
-      "/projects/nandana/hero.jpg";
+    // Only this project's own photo. Until there is one, the company mark stands in.
+    const heroImage = project.hero_config?.image || project.gallery?.[0]?.url || "";
 
     const isRow = layoutVariant === "rows";
 
@@ -97,10 +95,10 @@ export function PortfolioGrid({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={heroImage}
-            alt={project.name}
+            src={heroImage || "/brand/ONR_Logo.png"}
+            alt={heroImage ? project.name : ""}
             loading="lazy"
-            className="h-full w-full object-cover"
+            className={heroImage ? "h-full w-full object-cover" : "absolute inset-0 m-auto h-24 w-1/2 object-contain opacity-30"}
           />
           <span
             className="absolute top-3 left-3 bg-[var(--onr-white)]/95 px-2.5 py-1 text-xs font-medium text-[var(--onr-deep-blue)]"

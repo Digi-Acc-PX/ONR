@@ -1708,7 +1708,11 @@ export default function AdminProjectsPage() {
                         value=""
                         fileType="brochure"
                         accept=".pdf,application/pdf"
-                        hint="Drop or click to upload a PDF brochure"
+                        hint={
+                          selected.slug === "nandana"
+                            ? "Visitors leave their name and number, then get the last PDF in the list below"
+                            : "Drop or click to upload a PDF brochure"
+                        }
                         onChange={(url) => {
                           if (!url) return;
                           setSelected({

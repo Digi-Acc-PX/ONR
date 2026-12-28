@@ -15,6 +15,8 @@ interface ProjectCorridorMapProps {
   showLandmarksList?: boolean;
   primaryColor?: string;
   accentColor?: string;
+  heading?: string;
+  hint?: string;
 }
 
 const ALL_CATEGORIES: Array<"All" | LandmarkCategory> = [
@@ -35,6 +37,8 @@ export function ProjectCorridorMap({
   showLandmarksList = true,
   primaryColor = "#24547A",
   accentColor = "#78966B",
+  heading = "Interactive Corridor & Drive Map",
+  hint = "Select a place to see the drive distance and time.",
 }: ProjectCorridorMapProps) {
   const enabledLandmarks = useMemo(
     () => landmarks.filter((l) => l.enabled !== false),
@@ -225,10 +229,10 @@ export function ProjectCorridorMap({
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <h2 className="font-heading text-[1.75rem] font-semibold leading-tight text-[var(--onr-dark-text)] sm:text-4xl">
-            Interactive Corridor &amp; Drive Map
+            {heading}
           </h2>
           <p className="mt-2 text-sm text-[var(--onr-secondary-text)]">
-            {location || "Hyderabad"}. Select a place to see the drive distance and time.
+            {location || "Hyderabad"}. {hint}
           </p>
         </div>
 

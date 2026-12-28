@@ -640,7 +640,7 @@ export const DEFAULT_PROJECTS: Project[] = [
       headline: "Vajra Residences & Villas",
       subheadline:
         "Signature Presentation · Presented by One Nine Rezo · Mallampet ORR Exit",
-      image: "/projects/mycasa/gardens.jpg",
+      image: "",
     },
     sections: [
       {
@@ -684,9 +684,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     ],
     floor_plans: [],
     brochures: [],
-    gallery: [
-      { url: "/projects/mycasa/gardens.jpg", alt: "Vajra Residences & Villas landscaped surroundings" },
-    ],
+    gallery: [],
     videos: [],
     is_featured: true,
     is_published: true,
@@ -719,7 +717,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     hero_config: {
       headline: "Vasavi Enclave",
       subheadline: "10 Exclusive 2 BHK Residences · Pragathi Nagar, Kukatpally · ₹80 Lakhs Onwards",
-      image: "/projects/mycasa/street.jpg",
+      image: "",
     },
     sections: [
       {
@@ -762,9 +760,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     ],
     floor_plans: [],
     brochures: [],
-    gallery: [
-      { url: "/projects/mycasa/street.jpg", alt: "Vasavi Enclave residential streetscape" },
-    ],
+    gallery: [],
     videos: [],
     is_featured: true,
     is_published: true,

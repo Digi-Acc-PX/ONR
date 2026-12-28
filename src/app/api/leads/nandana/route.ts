@@ -22,6 +22,7 @@ const nandanaLeadSchema = z
     interest: z.string().trim().max(500).optional().default(""),
     slot_label: z.string().trim().max(120).optional().default(""),
     preferences: z.string().trim().max(400).optional().default(""),
+    visit_date: z.string().trim().max(40).optional().default(""),
     qualification_status: z.enum(["QUALIFIED_FAMILY", "DISQUALIFIED_ROI"]).optional().default("QUALIFIED_FAMILY"),
     selected_tier: z.enum(["entry_400", "mid_666", "signature_1000"]).optional().default("signature_1000"),
     preferred_slot: z.enum(["saturday_morning", "saturday_afternoon", "sunday_morning", "advisor_call"]).optional().default("saturday_morning"),
@@ -95,6 +96,7 @@ export async function POST(request: NextRequest) {
     lead.preferences ? `Preferences: ${lead.preferences}` : "",
     `Tier: ${lead.selected_tier}`,
     `Slot: ${lead.slot_label || lead.preferred_slot}`,
+    lead.visit_date ? `Date: ${lead.visit_date}` : "",
   ]
     .filter(Boolean)
     .join(" | ");
@@ -160,6 +162,7 @@ export async function POST(request: NextRequest) {
       `Buyer: ${lead.buyer_type}`,
       lead.interest ? `Interest: ${lead.interest}` : "",
       lead.preferences ? `Preferences: ${lead.preferences}` : "",
+      lead.visit_date ? `Visit Date: ${lead.visit_date}` : "",
     ]
       .filter(Boolean)
       .join(" | "),
